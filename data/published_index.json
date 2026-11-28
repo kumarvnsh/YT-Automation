@@ -9243,5 +9243,71 @@
     "production_profile": 2,
     "facebook_id": "1904325393886963",
     "instagram_id": "18402049015167432"
+  },
+  {
+    "video_id": "9Ld_Mwc06Pg",
+    "run_id": "",
+    "stage_dir_name": "20261129_023007_716209_short",
+    "title": "The Washington Monument's Mismatched Stone Has a Political Backstory",
+    "published_at": "2026-11-28T23:02:12.396348+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Archive dossier",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 31,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 30,
+      "lane": "decisions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "In 1853 a group aligned with the Know-Nothing Party took control of the society building the Washington Monument. Donors pulled away, the society went bankrupt by 1854, and work stopped. When building finally resumed, the original quarry was no longer available. Stone from other quarries never matched exactly, and the color differences are still visible today.",
+          "opening_visual": "Present-day photo or simple diagram of the Washington Monument, with the color change about a third of the way up highlighted",
+          "payoff": "The visible change in color records a long stoppage that started with a lost funding base. Limitation: NPS says money was already hard to raise before 1853, so the takeover was not the only cause. The color mismatch came from the later quarry changes, not directly from the takeover.",
+          "viewer_reason": "Almost everyone knows the monument, many have noticed the color change, and few know it records a governance and funding collapse",
+          "rejection_reason": null
+        },
+        {
+          "premise": "In the 1930s\u201350s U.S. authorities promoted kudzu for erosion control, and it then spread as an invasive vine.",
+          "opening_visual": "Map of kudzu across the southeastern states",
+          "payoff": "A soil-saving plan produced a lasting invasive problem",
+          "viewer_reason": null,
+          "rejection_reason": "The approved NPS pages I opened (neri, chat) only say kudzu was introduced partly for erosion control. None describes the federal promotion campaign. The campaign evidence came only from non-approved sites, so the core decision can't be cited."
+        },
+        {
+          "premise": "England's 1696 window tax led householders to brick up windows, and the tax was repealed in 1851.",
+          "opening_visual": "Georgian house facade with bricked-up windows",
+          "payoff": "A tax on windows literally changed how buildings look",
+          "viewer_reason": null,
+          "rejection_reason": "The National Archives page returned HTTP 403 twice, so I couldn't open it or quote it. The only other approved result was a V&A blog post, which says the windows were 'most likely' blocked because of the tax. That isn't enough to support the core consequence."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "Most recognizable subject with a concrete visual, and it isn't among recent titles. The full causal chain (takeover \u2192 lost donors \u2192 bankruptcy \u2192 halt \u2192 quarry changes \u2192 mismatched stone) is stated on one fetched NPS page. The premise is kept narrow: the takeover contributed to the stoppage, and the color difference comes from the quarry changes."
+    },
+    "voice": "kokoro",
+    "category": "decisions",
+    "editorial_slot": 159,
+    "editorial_region": "global",
+    "editorial_series": "Decisions With Consequences",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "The Washington Monument changes color partway up.",
+    "duration": 37.85,
+    "production_profile": 2,
+    "facebook_id": "1799432071323176",
+    "instagram_id": "18141716485737231"
   }
 ]
