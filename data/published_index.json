@@ -9177,5 +9177,71 @@
     "production_profile": 2,
     "facebook_id": "2416670502469382",
     "instagram_id": "18143385436713619"
+  },
+  {
+    "video_id": "-qOHNRw2ZVs",
+    "run_id": "",
+    "stage_dir_name": "20261128_213009_351704_short",
+    "title": "Edison Marketed His Phonograph for Office Dictation, Not Music",
+    "published_at": "2026-11-28T18:02:59.714835+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Moving atlas",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 30,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 29,
+      "lane": "everyday_origins",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "Edison invented the phonograph without a specific market in mind and in the 1880s marketed it mainly to businesses as a dictation machine. In the 1890s, small entrepreneurs fitted Edison phonographs with coin slots, which opened up a music-playback market that neither Edison nor his rivals had considered practical.",
+          "opening_visual": "An archival photo of an Edison cylinder phonograph, with an on-screen label reading '1880s: office dictation machine'.",
+          "payoff": "Listening to recorded music, the habit behind every record player and streaming playlist, was not the original business plan. Small coin-slot operators found that market before the manufacturers did, and it changed the direction of the industry. Limitation: the main source is a National Park Service narrated tour script quoting historians. It does not name the first coin-slot operator or give an exact year.",
+          "viewer_reason": "Almost everyone listens to recorded music. Learning that the device was first sold to offices for dictating letters is an immediate, easy-to-grasp reversal.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Clarence Birdseye's quick-frozen food came from watching Inuit fishers in Labrador freeze fish almost instantly.",
+          "opening_visual": "A map of Labrador next to a box of frozen fish fillets.",
+          "payoff": "The frozen food aisle grew out of Indigenous Arctic knowledge.",
+          "viewer_reason": "Frozen food is universal, and the Arctic origin is a surprise.",
+          "rejection_reason": "The Library of Congress 'Everyday Mysteries' page that supports the Labrador link returned HTTP 403. The only readable copy is on webarchive.library.unt.edu, which is not an approved host. The approved Smithsonian Archives record also returned 403. The one approved page I could read (blogs.loc.gov) mentions Birdseye's fast-freezing patents but not Labrador or the Inuit, so the core link cannot be cited."
+        },
+        {
+          "premise": "George Washington Carver did not invent peanut butter, despite the popular myth.",
+          "opening_visual": "A jar of peanut butter beside a page from Carver's peanut bulletin.",
+          "payoff": "Carver's real contribution was promoting peanuts as a crop, not inventing the spread.",
+          "viewer_reason": "A famous misconception about a common food.",
+          "rejection_reason": "No approved page I found says Carver did not invent peanut butter or documents earlier versions. The pages that do say so are non-approved outlets (Biography.com, History.com, McGill). The correction needs corroboration I could not get, and the story also leans on first-invention claims, which the brief says to avoid."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "Candidate 0 is the only one whose whole arc is quoted directly from an approved page I could read: no planned market, then 1880s office dictation, then 1890s coin-slot music playback. The premise is deliberately narrow. It does not claim Edison 'invented music listening' or was the first at anything, and it fits in about 35 seconds."
+    },
+    "voice": "kokoro",
+    "category": "everyday_origins",
+    "editorial_slot": 158,
+    "editorial_region": "global",
+    "editorial_series": "Everyday Objects, Unexpected Histories",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Edison's phonograph was marketed for dictating letters.",
+    "duration": 41.825,
+    "production_profile": 2,
+    "facebook_id": "1904325393886963",
+    "instagram_id": "18402049015167432"
   }
 ]
