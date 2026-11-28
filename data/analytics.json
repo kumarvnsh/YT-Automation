@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-28T18:00:42.159151+00:00",
+      "updated": "2026-11-28T19:00:33.612105+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,52 @@
         ]
       },
       "videos": [
+        {
+          "id": "-qOHNRw2ZVs",
+          "title": "Edison Marketed His Phonograph for Office Dictation, Not Music",
+          "description": "Thomas Edison invented the phonograph without a specific market in mind, and by the 1880s he aimed it mainly at businesses as a dictation machine. In the 1890s, small entrepreneurs added coin slots and used the machines to play music, a market neither Edison nor his rivals had considered practical. According to the U.S. National Park Service, that shift pointed the whole industry toward pre-recorded music.\n#history #edison #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Thomas Edison: Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke, Public domain, via Wikimedia Commons",
+          "tags": [
+            "1890s",
+            "coin operated phonograph",
+            "dictation machine",
+            "did you know",
+            "education",
+            "everyday objects",
+            "everyday origins",
+            "historical facts",
+            "history of recorded music",
+            "history shorts",
+            "invention history",
+            "music history",
+            "national park service",
+            "phonograph",
+            "sound recording",
+            "thomas edison",
+            "world history"
+          ],
+          "publishedAt": "2026-11-28T18:03:28Z",
+          "thumbnail": "https://i.ytimg.com/vi/-qOHNRw2ZVs/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-15",
+            "end_date": "2026-11-28",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "s9eFrS018aY",
           "title": "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
@@ -2218,49 +2264,6 @@
           "shares": 0,
           "analytics_views": 12,
           "engaged_views": 6,
-          "analytics_period": {
-            "start_date": "2026-11-15",
-            "end_date": "2026-11-28",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "w6dNHoURGX8",
-          "title": "What Were Apollo 12 Astronauts Doing at an Old Moon Probe?",
-          "description": "On 19 November 1969, Apollo 12 landed on the Moon close to Surveyor 3, a robotic probe that had been sitting there since 1967. The crew photographed the probe and removed parts from it, a visit that showed how precisely a lunar landing could be made. #SpaceHistory #Apollo12 #WorldHistory",
-          "tags": [
-            "apollo 12",
-            "apollo missions",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "lunar history",
-            "moon landing",
-            "nasa history",
-            "space history",
-            "surprising history",
-            "surveyor 3",
-            "this week in history",
-            "world history"
-          ],
-          "publishedAt": "2026-11-15T09:55:27Z",
-          "thumbnail": "https://i.ytimg.com/vi/w6dNHoURGX8/mqdefault.jpg",
-          "views": 9,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 19.64,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 6.0,
-          "shares": 0,
-          "analytics_views": 9,
-          "engaged_views": 4,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-28",
