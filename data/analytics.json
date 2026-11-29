@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-29T19:00:33.545074+00:00",
+      "updated": "2026-11-29T20:00:31.765016+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -338,20 +338,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 9.83,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 4.0,
+          "shares": 0,
+          "analytics_views": 4,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "AkEb2UW0-vo",
@@ -384,20 +383,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 11.19,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 4.0,
+          "shares": 0,
+          "analytics_views": 9,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "zNnDAV_c8Fs",
@@ -431,20 +429,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 2,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "8XAlGVTZqiE",
@@ -477,12 +474,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 42.52,
+          "avg_view_pct": 49.05,
           "subs_gained": 0,
-          "average_watch_time_seconds": 16.0,
+          "average_watch_time_seconds": 18.0,
           "shares": 0,
-          "analytics_views": 30,
-          "engaged_views": 15,
+          "analytics_views": 36,
+          "engaged_views": 17,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
@@ -525,7 +522,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 13.0,
           "shares": 0,
-          "analytics_views": 25,
+          "analytics_views": 27,
           "engaged_views": 7,
           "analytics_period": {
             "start_date": "2026-11-15",
@@ -565,12 +562,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 35.08,
+          "avg_view_pct": 34.85,
           "subs_gained": 0,
           "average_watch_time_seconds": 15.0,
           "shares": 0,
-          "analytics_views": 7,
-          "engaged_views": 3,
+          "analytics_views": 10,
+          "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
@@ -654,12 +651,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 35.1,
+          "avg_view_pct": 32.62,
           "subs_gained": 0,
-          "average_watch_time_seconds": 14.0,
+          "average_watch_time_seconds": 13.0,
           "shares": 0,
-          "analytics_views": 13,
-          "engaged_views": 4,
+          "analytics_views": 14,
+          "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
@@ -878,20 +875,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 8.54,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 3.0,
+          "shares": 0,
+          "analytics_views": 1,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
-            "subs_gained": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
-            "average_watch_time_seconds": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
-            "shares": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
-            "analytics_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
-            "engaged_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count)."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "v7fM7kWvKF4",
@@ -1238,7 +1234,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 0.0,
           "shares": 0,
-          "analytics_views": 8,
+          "analytics_views": 9,
           "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-15",
@@ -1505,7 +1501,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 14.0,
           "shares": 0,
-          "analytics_views": 21,
+          "analytics_views": 22,
           "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-15",
