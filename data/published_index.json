@@ -9410,5 +9410,71 @@
     "production_profile": 2,
     "facebook_id": "1177820704925346",
     "instagram_id": "18351836401255197"
+  },
+  {
+    "video_id": "DPXrUkEmSJM",
+    "run_id": "",
+    "stage_dir_name": "20261129_213007_730213_short",
+    "title": "Old Lighthouse Flames Wasted Nearly All Their Light",
+    "published_at": "2026-11-29T18:03:32.482510+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Split-screen comparison",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 33,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 32,
+      "lane": "ingenious_solutions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "Early lighthouse lamps lost most of their light, even with reflectors. Augustin Fresnel's 1822 lens of many glass prisms caught rays that would have scattered and bent them into one beam. NPS says it lost at most 20% of its light and could shine to the horizon, more than 20 miles out.",
+          "opening_visual": "Simple diagram: an open flame sending rays in every direction, labelled 'loses nearly 97% of its light'.",
+          "payoff": "The same flame, surrounded by rings of prisms in a brass frame, sends one focused beam. The range grows from 8-12 miles to the horizon, more than 20 miles. Limitation: these light-loss and range figures are general numbers from an NPS park page. The page gives no test method and does not tie them to one particular lighthouse.",
+          "viewer_reason": "Everyone has seen a lighthouse. The surprise is that the fix was not a brighter fire but glass shaped to bend light that was already being wasted.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Davy's 1815 miner's safety lamp: a fine wire gauze around the flame let light out but stopped firedamp explosions from passing through.",
+          "opening_visual": "Archival photo of a Davy lamp with its gauze cylinder.",
+          "payoff": "A metal mesh soaks up enough heat that the flame cannot spread to the gas outside.",
+          "viewer_reason": "A screen that blocks an explosion is an immediate, counterintuitive surprise.",
+          "rejection_reason": "A targeted search of nationalarchives.gov.uk, bl.uk and iwm.org.uk found no approved page. The only results came from the Science Museum Group, the Royal Institution and Wikipedia, which are not approved. There is also a documented priority dispute with George Stephenson, and the evidence available here cannot settle it."
+        },
+        {
+          "premise": "The Bohn Syphon icebox: slats and compartments let air cooled by a melting ice block circulate down to the food shelves.",
+          "opening_visual": "NPS photo of the open Bohn Syphon icebox at the JFK birthplace.",
+          "payoff": "The coldest spot was directly below the ice block, and a drip tray collected the meltwater.",
+          "viewer_reason": "Everyday kitchen history people can relate to.",
+          "rejection_reason": "Repeats a recent subject ('How Did Kitchens Stay Cold Before Electricity?'). The supplied Ohio & Erie Canal and Douglas hike pages also repeat recent titles, so none of the supplied pages could be used."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "Every narration fact appears word for word on one approved NPS page. The before-and-after numbers (97% lost versus at most 20%; 8-12 miles versus more than 20) give a concrete, easy-to-draw surprise. It is not among the recent subjects, and the premise is kept narrow: it says the lens wasted much less light and reached farther, not that it ended shipwrecks."
+    },
+    "voice": "kokoro",
+    "category": "ingenious_solutions",
+    "editorial_slot": 161,
+    "editorial_region": "global",
+    "editorial_series": "Ingenious Solutions",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "An open flame loses nearly 97 percent of its light.",
+    "duration": 40.275,
+    "production_profile": 2,
+    "facebook_id": "2355020625347024",
+    "instagram_id": "18361881130174829"
   }
 ]
