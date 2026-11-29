@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-29T05:00:32.581607+00:00",
+      "updated": "2026-11-29T06:00:32.432363+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,53 @@
         ]
       },
       "videos": [
+        {
+          "id": "oqzR8WQ92AI",
+          "title": "Why Is the World's Cuddliest Toy Named After a Hunting Trip?",
+          "description": "The teddy bear takes its name from a real bear hunt in Mississippi in November 1902. There, President Theodore Roosevelt refused to shoot a bear that had been tied to a tree. This video follows the trail from that refusal to Clifford Berryman's Washington Post cartoon and the New York shop where Morris and Rose Michtom created Teddy's Bear. It also explains the less famous ending: the real bear was not spared.\n#teddybear #theodoreroosevelt #historyfacts\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Clifford Berryman: Harris & Ewing, Public domain, via Wikimedia Commons\nPortrait of Theodore Roosevelt: Adam Cuerden, Public domain, via Wikimedia Commons",
+          "tags": [
+            "1902 bear hunt",
+            "american history",
+            "clifford berryman",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "ideal toy company",
+            "mississippi history",
+            "morris michtom",
+            "origin of everyday objects",
+            "rose michtom",
+            "teddy bear",
+            "teddy bear history",
+            "theodore roosevelt",
+            "toy history",
+            "world history"
+          ],
+          "publishedAt": "2026-11-29T05:01:17Z",
+          "thumbnail": "https://i.ytimg.com/vi/oqzR8WQ92AI/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-15",
+            "end_date": "2026-11-29",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "9Ld_Mwc06Pg",
           "title": "The Washington Monument's Mismatched Stone Has a Political Backstory",
@@ -2214,52 +2261,6 @@
           "shares": 0,
           "analytics_views": 31,
           "engaged_views": 3,
-          "analytics_period": {
-            "start_date": "2026-11-15",
-            "end_date": "2026-11-29",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "T2PhQx-4814",
-          "title": "Were These Manila Police Really Former Rebels?",
-          "description": "A 1901 stereograph from the Library of Congress shows Filipino police in Manila, with a caption calling them former insurgents. The photo's own title is the only source for that claim, so the story behind it is about what the caption says and what can be verified. Part of The Story Behind This Photo series. #PhilippineHistory #PhotoHistory #HiddenHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "archive photos",
-            "colonial history",
-            "did you know",
-            "education",
-            "everyday origins",
-            "hidden history",
-            "historical facts",
-            "history shorts",
-            "library of congress",
-            "manila",
-            "old photographs",
-            "philippine american war",
-            "philippine history",
-            "photo history",
-            "stereograph",
-            "story behind this photo",
-            "vintage photography",
-            "world history"
-          ],
-          "publishedAt": "2026-11-15T10:55:29Z",
-          "thumbnail": "https://i.ytimg.com/vi/T2PhQx-4814/mqdefault.jpg",
-          "views": 18,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 42.31,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 14.0,
-          "shares": 0,
-          "analytics_views": 18,
-          "engaged_views": 4,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
