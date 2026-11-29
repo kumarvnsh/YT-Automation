@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-29T18:00:34.954137+00:00",
+      "updated": "2026-11-29T19:00:33.545074+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,51 @@
         ]
       },
       "videos": [
+        {
+          "id": "DPXrUkEmSJM",
+          "title": "Old Lighthouse Flames Wasted Nearly All Their Light",
+          "description": "An open flame loses nearly 97 percent of its light, and even lighthouse lamps with reflectors behind them lost most of theirs. In 1822 the French physicist Augustin Fresnel, pronounced Freh-nel, introduced a lens of glass prisms that bent scattered rays into a single beam. According to the U.S. National Park Service, his lens lost at most 20 percent of its light and could shine to the horizon.\n#history #lighthouse #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Augustin Jean Fresnel: Augustin-Jean Fresnel, Public domain, via Wikimedia Commons",
+          "tags": [
+            "19th century inventions",
+            "augustin fresnel",
+            "did you know",
+            "education",
+            "everyday origins",
+            "fresnel lens",
+            "glass prisms",
+            "historical facts",
+            "history of science",
+            "history shorts",
+            "ingenious solutions",
+            "lighthouse history",
+            "maritime history",
+            "navigation",
+            "optics",
+            "world history"
+          ],
+          "publishedAt": "2026-11-29T18:04:22Z",
+          "thumbnail": "https://i.ytimg.com/vi/DPXrUkEmSJM/mqdefault.jpg",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-15",
+            "end_date": "2026-11-29",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "PgozAL6EdPQ",
           "title": "Your Phone's Keyboard Outlasted a Rival Layout the U.S. Navy Tested",
@@ -2215,51 +2260,6 @@
           "shares": 0,
           "analytics_views": 40,
           "engaged_views": 4,
-          "analytics_period": {
-            "start_date": "2026-11-15",
-            "end_date": "2026-11-29",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "7Cm4IHjqdtE",
-          "title": "Was Zimbabwe's Stone City Really Built by Outsiders?",
-          "description": "For generations, many people credited Great Zimbabwe's stone walls to visitors from the Bible or the Queen of Sheba. Excavations and dating evidence later pointed to the Shona-speaking ancestors who built the city in the 11th century. Watch how the outsider legend started and why it lasted. #GreatZimbabwe #AfricanHistory #WorldHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "african history",
-            "ancient africa",
-            "archaeology",
-            "david randall-maciver",
-            "did you know",
-            "education",
-            "everyday origins",
-            "great zimbabwe",
-            "historical facts",
-            "history shorts",
-            "medieval africa",
-            "myths you learned in school",
-            "queen of sheba",
-            "shona people",
-            "stone city",
-            "world history",
-            "zimbabwe history"
-          ],
-          "publishedAt": "2026-11-15T12:10:35Z",
-          "thumbnail": "https://i.ytimg.com/vi/7Cm4IHjqdtE/mqdefault.jpg",
-          "views": 21,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 17.86,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 6.0,
-          "shares": 0,
-          "analytics_views": 21,
-          "engaged_views": 7,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
