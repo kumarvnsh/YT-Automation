@@ -44,6 +44,15 @@ LOG_DIR = HOME / 'control' / 'local-publish'
 AHEAD_DIR = HOME / 'control' / 'made-ahead'           # one file per slot made ahead, read by scripts/dispatch.py
 CLAIM_WORKTREE = ENV_ROOT / 'claim-worktree'           # separate checkout, so a claim never resets this one
 PRE_UPLOAD_RETRIES = 2
+OFFLINE_UPLOAD_RETRIES = 3       # an upload that could not even connect is retried once the internet is back
+OFFLINE_WAIT_SECONDS = 45 * 60   # how long one retry waits for the internet
+# The laptop could not reach the server at all (no DNS, no route): the request never left, so nothing was posted.
+OFFLINE_SIGNS = ('NameResolutionError', 'Failed to resolve', 'getaddrinfo failed', 'Name or service not known',
+                 'Temporary failure in name resolution', 'nodename nor servname', 'Unable to find the server at',
+                 'Failed to establish a new connection', 'Network is unreachable', 'No route to host')
+# A connection that was open and then broke: the server may have finished the post, so these are never retried.
+UNSURE_SIGNS = ('Read timed out', 'Connection aborted', 'RemoteDisconnected', 'reset by peer', 'IncompleteRead',
+                'BrokenPipe', 'ChunkedEncodingError', 'unconfirmed')
 BUDGET_SECONDS = 5 * 3600
 
 
@@ -179,6 +188,32 @@ def stream(cmd, env, timeout, path: Path) -> subprocess.CompletedProcess:
     return subprocess.CompletedProcess(cmd, process.returncode, stdout=''.join(lines), stderr='')
 
 
+def offline_upload(out: str) -> bool:
+    """True when the upload step failed only because the laptop was offline, so a retry cannot double post."""
+    failed = re.findall(r"!! step 'upload' failed: (.*)", out)
+    if not failed:
+        return False
+    error = failed[-1]
+    return any(s.casefold() in error.casefold() for s in OFFLINE_SIGNS) and \
+        not any(s.casefold() in error.casefold() for s in UNSURE_SIGNS)
+
+
+def wait_for_internet(limit: float = OFFLINE_WAIT_SECONDS, hosts=('api.github.com', 'graph.facebook.com',
+                                                                    'www.googleapis.com')) -> bool:
+    """Wait until every upload host resolves again."""
+    import socket
+    end = time.time() + limit
+    while True:
+        try:
+            for host in hosts:
+                socket.getaddrinfo(host, 443)
+            return True
+        except OSError:
+            if time.time() >= end:
+                return False
+            time.sleep(60)
+
+
 def step_loop(args, env, cmd=None) -> tuple[str, str]:
     if cmd is None:
         cmd = [sys.executable, '-m', 'src.main', '--format', args.format, '--step']
@@ -188,7 +223,7 @@ def step_loop(args, env, cmd=None) -> tuple[str, str]:
             cmd.append('--dry-run')
         if args.no_upload:
             cmd.append('--no-upload')
-    retries, end, last = 0, time.time() + BUDGET_SECONDS, ''
+    retries, offline, end, last = 0, 0, time.time() + BUDGET_SECONDS, ''
     while time.time() < end:
         result = stream(cmd, env, max(60, int(end - time.time())), LOG_DIR / f'{args.stamp}.log')
         out = (result.stdout or '') + (result.stderr or '')
@@ -203,6 +238,12 @@ def step_loop(args, env, cmd=None) -> tuple[str, str]:
                 log(f"step '{step}' failed; retrying ({retries} of {PRE_UPLOAD_RETRIES}) in 60 seconds")
                 time.sleep(60)
                 continue
+            if step == 'upload' and offline < OFFLINE_UPLOAD_RETRIES and offline_upload(out):
+                offline += 1
+                log(f'upload could not reach the internet; waiting for it to come back ({offline} of {OFFLINE_UPLOAD_RETRIES})')
+                if wait_for_internet():
+                    end = max(end, time.time() + 3600)  # the wait must not use up the upload's own time
+                    continue
             return 'ERROR', out
     return 'TIMEOUT', last
 
@@ -341,7 +382,12 @@ def finish(args, status: str, out: str, key, env) -> int:
     failed = re.findall(r"!! step '([a-z_]+)' failed: (.*)", out)
     step, error = failed[-1] if failed else ('', status)
     if step == 'upload':
-        notify('❌ Sir, the local Histold upload failed (' + error[:160] + '). I did not retry it, to avoid a double post.')
+        if offline_upload(out):
+            notify('📡 Sir, the laptop lost its internet while uploading a Histold video and it did not come back in time. '
+                   'Nothing reached YouTube, Facebook or Instagram from that attempt. The video is saved, and the next '
+                   'Histold run uploads it once the internet is back. Please check the laptop\'s Wi-Fi or cable.')
+        else:
+            notify('❌ Sir, the local Histold upload failed (' + error[:160] + '). I did not retry it, to avoid a double post.')
         return 1
     if 'No plan provider could' in out:
         return defer(args, f"step '{step}': plans used up", key, env)

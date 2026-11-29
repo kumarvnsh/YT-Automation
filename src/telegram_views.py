@@ -83,7 +83,7 @@ def _line(video: dict, dated: bool = False) -> str:
 def today(now: datetime | None = None) -> str:
     day = (now or datetime.now(IST)).astimezone(IST).date()
     parts = [header('📅', 'Today', day.strftime('%A %d %B'))]
-    for icon, name, videos in (('🏛', 'Histold', histold_videos()), ('🎮', 'Shotsnip', shotsnip_videos())):
+    for icon, name, videos in (('🏛', 'Histold', histold_videos()), ('🐾', 'Shotsnip', shotsnip_videos())):
         todays = [v for v in videos if v['at'].date() == day]
         parts.append(f'\n{icon} <b>{name}</b> · {len(todays)} upload{"s" if len(todays) != 1 else ""}')
         if todays:
@@ -105,7 +105,7 @@ def stats(now: datetime | None = None) -> str:
     snap = _json(SHOTSNIP / 'work' / 'dashboard' / 'analytics.json', {})
     for icon, name, videos, extra in (
             ('🏛', 'Histold', histold_videos(), ''),
-            ('🎮', 'Shotsnip', shotsnip_videos(),
+            ('🐾', 'Shotsnip', shotsnip_videos(),
              f" · 👥 {_num(snap.get('subscribers'))} subs · 👁 {_num(snap.get('total_views'))} total" if snap else '')):
         week = [v for v in videos if now - v['at'] < timedelta(days=7)]
         views = sum(v['views'] or 0 for v in week)

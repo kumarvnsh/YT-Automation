@@ -29,7 +29,7 @@ DATA_ROOT = HOME / 'YT-Automation'
 REPOS = {
     'histold': {'slug': 'kumarvnsh/YT-Automation', 'label': 'Histold (history Shorts)',
                 'venv': HOME / 'ci-tests'},  # the test env (pytest + deps); the runtime .venv has no pytest
-    'shotsnip': {'slug': 'kumarvnsh/YT-Cliping-Automation', 'label': 'Shotsnip (gaming clip Shorts)',
+    'shotsnip': {'slug': 'kumarvnsh/YT-Cliping-Automation', 'label': 'Shotsnip (funny animal and baby Shorts)',
                  'venv': Path(os.environ.get('SHOTSNIP_ROOT', r'D:\YT-Cliping-Automation')) / '.venv'},
 }
 CLAUDE_TIMEOUT = 45 * 60
@@ -61,7 +61,7 @@ def tool_env(repo):
 
 
 def channel_name(repo):
-    return {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (gaming clips)'}.get(repo, repo)
+    return {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (funny animal and baby clips)'}.get(repo, repo)
 
 
 def plain_problem(issue):

@@ -116,7 +116,7 @@ def shotsnip_lines(root, now):
     from contextlib import closing
     from pathlib import Path
     root = Path(root)
-    lines = ['', '🎮 SHOTSNIP']
+    lines = ['', '🐾 SHOTSNIP']
     try:
         scheduler = json.loads((root/'scheduler.json').read_text(encoding='utf-8'))
         held = isinstance(scheduler.get('live_operations_batch_hold'), dict) and bool(scheduler['live_operations_batch_hold'])
