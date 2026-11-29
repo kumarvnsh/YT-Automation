@@ -31,6 +31,7 @@ import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -41,11 +42,13 @@ LOCK = HOME / 'control' / 'local-publish.lock'
 RETRY = HOME / 'control' / 'local-publish-retry.json'   # a video waiting for the plans to reset
 STATUS = HOME / 'control' / 'local-publish-status.json'  # the run in progress, for Studio HQ
 LOG_DIR = HOME / 'control' / 'local-publish'
+PENDING_UPLOAD = HOME / 'control' / 'local-upload-retry.json'  # a finished video whose upload hit no internet
 AHEAD_DIR = HOME / 'control' / 'made-ahead'           # one file per slot made ahead, read by scripts/dispatch.py
 CLAIM_WORKTREE = ENV_ROOT / 'claim-worktree'           # separate checkout, so a claim never resets this one
 PRE_UPLOAD_RETRIES = 2
 OFFLINE_UPLOAD_RETRIES = 3       # an upload that could not even connect is retried once the internet is back
 OFFLINE_WAIT_SECONDS = 45 * 60   # how long one retry waits for the internet
+PENDING_GIVE_UP_HOURS = 24       # a video still not uploaded this long after its slot is left for the owner
 # The laptop could not reach the server at all (no DNS, no route): the request never left, so nothing was posted.
 OFFLINE_SIGNS = ('NameResolutionError', 'Failed to resolve', 'getaddrinfo failed', 'Name or service not known',
                  'Temporary failure in name resolution', 'nodename nor servname', 'Unable to find the server at',
@@ -223,6 +226,7 @@ def step_loop(args, env, cmd=None) -> tuple[str, str]:
             cmd.append('--dry-run')
         if args.no_upload:
             cmd.append('--no-upload')
+    offline_limit = getattr(args, 'offline_retries', OFFLINE_UPLOAD_RETRIES)
     retries, offline, end, last = 0, 0, time.time() + BUDGET_SECONDS, ''
     while time.time() < end:
         result = stream(cmd, env, max(60, int(end - time.time())), LOG_DIR / f'{args.stamp}.log')
@@ -238,9 +242,9 @@ def step_loop(args, env, cmd=None) -> tuple[str, str]:
                 log(f"step '{step}' failed; retrying ({retries} of {PRE_UPLOAD_RETRIES}) in 60 seconds")
                 time.sleep(60)
                 continue
-            if step == 'upload' and offline < OFFLINE_UPLOAD_RETRIES and offline_upload(out):
+            if step == 'upload' and offline < offline_limit and offline_upload(out):
                 offline += 1
-                log(f'upload could not reach the internet; waiting for it to come back ({offline} of {OFFLINE_UPLOAD_RETRIES})')
+                log(f'upload could not reach the internet; waiting for it to come back ({offline} of {offline_limit})')
                 if wait_for_internet():
                     end = max(end, time.time() + 3600)  # the wait must not use up the upload's own time
                     continue
@@ -382,16 +386,91 @@ def finish(args, status: str, out: str, key, env) -> int:
     failed = re.findall(r"!! step '([a-z_]+)' failed: (.*)", out)
     step, error = failed[-1] if failed else ('', status)
     if step == 'upload':
-        if offline_upload(out):
+        stage = getattr(args, 'stage', None) or stage_in(out)
+        if offline_upload(out) and stage:
+            remember_upload(args, stage, key)
             notify('📡 Sir, the laptop lost its internet while uploading a Histold video and it did not come back in time. '
-                   'Nothing reached YouTube, Facebook or Instagram from that attempt. The video is saved, and the next '
-                   'Histold run uploads it once the internet is back. Please check the laptop\'s Wi-Fi or cable.')
+                   'Nothing reached YouTube, Facebook or Instagram from that attempt. The video is saved, and I will '
+                   'upload it by myself once the internet is back. Please check the laptop\'s Wi-Fi or cable.')
         else:
             notify('❌ Sir, the local Histold upload failed (' + error[:160] + '). I did not retry it, to avoid a double post.')
         return 1
     if 'No plan provider could' in out:
         return defer(args, f"step '{step}': plans used up", key, env)
     return fall_back(args, (f"step '{step}' failed: " if step else '') + error[:160], key, env)
+
+
+# --------------------------------------------------------------------------- #
+# A finished video whose upload found no internet: uploaded later under the slot it already claimed
+# --------------------------------------------------------------------------- #
+def stage_in(out: str) -> str | None:
+    found = re.findall(r'(?:Created|Resuming|Targeting explicit) stage: (\S+)|"stage":\s*"([^"]+)"', out)
+    names = [Path(a or b).name for a, b in found]
+    return names[-1] if names else None
+
+
+def read_pending() -> dict | None:
+    try:
+        data = json.loads(PENDING_UPLOAD.read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) and data.get('stage') else None
+    except (OSError, ValueError):
+        return None
+
+
+def remember_upload(args, stage: str, key) -> None:
+    """Only uploads that never reached a server are kept: retrying one of those cannot double post."""
+    pending = read_pending() or {}
+    if pending.get('stage') != stage:
+        pending = {'stage': stage, 'format': args.format, 'slot': args.slot or None, 'claim': key,
+                   'failed_at': datetime.now(timezone.utc).isoformat(), 'attempts': 0}
+    pending['attempts'] = int(pending.get('attempts') or 0) + 1
+    PENDING_UPLOAD.parent.mkdir(parents=True, exist_ok=True)
+    PENDING_UPLOAD.write_text(json.dumps(pending, indent=1), encoding='utf-8')
+    log('upload kept for when the internet is back:', stage)
+
+
+def finish_pending_upload(env) -> int:
+    """Started by scripts/dispatch.py: upload the kept video now that the laptop is online again."""
+    pending = read_pending()
+    if not pending:
+        return 0
+    stage = pending['stage']
+    try:
+        state = json.loads((ROOT / 'output' / stage / 'state.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        log('kept upload: stage is gone, forgetting it:', stage)
+        PENDING_UPLOAD.unlink(missing_ok=True)
+        return 0
+    if state.get('complete'):
+        log('kept upload: already uploaded', stage)
+        PENDING_UPLOAD.unlink(missing_ok=True)
+        return 0
+    failed_at = datetime.fromisoformat(pending['failed_at'])
+    if (datetime.now(timezone.utc) - failed_at).total_seconds() > PENDING_GIVE_UP_HOURS * 3600:
+        PENDING_UPLOAD.unlink(missing_ok=True)
+        notify(f"⚠️ Sir, a Histold {pending.get('format', 'video')} could not be uploaded for a whole day because the "
+               'laptop had no internet. I stopped trying so it does not post a day late. It is still saved on the laptop.')
+        return 1
+    if not wait_for_internet(limit=0):
+        log('kept upload: still offline, trying again later')
+        return 0
+    args = SimpleNamespace(format=pending.get('format') or 'short', slot=pending.get('slot') or '', stage=stage,
+                           dry_run=False, no_upload=False, offline_retries=0,
+                           stamp='upload-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    log('kept upload: uploading', stage, 'for slot', args.slot or '-')
+    status, out = step_loop(args, env)
+    if status == 'DONE':
+        PENDING_UPLOAD.unlink(missing_ok=True)
+        if args.slot:
+            write_ahead(args.slot, state='published')
+        log('state', record_state())
+        notify(f'✅ Sir, the internet is back and the Histold {args.format} that could not upload earlier is now posted.')
+        return 0
+    if offline_upload(out):
+        remember_upload(args, stage, pending.get('claim'))
+        return 0
+    PENDING_UPLOAD.unlink(missing_ok=True)  # a different failure: never retried, to avoid a double post
+    return finish(args, status, out, pending.get('claim'), env)
 
 
 # --------------------------------------------------------------------------- #
@@ -584,6 +663,8 @@ def main() -> int:
     ap.add_argument('--no-sync', action='store_true', help='testing only: do not reset the clone to origin/master')
     ap.add_argument('--retry', action='store_true', help='make the video that waited for the plans to reset')
     ap.add_argument('--publish-stage', type=Path, help='upload a finished preview that passed its quality checks')
+    ap.add_argument('--finish-upload', action='store_true',
+                    help='upload the finished video whose upload found no internet (started by scripts/dispatch.py)')
     ap.add_argument('--ahead', action='store_true',
                     help='with --slot: make the video before its hour, claim and upload it when the hour starts')
     args = ap.parse_args()
@@ -606,6 +687,13 @@ def main() -> int:
         if not args.no_sync:
             git_sync()
         clear_stale_locks()
+        if args.finish_upload:
+            from src.config import load_config
+            env, missing = tool_env(load_config())
+            if missing:
+                log('kept upload waits: local setup incomplete:', ', '.join(missing))
+                return 0
+            return finish_pending_upload(env)
         if args.publish_stage:
             args.stage = prepare_preview(args.publish_stage)
             args.no_fallback = True  # a specific video: never replace it with a different cloud-made one

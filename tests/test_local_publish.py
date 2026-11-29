@@ -244,3 +244,84 @@ class EncodeQuality(unittest.TestCase):
                 self.assertEqual(vb._crf_args(), ['-crf', '17'])
                 self.assertEqual(vb.frame_quality(), 97)
                 self.assertEqual(vb._encode_settings(Config({})), ('slow', '17'))
+
+
+class KeptUpload(unittest.TestCase):
+    """29 Nov: a made-ahead Short whose upload found no internet was never picked up again."""
+    DNS = "Resuming stage: 20261129_143008_short\n  !! step 'upload' failed: getaddrinfo failed\nSTATUS: ERROR x"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        home = Path(self.tmp.name)
+        self.stage = home / 'output' / '20261129_143008_short'
+        self.stage.mkdir(parents=True)
+        (self.stage / 'state.json').write_text(json.dumps({'complete': False, 'no_upload': False}))
+        for name, value in (('PENDING_UPLOAD', home / 'pending.json'), ('ROOT', home), ('AHEAD_DIR', home / 'ahead'),
+                            ('LOG_DIR', home / 'log')):
+            patcher = mock.patch.object(runner, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.sent = mock.patch.object(runner, 'notify').start()
+        self.addCleanup(mock.patch.stopall)
+
+    def args(self, **extra):
+        return SimpleNamespace(**{'format': 'short', 'slot': '2026-11-29T11', 'stamp': 't', 'dry_run': False,
+                                  'no_upload': False, 'stage': None, **extra})
+
+    def test_an_offline_upload_is_kept_and_a_cut_off_one_is_not(self):
+        runner.finish(self.args(), 'ERROR', self.DNS, 'slot-2026-11-29T11', {})
+        kept = runner.read_pending()
+        self.assertEqual((kept['stage'], kept['slot'], kept['claim']),
+                         ('20261129_143008_short', '2026-11-29T11', 'slot-2026-11-29T11'))
+        self.assertIn('by myself', self.sent.call_args.args[0])
+        runner.PENDING_UPLOAD.unlink()
+        cut = "Resuming stage: x\n  !! step 'upload' failed: Read timed out\nSTATUS: ERROR x"
+        runner.finish(self.args(), 'ERROR', cut, None, {})
+        self.assertIsNone(runner.read_pending())
+
+    def test_kept_upload_goes_out_once_online_and_is_forgotten(self):
+        runner.finish(self.args(stage='20261129_143008_short'), 'ERROR', self.DNS, 'k', {})
+        with mock.patch.object(runner, 'wait_for_internet', return_value=True), \
+                mock.patch.object(runner, 'step_loop', return_value=('DONE', 'STATUS: DONE')) as loop, \
+                mock.patch.object(runner, 'record_state', return_value='recorded'):
+            self.assertEqual(runner.finish_pending_upload({}), 0)
+        sent_args = loop.call_args.args[0]
+        self.assertEqual((sent_args.stage, sent_args.offline_retries), ('20261129_143008_short', 0))
+        self.assertIsNone(runner.read_pending())
+        self.assertEqual(json.loads((runner.AHEAD_DIR / '2026-11-29T11.json').read_text())['state'], 'published')
+
+    def test_still_offline_keeps_waiting_without_uploading(self):
+        runner.finish(self.args(), 'ERROR', self.DNS, 'k', {})
+        with mock.patch.object(runner, 'wait_for_internet', return_value=False), \
+                mock.patch.object(runner, 'step_loop') as loop:
+            self.assertEqual(runner.finish_pending_upload({}), 0)
+        loop.assert_not_called()
+        self.assertIsNotNone(runner.read_pending())
+
+    def test_already_uploaded_or_a_day_late_is_dropped(self):
+        runner.finish(self.args(), 'ERROR', self.DNS, 'k', {})
+        (self.stage / 'state.json').write_text(json.dumps({'complete': True}))
+        with mock.patch.object(runner, 'step_loop') as loop:
+            runner.finish_pending_upload({})
+        loop.assert_not_called()
+        self.assertIsNone(runner.read_pending())
+        (self.stage / 'state.json').write_text(json.dumps({'complete': False}))
+        runner.finish(self.args(), 'ERROR', self.DNS, 'k', {})
+        old = runner.read_pending()
+        old['failed_at'] = '2026-11-27T00:00:00+00:00'
+        runner.PENDING_UPLOAD.write_text(json.dumps(old))
+        with mock.patch.object(runner, 'step_loop') as loop:
+            self.assertEqual(runner.finish_pending_upload({}), 1)
+        loop.assert_not_called()
+        self.assertIsNone(runner.read_pending())
+
+    def test_dispatcher_leaves_the_kept_upload_alone_while_another_run_holds_the_lock(self):
+        lock = Path(self.tmp.name) / 'lock'
+        lock.write_text('')
+        pending = Path(self.tmp.name) / 'pending.json'
+        pending.write_text('{"stage": "x"}')
+        with mock.patch.object(dispatch, 'PENDING_UPLOAD', pending), mock.patch.object(dispatch, 'LOCAL_LOCK', lock), \
+                mock.patch.object(dispatch.subprocess, 'Popen') as popen:
+            self.assertFalse(dispatch.finish_waiting_upload(False))
+        popen.assert_not_called()

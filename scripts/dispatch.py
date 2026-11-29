@@ -144,6 +144,34 @@ def make_ahead(now: datetime, state: dict, dry_run: bool) -> bool:
     return True
 
 
+PENDING_UPLOAD = Path(os.environ.get('HISTOLD_HOME', r'D:\histold')) / 'control' / 'local-upload-retry.json'
+
+
+def finish_waiting_upload(dry_run: bool) -> bool:
+    """A finished video whose upload found no internet: hand it to the runner again every hour until it is up."""
+    if not PENDING_UPLOAD.is_file():
+        return False
+    try:
+        if datetime.now(timezone.utc).timestamp() - LOCAL_LOCK.stat().st_mtime < LOCK_MAX_AGE:
+            print('  kept upload: another local run is going; next hour')
+            return False
+    except OSError:
+        pass
+    local = load_config().get('local_production', {}) or {}
+    python = Path(local.get('python') or r'D:\YT-Automation-env\histold-local\Scripts\python.exe')
+    if not python.is_file():
+        return False
+    cmd = [str(python), str(ROOT / 'scripts' / 'run_local_publish.py'), '--format', 'short', '--finish-upload']
+    if dry_run:
+        print('  would finish a kept upload: ' + ' '.join(cmd))
+        return True
+    flags = (subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == 'nt' else 0
+    subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     creationflags=flags)
+    print('  kept upload: started')
+    return True
+
+
 def retry_waiting_video(dry_run: bool, now: float | None = None) -> bool:
     """A video that waited for the Claude/Codex limits to reset: start it once the reset has passed."""
     try:
@@ -248,6 +276,8 @@ def main() -> int:
     else:
         print('  publish: not a publish hour')
     retry_waiting_video(args.dry_run)
+    if not (fmt and now.minute < PUBLISH_WINDOW_MIN):  # never take the lock from this hour's own video
+        finish_waiting_upload(args.dry_run)
     make_ahead(now, state, args.dry_run)
     fact_post(now, slot, state, args.dry_run)
     if not args.no_analytics:
