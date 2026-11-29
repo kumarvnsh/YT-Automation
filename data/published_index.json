@@ -9344,5 +9344,71 @@
     "production_profile": 2,
     "facebook_id": null,
     "instagram_id": null
+  },
+  {
+    "video_id": "PgozAL6EdPQ",
+    "run_id": "",
+    "stage_dir_name": "20261129_143008_312258_short",
+    "title": "Your Phone's Keyboard Outlasted a Rival Layout the U.S. Navy Tested",
+    "published_at": "2026-11-29T15:48:48.251176+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Annotated blueprint",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 32,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 31,
+      "lane": "everyday_origins",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "The QWERTY letter layout on today's smartphones goes back to a 19th-century typewriter by Christopher Latham Sholes, made popular by Remington. It kept its place even after a 1936 rival layout reportedly raised output in a World War II Navy test, and after a 1956 U.S. government experiment chose to stay with QWERTY.",
+          "opening_visual": "A smartphone's on-screen QWERTY keyboard dissolving into a simple diagram of an old typewriter keyboard with the same top row: Q-W-E-R-T-Y.",
+          "payoff": "A rival layout was patented in 1936, a wartime Navy test reportedly raised production about 74%, and a 1956 government trial looked at switching. QWERTY won every time and is still in your pocket. Limits: all of this comes from one Library of Congress blog post. The 74% figure is only 'reported' there. The post doesn't say why Sholes arranged the letters as he did, so the video makes no claim about that.",
+          "viewer_reason": "Nearly every viewer types on QWERTY every day. The surprise is that a better-tested rival lost, and the layout survived because it had already spread, not because anyone proved it was best.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "The first retail scan of a UPC barcode was a pack of Wrigley's gum at a Marsh Supermarket in Troy, Ohio, on June 26, 1974.",
+          "opening_visual": "A barcode on a gum pack under a scanner beam.",
+          "payoff": "Barcode checkout began with an ordinary pack of gum.",
+          "viewer_reason": "Barcodes are on almost everything people buy.",
+          "rejection_reason": "Every Smithsonian page that supports it (si.edu object record, exhibition page) returned HTTP 403, so no excerpt could be copied word for word and checked. Search summaries also disagree on pack size and on whether the gum is in the museum."
+        },
+        {
+          "premise": "The microwave oven came out of 1945 radar work at Raytheon, when Percy Spencer noticed a magnetron giving off heat-producing microwaves.",
+          "opening_visual": "A kitchen microwave next to a simple diagram of a radar magnetron.",
+          "payoff": "A wartime radar part ended up warming leftovers.",
+          "viewer_reason": "Most households use a microwave.",
+          "rejection_reason": "The only approved sources (Smithsonian object record and Smithsonian Insider) returned HTTP 403, so I couldn't check any excerpt. The popular melted-candy-bar story is a first-discovery tale that approved pages don't support."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "It's the only one of the three backed by an approved page I could fetch and quote word for word. The object is something viewers see every day, the turn (a better-tested rival lost) is a documented surprise, the opening visual can be rendered as a simple keyboard diagram, and it fits in 35 seconds without claiming a first invention or explaining why the letters were arranged that way."
+    },
+    "voice": "kokoro",
+    "category": "everyday_origins",
+    "editorial_slot": 160,
+    "editorial_region": "global",
+    "editorial_series": "Everyday Objects, Unexpected Histories",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Your phone keyboard copies an old typewriter.",
+    "duration": 42.725,
+    "production_profile": 2,
+    "facebook_id": "1177820704925346",
+    "instagram_id": "18351836401255197"
   }
 ]
