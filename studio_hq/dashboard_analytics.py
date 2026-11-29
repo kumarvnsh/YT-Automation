@@ -172,6 +172,16 @@ def shotsnip_sources(root):
     if items:
         result.append(catalog('facebook', 'Facebook', 'Plays', facebook.get('checked_at'), items,
                               'Lifetime Reel plays include initial plays and replays for the listed Reels.'))
+    instagram = load(root/'instagram-analytics.json', {})
+    posts = [dict(row, average_watch_time_seconds=row.get('avg_watch_seconds')) for row in rows(instagram.get('videos'))]
+    items = videos(posts, 'Instagram', published_key='timestamp', url_key='permalink')
+    if items:
+        ig = catalog('instagram', 'Instagram', 'Views', instagram.get('checked_at'), items,
+                     'Lifetime Instagram views include replays. Reach counts unique accounts.')
+        followers = number(instagram.get('followers'))
+        if followers is not None:
+            ig['metrics'].append(metric('Followers', followers, 'Latest account count'))
+        result.append(ig)
     return result
 
 

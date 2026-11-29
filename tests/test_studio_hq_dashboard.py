@@ -75,6 +75,22 @@ class DashboardSnapshotTests(unittest.TestCase):
             self.assertEqual([reels['metrics'][0]['value'], legacy['metrics'][0]['value']], [20, 50])
             self.assertEqual(reels['videos'][0]['url'], 'https://www.facebook.com/reel/12')
 
+    def test_shotsnip_instagram_feeds_the_home_page(self):
+        with TemporaryDirectory() as folder:
+            roots = {name: Path(folder)/name for name in ('histold', 'shotsnip')}
+            atomic_json(roots['shotsnip']/'work/dashboard/instagram-analytics.json', {
+                'checked_at': '2026-11-29T14:30:00+00:00', 'followers': 20, 'videos': [
+                    {'id': 'm1', 'title': 'Dog steals the remote', 'views': 0, 'likes': 3, 'avg_watch_seconds': 4.5,
+                     'timestamp': '2026-11-29T08:00:00+0000', 'permalink': 'https://www.instagram.com/reel/abc/'},
+                    {'id': 'm2', 'title': 'Not measured yet', 'views': None, 'timestamp': '2026-11-29T09:00:00+0000'}]})
+            exported = snapshot({'state_dir': folder, 'roots': roots})['analytics']
+            ig = next(s for s in exported['shotsnip'] if s['id'] == 'instagram')
+            self.assertEqual(ig['platform'], 'Instagram')
+            self.assertEqual([m['value'] for m in ig['metrics']], [0, 0, 1, 20])  # a real zero stays zero
+            video = ig['videos'][0]
+            self.assertEqual((video['published'], video['url'], video['watch_seconds']),
+                             ('2026-11-29', 'https://www.instagram.com/reel/abc/', 4.5))
+
     def test_pacing_keeps_unobserved_medians_unavailable(self):
         with TemporaryDirectory() as folder:
             roots = {name: Path(folder)/name for name in ('histold', 'shotsnip')}
