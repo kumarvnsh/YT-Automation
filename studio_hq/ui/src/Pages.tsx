@@ -8,6 +8,7 @@ import { AssistantPanel, Calendar, ExperimentPanel, JobUsage, Money, PostingRule
 import { ChannelInsights } from './Insights';
 import { HistoldLiveControls, HistoldLiveOperations, PlanLimits } from './HistoldLive';
 import { FactPosts } from './FactPosts';
+import { ShotsnipPicks } from './ShotsnipPicks';
 import { BotsPage } from './Bots';
 import { ClipsPage } from './Media';
 import { AiSettingsPanel, AskShotsnip, CommentaryControl, HistoldStrategyControls, WatchWorker } from './Owner';
@@ -26,6 +27,7 @@ export type Snapshot = {
   video_insights?: Partial<Record<'histold' | 'shotsnip', import('./VideoInsights').ChannelVideoInsights | null>> | null;
   histold_live?: import('./HistoldLive').HistoldLiveData | null;
   fact_posts?: import('./FactPosts').FactPostsData | null;
+  shotsnip_picks?: import('./ShotsnipPicks').ShotsnipPick[] | null;
   phase3?: PlanningData;
   shotsnip_workspace?: ShotsnipWorkspace;
   controls_enabled: boolean;
@@ -140,6 +142,8 @@ export function ShotsnipPage({ snapshot, time, send, busy, sub }: PageProps) {
     {workspace?.live && <LiveTimers live={workspace.live} time={time} />}
     {workspace?.live && <LiveOperations live={workspace.live} status={shotsnipStatus(snapshot)}
       waiting={snapshot.health.queue_available ? snapshot.health.waiting : null} time={time} />}
+    {snapshot.shotsnip_picks && <ShotsnipPicks picks={snapshot.shotsnip_picks} busy={busy} send={send} time={time}
+      recent={latest(snapshot.commands, 'shotsnip_pick')} />}
     {phase3 ? <ShotsnipCadence data={phase3.calendar.shotsnip} time={time} send={send} busy={busy}
       cadenceEvent={latest(snapshot.commands, 'scheduler_cadence')} /> : <Waiting what="schedule" />}
     {phase3 && <PostingRules data={phase3.calendar.shotsnip} send={send} busy={busy} time={time}

@@ -977,3 +977,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .schedule-facts dd small { font-size: 12px; }
 .slot-ticks { margin-top: 36px; }
 .slot-ticks span { white-space: nowrap; }
+
+/* Shotsnip pick card (Live page, under Live operations) */
+.pick-empty, .pick-note { margin: 0; padding: 0 20px 14px; font-size: 14px; color: var(--ink-2); }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 0 20px 14px; }
+.pick-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 10px; background: var(--surface-2); }
+.pick-card.chosen { outline: 2px solid var(--accent-strong); }
+.pick-video { position: relative; }
+.pick-video video, .pick-video .fact-placeholder { width: 100%; aspect-ratio: 9 / 16; max-height: 420px; object-fit: contain; display: block; background: var(--nav); }
+.pick-number { position: absolute; top: 8px; left: 8px; min-width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px;
+  background: #ffd400; color: #111; font-weight: 800; font-size: 20px; pointer-events: none; }
+@media (max-width: 640px) { .pick-grid, .pick-empty, .pick-note { padding-left: 13px; padding-right: 13px; } }
