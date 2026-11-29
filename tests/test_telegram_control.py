@@ -304,3 +304,50 @@ def test_retry_button_remakes_the_post():
         ok, text = tc.Controller.execute(mock.Mock(), 'fact_post_retry', {'id': '20261123_111253_7e5835'})
     assert ok and 'Retrying' in text
     retry.assert_called_once_with('20261123_111253_7e5835')
+
+
+PICK = '20261130-004512-a1b2c3'
+
+
+def test_shotsnip_pick_buttons_share_one_row_and_last_overnight(tmp_path):
+    approvals = tc.Approvals(tmp_path)
+    rows = tc.offer_rows(approvals, [('shotsnip_pick', {'id': PICK, 'choice': c}, label)
+                                     for c, label in (('1', 'Post 1'), ('2', 'Post 2'), ('skip', 'Skip all'))])
+    assert [[label for label, _ in row] for row in rows] == [['Post 1', 'Post 2', 'Skip all']]
+    identity = rows[0][0][1].split(':')[1]
+    with approvals.db() as db:
+        row = db.execute('SELECT created, expires FROM approvals WHERE id=?', (identity,)).fetchone()
+    assert row['expires'] - row['created'] == tc.PICK_TTL > tc.APPROVAL_TTL
+    with pytest.raises(ValueError):
+        tc.validate('shotsnip_pick', {'id': PICK, 'choice': '4'})
+    with pytest.raises(ValueError):
+        tc.validate('shotsnip_pick', {'id': '../../x', 'choice': '1'})
+
+
+def test_a_shotsnip_choice_is_left_for_the_clipper_once(tmp_path):
+    picks = tmp_path / 'work' / 'animals' / 'picks'
+    ok, text = tc.decide_shotsnip_pick(PICK, '2', root=tmp_path)
+    assert not ok and 'gone' in text
+    picks.mkdir(parents=True)
+    (picks / f'{PICK}.json').write_text('{}')
+    ok, text = tc.decide_shotsnip_pick(PICK, '2', root=tmp_path)
+    assert ok and 'Option 2' in text
+    assert json.loads((picks / f'{PICK}.choice.json').read_text())['choice'] == '2'
+    ok, text = tc.decide_shotsnip_pick(PICK, 'skip', root=tmp_path)
+    assert not ok and 'already' in text
+    assert json.loads((picks / f'{PICK}.choice.json').read_text())['choice'] == '2'
+
+
+def test_notify_videos_sends_previews_then_the_buttons(tmp_path, monkeypatch):
+    config = tmp_path / 'telegram.json'
+    config.write_text(json.dumps({'token': TOKEN, 'owner_id': OWNER}))
+    fake = FakeTelegram()
+    fake.videos = []
+    fake.send_video = lambda chat, path, caption, html=False: fake.videos.append((path, caption))
+    monkeypatch.setattr(tc, 'Telegram', lambda token, session=None: fake)
+    status = tc.notify_videos([(tmp_path / 'a.mp4', '1'), (tmp_path / 'b.mp4', '2')], 'Which one?',
+                              [('shotsnip_pick', {'id': PICK, 'choice': '1'}, 'Post 1')], config, tmp_path)
+    assert status == 'sent'
+    assert [c for _, c in fake.videos] == ['1', '2']
+    assert fake.sent[-1][1] == 'Which one?' and fake.sent[-1][2][0][0][0] == 'Post 1'
+    assert tc.notify_videos([], 'x', None, tmp_path / 'missing.json', tmp_path) == 'not_configured'
