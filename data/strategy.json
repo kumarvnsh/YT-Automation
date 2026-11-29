@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:00:56.565544+00:00",
+  "updated": "2026-11-29T21:00:55.076486+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 88,
-          "mean_like_rate": 0.003036
+          "measured_videos": 87,
+          "mean_like_rate": 0.003071
         },
         "fb": {
-          "measured_videos": 87,
-          "mean_like_rate": 0.002099
+          "measured_videos": 86,
+          "mean_like_rate": 0.002075
         },
         "ig": {
-          "measured_videos": 97,
-          "mean_like_rate": 0.152508
+          "measured_videos": 96,
+          "mean_like_rate": 0.152795
         }
       },
       "Museum object": {
@@ -140,16 +140,16 @@
       },
       "Illustrated newsreel": {
         "yt": {
-          "measured_videos": 2,
+          "measured_videos": 3,
           "mean_like_rate": 0.0
         },
         "fb": {
-          "measured_videos": 2,
-          "mean_like_rate": 0.001832
+          "measured_videos": 3,
+          "mean_like_rate": 0.001221
         },
         "ig": {
-          "measured_videos": 2,
-          "mean_like_rate": 0.00454
+          "measured_videos": 3,
+          "mean_like_rate": 0.058582
         }
       }
     },
@@ -183,12 +183,12 @@
     "region": {
       "india": 0.1128,
       "africa": 0.1132,
-      "japan": 0.1173,
-      "china": 0.116,
+      "japan": 0.1172,
+      "china": 0.1159,
       "russia": 0.1149,
       "middle_east": 0.103,
       "europe": 0.117,
-      "americas": 0.1027,
+      "americas": 0.103,
       "asia_pacific": 0.103
     },
     "duration_variant": {
@@ -285,7 +285,7 @@
         "mean_score": 0.507
       },
       "americas": {
-        "n": 10,
+        "n": 9,
         "mean_score": 0.448
       },
       "asia_pacific": {
@@ -312,11 +312,11 @@
     "Coal Miners Sent a Caged Canary Underground Before Going Back In"
   ],
   "losers": [
-    "Hawaii's Rat-Fighting Mongooses Had a Scheduling Problem",
     "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
     "A Glass Beehive Fixed Lighthouses That Were Wasting Their Light",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-    "Washington's Answer to Smallpox Was a Planned Dose of Smallpox"
+    "Washington's Answer to Smallpox Was a Planned Dose of Smallpox",
+    "Voyager's Team Turned Down the Pale Blue Dot Photo Several Times"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
@@ -341,7 +341,7 @@
     {
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
-      "views": 9,
+      "views": 10,
       "reason": "Viewing percentage reported as exactly 0.0% despite 8 views; looks like a placeholder"
     },
     {
