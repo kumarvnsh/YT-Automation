@@ -16,8 +16,9 @@ class FakeTelegram:
     def __init__(self):
         self.sent, self.answers, self.edits, self.cleared, self.photos = [], [], [], [], []
 
-    def send(self, chat_id, text, buttons=None, html=False, keyboard=None):
+    def send(self, chat_id, text, buttons=None, html=False, keyboard=None, reply_to=None):
         self.sent.append((chat_id, text, buttons))
+        self.reply_to = reply_to
 
     def send_photo(self, chat_id, path, caption, buttons=None, html=False):
         self.photos.append((path, caption, buttons))
@@ -331,23 +332,42 @@ def test_a_shotsnip_choice_is_left_for_the_clipper_once(tmp_path):
     picks.mkdir(parents=True)
     (picks / f'{PICK}.json').write_text('{}')
     ok, text = tc.decide_shotsnip_pick(PICK, '2', root=tmp_path)
-    assert ok and 'Option 2' in text
+    assert ok and text.startswith('✅ 2 goes out')
     assert json.loads((picks / f'{PICK}.choice.json').read_text())['choice'] == '2'
     ok, text = tc.decide_shotsnip_pick(PICK, 'skip', root=tmp_path)
     assert not ok and 'already' in text
     assert json.loads((picks / f'{PICK}.choice.json').read_text())['choice'] == '2'
 
 
-def test_notify_videos_sends_previews_then_the_buttons(tmp_path, monkeypatch):
+def test_a_pick_is_one_album_and_one_button_message_under_it(tmp_path, monkeypatch):
     config = tmp_path / 'telegram.json'
     config.write_text(json.dumps({'token': TOKEN, 'owner_id': OWNER}))
     fake = FakeTelegram()
-    fake.videos = []
-    fake.send_video = lambda chat, path, caption, html=False: fake.videos.append((path, caption))
+    fake.albums, fake.videos = [], []
+    fake.send_album = lambda chat, videos, html=False: fake.albums.append(videos) or [{'message_id': 77}, {'message_id': 78}]
+    fake.send_video = lambda chat, path, caption, html=False: fake.videos.append(caption) or {'message_id': 90}
     monkeypatch.setattr(tc, 'Telegram', lambda token, session=None: fake)
-    status = tc.notify_videos([(tmp_path / 'a.mp4', '1'), (tmp_path / 'b.mp4', '2')], 'Which one?',
-                              [('shotsnip_pick', {'id': PICK, 'choice': '1'}, 'Post 1')], config, tmp_path)
+    offers = [('shotsnip_pick', {'id': PICK, 'choice': '1'}, '✅ 1'), ('shotsnip_pick', {'id': PICK, 'choice': 'skip'}, '⏭ Skip')]
+    status = tc.notify_videos([(tmp_path / 'a.mp4', '1'), (tmp_path / 'b.mp4', '2')], 'Which one?', offers, config, tmp_path)
     assert status == 'sent'
-    assert [c for _, c in fake.videos] == ['1', '2']
-    assert fake.sent[-1][1] == 'Which one?' and fake.sent[-1][2][0][0][0] == 'Post 1'
+    assert [c for _, c in fake.albums[0]] == ['1', '2'] and fake.videos == []
+    assert fake.sent[-1][1] == 'Which one?' and fake.reply_to == 77
+    assert [label for label, _ in fake.sent[-1][2][0]] == ['✅ 1', '⏭ Skip']
+    # an album Telegram refuses: one video at a time, buttons still go out
+    fake.send_album = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('too big'))
+    assert tc.notify_videos([(tmp_path / 'a.mp4', '1'), (tmp_path / 'b.mp4', '2')], 'Again?', offers, config, tmp_path) == 'sent'
+    assert fake.videos == ['1', '2'] and fake.reply_to is None
     assert tc.notify_videos([], 'x', None, tmp_path / 'missing.json', tmp_path) == 'not_configured'
+
+
+def test_a_tapped_pick_turns_into_its_answer_without_a_new_message(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    c.telegram.edits = []
+    c.telegram.edit = lambda chat, mid, text: c.telegram.edits.append((mid, text))
+    monkeypatch.setattr(tc, 'decide_shotsnip_pick', lambda pick, choice: (True, f'✅ {choice} goes out in the next slot.'))
+    identity = c.approvals.create('shotsnip_pick', {'id': PICK, 'choice': '2'}, '✅ 2', ttl=tc.PICK_TTL)
+    before = len(c.telegram.sent)
+    c.handle({'callback_query': {'id': 'q', 'from': {'id': OWNER}, 'data': f'a:{identity}:y',
+                                 'message': {'chat': {'id': OWNER}, 'message_id': 55}}})
+    assert c.telegram.edits == [(55, '🐾 Shotsnip pick · ✅ 2 goes out in the next slot.')]
+    assert len(c.telegram.sent) == before

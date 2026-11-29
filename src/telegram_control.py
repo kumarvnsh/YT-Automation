@@ -164,8 +164,10 @@ class Telegram:
         return data['result']
 
     def send(self, chat_id: int, text: str, buttons: list[list[tuple[str, str]]] | None = None,
-             html: bool = False, keyboard: list[list[str]] | None = None):
+             html: bool = False, keyboard: list[list[str]] | None = None, reply_to: int | None = None):
         params = {'chat_id': chat_id, 'text': text[:TEXT_LIMIT], 'disable_web_page_preview': True}
+        if reply_to:  # sits right under the album it is about
+            params['reply_parameters'] = {'message_id': reply_to, 'allow_sending_without_reply': True}
         if html:
             params['parse_mode'] = 'HTML'
         if buttons:
@@ -199,6 +201,28 @@ class Telegram:
         result = response.json() if response.content else {}
         if not result.get('ok'):
             raise RuntimeError(f"Telegram sendVideo failed: {str(result.get('description'))[:200]}")
+        return result['result']
+
+    def send_album(self, chat_id: int, videos: list[tuple[Path, str]], html: bool = False):
+        """2 to 10 videos as one swipeable album (one bubble in the chat), each with its own caption."""
+        media, files = [], {}
+        for n, (path, caption) in enumerate(videos):
+            item = {'type': 'video', 'media': f'attach://v{n}', 'caption': caption[:1000], 'supports_streaming': True}
+            if html:
+                item['parse_mode'] = 'HTML'
+            media.append(item)
+        with ipv4_only():
+            handles = [Path(path).open('rb') for path, _ in videos]
+            try:
+                files = {f'v{n}': h for n, h in enumerate(handles)}
+                response = self.session.post(self.base + 'sendMediaGroup', timeout=300, files=files,
+                                             data={'chat_id': chat_id, 'media': json.dumps(media)})
+            finally:
+                for h in handles:
+                    h.close()
+        result = response.json() if response.content else {}
+        if not result.get('ok'):
+            raise RuntimeError(f"Telegram sendMediaGroup failed: {str(result.get('description'))[:200]}")
         return result['result']
 
     def edit(self, chat_id: int, message_id: int, text: str):
@@ -353,7 +377,8 @@ def notify_photo(path: Path, caption: str, offers: list[tuple[str, dict, str]] |
 
 def notify_videos(videos: list[tuple[Path, str]], text: str, offers: list[tuple[str, dict, str]] | None = None,
                   config_path: Path = CONFIG, control: Path = CONTROL, session=requests) -> str:
-    """Send a few preview videos, each with its caption, then one message with the choice buttons. Never raises.
+    """Two chat bubbles: the preview videos as one swipeable album, each captioned, then one short message with the
+    choice buttons, replying to the album. Never raises.
 
     'sent' only when the buttons went out; the caller treats anything else as 'the owner was not asked'."""
     config = load_config(config_path)
@@ -361,12 +386,19 @@ def notify_videos(videos: list[tuple[Path, str]], text: str, offers: list[tuple[
         return 'not_configured'
     try:
         telegram, chat = Telegram(config['token'], session), int(config['owner_id'])
-        for path, caption in videos:
-            try:
-                telegram.send_video(chat, path, caption, html=True)
-            except Exception:  # one preview too big or missing: the owner still sees its caption
-                telegram.send(chat, caption + '\n(preview could not be sent)', html=True)
-        telegram.send(chat, text, offer_rows(Approvals(control), offers) or None, html=True)
+        anchor = None
+        try:
+            if len(videos) >= 2:
+                anchor = telegram.send_album(chat, videos, html=True)[0]['message_id']
+            elif videos:
+                anchor = telegram.send_video(chat, *videos[0], html=True)['message_id']
+        except Exception:  # an album that will not go (too big, a file missing): one video at a time instead
+            for path, caption in videos:
+                try:
+                    telegram.send_video(chat, path, caption, html=True)
+                except Exception:
+                    telegram.send(chat, caption + '\n(preview could not be sent)', html=True)
+        telegram.send(chat, text, offer_rows(Approvals(control), offers) or None, html=True, reply_to=anchor)
         return 'sent'
     except Exception as exc:  # an update must never break the caller
         return 'failed: ' + type(exc).__name__
@@ -384,8 +416,8 @@ def decide_shotsnip_pick(pick_id: str, choice: str, root: Path | None = None) ->
         return False, 'You already chose for this one.'
     answer.write_text(json.dumps({'choice': choice, 'at': now_utc().isoformat()}), encoding='utf-8')
     if choice == 'skip':
-        return True, 'Skipped all of them. Shotsnip keeps looking for a funnier clip.'
-    return True, f'Option {choice} it is. It goes out on YouTube, Facebook and Instagram in its next slot.'
+        return True, 'Skipped. Still looking for a funnier clip.'
+    return True, f'✅ {choice} goes out in the next slot (YouTube, Facebook, Instagram).'
 
 
 def decide_fact_post(post_id: str, choice: str) -> tuple[bool, str]:
@@ -589,7 +621,18 @@ class Controller:
         except Exception as exc:
             ok, result = False, 'Something went wrong: ' + str(exc)[:300]
         self.approvals.finish(approval['id'], 'done' if ok else 'failed', result)
+        if approval['action'] == 'shotsnip_pick' and self._answer_in_place(message, ok, result):
+            return  # the pick message itself now says what happened; no extra bubble
         self.send(('✅ <b>Done.</b> ' if ok else '❌ <b>That did not work.</b> ') + escape(result))
+
+    def _answer_in_place(self, message: dict, ok: bool, result: str) -> bool:
+        """Replace a Shotsnip pick's text with the outcome, so the chat keeps one tidy bubble per pick."""
+        try:
+            self.telegram.edit(message['chat']['id'], message['message_id'],
+                               ('🐾 Shotsnip pick · ' if ok else '🐾 Shotsnip pick · ❌ ') + result)
+            return True
+        except Exception:
+            return False
 
     def _settle(self, message: dict) -> None:
         """Take the buttons off the message once one is used, so it cannot be tapped again."""
