@@ -102,8 +102,8 @@ HELP = ('🏛 <b>Histold Control</b>\n<i>At your service, sir.</i>\n' + RULE + '
         '<b>Controls</b>\n' + CONTROLS + '\n\n'
         '<i>The menu below the typing box has the everyday ones. Each button works once and expires after an hour.</i>')
 MORE = '⚙️ <b>Controls</b>\n' + RULE + '\n' + CONTROLS + '\n/help · everything I can do'
-NAMES = {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (gaming clips)'}
-SHORT = {'histold': '🏛 Histold', 'shotsnip': '🎮 Shotsnip'}
+NAMES = {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (funny animal and baby clips)'}
+SHORT = {'histold': '🏛 Histold', 'shotsnip': '🐾 Shotsnip'}
 
 
 def now_utc() -> datetime:

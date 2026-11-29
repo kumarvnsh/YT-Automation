@@ -95,6 +95,31 @@ class Runner(unittest.TestCase):
         with mock.patch.object(runner, 'stream', side_effect=lambda *a, **k: next(outputs)), mock.patch.object(runner.time, 'sleep'):
             self.assertEqual(runner.step_loop(self.args(), {})[0], 'ERROR')
 
+    def test_an_upload_that_never_connected_waits_for_the_internet_and_retries(self):
+        dns = ("  !! step 'upload' failed: HTTPSConnectionPool(host='api.github.com', port=443): Max retries exceeded with "
+               "url: /repos/x/releases/tags/auto-media (Caused by NameResolutionError(\"Failed to resolve 'api.github.com'\"))\n"
+               "STATUS: ERROR x")
+        outputs = iter([proc(dns, 1), proc('STATUS: DONE  url')])
+        with mock.patch.object(runner, 'stream', side_effect=lambda *a, **k: next(outputs)), \
+                mock.patch.object(runner, 'wait_for_internet', return_value=True) as wait:
+            self.assertEqual(runner.step_loop(self.args(), {})[0], 'DONE')
+        wait.assert_called_once()
+
+    def test_an_upload_cut_off_mid_request_is_never_retried(self):
+        cut = "  !! step 'upload' failed: ('Connection aborted.', RemoteDisconnected('closed'))\nSTATUS: ERROR x"
+        outputs = iter([proc(cut, 1)])
+        with mock.patch.object(runner, 'stream', side_effect=lambda *a, **k: next(outputs)), \
+                mock.patch.object(runner, 'wait_for_internet', return_value=True) as wait:
+            self.assertEqual(runner.step_loop(self.args(), {})[0], 'ERROR')
+        wait.assert_not_called()
+
+    def test_offline_retries_stop_after_the_limit(self):
+        dns = "  !! step 'upload' failed: getaddrinfo failed\nSTATUS: ERROR x"
+        with mock.patch.object(runner, 'stream', return_value=proc(dns, 1)) as stream, \
+                mock.patch.object(runner, 'wait_for_internet', return_value=True):
+            self.assertEqual(runner.step_loop(self.args(), {})[0], 'ERROR')
+        self.assertEqual(stream.call_count, runner.OFFLINE_UPLOAD_RETRIES + 1)
+
     def test_exhausted_plans_are_not_retried_locally(self):
         outputs = iter([proc("  !! step 'script' failed: No plan provider could do script\nSTATUS: ERROR x", 1)])
         with mock.patch.object(runner, 'stream', side_effect=lambda *a, **k: next(outputs)), mock.patch.object(runner.time, 'sleep') as sleep:

@@ -443,7 +443,7 @@ class Workspace:
                     str(len(findings['suspect_metrics']))+' suspect metric(s)')
         if task['bot']=='operations':self.request_repair(task)
         if new and self.notify:
-            channel={'histold':'Histold (history channel)','shotsnip':'Shotsnip (gaming clips)'}.get(task['channel'],task['channel'])
+            channel={'histold':'Histold (history channel)','shotsnip':'Shotsnip (funny animal and baby clips)'}.get(task['channel'],task['channel'])
             lines=['• '+(f.get('plain') or f['title']) for f in new[:3]]
             text=('⚠️ Sir, something needs fixing on '+channel+':\n\n'+'\n'.join(lines)+
                   '\n\nIf it is still happening at the next hourly check, it will be fixed automatically. '
