@@ -9476,5 +9476,71 @@
     "production_profile": 2,
     "facebook_id": "2355020625347024",
     "instagram_id": "18361881130174829"
+  },
+  {
+    "video_id": "miSOEcUFo-U",
+    "run_id": "",
+    "stage_dir_name": "20261130_023010_481082_short",
+    "title": "George Washington Carver's Patents Tell a Different Peanut Story",
+    "published_at": "2026-11-29T23:02:58.178391+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Illustrated newsreel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 34,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 33,
+      "lane": "everyday_origins",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "George Washington Carver is popularly linked with peanut butter, yet the National Archives records that none of his three federal patents was for it. His patented peanut product was a cosmetic vanishing cream, while the Library of Congress says peanut butter was first popularized by Dr. John Harvey Kellogg (who invented it first is debated).",
+          "opening_visual": "A jar of peanut butter next to a simple diagram of three patent documents: 'cosmetic from peanuts', 'paint', 'stains from natural clay'. None says peanut butter. Archival patent pages, not invented imagery.",
+          "payoff": "Carver's peanut work was real and wide-ranging: the NPS credits him with 325 uses for peanuts. But his patents went to a face cream and to paints and stains, and someone else popularized peanut butter. Limitations: the sources don't say who invented peanut butter first (the Library of Congress says this is debated), and they don't show how the popular link to Carver arose. The video should not name a 'true inventor'.",
+          "viewer_reason": "Nearly everyone has peanut butter at home, and many people heard the Carver link at school. A short correction from a primary record (his patent filings) is surprising and easy to follow.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "The first retail product scanned by a UPC barcode was a pack of Wrigley's Juicy Fruit gum at a Marsh supermarket in Troy, Ohio, on June 26, 1974.",
+          "opening_visual": null,
+          "payoff": null,
+          "viewer_reason": null,
+          "rejection_reason": "The Smithsonian pages that support it (si.edu object record nmah_892778 and the UPC exhibition page) returned HTTP 403, so I couldn't fetch them or quote them word for word. The remaining support was on unapproved hosts (smithsonianmag.com, history.com, gs1.org), and sources disagree about where the gum ended up."
+        },
+        {
+          "premise": "Edison didn't invent the first electric light bulb. For decades before him, inventors made bulbs that burned out quickly, and his contribution was a practical lamp inside a complete electric system.",
+          "opening_visual": null,
+          "payoff": null,
+          "viewer_reason": null,
+          "rejection_reason": "The NPS Thomas Edison NHP page failed to fetch (connection reset), so I couldn't verify excerpts. The 'no single inventor' angle also closely repeats the recent title 'The Automobile Has No Single, Simple Inventor Story'."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "The only candidate whose core facts I could fetch and quote from approved institutions: National Archives for the patents, Library of Congress for the popularizer, NPS for the scope of Carver's peanut work. The premise is deliberately narrow. It says Carver held no peanut butter patent and that the Library of Congress names Kellogg as the popularizer. It doesn't claim to name the inventor. The subject is familiar, the reversal is clear, and patent documents work as on-screen visuals."
+    },
+    "voice": "kokoro",
+    "category": "everyday_origins",
+    "editorial_slot": 162,
+    "editorial_region": "global",
+    "editorial_series": "Everyday Objects, Unexpected Histories",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "George Washington Carver never patented peanut butter.",
+    "duration": 39.325,
+    "production_profile": 2,
+    "facebook_id": "2279195429696160",
+    "instagram_id": "18111042566204651"
   }
 ]
