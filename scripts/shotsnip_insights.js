@@ -1,4 +1,4 @@
-// Shotsnip Overview + Performance: one joined row per clip (YouTube + Facebook + checkpoints + intro).
+// Shotsnip Overview + Performance: one joined row per clip (YouTube + Facebook + Instagram + checkpoints + intro).
 let perfRange = '30', insightsSignature = '';
 const DAY = 864e5;
 
@@ -23,14 +23,16 @@ function gameOf(title, hint) {
 // Join every listed YouTube Short with its Facebook Reel, age checkpoints and upload record.
 function clipRows() {
   const fb = new Map((D.facebook_analytics?.videos || []).filter(v => v.youtube_id).map(v => [v.youtube_id, v]));
+  const ig = new Map((D.instagram_analytics?.videos || []).filter(v => v.youtube_id).map(v => [v.youtube_id, v]));
   const ages = new Map((D.age_performance?.videos || []).map(v => [v.id, v.checkpoints || {}]));
   const history = new Map((D.auto_history || []).filter(h => h.video_id).map(h => [h.video_id, h]));
   return (D.analytics?.videos || []).map(v => {
-    const f = fb.get(v.id), h = history.get(v.id), checks = ages.get(v.id) || {};
+    const f = fb.get(v.id), g = ig.get(v.id), h = history.get(v.id), checks = ages.get(v.id) || {};
     const at = Date.parse(v.published_at) || 0;
     return {id: v.id, title: v.title || 'Untitled clip', url: v.url, at, yt: v.views ?? null, likes: v.likes ?? null,
       comments: v.comments ?? null, fb: f?.plays ?? null, fbReplays: f?.replays ?? null,
-      fbId: f?.id, fbUrl: f ? facebookUrl(f) : null, creator: h?.creator || f?.creator || null, intro: h?.intro || null,
+      fbId: f?.id, fbUrl: f ? facebookUrl(f) : null, ig: g?.views ?? null, igReach: g?.reach ?? null, igLikes: g?.likes ?? null,
+      igUrl: g && typeof instagramUrl === 'function' ? instagramUrl(g) : null, creator: h?.creator || f?.creator || null, intro: h?.intro || null,
       game: gameOf(v.title, h?.game), h1: checks['1']?.views ?? null, h24: checks['24']?.views ?? null};
   }).sort((a, b) => b.at - a.at);
 }
@@ -50,8 +52,11 @@ function renderOverviewTiles(rows) {
     tile('Clips published', n0(cur.length), 'vs prior week', cur.length - before.length),
     tile('YouTube views', n0(windowSum(rows, wk, now, 'yt')), 'on these clips', windowSum(rows, wk, now, 'yt') - windowSum(rows, prev, wk, 'yt')),
     tile('Facebook plays', n0(windowSum(rows, wk, now, 'fb')), 'includes replays', windowSum(rows, wk, now, 'fb') - windowSum(rows, prev, wk, 'fb')),
+    tile('Instagram views', n0(windowSum(rows, wk, now, 'ig')), 'includes replays', windowSum(rows, wk, now, 'ig') - windowSum(rows, prev, wk, 'ig')),
     tile('Subscribers', n0(D.analytics?.subscribers), 'YouTube, current'),
+    tile('Instagram followers', n0(D.instagram_analytics?.followers), '@' + esc(D.instagram_analytics?.username || 'shotsnipclips') + ', current'),
   ].join('');
+  $('ovTiles').classList.add('six');
 }
 
 function niceMax(v) { if (v <= 10) return 10; const p = 10 ** Math.floor(Math.log10(v)), m = v / p; return (m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
@@ -62,17 +67,17 @@ function renderReach(rows) {
   const span = isFinite(first) ? Math.max(6, Math.ceil((today.getTime() - new Date(first).setHours(0, 0, 0, 0)) / DAY)) : 13;
   for (let i = Math.min(13, span); i >= 0; i--) {
     const start = today.getTime() - i * DAY, list = rows.filter(r => r.at >= start && r.at < start + DAY);
-    days.push({start, clips: list.length, yt: list.reduce((n, r) => n + (r.yt || 0), 0), fb: list.reduce((n, r) => n + (r.fb || 0), 0)});
+    days.push({start, clips: list.length, yt: list.reduce((n, r) => n + (r.yt || 0), 0), fb: list.reduce((n, r) => n + (r.fb || 0), 0), ig: list.reduce((n, r) => n + (r.ig || 0), 0)});
   }
-  const top = niceMax(Math.max(1, ...days.map(d => Math.max(d.yt, d.fb))));
+  const top = niceMax(Math.max(1, ...days.map(d => Math.max(d.yt, d.fb, d.ig))));
   const ticks = [0, top / 2, top];
   $('ovReach').innerHTML = '<div class="reach-plot"><div class="reach-axis">' + ticks.slice().reverse().map(t => '<span>' + n0(t) + '</span>').join('') +
     '</div><div class="reach-bars" style="grid-template-columns:repeat(' + days.length + ',minmax(0,1fr))">' + ticks.map(t => '<i class="grid" style="bottom:' + (t / top * 100) + '%"></i>').join('') + days.map(d =>
-      '<button type="button" class="reach-day" data-tip="' + esc(shortDay(d.start) + ' · ' + d.clips + ' clip' + (d.clips === 1 ? '' : 's') + '\nYouTube: ' + n0(d.yt) + ' views\nFacebook: ' + n0(d.fb) + ' plays') +
-      '" aria-label="' + esc(shortDay(d.start) + ': ' + d.clips + ' clips, ' + d.yt + ' YouTube views, ' + d.fb + ' Facebook plays') + '"><span class="bar yt" style="height:' + (d.yt / top * 100) +
-      '%"></span><span class="bar fb" style="height:' + (d.fb / top * 100) + '%"></span><em>' + esc(shortDay(d.start)) + '</em></button>').join('') + '</div></div>';
-  $('ovReachTable').innerHTML = '<table><thead><tr><th>Upload day</th><th>Clips</th><th>YouTube views</th><th>Facebook plays</th></tr></thead><tbody>' +
-    days.slice().reverse().map(d => '<tr><td>' + shortDay(d.start) + '</td><td>' + d.clips + '</td><td>' + n0(d.yt) + '</td><td>' + n0(d.fb) + '</td></tr>').join('') + '</tbody></table>';
+      '<button type="button" class="reach-day" data-tip="' + esc(shortDay(d.start) + ' · ' + d.clips + ' clip' + (d.clips === 1 ? '' : 's') + '\nYouTube: ' + n0(d.yt) + ' views\nFacebook: ' + n0(d.fb) + ' plays\nInstagram: ' + n0(d.ig) + ' views') +
+      '" aria-label="' + esc(shortDay(d.start) + ': ' + d.clips + ' clips, ' + d.yt + ' YouTube views, ' + d.fb + ' Facebook plays, ' + d.ig + ' Instagram views') + '"><span class="bar yt" style="height:' + (d.yt / top * 100) +
+      '%"></span><span class="bar fb" style="height:' + (d.fb / top * 100) + '%"></span><span class="bar ig" style="height:' + (d.ig / top * 100) + '%"></span><em>' + esc(shortDay(d.start)) + '</em></button>').join('') + '</div></div>';
+  $('ovReachTable').innerHTML = '<table><thead><tr><th>Upload day</th><th>Clips</th><th>YouTube views</th><th>Facebook plays</th><th>Instagram views</th></tr></thead><tbody>' +
+    days.slice().reverse().map(d => '<tr><td>' + shortDay(d.start) + '</td><td>' + d.clips + '</td><td>' + n0(d.yt) + '</td><td>' + n0(d.fb) + '</td><td>' + n0(d.ig) + '</td></tr>').join('') + '</tbody></table>';
 }
 
 function signal(tone, title, text) {
@@ -92,8 +97,8 @@ function renderSignals(rows) {
   const settled = recent.filter(r => Date.now() - r.at > 6 * 36e5), low = settled.filter(r => (r.yt || 0) < 5).length;
   if (settled.length >= 4 && low / settled.length >= .6) out.push(signal('bad', 'YouTube is barely showing recent Shorts', low + ' of the last ' + settled.length + ' clips older than 6 hours have under 5 YouTube views. YouTube limits reach for re-uploaded clips without the uploader’s own contribution.'));
   else if (settled.length >= 4 && low === 0) out.push(signal('good', 'Every recent Short is being shown', 'All of the last ' + settled.length + ' settled clips passed 5 YouTube views.'));
-  const week = rows.filter(r => r.at > Date.now() - 7 * DAY), best = week.slice().sort((a, b) => ((b.yt || 0) + (b.fb || 0)) - ((a.yt || 0) + (a.fb || 0)))[0];
-  if (best && (best.yt || best.fb)) out.push(signal('good', 'Best clip this week', '“' + best.title + '” — ' + n0(best.yt) + ' YouTube views, ' + n0(best.fb) + ' Facebook plays (' + ageText(best.at) + ').'));
+  const week = rows.filter(r => r.at > Date.now() - 7 * DAY), best = week.slice().sort((a, b) => ((b.yt || 0) + (b.fb || 0) + (b.ig || 0)) - ((a.yt || 0) + (a.fb || 0) + (a.ig || 0)))[0];
+  if (best && (best.yt || best.fb || best.ig)) out.push(signal('good', 'Best clip this week', '“' + best.title + '” — ' + n0(best.yt) + ' YouTube views, ' + n0(best.fb) + ' Facebook plays, ' + n0(best.ig) + ' Instagram views (' + ageText(best.at) + ').'));
   const withIntro = rows.filter(r => r.intro && Date.now() - r.at > 6 * 36e5), without = rows.filter(r => !r.intro && r.at > Date.now() - 30 * DAY && Date.now() - r.at > 6 * 36e5);
   if (withIntro.length < 5) out.push(signal('info', 'Spoken intro: too early to judge', withIntro.length + ' clip' + (withIntro.length === 1 ? '' : 's') + ' with an intro are older than 6 hours. A fair comparison needs at least 5.' +
     (withIntro.length ? ' So far: median ' + n0(median(withIntro.map(r => r.yt))) + ' YouTube views vs ' + n0(median(without.map(r => r.yt))) + ' without.' : '')));
@@ -107,7 +112,7 @@ function renderSignals(rows) {
 function clipCard(r) {
   return '<article class="ov-card"><span class="eyebrow">' + esc(r.game) + ' · ' + esc(ageText(r.at)) + '</span><h3>' + esc(r.title) + '</h3><p class="shot-muted">' + esc(r.creator || 'Unknown source') + '</p>' +
     (r.intro ? '<p class="ov-intro">“' + esc(r.intro) + '”</p>' : '') + '<div class="ov-card-stats"><div><b>' + n0(r.yt) + '</b><span><i class="sw yt"></i>YouTube views</span></div><div><b>' + n0(r.fb) +
-    '</b><span><i class="sw fb"></i>Facebook plays</span></div></div><div class="ov-card-links"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">YouTube ↗</a>' + (r.fbUrl ? '<a href="' + esc(r.fbUrl) + '" target="_blank" rel="noopener">Facebook ↗</a>' : '') + '</div></article>';
+    '</b><span><i class="sw fb"></i>Facebook plays</span></div><div><b>' + n0(r.ig) + '</b><span><i class="sw ig"></i>Instagram views</span></div></div><div class="ov-card-links"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">YouTube ↗</a>' + (r.fbUrl ? '<a href="' + esc(r.fbUrl) + '" target="_blank" rel="noopener">Facebook ↗</a>' : '') + (r.igUrl ? '<a href="' + esc(r.igUrl) + '" target="_blank" rel="noopener">Instagram ↗</a>' : '') + '</div></article>';
 }
 
 function renderOverview() {
@@ -119,7 +124,7 @@ function renderOverview() {
 function filteredRows() {
   const q = ($('videoSearch').value || '').toLowerCase(), sort = $('videoSort').value, since = perfRange === 'all' ? 0 : Date.now() - Number(perfRange) * DAY;
   const rows = clipRows().filter(r => r.at >= since && [r.title, r.creator, r.intro].join(' ').toLowerCase().includes(q));
-  const by = {recent: (a, b) => b.at - a.at, views: (a, b) => (b.yt ?? -1) - (a.yt ?? -1), plays: (a, b) => (b.fb ?? -1) - (a.fb ?? -1), low: (a, b) => (a.yt ?? Infinity) - (b.yt ?? Infinity)}[sort] || ((a, b) => b.at - a.at);
+  const by = {recent: (a, b) => b.at - a.at, views: (a, b) => (b.yt ?? -1) - (a.yt ?? -1), plays: (a, b) => (b.fb ?? -1) - (a.fb ?? -1), ig: (a, b) => (b.ig ?? -1) - (a.ig ?? -1), low: (a, b) => (a.yt ?? Infinity) - (b.yt ?? Infinity)}[sort] || ((a, b) => b.at - a.at);
   return rows.sort(by);
 }
 
@@ -129,26 +134,28 @@ function renderPerfTiles(rows) {
     tile('Clips', n0(rows.length), perfRange === 'all' ? 'all listed clips' : 'last ' + perfRange + ' days'),
     tile('Median YouTube views', n0(median(rows.map(r => r.yt))), 'per clip'),
     tile('Median Facebook plays', n0(median(rows.filter(r => r.fb != null).map(r => r.fb))), 'per clip, includes replays'),
+    tile('Median Instagram views', n0(median(rows.filter(r => r.ig != null).map(r => r.ig))), 'per clip, includes replays'),
     tile('Zero YouTube views', settled ? Math.round(zero / settled * 100) + '%' : '—', zero + ' of ' + settled + ' clips older than 6h'),
   ].join('');
+  $('pfTiles').classList.add('five');
 }
 
 function renderPerfChart(rows) {
-  const list = rows.slice(0, 20), top = niceMax(Math.max(1, ...list.map(r => Math.max(r.yt || 0, r.fb || 0))));
+  const list = rows.slice(0, 20), top = niceMax(Math.max(1, ...list.map(r => Math.max(r.yt || 0, r.fb || 0, r.ig || 0))));
   $('pfChartNote').textContent = list.length ? 'Showing ' + list.length + ' of ' + rows.length + ' clips in the current order. Scale 0–' + n0(top) + '.' : '';
-  $('pfChart').innerHTML = list.map(r => '<div class="pf-row" tabindex="0" data-tip="' + esc(r.title + '\n' + (r.creator ? r.creator + ' · ' : '') + ageText(r.at) + '\nYouTube: ' + n0(r.yt) + ' views\nFacebook: ' + n0(r.fb) + ' plays') + '">' +
-    '<span class="pf-label">' + esc(r.title) + '</span><span class="pf-bars"><span class="hbar yt" style="width:' + ((r.yt || 0) / top * 100) + '%"></span><span class="hbar fb" style="width:' + ((r.fb || 0) / top * 100) + '%"></span></span></div>').join('') ||
+  $('pfChart').innerHTML = list.map(r => '<div class="pf-row" tabindex="0" data-tip="' + esc(r.title + '\n' + (r.creator ? r.creator + ' · ' : '') + ageText(r.at) + '\nYouTube: ' + n0(r.yt) + ' views\nFacebook: ' + n0(r.fb) + ' plays\nInstagram: ' + n0(r.ig) + ' views') + '">' +
+    '<span class="pf-label">' + esc(r.title) + '</span><span class="pf-bars"><span class="hbar yt" style="width:' + ((r.yt || 0) / top * 100) + '%"></span><span class="hbar fb" style="width:' + ((r.fb || 0) / top * 100) + '%"></span><span class="hbar ig" style="width:' + ((r.ig || 0) / top * 100) + '%"></span></span></div>').join('') ||
     '<p class="shot-muted">No clips match these filters.</p>';
 }
 
 function renderPerfTable(rows) {
-  $('videoTable').innerHTML = '<table><thead><tr><th>Clip</th><th>Published</th><th class="num">YouTube views</th><th class="num">Likes</th><th class="num">At 1h / 24h</th><th class="num">Facebook plays</th><th class="num">Replays</th><th>Links</th></tr></thead><tbody>' +
+  $('videoTable').innerHTML = '<table><thead><tr><th>Clip</th><th>Published</th><th class="num">YouTube views</th><th class="num">Likes</th><th class="num">At 1h / 24h</th><th class="num">Facebook plays</th><th class="num">Replays</th><th class="num">Instagram views</th><th class="num">IG likes</th><th>Links</th></tr></thead><tbody>' +
     rows.map(r => '<tr><td><b>' + esc(r.title) + '</b><div class="shot-muted">' + esc([r.creator, r.game].filter(Boolean).join(' · ')) + (r.intro ? ' · <span class="pf-tag">Intro</span>' : '') + '</div></td><td>' + esc(shortDay(r.at)) +
       '<div class="shot-muted">' + esc(ageText(r.at)) + '</div></td><td class="num">' + n0(r.yt) + '</td><td class="num">' + n0(r.likes) + '</td><td class="num">' + n0(r.h1) + ' / ' + n0(r.h24) + '</td><td class="num">' + n0(r.fb) +
-      '</td><td class="num">' + n0(r.fbReplays) + '</td><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">YT ↗</a>' + (r.fbUrl ? ' <a href="' + esc(r.fbUrl) + '" target="_blank" rel="noopener">FB ↗</a>' : '') + '</td></tr>').join('') +
+      '</td><td class="num">' + n0(r.fbReplays) + '</td><td class="num">' + n0(r.ig) + '</td><td class="num">' + n0(r.igLikes) + '</td><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">YT ↗</a>' + (r.fbUrl ? ' <a href="' + esc(r.fbUrl) + '" target="_blank" rel="noopener">FB ↗</a>' : '') + (r.igUrl ? ' <a href="' + esc(r.igUrl) + '" target="_blank" rel="noopener">IG ↗</a>' : '') + '</td></tr>').join('') +
     '</tbody></table>' + (rows.length ? '' : '<p class="shot-muted">No clips match these filters.</p>');
   const a = D.analytics || {};
-  $('coverage').textContent = rows.length + ' clips shown · YouTube counts checked ' + date(a.checked_at) + ' · Facebook checked ' + date(D.facebook_analytics?.checked_at) + '. “—” means not measured, not zero.';
+  $('coverage').textContent = rows.length + ' clips shown · YouTube counts checked ' + date(a.checked_at) + ' · Facebook checked ' + date(D.facebook_analytics?.checked_at) + ' · Instagram checked ' + date(D.instagram_analytics?.checked_at) + '. “—” means not measured, not zero.';
 }
 
 function renderCompare(rows) {
@@ -160,9 +167,9 @@ function renderCompare(rows) {
   settled.forEach(r => { if (r.creator) (creators[r.creator] ||= []).push(r); });
   Object.entries(creators).filter(([, l]) => l.length >= 2).sort((a, b) => b[1].length - a[1].length).slice(0, 5).forEach(([c, l]) => add('Streamer', c, l));
   let last = '';
-  $('pfCompare').innerHTML = groups.length ? '<div class="shot-table"><table><thead><tr><th>Group</th><th class="num">Clips</th><th class="num">Median YouTube</th><th class="num">Median Facebook</th></tr></thead><tbody>' + groups.map(([section, label, list]) =>
-    (section !== last ? (last = section, '<tr class="pf-section"><td colspan="4">' + esc(section) + '</td></tr>') : '') + '<tr><td>' + esc(label) + (list.length < 5 ? ' <span class="pf-tag low">small sample</span>' : '') + '</td><td class="num">' + list.length +
-      '</td><td class="num">' + n0(median(list.map(r => r.yt))) + '</td><td class="num">' + n0(median(list.filter(r => r.fb != null).map(r => r.fb))) + '</td></tr>').join('') + '</tbody></table></div>'
+  $('pfCompare').innerHTML = groups.length ? '<div class="shot-table"><table><thead><tr><th>Group</th><th class="num">Clips</th><th class="num">Median YouTube</th><th class="num">Median Facebook</th><th class="num">Median Instagram</th></tr></thead><tbody>' + groups.map(([section, label, list]) =>
+    (section !== last ? (last = section, '<tr class="pf-section"><td colspan="5">' + esc(section) + '</td></tr>') : '') + '<tr><td>' + esc(label) + (list.length < 5 ? ' <span class="pf-tag low">small sample</span>' : '') + '</td><td class="num">' + list.length +
+      '</td><td class="num">' + n0(median(list.map(r => r.yt))) + '</td><td class="num">' + n0(median(list.filter(r => r.fb != null).map(r => r.fb))) + '</td><td class="num">' + n0(median(list.filter(r => r.ig != null).map(r => r.ig))) + '</td></tr>').join('') + '</tbody></table></div>'
     : '<p class="shot-muted">Comparisons appear once clips in this range are older than 6 hours.</p>';
 }
 
@@ -218,8 +225,8 @@ function renderLiveOps() {
       : '<span class="eyebrow">LATEST FINISHED CLIP</span><div class="empty-state"><p>Your next finished clip appears here.</p></div>';
   }
   if (pub?.video_id && $('ovLiveViews')) {
-    const row = (D.analytics?.videos || []).find(v => v.id === pub.video_id), fbRow = (D.facebook_analytics?.videos || []).find(v => v.youtube_id === pub.video_id);
-    $('ovLiveViews').innerHTML = '<i class="sw yt"></i>' + n0(row?.views) + ' views <i class="sw fb"></i>' + n0(fbRow?.plays) + ' plays';
+    const row = (D.analytics?.videos || []).find(v => v.id === pub.video_id), fbRow = (D.facebook_analytics?.videos || []).find(v => v.youtube_id === pub.video_id), igRow = (D.instagram_analytics?.videos || []).find(v => v.youtube_id === pub.video_id);
+    $('ovLiveViews').innerHTML = '<i class="sw yt"></i>' + n0(row?.views) + ' views <i class="sw fb"></i>' + n0(fbRow?.plays) + ' plays <i class="sw ig"></i>' + n0(igRow?.views) + ' IG views';
   }
   // Reuse the existing control buttons (and their handlers) inside the card.
   const actions = $('ovLiveActions');
@@ -260,7 +267,7 @@ function renderPacingTrial() {
 
 function renderInsights() {
   renderLiveOps();
-  const signature = JSON.stringify([D.analytics?.checked_at, D.facebook_analytics?.checked_at, D.growth_experiment?.checked_at, (D.auto_history || []).length, D.analytics?.videos?.length]);
+  const signature = JSON.stringify([D.analytics?.checked_at, D.facebook_analytics?.checked_at, D.instagram_analytics?.checked_at, D.growth_experiment?.checked_at, (D.auto_history || []).length, D.analytics?.videos?.length]);
   if (signature === insightsSignature) return;
   insightsSignature = signature;
   renderOverview(); videos(); renderPacingTrial();
