@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-29T15:00:40.104848+00:00",
+      "updated": "2026-11-29T16:00:31.905033+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,51 @@
       },
       "videos": [
         {
+          "id": "PgozAL6EdPQ",
+          "title": "Your Phone's Keyboard Outlasted a Rival Layout the U.S. Navy Tested",
+          "description": "The letter layout on your phone comes from a typewriter designed by Christopher Latham Sholes and made popular by Remington. A rival layout patented in 1936 reportedly raised production in a wartime Navy test, and a 1956 U.S. government experiment considered switching, yet QWERTY stayed. Source: Library of Congress, Inside Adams blog, \"There'll always be a Q-W-E-R-T-Y.\" (2023).\n#history #qwerty #didyouknow\n\nPortrait of Christopher Latham Sholes: Unknown author, Public domain, via Wikimedia Commons",
+          "tags": [
+            "august dvorak",
+            "christopher latham sholes",
+            "did you know",
+            "dvorak keyboard",
+            "education",
+            "everyday objects",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "keyboard history",
+            "library of congress",
+            "qwerty",
+            "remington",
+            "smartphone keyboard",
+            "typewriter",
+            "world history"
+          ],
+          "publishedAt": "2026-11-29T15:49:58Z",
+          "thumbnail": "https://i.ytimg.com/vi/PgozAL6EdPQ/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-15",
+            "end_date": "2026-11-29",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
+        {
           "id": "oqzR8WQ92AI",
           "title": "Why Is the World's Cuddliest Toy Named After a Hunting Trip?",
           "description": "The teddy bear takes its name from a real bear hunt in Mississippi in November 1902. There, President Theodore Roosevelt refused to shoot a bear that had been tied to a tree. This video follows the trail from that refusal to Clifford Berryman's Washington Post cartoon and the New York shop where Morris and Rose Michtom created Teddy's Bear. It also explains the less famous ending: the real bear was not spared.\n#teddybear #theodoreroosevelt #historyfacts\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Clifford Berryman: Harris & Ewing, Public domain, via Wikimedia Commons\nPortrait of Theodore Roosevelt: Adam Cuerden, Public domain, via Wikimedia Commons",
@@ -60,7 +105,7 @@
           ],
           "publishedAt": "2026-11-29T05:01:17Z",
           "thumbnail": "https://i.ytimg.com/vi/oqzR8WQ92AI/mqdefault.jpg",
-          "views": 0,
+          "views": 2,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -73,12 +118,12 @@
           },
           "analytics_status": "no_row",
           "unavailable_metrics": {
-            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
           }
         },
         {
@@ -151,7 +196,7 @@
           ],
           "publishedAt": "2026-11-28T18:03:28Z",
           "thumbnail": "https://i.ytimg.com/vi/-qOHNRw2ZVs/mqdefault.jpg",
-          "views": 36,
+          "views": 35,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -871,7 +916,7 @@
           ],
           "publishedAt": "2026-11-23T11:17:24Z",
           "thumbnail": "https://i.ytimg.com/vi/zMUOPEgxclQ/mqdefault.jpg",
-          "views": 7,
+          "views": 5,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2215,52 +2260,6 @@
           "shares": 0,
           "analytics_views": 21,
           "engaged_views": 7,
-          "analytics_period": {
-            "start_date": "2026-11-15",
-            "end_date": "2026-11-29",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "wIZR2uJMgEw",
-          "title": "Why Did Ajanta's Buddhists Carve Their Caves Twice, Centuries Apart?",
-          "description": "The Ajanta Caves in Maharashtra, India, were cut into a cliff in two separate phases about four centuries apart. The change in how Buddhists worshipped the Buddha helps explain why the second wave looks so different. UNESCO describes their paintings and sculptures as masterpieces of Buddhist art. #Ajanta #IndianHistory #WorldHeritage",
-          "tags": [
-            "ajanta caves",
-            "ancient architecture",
-            "ancient india",
-            "buddhist art",
-            "buddhist history",
-            "did you know",
-            "education",
-            "everyday origins",
-            "found by accident",
-            "gupta period",
-            "historical facts",
-            "history shorts",
-            "indian history",
-            "maharashtra",
-            "rock cut caves",
-            "surprising history",
-            "world heritage",
-            "world history"
-          ],
-          "publishedAt": "2026-11-15T11:12:22Z",
-          "thumbnail": "https://i.ytimg.com/vi/wIZR2uJMgEw/mqdefault.jpg",
-          "views": 31,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 86.12,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 49.0,
-          "shares": 0,
-          "analytics_views": 31,
-          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-15",
             "end_date": "2026-11-29",
