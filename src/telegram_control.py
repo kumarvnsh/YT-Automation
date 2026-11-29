@@ -36,7 +36,9 @@ ADMIN = HOME / 'admin-runner'
 OPERATOR = HOME / 'operator'
 WORKSPACE = HOME / 'bot-workspace'
 DASHBOARD = 'http://127.0.0.1:8799'
+SHOTSNIP = Path(os.environ.get('SHOTSNIP_HOME', r'D:\YT-Cliping-Automation'))
 APPROVAL_TTL = 3600
+PICK_TTL = 12 * 3600  # a Shotsnip pick can wait overnight; the clipper gives up on it after its own wait
 TEXT_LIMIT = 3900
 CHANNELS = ('histold', 'shotsnip')
 
@@ -45,6 +47,9 @@ ACTIONS = {
     'fix_problem': {'label': 'Fix this problem now', 'args': {'channel': '^(histold|shotsnip)$', 'key': '^[a-z0-9-]{1,60}$'}},
     'fact_post': {'label': 'Approve or skip a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$', 'choice': '^(approve|skip)$'}},
     'fact_post_retry': {'label': 'Retry a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$'}},
+    # Shotsnip asks the owner to choose when it is not sure a clip is funny (owner, 29 Nov).
+    'shotsnip_pick': {'label': 'Choose a Shotsnip clip', 'args': {'id': '^[0-9]{8}-[0-9]{6}-[0-9a-f]{6}$',
+                                                               'choice': '^([1-3]|skip)$'}},
     'dismiss_problem': {'label': 'Not a problem', 'args': {'channel': '^(histold|shotsnip)$', 'key': '^[a-z0-9-]{1,60}$'}},
     'operator_run': {'label': 'Run the Operator now', 'args': {}},
     'operator_pause': {'label': 'Pause the Operator', 'args': {}},
@@ -184,6 +189,18 @@ class Telegram:
             raise RuntimeError(f"Telegram sendPhoto failed: {str(result.get('description'))[:200]}")
         return result['result']
 
+    def send_video(self, chat_id: int, path: Path, caption: str, html: bool = False):
+        """A small preview video (Telegram bots may upload up to 50 MB)."""
+        data = {'chat_id': chat_id, 'caption': caption[:1000], 'supports_streaming': 'true'}
+        if html:
+            data['parse_mode'] = 'HTML'
+        with ipv4_only(), Path(path).open('rb') as handle:
+            response = self.session.post(self.base + 'sendVideo', data=data, files={'video': handle}, timeout=300)
+        result = response.json() if response.content else {}
+        if not result.get('ok'):
+            raise RuntimeError(f"Telegram sendVideo failed: {str(result.get('description'))[:200]}")
+        return result['result']
+
     def edit(self, chat_id: int, message_id: int, text: str):
         return self.call('editMessageText', chat_id=chat_id, message_id=message_id, text=text[:TEXT_LIMIT])
 
@@ -269,11 +286,13 @@ def offer(approvals: Approvals, action: str, args: dict, label: str) -> list[tup
 
 
 def offer_rows(approvals: Approvals, offers) -> list[list[tuple[str, str]]]:
-    """Button rows. Choices about one fact post (Post it / Skip) share a row with no Dismiss:
-    Skip already says no, and a Dismiss per choice showed two identical buttons."""
+    """Button rows. Choices about one fact post (Post it / Skip) or one Shotsnip pick share a row with no
+    Dismiss: Skip already says no, and a Dismiss per choice showed two identical buttons."""
     rows, choices = [], []
     for action, args, label in (offers or [])[:5]:
-        if action == 'fact_post':
+        if action == 'shotsnip_pick':  # Post 1 / Post 2 / Post 3 / Skip all, on one row
+            choices.append((label, 'a:' + approvals.create(action, args, label, ttl=PICK_TTL) + ':y'))
+        elif action == 'fact_post':
             choices.append((label, 'a:' + approvals.create(action, args, label) + ':y'))
         else:
             rows.append(offer(approvals, action, args, label))
@@ -330,6 +349,43 @@ def notify_photo(path: Path, caption: str, offers: list[tuple[str, dict, str]] |
         return 'sent'
     except Exception as exc:  # an update must never break the caller
         return 'failed: ' + type(exc).__name__
+
+
+def notify_videos(videos: list[tuple[Path, str]], text: str, offers: list[tuple[str, dict, str]] | None = None,
+                  config_path: Path = CONFIG, control: Path = CONTROL, session=requests) -> str:
+    """Send a few preview videos, each with its caption, then one message with the choice buttons. Never raises.
+
+    'sent' only when the buttons went out; the caller treats anything else as 'the owner was not asked'."""
+    config = load_config(config_path)
+    if not config.get('token') or not config.get('owner_id'):
+        return 'not_configured'
+    try:
+        telegram, chat = Telegram(config['token'], session), int(config['owner_id'])
+        for path, caption in videos:
+            try:
+                telegram.send_video(chat, path, caption, html=True)
+            except Exception:  # one preview too big or missing: the owner still sees its caption
+                telegram.send(chat, caption + '\n(preview could not be sent)', html=True)
+        telegram.send(chat, text, offer_rows(Approvals(control), offers) or None, html=True)
+        return 'sent'
+    except Exception as exc:  # an update must never break the caller
+        return 'failed: ' + type(exc).__name__
+
+
+def decide_shotsnip_pick(pick_id: str, choice: str, root: Path | None = None) -> tuple[bool, str]:
+    """Leave the owner's choice next to the clipper's pick request. The clipper reads it on its next cycle and
+    posts that clip in its normal slot, so nothing is uploaded from here."""
+    folder = Path(root or SHOTSNIP) / 'work' / 'animals' / 'picks'
+    request = folder / f'{pick_id}.json'
+    if not request.is_file():
+        return False, 'That Shotsnip pick is gone (it expired or was already handled).'
+    answer = folder / f'{pick_id}.choice.json'
+    if answer.exists():
+        return False, 'You already chose for this one.'
+    answer.write_text(json.dumps({'choice': choice, 'at': now_utc().isoformat()}), encoding='utf-8')
+    if choice == 'skip':
+        return True, 'Skipped all of them. Shotsnip keeps looking for a funnier clip.'
+    return True, f'Option {choice} it is. It goes out on YouTube, Facebook and Instagram in its next slot.'
 
 
 def decide_fact_post(post_id: str, choice: str) -> tuple[bool, str]:
@@ -554,6 +610,8 @@ class Controller:
         if action == 'fact_post_retry':
             from src import fact_posts
             return True, fact_posts.retry(args['id'])
+        if action == 'shotsnip_pick':
+            return decide_shotsnip_pick(args['id'], args['choice'])
         if action == 'dismiss_problem':
             bot_findings.settle(self.workspace, args['channel'], args['key'], 'The owner marked this as not a problem.', 'owner')
             return True, ('Removed from your problems. Repeat reports of it are ignored for '
