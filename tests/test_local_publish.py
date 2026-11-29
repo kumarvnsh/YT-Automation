@@ -127,6 +127,83 @@ class Runner(unittest.TestCase):
         sleep.assert_not_called()
 
 
+class CarryOver(unittest.TestCase):
+    """Owner's rule (29 Nov): a video whose upload failed only because the laptop was offline goes out at the
+    next run of its format instead of a new video, and never when the upload may have reached a platform."""
+    DNS = "  !! step 'upload' failed: getaddrinfo failed\nSTATUS: ERROR x"
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        root = Path(self.folder.name)
+        self.patches = [mock.patch.object(runner, 'LOG_DIR', root / 'logs'), mock.patch.object(runner, 'ROOT', root),
+                        mock.patch.object(runner, 'CARRY', root / 'carry.json'), mock.patch.object(runner, 'notify'),
+                        mock.patch.object(runner, 'run', return_value=proc())]
+        started = [p.start() for p in self.patches]
+        self.sent, self.run = started[3], started[4]
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.folder.cleanup()
+
+    def stage(self, name='20261129_143008_312258_short', **state):
+        path = runner.ROOT / 'output' / name
+        path.mkdir(parents=True)
+        (path / 'video.mp4').write_bytes(b'x')
+        base = {'complete': False, 'no_upload': False, 'video': 'video.mp4',
+                'target_steps': ['research', 'quality', 'thumbnail', 'upload'], 'done': ['research', 'quality', 'thumbnail']}
+        (path / 'state.json').write_text(json.dumps({**base, **state}))
+        return name
+
+    def args(self, **extra):
+        return SimpleNamespace(**{'format': 'short', 'slot': '2026-11-29T11', 'dry_run': False, 'no_upload': False,
+                                  'no_fallback': False, 'stamp': 'T', 'stage': None, **extra})
+
+    def test_offline_upload_is_carried_to_the_next_run_of_its_format_and_the_slot_given_back(self):
+        name = self.stage()
+        self.assertEqual(runner.finish(self.args(stage=name), 'ERROR', self.DNS, 'slot-2026-11-29T11', {}), 1)
+        self.assertEqual(self.run.call_args.args[0][1:4], ['scripts/claim_histold_publish.py', '--release', 'slot-2026-11-29T11'])
+        self.assertIn('next Histold short slot', self.sent.call_args.args[0])
+        self.assertEqual(runner.next_carried('short'), name)
+        self.assertIsNone(runner.next_carried('long'))
+
+    def test_an_upload_that_may_have_posted_is_never_carried(self):
+        name = self.stage()
+        runner.carry_over(name, 'short', '2026-11-29T11')
+        cut = "  !! step 'upload' failed: ('Connection aborted.', RemoteDisconnected('closed'))\nSTATUS: ERROR x"
+        runner.finish(self.args(stage=name), 'ERROR', cut, 'k', {})
+        self.assertIsNone(runner.next_carried('short'))
+        self.assertIn('avoid a double post', self.sent.call_args.args[0])
+
+    def test_a_carried_video_that_went_out_another_way_is_forgotten(self):
+        name = self.stage(youtube_id='abc')
+        runner.carry_over(name, 'short', None)
+        self.assertIsNone(runner.next_carried('short'))
+        self.assertEqual(runner.read_carry(), [])
+
+    def test_a_successful_upload_clears_the_carry_over(self):
+        name = self.stage()
+        runner.carry_over(name, 'short', None)
+        with mock.patch.object(runner, 'record_state', return_value='recorded'):
+            self.assertEqual(runner.finish(self.args(stage=name), 'DONE', 'STATUS: DONE', 'k', {}), 0)
+        self.assertEqual(runner.read_carry(), [])
+
+    def test_made_ahead_run_uploads_the_carried_video_instead_of_making_one(self):
+        name = self.stage()
+        runner.carry_over(name, 'short', '2026-11-29T11')
+        watcher = mock.Mock(ok=True, key='slot-2026-11-29T18', **{'is_alive.return_value': False})
+        with mock.patch.object(runner, 'claim_worktree', return_value=Path('.')), \
+                mock.patch.object(runner, 'SlotClaim', return_value=watcher), \
+                mock.patch.object(runner, 'write_ahead'), \
+                mock.patch.object(runner, 'produce_ahead') as produce, \
+                mock.patch.object(runner, 'step_loop', return_value=('DONE', 'STATUS: DONE')) as upload, \
+                mock.patch.object(runner, 'record_state', return_value='recorded'):
+            self.assertEqual(runner.make_ahead(self.args(slot='2026-11-29T18'), {}, carried=name), 0)
+        produce.assert_not_called()
+        self.assertEqual(upload.call_args.args[0].stage, name)
+        self.assertEqual(runner.read_carry(), [])
+
+
 if __name__ == '__main__':
     unittest.main()
 

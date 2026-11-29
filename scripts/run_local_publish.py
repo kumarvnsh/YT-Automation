@@ -43,6 +43,7 @@ STATUS = HOME / 'control' / 'local-publish-status.json'  # the run in progress, 
 LOG_DIR = HOME / 'control' / 'local-publish'
 AHEAD_DIR = HOME / 'control' / 'made-ahead'           # one file per slot made ahead, read by scripts/dispatch.py
 CLAIM_WORKTREE = ENV_ROOT / 'claim-worktree'           # separate checkout, so a claim never resets this one
+CARRY = HOME / 'control' / 'carry-over.json'           # finished videos whose upload never reached the internet
 PRE_UPLOAD_RETRIES = 2
 OFFLINE_UPLOAD_RETRIES = 3       # an upload that could not even connect is retried once the internet is back
 OFFLINE_WAIT_SECONDS = 45 * 60   # how long one retry waits for the internet
@@ -214,6 +215,62 @@ def wait_for_internet(limit: float = OFFLINE_WAIT_SECONDS, hosts=('api.github.co
             time.sleep(60)
 
 
+# --------------------------------------------------------------------------- #
+# Carry-over: a finished video whose upload failed only because the laptop was offline is
+# uploaded by the next run of the same format, instead of that run making a new video
+# --------------------------------------------------------------------------- #
+def read_carry() -> list[dict]:
+    try:
+        data = json.loads(CARRY.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    return [r for r in data if isinstance(r, dict) and r.get('stage')] if isinstance(data, list) else []
+
+
+def write_carry(rows: list[dict]) -> None:
+    CARRY.parent.mkdir(parents=True, exist_ok=True)
+    CARRY.write_text(json.dumps(rows, indent=1), encoding='utf-8')
+
+
+def uploadable(stage: str) -> bool:
+    """A finished video that has not reached YouTube: every step before the upload is done."""
+    path = ROOT / 'output' / stage
+    try:
+        state = json.loads((path / 'state.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return False
+    if state.get('complete') or state.get('youtube_id') or state.get('no_upload'):
+        return False
+    before = [s for s in state.get('target_steps') or ['quality'] if s not in ('upload', 'verify')]
+    return (path / (state.get('video') or 'video.mp4')).is_file() and set(before) <= set(state.get('done') or [])
+
+
+def carry_over(stage: str | None, fmt: str, slot: str | None) -> None:
+    if not stage:
+        return
+    rows = [r for r in read_carry() if r['stage'] != stage]
+    rows.append({'stage': stage, 'format': fmt, 'from_slot': slot or None,
+                 'since': datetime.now(timezone.utc).isoformat()})
+    write_carry(rows)
+    log('carried over to the next', fmt, 'run:', stage)
+
+
+def drop_carry(stage: str | None) -> None:
+    rows = read_carry()
+    if stage and any(r['stage'] == stage for r in rows):
+        write_carry([r for r in rows if r['stage'] != stage])
+
+
+def next_carried(fmt: str) -> str | None:
+    """The oldest carried-over video of this format that can still be uploaded. Ones that went out
+    some other way (for example by hand) or can no longer be uploaded are forgotten."""
+    rows = read_carry()
+    keep = [r for r in rows if uploadable(r['stage'])]
+    if keep != rows:
+        write_carry(keep)
+    return next((r['stage'] for r in keep if r.get('format') == fmt), None)
+
+
 def step_loop(args, env, cmd=None) -> tuple[str, str]:
     if cmd is None:
         cmd = [sys.executable, '-m', 'src.main', '--format', args.format, '--step']
@@ -375,17 +432,29 @@ def fall_back(args, reason, key=None, env=None):
 
 def finish(args, status: str, out: str, key, env) -> int:
     """Record a finished run, or hand a failed one to the retry or the paid cloud run."""
+    stage = getattr(args, 'stage', None)
     if status == 'DONE':
+        drop_carry(stage)
         if not (args.dry_run or args.no_upload):
             log('state', record_state())
         return 0
     failed = re.findall(r"!! step '([a-z_]+)' failed: (.*)", out)
     step, error = failed[-1] if failed else ('', status)
+    if not (step == 'upload' and offline_upload(out)):
+        drop_carry(stage)  # an upload that may have reached a platform is never carried again
     if step == 'upload':
         if offline_upload(out):
+            if not stage and not (args.dry_run or args.no_upload):
+                newest = newest_stage()
+                stage = newest.name if newest else None
+            carry_over(stage, args.format, args.slot)
+            if key:  # nothing was posted: the slot goes back, and the next slot's claim covers the upload
+                run([sys.executable, 'scripts/claim_histold_publish.py', '--release', key,
+                     str(ROOT / 'output' / stage) if stage else ''], env=env, timeout=300)
             notify('📡 Sir, the laptop lost its internet while uploading a Histold video and it did not come back in time. '
-                   'Nothing reached YouTube, Facebook or Instagram from that attempt. The video is saved, and the next '
-                   'Histold run uploads it once the internet is back. Please check the laptop\'s Wi-Fi or cable.')
+                   'Nothing reached YouTube, Facebook or Instagram from that attempt. The video is saved, and it goes '
+                   f'out automatically at the next Histold {args.format} slot instead of a new video. '
+                   'Please check the laptop\'s Wi-Fi or cable.')
         else:
             notify('❌ Sir, the local Histold upload failed (' + error[:160] + '). I did not retry it, to avoid a double post.')
         return 1
@@ -496,12 +565,13 @@ def produce_ahead(args, env) -> tuple[str, str, str | None]:
     return status, out + rest, stage
 
 
-def make_ahead(args, env) -> int:
+def make_ahead(args, env, carried: str | None = None) -> int:
     """Render the slot's video before its hour, then claim and upload it when the hour starts.
 
     Nothing is claimed early, so the claim's slot-hour and daily-cap rules apply unchanged. A video that
     fails before its slot is handed back to the usual run at the slot hour; one that fails after the claim
-    is handled like any local run (plan reset retry or paid cloud run).
+    is handled like any local run (plan reset retry or paid cloud run). With ``carried`` (a finished video
+    an earlier slot could not upload while offline), nothing new is made: that video takes this slot.
     """
     worktree = claim_worktree()
     if not worktree:
@@ -510,8 +580,13 @@ def make_ahead(args, env) -> int:
     write_ahead(args.slot, state='making', format=args.format, started=datetime.now(timezone.utc).isoformat())
     watcher = SlotClaim(args, env, worktree)
     watcher.start()
-    status, out, stage = produce_ahead(args, env)
-    log('made ahead', args.format, 'for', args.slot, status, stage or '')
+    if carried:
+        status, out, stage = 'DONE', '', carried
+        write_ahead(args.slot, stage=stage, carried_over=True)
+        log('using the video carried over from an earlier slot', stage)
+    else:
+        status, out, stage = produce_ahead(args, env)
+        log('made ahead', args.format, 'for', args.slot, status, stage or '')
     if status != 'DONE':
         hand_back(stage)
         if watcher.is_alive():
@@ -530,6 +605,9 @@ def make_ahead(args, env) -> int:
     watcher.join()
     if not watcher.ok:
         write_ahead(args.slot, state='kept_as_preview')
+        if carried:  # it stays carried over and tries the next slot of its format
+            log('the carried-over video could not take slot', args.slot, '- it waits for the next one')
+            return 0
         log('state', record_state())
         notify(f'ℹ️ Sir, the Histold {args.format} made ahead for {args.slot} UTC could not take its slot '
                "(for example, today's posting cap is reached). It is saved as a preview in Studio HQ.")
@@ -614,8 +692,11 @@ def main() -> int:
         from src import plan_ai
         cfg = load_config()
         env, missing = tool_env(cfg)
+        carried = None
+        if not (args.stage or args.retry or args.dry_run or args.no_upload):
+            carried = next_carried(args.format)  # a finished video an offline upload left behind goes first
         ready = plan_ai.status(cfg)
-        if not args.stage and not any(ready[p]['ready'] for p in ('claude', 'codex')):  # research needs one; a preview upload needs none
+        if not (args.stage or carried) and not any(ready[p]['ready'] for p in ('claude', 'codex')):  # research needs one; an upload needs none
             if args.ahead:  # the usual run at the slot hour decides whether to wait for the reset
                 write_ahead(args.slot, state='gave_up', reason='plans resting or capped')
                 return 0
@@ -632,7 +713,10 @@ def main() -> int:
                                           'slot': args.slot, 'started': datetime.now(timezone.utc).isoformat(),
                                           'kind': 'publish (made ahead)'}), encoding='utf-8')
             log('local run', args.format, 'made ahead for slot', args.slot, 'start')
-            return make_ahead(args, env)
+            return make_ahead(args, env, carried)
+        if carried:
+            args.stage = carried
+            log('uploading the video carried over from an earlier slot', carried)
         if args.slot and not args.stage:
             own_ahead_stage(args.slot)
         key = None
