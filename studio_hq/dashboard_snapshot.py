@@ -275,6 +275,14 @@ def _fact_posts(config, media):
         return None
 
 
+def _shotsnip_picks(config, media):
+    try:
+        from .shotsnip_picks_view import snapshot as picks_snapshot
+        return picks_snapshot(config, media)
+    except Exception:  # noqa: BLE001 - the pick card is simply not shown
+        return None
+
+
 def _histold_live(config):
     """Histold live operations must never break the rest of the snapshot."""
     try:
@@ -341,6 +349,7 @@ def snapshot(config, previews=None, *, include_finance=False, media=None):
         video_insights=video_summary(config) if include_finance else None,
         histold_live=_histold_live(config) if include_finance else None,
         fact_posts=_fact_posts(config, media) if include_finance else None,
+        shotsnip_picks=_shotsnip_picks(config, media) if include_finance else None,
         phase3=phase3(config, source, roots['shotsnip'], rows, approvals, now, include_finance=include_finance, media=media),
         shotsnip_workspace=shotsnip_workspace(roots['shotsnip']),
         activity=sorted(visible_rows, key=lambda item: item['at'] or '', reverse=True), archives=library[:250],

@@ -39,6 +39,7 @@ BOT_ACTIONS = ('bot_action', 'draft_preview')
 from .histold_live import ACTIONS as HISTOLD_LIVE_ACTIONS
 from .fact_posts_view import ACTIONS as FACT_POST_ACTIONS
 HISTOLD_LIVE_ACTIONS = HISTOLD_LIVE_ACTIONS + FACT_POST_ACTIONS
+from .shotsnip_picks_view import ACTIONS as PICK_ACTIONS
 COMMENTARY_MODES = ('off', 'intro', 'full')
 ACTIVE = {'queued', 'queued_publish', 'running', 'publishing', 'ready', 'partial', 'attention'}
 
@@ -195,7 +196,10 @@ def controls_db(config):
 def queue_control(config, body):
     action = body['action']
     target = ''
-    if action in FACT_POST_ACTIONS:
+    if action in PICK_ACTIONS:
+        from .shotsnip_picks_view import check as pick_check
+        target = pick_check(body)
+    elif action in FACT_POST_ACTIONS:
         from .fact_posts_view import check as fact_check
         target = fact_check(body)
     elif action in HISTOLD_LIVE_ACTIONS:
@@ -379,14 +383,14 @@ def submit(config, body):
 def route(config, body):
     if not isinstance(body, dict) or not isinstance(body.get('request_id'), str) or not IDENTITY.fullmatch(body['request_id']):
         raise ValueError('Missing request ID.')
-    if body.get('channel') != 'shotsnip' and body.get('action') in ('create_preview','publish','cancel','retry','scheduler','scheduler_cadence') + SHOTSNIP_OWNER_ACTIONS + LIVE_ACTIONS + QUEUE_ACTIONS:
+    if body.get('channel') != 'shotsnip' and body.get('action') in ('create_preview','publish','cancel','retry','scheduler','scheduler_cadence') + SHOTSNIP_OWNER_ACTIONS + LIVE_ACTIONS + QUEUE_ACTIONS + PICK_ACTIONS:
         raise ValueError('This queue belongs to Shotsnip.')
     if body.get('channel') != 'histold' and body.get('action') in HISTOLD_LIVE_ACTIONS:
         raise ValueError('These controls belong to Histold.')
     action = body.get('action')
     if action in ('create_preview', 'publish', 'cancel', 'retry') + QUEUE_ACTIONS:
         return manual_command(config, body)
-    if action in ('scheduler', 'scheduler_cadence', 'archive_now', 'restore', 'strategist', 'story_draft', 'story_approve') + SHOTSNIP_OWNER_ACTIONS + ASSISTANT_ACTIONS + LIVE_ACTIONS + HISTOLD_OWNER_ACTIONS + BOT_ACTIONS + HISTOLD_LIVE_ACTIONS:
+    if action in ('scheduler', 'scheduler_cadence', 'archive_now', 'restore', 'strategist', 'story_draft', 'story_approve') + SHOTSNIP_OWNER_ACTIONS + ASSISTANT_ACTIONS + LIVE_ACTIONS + HISTOLD_OWNER_ACTIONS + BOT_ACTIONS + HISTOLD_LIVE_ACTIONS + PICK_ACTIONS:
         return queue_control(config, body)
     raise ValueError('Unsupported action.')
 
@@ -606,6 +610,9 @@ def perform(config, body):
         return agent_change(config, body)
     if action in LIVE_ACTIONS:
         return live_change(config, body)
+    if action in PICK_ACTIONS:
+        from .shotsnip_picks_view import perform as pick_perform
+        return pick_perform(config, body)
     if action in FACT_POST_ACTIONS:
         from .fact_posts_view import perform as fact_perform
         return fact_perform(config, body)
