@@ -55,7 +55,10 @@ def peaks(root: Path, since: str) -> dict:
 
     def keep(platform, video):
         row = best[platform].setdefault(str(video['id']), {})
-        if (platform=='fb' and video.get('views_metric')) or (video.get('views') or 0) >= row.get('views', -1):
+        # An export can carry a post whose insights were not ready yet (views is null), and
+        # that null is stored on the row; treat it as "no count yet" rather than a number.
+        best_views = row.get('views')
+        if (platform=='fb' and video.get('views_metric')) or (video.get('views') or 0) >= (-1 if best_views is None else best_views):
             row.update({k: video.get(k) for k in keys})
         else:
             # A later export can report fewer views (YouTube recounts) yet carry metrics such as

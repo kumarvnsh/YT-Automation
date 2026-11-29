@@ -120,6 +120,24 @@ class StrategyTests(unittest.TestCase):
         self.assertEqual(best['yt']['k1']['views'], 21)
         self.assertEqual(best['yt']['k1']['avg_view_pct'], 38.73)
 
+    def test_peaks_survives_a_post_exported_without_views(self):
+        # Instagram insights can be missing in one export (views null) and present in the next.
+        def export(views):
+            return {'instagram': {'videos': [{'id': 18135215119704215, 'views': views}]}}
+
+        def fake_run(args, **_):
+            out = 'c1' if args[1] == 'log' else json.dumps(export(None)) if args[2] == 'c1:data/meta_analytics.json' else ''
+            return SimpleNamespace(stdout=out)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/meta_analytics.json').write_text(json.dumps(export(140)))
+            with patch.object(strategy.subprocess, 'run', fake_run):
+                best = strategy.peaks(root, '2026-11-01')
+
+        self.assertEqual(best['ig']['18135215119704215']['views'], 140)
+
     def test_load_applies_overrides_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
