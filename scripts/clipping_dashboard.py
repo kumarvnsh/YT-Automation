@@ -411,6 +411,13 @@ def auto_history(state, limit=15):
     return rows
 
 
+def instagram_status():
+    health = read(CLIP_ROOT/'work/dashboard/instagram-health.json', {})
+    if health.get('status') == 'connected':
+        return 'connected' if health.get('insights_status') == 'available' else 'connected_insights_permission_missing'
+    return health.get('status') or 'not_connected'
+
+
 def collect():
     with LOCK:
         snapshot = read(CLIP_ROOT / 'work/dashboard/analytics.json', {})
@@ -423,6 +430,8 @@ def collect():
                 'analytics':snapshot, 'evidence':evidence(snapshot), 'targets':watchlist['creators'],
                 'manual_jobs':(manual := manual_snapshot()),
                 'facebook_analytics':read(CLIP_ROOT/'work/dashboard/facebook-analytics.json',{}),
+                'instagram_analytics':read(CLIP_ROOT/'work/dashboard/instagram-analytics.json',{}),
+                'instagram_health':read(CLIP_ROOT/'work/dashboard/instagram-health.json',{}),
                 'age_performance':read(CLIP_ROOT/'work/dashboard/age-performance.json',{}),
                 'growth_experiment':read(CLIP_ROOT/'work/dashboard/growth-experiment.json',{}),
                 'schedule':{**schedule,'active_game':game},'runs':(runs := clip_runs()),
@@ -437,7 +446,7 @@ def collect():
                 'scheduler_config':read(CLIP_ROOT/'scheduler.json',{}),
                 'connections':{'youtube_upload':read(CLIP_ROOT/'work/dashboard/upload-identity.json',{}).get('status','token_saved_identity_not_verified') if (CLIP_ROOT/'token.json').exists() else 'not_connected',
                                'youtube_analytics':snapshot.get('owner_analytics',{}).get('status','not_connected'),
-                               'facebook':read(CLIP_ROOT/'work/dashboard/facebook-analytics.json',{}).get('status','not_connected'),'instagram':'not_connected',
+                               'facebook':read(CLIP_ROOT/'work/dashboard/facebook-analytics.json',{}).get('status','not_connected'),'instagram':instagram_status(),
                                'twitch':read(CLIP_ROOT/'work/dashboard/twitch-identity.json',{}).get('status',
                                    'anonymous_capture_tested' if (CLIP_ROOT/'work/scheduler/twitch-proof/capture.mp4').exists() else 'watchlist_only'),
                                'clips_kitty':'installed_local_api' if Path('D:/Clips-Kitty/.venv/Scripts/python.exe').exists() else 'not_installed'},
