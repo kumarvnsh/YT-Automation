@@ -39,6 +39,8 @@ def newest_stage(out_root: Path) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stage", help="stage folder name under output/ (default: newest)")
+    parser.add_argument("--text-file", help="voice this narration instead of the stage's own script "
+                        "(e.g. scripts/samples/carver_storyteller.txt, the same story rewritten as a storyteller)")
     parser.add_argument("--exaggeration", type=float, help="override tts.chatterbox_exaggeration")
     parser.add_argument("--cfg-weight", type=float, help="override tts.chatterbox_cfg_weight")
     args = parser.parse_args()
@@ -49,6 +51,7 @@ def main() -> None:
     state = json.loads((stage / "state.json").read_text(encoding="utf-8"))
     text = " ".join(s["narration"].strip() for s in state["script"]["segments"]).strip()
     dest = out_root / "voice_samples" / stage.name
+    story = Path(args.text_file).read_text(encoding="utf-8").strip() if args.text_file else ""
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "narration.txt").write_text(text, encoding="utf-8")
 
@@ -60,10 +63,15 @@ def main() -> None:
     if args.cfg_weight is not None:
         after["tts"]["chatterbox_cfg_weight"] = args.cfg_weight
 
-    for label, data in (("before", before), ("after", after)):
+    runs = [("before", before, text), ("after", after, text)]
+    if story:
+        (dest / "story.txt").write_text(story, encoding="utf-8")
+        runs.append(("after_story", after, story))
+    for label, data, words in runs:
         print(f"Voicing {label} ...", flush=True)
-        vo = synthesize(Config(data), text, dest / f"{label}.mp3")
-        print(f"  {label}: {vo.provider}, {vo.duration:.1f}s, {len(text.split())} words")
+        vo = synthesize(Config(data), words, dest / f"{label}.mp3")
+        n = len(words.split())
+        print(f"  {label}: {vo.provider}, {vo.duration:.1f}s, {n} words, {n / vo.duration * 60:.0f} wpm")
     print(f"\nSamples in {dest}")
 
 

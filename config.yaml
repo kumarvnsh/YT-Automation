@@ -214,9 +214,15 @@ tts:
   provider: "chatterbox"
   chatterbox_python: 'D:\YT-Automation-env\chatterbox-venv\Scripts\python.exe'
   chatterbox_hf_home: 'D:\YT-Automation-env\hf-home'
-  chatterbox_exaggeration: 0.6   # 0.5 = neutral, 0.7+ gets theatrical and fast
+  # Base intensity. Each line is voiced on its own: short reveal lines and
+  # questions get +0.15, longer setup lines -0.05, with longer silences before
+  # reveals and after questions (src/chatterbox_voice.py plan()).
+  chatterbox_exaggeration: 0.55
   chatterbox_cfg_weight: 0.3     # lower = slower, more deliberate; offsets exaggeration's speed-up
-  max_words_per_minute: 175      # slower takes are stretched to this pace (scripts assume ~150)
+  # Optional 10-20 s WAV of a storyteller voice you own or licensed (for example
+  # your own recording). Chatterbox copies its tone and rhythm. Blank = built-in voice.
+  chatterbox_reference: ''
+  max_words_per_minute: 160      # faster takes are stretched to this pace, pauses included
   chatterbox_seed: 7
   chatterbox_timeout: 900
   kokoro_voice: "am_michael"

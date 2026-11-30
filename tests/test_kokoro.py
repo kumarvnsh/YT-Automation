@@ -95,3 +95,14 @@ class ChatterboxTests(unittest.TestCase):
         slowed = _cap_pace(cfg, ' '.join(['word'] * 12), self.path, _ffprobe_duration(self.path))  # 180 wpm
         self.assertAlmostEqual(slowed, 4.8, delta=0.15)
         self.assertEqual(_cap_pace(cfg, 'two words', self.path, slowed), slowed)  # already slow: untouched
+
+    def test_storyteller_plan_lifts_reveals_and_holds_before_them(self):
+        from src.chatterbox_voice import plan
+        steps = plan('Carver filed three federal patents at the National Archives over the years. '
+                     'So what did he patent? A face cream. Ok.', 0.55)
+        self.assertEqual([s['text'] for s in steps][-1], 'A face cream. Ok.')  # tiny fragment joined, not voiced alone
+        setup, question, reveal = steps
+        self.assertLess(setup['exaggeration'], reveal['exaggeration'])
+        self.assertEqual(setup['pause'], 0.4)      # held breath before the short question
+        self.assertEqual(question['pause'], 0.5)   # let the question hang
+        self.assertEqual(reveal['pause'], 0.0)     # nothing after the last line

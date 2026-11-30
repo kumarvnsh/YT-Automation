@@ -165,6 +165,12 @@ def _synthesize_kokoro(cfg: Config, text: str, out_path: Path) -> Voiceover:
                      [WordTiming(**w) for w in data["words"]], "native")
 
 
+def _reference(cfg: Config) -> str:
+    """Optional storyteller reference clip; only a voice you own or licensed."""
+    ref = cfg.get("tts.chatterbox_reference")
+    return str(Path(ref).resolve()) if ref and Path(ref).is_file() else ""
+
+
 def _synthesize_chatterbox(cfg: Config, text: str, out_path: Path) -> Voiceover:
     """Expressive local narration in the Chatterbox venv, timed by forced alignment.
 
@@ -178,9 +184,10 @@ def _synthesize_chatterbox(cfg: Config, text: str, out_path: Path) -> Voiceover:
         wav = Path(scratch) / "voice.wav"
         request.write_text(json.dumps({
             "text": text, "output": str(wav),
-            "exaggeration": cfg.get("tts.chatterbox_exaggeration", 0.6),
+            "exaggeration": cfg.get("tts.chatterbox_exaggeration", 0.55),
             "cfg_weight": cfg.get("tts.chatterbox_cfg_weight", 0.3),
             "seed": cfg.get("tts.chatterbox_seed", 7),
+            "reference": _reference(cfg),
         }), encoding="utf-8")
         child_env = {**os.environ, "TEMP": scratch, "TMP": scratch}
         # The Chatterbox weights live in their own cache; the publisher's HF_HOME

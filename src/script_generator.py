@@ -134,18 +134,24 @@ qualifications (for example access from the contiguous US, versus all road acces
 # Spoken delivery. The narrator is a TTS model that only "acts" from the words and
 # punctuation it is given, so energy has to be written into the script itself.
 _DELIVERY = """
-DELIVERY (the voice reads exactly what you write, so write the energy in):
-- Sound like someone who just found this out and cannot wait to tell a friend.
-  Curious, amazed, a little playful. Never flat, never a lecture.
-- Mix lengths: a short punchy line, then a longer one that carries the detail,
-  then a short one again. Three or four word sentences are great for impact.
-- End sentences on the surprising word, so the stress lands there
-  ("It was made of paper." not "Paper was what it was made of.").
-- Talk to the viewer: "you", "picture this", "think about that". One or two
-  real questions are fine; at most one exclamation mark in the whole script.
-- Use commas and full stops to create pauses before reveals. No ellipses,
-  no ALL CAPS, no parentheses, no stage directions in brackets.
-- Energy comes from wording, never from exaggerating the facts.
+TELL IT AS A STORY (the voice reads exactly what you write, so the storytelling
+has to be in the words):
+- Tell it to one person, like a friend leaning in across the table. Not a
+  lecture, not an announcer, not a list of facts.
+- Put the viewer somewhere: a person, a place, a moment ("Picture a ship's deck
+  at midnight."). Facts arrive as things that happened to someone.
+- Chain beats with "but" and "so", never "and then": each sentence should
+  change what the viewer expects, building toward the reveal.
+- Before a reveal, slow down: a short setup line, a question the viewer is
+  already thinking, then the answer in its own short sentence
+  ("So what did he patent? A face cream.").
+- Mix lengths: short lines for tension and reveals, one longer line to carry
+  detail. Three or four word sentences are great right before or after a turn.
+- End sentences on the surprising word so the stress lands there.
+- Close quietly on the meaning, like the last line of a good story, not with
+  a slogan. At most one exclamation mark in the whole script.
+- Commas and full stops are the pauses. No ellipses, ALL CAPS, parentheses or
+  stage directions. Drama comes from the telling, never from bending facts.
 """
 
 _LEGACY_HOOK = """- The FIRST segment is the hook and MUST be 8-15 words. It must NOT open with a
