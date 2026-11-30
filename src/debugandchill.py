@@ -140,7 +140,7 @@ def find(post_id: str) -> dict | None:
 # ---------------------------------------------------------------- live state (Studio HQ's Live tab)
 
 PHASES = {'idle': 'Idle', 'researching': 'Finding the story', 'checking': 'Checking it against sources', 'rendering': 'Rendering slides',
-          'voicing': 'Voicing and cutting the reel',
+          'voicing': 'Typing, voicing and cutting the reel',
           'writing': 'Writing the joke', 'drawing': 'Drawing the picture', 'posting': 'Posting to Facebook and Instagram', 'stories': 'Sharing to Stories'}
 
 
@@ -461,7 +461,7 @@ def web_prompt(cfg: Config, pillar: str, fmt: str, avoid: list[str], note: str) 
                 'snippet that compiles. Take it from the official documentation and cite that page.'),
     }[pillar]
     count = 1 if pillar == 'tip' else 2
-    if fmt == 'image' and pillar in ART_PILLARS:
+    if fmt in ('image', 'carousel') and pillar in ART_PILLARS:
         note += PICTURE_ASK
     return (ask + ' Use web search and web fetch on these approved sites only: ' + ', '.join(domains(cfg, pillar)) + '. '
             f'Cite {count} source{"s" if count > 1 else ""}; fetch each page and copy a supporting excerpt word for word, '
@@ -842,18 +842,27 @@ def slide_html(post: dict, pillar: str, slide: dict, index: int, total: int, siz
     title = slide.get('title') or post.get('headline') or ''
     text = slide.get('text') or ''
     code = slide.get('code') or ''
-    cover = slide.get('kind') == 'cover' or (total == 1)
+    cover = slide.get('kind') == 'cover' or index == 0
     repo = post.get('repo') or {}
     stats = ''
     if pillar == 'repo' and cover and repo:
         bits = [f"★ {repo.get('stars'):,}" if repo.get('stars') else '', repo.get('language') or '', repo.get('license') or '']
         stats = '<div class="stats">' + ''.join(f'<span>{escape(str(b))}</span>' for b in bits if b) + '</div>'
+    if pillar == 'repo' and cover and repo.get('full_name'):
+        owner, _, name = str(repo['full_name']).partition('/')
+        stats = f'<div class="repo"><span>{escape(owner)} /</span> <b>{escape(name)}</b></div>' + stats
+    outro = slide.get('kind') == 'outro'
+    swipe = f'<div class="swipe">Swipe <b>→</b></div>' if total > 1 and index == 0 and not reel else ''
+    progress = (f'<div class="progress"><i style="width:{(index + 1) / total * 100:.1f}%"></i></div>'
+                if total > 1 and not reel else '')
+    from . import dnc_code
+    code_html = f'<div class="code">{dnc_code.html(str(code))}</div>' if code else ''
     publishers = ' · '.join(dict.fromkeys(str(s.get('publisher') or s.get('institution')) for s in post.get('verified_sources') or []))
     if total == 1:
         title, text = post.get('headline') or title, post.get('body') or text
     big = 76 if cover else 64
     art = ''
-    if total == 1 and post.get('art') and Path(post['art']).is_file():
+    if index == 0 and not reel and post.get('art') and Path(post['art']).is_file():
         from .fact_posts import _data_uri
         art = f'<img class="art" src="{_data_uri(Path(post["art"]), _mime(post["art"]))}" alt="">'
         big = 64
@@ -878,6 +887,19 @@ p {{ font-size: {int(40*scale)}px; line-height: 1.42; color: #c9d1d9; }}
 pre {{ font: {int(32*scale)}px/1.5 'Cascadia Code', Consolas, monospace; background: #0d1117; border: 2px solid #30363d;
   border-left: 6px solid {accent}; border-radius: 16px; padding: 26px 30px; white-space: pre-wrap; word-break: break-word; color: #e6edf3; }}
 .art {{ width: 100%; height: {int(560*scale)}px; flex: none; object-fit: cover; border-radius: 18px; border: 2px solid #30363d; }}
+.code {{ font: {int(30*scale)}px/1.5 'Cascadia Code', Consolas, monospace; background: #0d1117; border: 2px solid #30363d;
+  border-left: 6px solid {accent}; border-radius: 16px; padding: 22px 26px 22px 12px; }}
+.cl {{ display: flex; gap: 22px; white-space: pre-wrap; word-break: break-word; }}
+.ln {{ color: #484f58; min-width: 1.6em; text-align: right; flex: none; user-select: none; }}
+.repo {{ font: {int(34*scale)}px 'Cascadia Code', Consolas, monospace; color: #8b949e; }}
+.repo b {{ color: #f0f6fc; }}
+.swipe {{ position: absolute; right: 40px; bottom: 112px; font: 700 26px 'Cascadia Code', Consolas, monospace; color: #0d1117;
+  background: {accent}; padding: 12px 24px; border-radius: 99px; }}
+.progress {{ height: 6px; background: #30363d; flex: none; }}
+.progress i {{ display: block; height: 100%; background: {accent}; }}
+.outro h1 {{ font-size: {int(70*scale)}px; }}
+.outro .cta {{ display: flex; flex-direction: column; gap: 18px; font: {int(32*scale)}px 'Cascadia Code', Consolas, monospace; color: #c9d1d9; }}
+.outro .cta b {{ color: {accent}; }}
 .stats {{ display: flex; gap: 18px; flex-wrap: wrap; }}
 .stats span {{ font: {int(28*scale)}px 'Cascadia Code', Consolas, monospace; padding: 10px 20px; border-radius: 99px; border: 2px solid {accent}88; color: {accent}; }}
 .foot {{ display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 40px; border-top: 2px solid #30363d; }}
@@ -888,8 +910,8 @@ pre {{ font: {int(32*scale)}px/1.5 'Cascadia Code', Consolas, monospace; backgro
 <div class="window"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span>
 <span class="dot" style="background:#27c93f"></span><span class="tab">{escape(tab)}</span>
 <span class="count">{f"{index + 1}/{total}" if total > 1 else ""}</span></div>
-<div class="content" id="content">{art}<div class="label">{escape(label)}</div>{stats}
-<h1>{escape(str(title))}</h1>{f"<p>{escape(str(text))}</p>" if text else ""}{f"<pre>{escape(str(code))}</pre>" if code else ""}</div>
+<div class="content{' outro' if outro else ''}" id="content">{art}<div class="label">{escape(label)}</div>{stats}
+<h1>{escape(str(title))}</h1>{f"<p>{escape(str(text))}</p>" if text else ""}{code_html}{OUTRO_CTA if outro else ""}</div>{progress}{swipe}
 <div class="foot"><div class="brand"><b>{{</b> Debug and Chill <b>}}</b></div>
 <div class="src">{escape(("Source: " + publishers) if publishers else HANDLE)}</div></div></div>
 </body></html>'''
@@ -946,6 +968,20 @@ def render_meme(post: dict, folder: Path) -> list[Path]:
     if post.get('art') and Path(post['art']).is_file():
         return render_slides(post, 'meme', folder, POST_SIZE, 'slide', html=lambda *_, scale: meme_html(post, POST_SIZE, scale))
     return render_slides(meme_slide(post), 'meme', folder, POST_SIZE, 'slide')
+
+
+OUTRO_CTA = ('<div class="cta"><span><b>$</b> save --this-post</span><span><b>$</b> follow @debugandchill</span>'
+             '<span><b>$</b> comment "what should we cover next?"</span></div>')
+
+
+def with_outro(post: dict, pillar: str) -> dict:
+    """Carousels end on a closing slide that asks for the save and the follow, which is what spreads carousels."""
+    slides = list(post.get('slides') or [])
+    if slides and slides[-1].get('kind') == 'outro':
+        return post
+    title = {'repo': 'Star it. Clone it. Ship something.', 'tip': 'Save this for your next build.',
+             'news': 'Stay ahead of the changelog.', 'dyk': 'Now you know.'}.get(pillar, 'Thanks for reading.')
+    return {**post, 'slides': slides + [{'title': title, 'text': '', 'code': None, 'kind': 'outro'}]}
 
 
 def render_slides(post: dict, pillar: str, folder: Path, size: tuple[int, int], prefix: str, html=None) -> list[Path]:
@@ -1093,7 +1129,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
             post = make_meme(cfg, rows)
         else:
             post = find_web_post(cfg, pillar, fmt, [r.get('headline', '') for r in rows if r.get('headline')])
-        if fmt == 'image' and pillar in ART_PILLARS and post.get('picture') and not (post.get('art') and Path(post['art']).is_file()):
+        if fmt in ('image', 'carousel') and pillar in ART_PILLARS and post.get('picture') and not (post.get('art') and Path(post['art']).is_file()):
             phase('drawing', post_id, str(post['picture'])[:120])
             art = draw_art(cfg, str(post['picture']), folder / 'art.png')
             post['art'] = str(art) if art else None
@@ -1109,12 +1145,17 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         elif fmt == 'image':
             files = render_slides(single_image(post), pillar, folder, POST_SIZE, 'slide')
         elif fmt == 'carousel':
-            files = render_slides(post, pillar, folder, POST_SIZE, 'slide')[:10]
+            files = render_slides(with_outro(post, pillar), pillar, folder, POST_SIZE, 'slide')[:10]
         else:
-            frames = render_slides(post, pillar, folder, REEL_SIZE, 'frame')
-            phase('voicing', post_id, f'{len(frames)} scenes')
-            reel = build_reel(cfg, post, frames, folder)
-            files = [reel, frames[0]]  # the reel and its cover frame (Telegram and Studio HQ preview)
+            phase('voicing', post_id, f"{len(post.get('slides') or [])} scenes typed in the editor")
+            try:
+                from . import dnc_reel
+                reel, cover = dnc_reel.build(cfg, post, pillar, folder)
+            except Exception as exc:  # noqa: BLE001 - the simple slideshow reel still gets the slot filled
+                event(f'Editor reel failed ({type(exc).__name__}: {str(exc)[:120]}); using the slideshow reel', 'warn')
+                frames = render_slides(post, pillar, folder, REEL_SIZE, 'frame')
+                reel, cover = build_reel(cfg, post, frames, folder), frames[0]
+            files = [reel, cover]  # the reel and its cover still (Telegram and Studio HQ preview)
         fb, ig = captions(cfg, pillar, post)
         status = 'awaiting_approval' if needs_approval(cfg, pillar) else 'approved'
         return update(post_id, status=status, files=[str(f) for f in files], caption=fb, caption_ig=ig)

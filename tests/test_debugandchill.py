@@ -287,7 +287,8 @@ class Memes(unittest.TestCase):
 
     def test_news_image_prompts_ask_for_a_picture(self):
         self.assertIn('"picture"', dnc.web_prompt(CFG, 'news', 'image', [], ''))
-        self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'news', 'carousel', [], ''))
+        self.assertIn('"picture"', dnc.web_prompt(CFG, 'news', 'carousel', [], ''))
+        self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'news', 'reel', [], ''))
         self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'tip', 'image', [], ''))
 
 
@@ -315,3 +316,57 @@ class RedditLogin(unittest.TestCase):
                 mock.patch('requests.get', return_value=Reply(listing)) as get:
             dnc._reddit_titles('gamedev')
         self.assertTrue(get.call_args.args[0].startswith('https://www.reddit.com/r/gamedev/top.json'))
+
+
+class TechStyle(unittest.TestCase):
+    def test_highlighter_colours_without_changing_the_text(self):
+        from src import dnc_code
+        code = 'void Awake() {\n    rb = GetComponent<Rigidbody>(); // once\n    var s = "hi";\n}'
+        lines = dnc_code.tokens(code)
+        self.assertEqual('\n'.join(''.join(t for _, t in line) for line in lines), code)
+        kinds = {t: k for line in lines for k, t in line}
+        self.assertEqual(kinds['void'], 'kw')
+        self.assertEqual(kinds['Awake'], 'fn')
+        self.assertEqual(kinds['Rigidbody'], 'type')
+        self.assertEqual(kinds['// once'], 'com')
+        self.assertEqual(kinds['"hi"'], 'str')
+        self.assertEqual(dnc_code.html('a\nb').count('class="ln"'), 2)
+
+    def test_reel_scene_types_in_order_and_captions_follow_the_voice(self):
+        from src import dnc_reel
+        from src.tts import WordTiming
+        words = [WordTiming(w, i * 0.4, i * 0.4 + 0.35) for i, w in enumerate('cache it once in awake'.split())]
+        slide = {'title': 'Cache it once', 'text': 'Grab it in Awake.', 'code': 'rb = GetComponent<Rigidbody>();'}
+        html, keys = dnc_reel.scene_html({}, 'tip', slide, 1, 3, 6.0, words)
+        self.assertEqual(keys, sorted(keys))
+        self.assertLess(keys[-1], 6.0)
+        self.assertEqual(html.count('class="cap"'), 2)  # five words, three at a time
+        self.assertIn('animation-delay:0.250s', html)    # the first word lights when the voice starts
+        self.assertIn('2/3', html)
+
+    def test_repo_cover_types_a_clone_command_and_the_outro_says_follow(self):
+        from src import dnc_reel
+        post = {'repo': {'url': 'https://github.com/a/b', 'stars': 1200, 'language': 'Rust'}}
+        html, _ = dnc_reel.scene_html(post, 'repo', {'title': 'b'}, 0, 2, 5.0, [])
+        self.assertIn('>c</span>', html)
+        self.assertIn('TERMINAL', html)
+        outro, _ = dnc_reel.scene_html(post, 'repo', {'kind': 'outro', 'title': 'Thanks'}, 1, 2, 3.2, [])
+        self.assertIn('Build succeeded', outro)
+
+    def test_click_track_is_quiet_and_thins_fast_typing(self):
+        from src import dnc_reel
+        import wave
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'k.wav'
+            dnc_reel.click_track(path, [0.1 + i * 0.01 for i in range(50)], 1.0)
+            with wave.open(str(path)) as w:
+                self.assertEqual(w.getframerate(), 48000)
+                frames = w.readframes(w.getnframes())
+        import struct
+        peak = max(abs(v) for v in struct.unpack(f'<{len(frames) // 2}h', frames))
+        self.assertLess(peak, 0.2 * 32767)
+
+    def test_carousels_end_on_a_follow_slide_once(self):
+        post = dnc.with_outro({'slides': [{'title': 'a'}, {'title': 'b'}]}, 'tip')
+        self.assertEqual(post['slides'][-1]['kind'], 'outro')
+        self.assertEqual(len(dnc.with_outro(post, 'tip')['slides']), 3)
