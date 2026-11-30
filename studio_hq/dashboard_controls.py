@@ -38,7 +38,8 @@ HISTOLD_OWNER_ACTIONS = ('histold_strategy', 'histold_research', 'ai_settings')
 BOT_ACTIONS = ('bot_action', 'draft_preview')
 from .histold_live import ACTIONS as HISTOLD_LIVE_ACTIONS
 from .fact_posts_view import ACTIONS as FACT_POST_ACTIONS
-HISTOLD_LIVE_ACTIONS = HISTOLD_LIVE_ACTIONS + FACT_POST_ACTIONS
+from .debugandchill_view import ACTIONS as DNC_ACTIONS
+HISTOLD_LIVE_ACTIONS = HISTOLD_LIVE_ACTIONS + FACT_POST_ACTIONS + DNC_ACTIONS
 from .shotsnip_picks_view import ACTIONS as PICK_ACTIONS
 COMMENTARY_MODES = ('off', 'intro', 'full')
 ACTIVE = {'queued', 'queued_publish', 'running', 'publishing', 'ready', 'partial', 'attention'}
@@ -202,6 +203,9 @@ def queue_control(config, body):
     elif action in FACT_POST_ACTIONS:
         from .fact_posts_view import check as fact_check
         target = fact_check(body)
+    elif action in DNC_ACTIONS:
+        from .debugandchill_view import check as dnc_check
+        target = dnc_check(body)
     elif action in HISTOLD_LIVE_ACTIONS:
         from .histold_live import check
         target = check(body)
@@ -616,6 +620,9 @@ def perform(config, body):
     if action in FACT_POST_ACTIONS:
         from .fact_posts_view import perform as fact_perform
         return fact_perform(config, body)
+    if action in DNC_ACTIONS:
+        from .debugandchill_view import perform as dnc_perform
+        return dnc_perform(config, body)
     if action in HISTOLD_LIVE_ACTIONS:
         from .histold_live import perform as histold_live_perform
         return histold_live_perform(config, body)

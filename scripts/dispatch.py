@@ -213,6 +213,39 @@ def fact_post(now: datetime, slot: str, state: dict, dry_run: bool) -> bool:
     return True
 
 
+def debugandchill(now: datetime, slot: str, state: dict, dry_run: bool) -> bool:
+    """Debug and Chill: post at its hours, make the next slot's post ahead, refresh its stats every 3 hours."""
+    cfg = load_config()
+    posts = cfg.get('debugandchill', {}) or {}
+    local = cfg.get('local_production', {}) or {}
+    python = Path(local.get('python') or r'D:\YT-Automation-env\histold-local\Scripts\python.exe')
+    try:  # Studio HQ's switch wins over config.yaml
+        switch = json.loads((SWITCH_FILE.parent / 'debugandchill.json').read_text(encoding='utf-8'))
+        enabled = switch['enabled'] if isinstance(switch.get('enabled'), bool) else bool(posts.get('enabled'))
+    except (OSError, ValueError, AttributeError):
+        enabled = bool(posts.get('enabled'))
+    if not enabled or not python.is_file():
+        return False
+    modes = []
+    if now.hour in (posts.get('hours_utc') or []) and now.minute < PUBLISH_WINDOW_MIN and state.get('debugandchill') != slot:
+        modes.append(['--scheduled', '--slot', slot])
+        state['debugandchill'] = slot
+    else:
+        modes.append(['--prepare'])
+    if now.timestamp() - float(state.get('debugandchill_sync') or 0) > 3 * 3600:
+        modes.append(['--sync'])
+        state['debugandchill_sync'] = now.timestamp()
+    flags = (subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == 'nt' else 0
+    for mode in modes:
+        cmd = [str(python), str(ROOT / 'scripts' / 'run_debugandchill.py'), *mode]
+        if dry_run:
+            print('  would run Debug and Chill: ' + ' '.join(cmd))
+            continue
+        subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
+        print('  Debug and Chill: started ' + ' '.join(mode))
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--dry-run', action='store_true', help='print what would be dispatched')
@@ -250,6 +283,7 @@ def main() -> int:
     retry_waiting_video(args.dry_run)
     make_ahead(now, state, args.dry_run)
     fact_post(now, slot, state, args.dry_run)
+    debugandchill(now, slot, state, args.dry_run)
     if not args.no_analytics:
         if state.get('analytics') == slot:
             print('  analytics: already dispatched this hour')
