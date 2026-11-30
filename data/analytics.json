@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-30T11:00:36.236967+00:00",
+      "updated": "2026-11-30T12:00:33.562220+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,51 @@
         ]
       },
       "videos": [
+        {
+          "id": "ZuRmfRCxKK8",
+          "title": "A Bare Lighthouse Flame Wasted Nearly All of Its Light",
+          "description": "The National Park Service reports that an open flame loses nearly 97 percent of its light, and even a lamp with a reflector lost 60 to 80 percent. In 1822, French physicist Augustin Fresnel designed a lens of glass prisms that bends scattered rays into one beam, losing at most 20 percent. The result was light that could reach the horizon, more than 20 miles away.\n#history #lighthouse #ingenioussolutions\n\nPortrait of Augustin-Jean Fresnel: Augustin-Jean Fresnel, Public domain, via Wikimedia Commons",
+          "tags": [
+            "augustin fresnel",
+            "bodie island lighthouse",
+            "did you know",
+            "education",
+            "everyday origins",
+            "fresnel lens",
+            "historical facts",
+            "history of technology",
+            "history shorts",
+            "ingenious solutions",
+            "lighthouse history",
+            "maritime history",
+            "national park service",
+            "optics",
+            "science history",
+            "world history"
+          ],
+          "publishedAt": "2026-11-30T11:03:51Z",
+          "thumbnail": "https://i.ytimg.com/vi/ZuRmfRCxKK8/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-11-30",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "miSOEcUFo-U",
           "title": "George Washington Carver's Patents Tell a Different Peanut Story",
@@ -2215,49 +2260,6 @@
           "average_watch_time_seconds": 12.0,
           "shares": 0,
           "analytics_views": 5,
-          "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-16",
-            "end_date": "2026-11-30",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "wUYjpa6ICeU",
-          "title": "The Paper Money Experiment That Made Everyone Want Silver Again",
-          "description": "A 1375 Ming dynasty paper banknote survives in London's British Museum, showing China issued paper money centuries before most of Europe. We look at why the state wanted paper, and why people eventually turned back to silver. #ChinaHistory #MingDynasty #WorldHistory",
-          "tags": [
-            "ancient currency",
-            "british museum",
-            "china history",
-            "chinese banknote",
-            "did you know",
-            "economic history",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "ming dynasty",
-            "mistakes that changed history",
-            "paper money",
-            "silver coins",
-            "world history"
-          ],
-          "publishedAt": "2026-11-16T00:30:54Z",
-          "thumbnail": "https://i.ytimg.com/vi/wUYjpa6ICeU/mqdefault.jpg",
-          "views": 4,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 30.45,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 15.0,
-          "shares": 0,
-          "analytics_views": 4,
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-16",
