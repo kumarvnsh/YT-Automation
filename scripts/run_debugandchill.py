@@ -155,7 +155,7 @@ def main() -> int:
     group.add_argument('--post')
     group.add_argument('--retry-post')
     ap.add_argument('--slot', default='')
-    ap.add_argument('--pillar', default='', choices=('', 'repo', 'news', 'dyk', 'tip'))
+    ap.add_argument('--pillar', default='', choices=('', 'repo', 'news', 'dyk', 'tip', 'meme'))
     ap.add_argument('--format', default='', choices=('', 'image', 'carousel', 'reel'))
     args = ap.parse_args()
     from src.config import load_config

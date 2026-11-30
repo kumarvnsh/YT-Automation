@@ -457,7 +457,13 @@ debugandchill:
   make_ahead_hours: 12
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
-  image_rotation: [[repo, carousel], [news, image], [tip, carousel], [dyk, image], [repo, carousel], [tip, image]]
+  # A third of the image stream is tech and game dev memes (owner, 30 Nov). Memes are original jokes on a picture
+  # drawn fresh by Gemini (Codex as backup), never someone else's meme. Trending Reddit and Hacker News titles only
+  # suggest what to joke about.
+  image_rotation: [[meme, image], [repo, carousel], [news, image], [meme, image], [tip, carousel], [dyk, image], [meme, image], [repo, carousel], [tip, image]]
+  ai_art: true                   # Gemini/Codex pictures on memes and news/did-you-know images; plain template when off or out of quota
+  meme_min_funny: 7              # the reviewer's 1-10 score a meme needs
+  meme_trends: true              # read r/ProgrammerHumor, r/gamedev and friends plus Hacker News for today's topics
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
 
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
