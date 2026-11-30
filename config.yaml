@@ -219,9 +219,10 @@ tts:
   # reveals and after questions (src/chatterbox_voice.py plan()).
   chatterbox_exaggeration: 0.55
   chatterbox_cfg_weight: 0.3     # lower = slower, more deliberate; offsets exaggeration's speed-up
-  # 10-20 s WAV of the owner's own narration; Chatterbox copies its tone and rhythm.
-  # Kept on the laptop only, never in this public repo. Missing file = built-in voice.
-  chatterbox_reference: 'D:\YT-Automation-env\voice\histold_reference.wav'
+  # Optional 10-20 s WAV of a voice you own; Chatterbox copies its tone and rhythm.
+  # Blank = built-in voice (owner chose it over their own voice on 2026-11-30).
+  # Keep any clip on the laptop only, never in this public repo.
+  chatterbox_reference: ''
   max_words_per_minute: 160      # faster takes are stretched to this pace, pauses included
   chatterbox_seed: 7
   chatterbox_timeout: 900
