@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T13:00:54.476331+00:00",
+  "updated": "2026-11-30T17:00:45.677575+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 105
+      "measured_videos": 104
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
         "Which Chinese Word Is Hiding in Your Morning Cup?"
       ],
-      "measured_videos": 112
+      "measured_videos": 111
     }
   },
   "evaluation_metric": "likes / views",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 84,
-          "mean_like_rate": 0.003181
+          "measured_videos": 83,
+          "mean_like_rate": 0.003219
         },
         "fb": {
-          "measured_videos": 84,
-          "mean_like_rate": 0.002124
+          "measured_videos": 83,
+          "mean_like_rate": 0.00215
         },
         "ig": {
-          "measured_videos": 93,
-          "mean_like_rate": 0.157125
+          "measured_videos": 92,
+          "mean_like_rate": 0.158745
         }
       },
       "Museum object": {
@@ -65,7 +65,7 @@
         },
         "ig": {
           "measured_videos": 4,
-          "mean_like_rate": 0.376488
+          "mean_like_rate": 0.376479
         }
       },
       "Moving atlas": {
@@ -89,7 +89,7 @@
         },
         "ig": {
           "measured_videos": 4,
-          "mean_like_rate": 0.188772
+          "mean_like_rate": 0.167938
         },
         "yt": {
           "measured_videos": 3,
@@ -121,7 +121,7 @@
         },
         "ig": {
           "measured_videos": 3,
-          "mean_like_rate": 0.017714
+          "mean_like_rate": 0.028798
         }
       },
       "Split-screen comparison": {
@@ -162,7 +162,7 @@
       }
     }
   },
-  "videos_scored": 105,
+  "videos_scored": 104,
   "weights": {
     "series": {
       "school_myths": 0.0685,
@@ -181,50 +181,50 @@
       "found_by_accident": 0.0703
     },
     "region": {
-      "india": 0.1136,
-      "africa": 0.114,
-      "japan": 0.1169,
-      "china": 0.1156,
-      "russia": 0.1146,
-      "middle_east": 0.1028,
-      "europe": 0.1167,
-      "americas": 0.1028,
-      "asia_pacific": 0.1031
+      "india": 0.1133,
+      "africa": 0.1138,
+      "japan": 0.1185,
+      "china": 0.1154,
+      "russia": 0.1144,
+      "middle_east": 0.1026,
+      "europe": 0.1165,
+      "americas": 0.1026,
+      "asia_pacific": 0.1029
     },
     "duration_variant": {
-      "concise": 0.5272,
-      "story": 0.4728
+      "concise": 0.5279,
+      "story": 0.4721
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "weird_dark": {
         "n": 1,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "spy_gadgets": {
         "n": 0,
@@ -236,7 +236,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "worst_jobs": {
         "n": 0,
@@ -244,29 +244,29 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "found_by_accident": {
         "n": 2,
-        "mean_score": 0.448
+        "mean_score": 0.447
       }
     },
     "region": {
       "india": {
         "n": 10,
-        "mean_score": 0.494
+        "mean_score": 0.493
       },
       "africa": {
         "n": 10,
-        "mean_score": 0.496
+        "mean_score": 0.495
       },
       "japan": {
-        "n": 9,
-        "mean_score": 0.507
+        "n": 8,
+        "mean_score": 0.514
       },
       "china": {
         "n": 9,
@@ -274,29 +274,29 @@
       },
       "russia": {
         "n": 9,
-        "mean_score": 0.498
+        "mean_score": 0.497
       },
       "middle_east": {
         "n": 9,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.507
+        "mean_score": 0.506
       },
       "americas": {
         "n": 9,
-        "mean_score": 0.448
+        "mean_score": 0.447
       },
       "asia_pacific": {
         "n": 8,
-        "mean_score": 0.448
+        "mean_score": 0.447
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 68,
-        "mean_score": 0.514
+        "n": 67,
+        "mean_score": 0.515
       },
       "story": {
         "n": 37,
