@@ -289,3 +289,29 @@ class Memes(unittest.TestCase):
         self.assertIn('"picture"', dnc.web_prompt(CFG, 'news', 'image', [], ''))
         self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'news', 'carousel', [], ''))
         self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'tip', 'image', [], ''))
+
+
+class RedditLogin(unittest.TestCase):
+    def test_uses_the_app_login_when_keys_are_set_and_plain_reads_otherwise(self):
+        class Reply:
+            def __init__(self, data):
+                self.data = data
+            def raise_for_status(self):
+                pass
+            def json(self):
+                return self.data
+        listing = {'data': {'children': [{'data': {'title': 'Hello'}}, {'data': {'title': 'nsfw', 'over_18': True}}]}}
+        dnc._REDDIT.clear()
+        with mock.patch.dict('os.environ', {'REDDIT_CLIENT_ID': 'id', 'REDDIT_CLIENT_SECRET': 'secret'}), \
+                mock.patch('requests.post', return_value=Reply({'access_token': 'abc', 'expires_in': 3600})) as login, \
+                mock.patch('requests.get', return_value=Reply(listing)) as get:
+            self.assertEqual(dnc._reddit_titles('gamedev'), ['Hello'])
+            dnc._reddit_titles('Unity3D')
+        self.assertEqual(login.call_count, 1)
+        self.assertTrue(get.call_args.args[0].startswith('https://oauth.reddit.com/r/'))
+        self.assertEqual(get.call_args.kwargs['headers']['Authorization'], 'bearer abc')
+        dnc._REDDIT.clear()
+        with mock.patch.dict('os.environ', {'REDDIT_CLIENT_ID': '', 'REDDIT_CLIENT_SECRET': ''}), \
+                mock.patch('requests.get', return_value=Reply(listing)) as get:
+            dnc._reddit_titles('gamedev')
+        self.assertTrue(get.call_args.args[0].startswith('https://www.reddit.com/r/gamedev/top.json'))

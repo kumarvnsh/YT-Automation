@@ -524,10 +524,37 @@ TRENDS = POSTS / 'meme-trends.json'
 UA = {'User-Agent': 'DebugAndChill/1.0 (meme topic research; titles only)'}
 
 
+_REDDIT: dict = {}
+
+
+def _reddit_token() -> str | None:
+    """App-only Reddit login. Reddit refuses anonymous readers from the laptop (403), so a free "script" app from
+    reddit.com/prefs/apps is needed: REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET in .env. Read access only."""
+    import requests
+    client, secret = os.environ.get('REDDIT_CLIENT_ID'), os.environ.get('REDDIT_CLIENT_SECRET')
+    if not (client and secret):
+        return None
+    if _REDDIT.get('token') and _REDDIT.get('until', 0) > time.time() + 60:
+        return _REDDIT['token']
+    reply = requests.post('https://www.reddit.com/api/v1/access_token', auth=(client, secret),
+                          data={'grant_type': 'client_credentials'}, headers=UA, timeout=20)
+    reply.raise_for_status()
+    data = reply.json()
+    _REDDIT.update(token=data['access_token'], until=time.time() + float(data.get('expires_in', 3600)))
+    return _REDDIT['token']
+
+
 def _reddit_titles(sub: str, limit: int = 25) -> list[str]:
     import requests
-    data = requests.get(f'https://www.reddit.com/r/{sub}/top.json', params={'t': 'day', 'limit': limit},
-                        headers=UA, timeout=20).json()
+    login = _reddit_token()
+    if login:
+        reply = requests.get(f'https://oauth.reddit.com/r/{sub}/top', params={'t': 'day', 'limit': limit},
+                             headers={**UA, 'Authorization': f'bearer {login}'}, timeout=20)
+    else:
+        reply = requests.get(f'https://www.reddit.com/r/{sub}/top.json', params={'t': 'day', 'limit': limit},
+                             headers=UA, timeout=20)
+    reply.raise_for_status()
+    data = reply.json()
     rows = [c.get('data') or {} for c in (data.get('data') or {}).get('children') or []]
     return [str(r.get('title'))[:140] for r in rows if r.get('title') and not r.get('over_18') and not r.get('stickied')]
 
