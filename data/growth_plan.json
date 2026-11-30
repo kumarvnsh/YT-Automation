@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-29T17:00:56.771385+00:00",
-  "status": "pinned by you until 2026-11-30T04:17 UTC",
+  "updated": "2026-11-30T14:00:08.002260+00:00",
+  "status": "holding: last change 2026-11-23, measuring its effect",
   "hours_utc": [
     11,
     18,
@@ -8,7 +8,7 @@
   ],
   "posts_per_day": 3,
   "changed_at": "2026-11-23T04:17:01.432868+00:00",
-  "pinned_until": "2026-11-30T04:17:01.432868+00:00",
+  "pinned_until": null,
   "history": [
     {
       "at": "2026-11-16T16:55:56.883305+00:00",
@@ -48,44 +48,44 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 15,
-      "mean": 0.507,
-      "shrunk": 0.505
+      "n": 14,
+      "mean": 0.513,
+      "shrunk": 0.511
     },
     "07": {
-      "n": 12,
-      "mean": 0.498,
-      "shrunk": 0.498
+      "n": 11,
+      "mean": 0.507,
+      "shrunk": 0.505
     },
     "11": {
       "n": 3,
       "mean": 0.345,
-      "shrunk": 0.423
+      "shrunk": 0.422
     },
     "12": {
-      "n": 14,
-      "mean": 0.533,
-      "shrunk": 0.527
+      "n": 13,
+      "mean": 0.538,
+      "shrunk": 0.531
     },
     "16": {
       "n": 11,
-      "mean": 0.497,
-      "shrunk": 0.498
+      "mean": 0.495,
+      "shrunk": 0.496
     },
     "17": {
       "n": 1,
-      "mean": 0.369,
+      "mean": 0.368,
       "shrunk": 0.467
     },
     "18": {
-      "n": 15,
-      "mean": 0.452,
-      "shrunk": 0.46
+      "n": 14,
+      "mean": 0.437,
+      "shrunk": 0.448
     },
     "23": {
       "n": 5,
-      "mean": 0.559,
-      "shrunk": 0.537
+      "mean": 0.558,
+      "shrunk": 0.536
     }
   },
   "masked_metrics": [
@@ -110,7 +110,7 @@
     {
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
-      "views": 9,
+      "views": 10,
       "reason": "Viewing percentage reported as exactly 0.0% despite 8 views; looks like a placeholder"
     },
     {
