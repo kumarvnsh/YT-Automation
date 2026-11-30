@@ -9542,5 +9542,71 @@
     "production_profile": 2,
     "facebook_id": "2279195429696160",
     "instagram_id": "18111042566204651"
+  },
+  {
+    "video_id": "ZuRmfRCxKK8",
+    "run_id": "",
+    "stage_dir_name": "20261130_143043_245353_short",
+    "title": "A Bare Lighthouse Flame Wasted Nearly All of Its Light",
+    "published_at": "2026-11-30T11:03:00.048956+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Museum object",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 35,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 34,
+      "lane": "ingenious_solutions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "Early lighthouses lost most of their light. An open flame lost nearly 97% of it, and a lamp with a reflector lost 60-80%. Augustin Jean Fresnel's 1822 lens design used glass prisms to bend and focus scattered rays into one beam that lost at most 20%, according to an NPS park page. Different flash patterns also let sailors tell one light from another.",
+          "opening_visual": "A simple diagram: a bare flame sends rays in every direction, mostly wasted, next to a ring of prisms bending the same rays into one horizontal beam. Archival NPS photographs of a Fresnel lens can follow.",
+          "payoff": "The fix wasn't a bigger fire. It was glass that wasted less light. NPS says the lens's light could reach the horizon, more than 20 miles away, compared with 8-12 miles for the best earlier beams. Limitations: the loss percentages are reported 'tests' on one NPS park page (Cape Hatteras), and actual range depended on lens order and tower. The story should not claim the lens ended shipwrecks. The same NPS page says US adoption was slower than in Europe, and its wording that the lens made waterways 'safer' is the only safety outcome to narrate.",
+          "viewer_reason": "Most viewers have seen a lighthouse, and the idea that the efficiency of the glass mattered more than the brightness of the flame is a surprise anyone can understand. It is easy to show in a ray diagram.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Benjamin Franklin's pointed lightning rod protected buildings from lightning fires by carrying the strike safely to the ground.",
+          "opening_visual": "A colonial steeple in a thunderstorm with a rod and ground wire drawn on it.",
+          "payoff": "A thin iron rod protected a whole building.",
+          "viewer_reason": "Lightning rods are familiar and the subject is widely recognized.",
+          "rejection_reason": "Searches of approved hosts turned up only a Smithsonian Archives record about Joseph Henry's 1847 advice on the US Capitol, not an approved page explaining how Franklin's rod worked or its origin. Priority for the invention is also debated (Founders Online is archives.gov but is a primary essay whose text I did not retrieve). That leaves the core mechanism uncorroborated on approved pages."
+        },
+        {
+          "premise": "In the mid-1800s, Chicago jacked up existing buildings to raise the city above its swampy, poorly drained ground.",
+          "opening_visual": "A brick building resting on rows of jackscrews.",
+          "payoff": "Rather than move the city, Chicago lifted it.",
+          "viewer_reason": "It is an absurd-sounding but true engineering feat.",
+          "rejection_reason": "No approved institution page was retrieved that documents the building-raising or the drainage problem. The evidence would come from non-approved hosts, so the premise can't be supported here."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "The Fresnel lens story has a clearly documented problem (light lost from open flames and reflector lamps, plus confusing steady lights) and a surprising, easy-to-draw mechanism (prisms that bend and focus light). Both are supported by verbatim excerpts from two NPS pages. It doesn't overlap the recent subjects, including the Lyle gun, the canary and the icebox. It also avoids claiming any more safety benefit than the source states."
+    },
+    "voice": "kokoro",
+    "category": "ingenious_solutions",
+    "editorial_slot": 163,
+    "editorial_region": "global",
+    "editorial_series": "Ingenious Solutions",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "A bare flame wastes nearly all its light.",
+    "duration": 39.025958,
+    "production_profile": 2,
+    "facebook_id": "1104355422655048",
+    "instagram_id": "17872707252658433"
   }
 ]
