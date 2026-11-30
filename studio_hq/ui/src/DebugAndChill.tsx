@@ -15,7 +15,7 @@ export type DncPost = {
 export type DncData = {
   schedule: { enabled: boolean; hours_utc: number[]; approve_until: string | null; changed_at: string | null;
     image_every_hours: number | null; reel_every_hours: number | null; images_paused: boolean; reels_paused: boolean;
-    stories: boolean; approve_news: boolean; ramp_until: string | null; owner_set: string[]; planned_at: string | null;
+    stories: boolean; art?: boolean; approve_news: boolean; ramp_until: string | null; owner_set: string[]; planned_at: string | null;
     slots: { slot: string; stream: 'image' | 'reel' | null; pillar: string; format: string }[] };
   posts: DncPost[]; posted_today: number; running: boolean;
   live: { phase: string; label: string; detail: string; post_id: string | null; pillar: string | null; format: string | null;
@@ -32,7 +32,7 @@ const ist = (hour: number) => { const m = (hour * 60 + 330) % 1440; const h = Ma
   return `${(h % 12) || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const num = (value: number | null | undefined) => value === null || value === undefined ? '—' : new Intl.NumberFormat('en-IN').format(value);
 const slotTime = (slot: string | null, time: Time) => slot ? time(slot.length === 13 ? slot + ':00:00Z' : slot) + ' IST' : '';
-const pillars: [string, string][] = [['', 'Planned for the next slot'], ['repo', 'Repo of the day'], ['news', 'Tech news'], ['dyk', 'Did you know'], ['tip', 'Dev tip']];
+const pillars: [string, string][] = [['', 'Planned for the next slot'], ['repo', 'Repo of the day'], ['news', 'Tech news'], ['dyk', 'Did you know'], ['tip', 'Dev tip'], ['meme', 'Meme (tech or game dev)']];
 const formats: [string, string][] = [['', 'Planned format'], ['image', 'Image'], ['carousel', 'Carousel'], ['reel', 'Reel']];
 
 function Preview({ post }: { post: DncPost }) {
@@ -179,7 +179,7 @@ export function DncStats({ data, time }: { data: DncData; time: Time }) {
 }
 
 const intervals = [2, 3, 4, 6, 8, 12, 24];
-const pillarName: Record<string, string> = { repo: 'Repo', news: 'News', dyk: 'Did you know', tip: 'Dev tip' };
+const pillarName: Record<string, string> = { repo: 'Repo', news: 'News', dyk: 'Did you know', tip: 'Dev tip', meme: 'Meme' };
 
 /** Posting rhythm: how often images and reels go out, Stories, approvals, and the next posts. */
 export function DncControls({ data, busy, send, recent, time }: { data: DncData; busy: boolean; send?: Send; recent?: CommandEvent; time: Time }) {
@@ -207,6 +207,11 @@ export function DncControls({ data, busy, send, recent, time }: { data: DncData;
         <span>Reels also go to Instagram and Facebook Stories</span>
         <button className="action" disabled={busy || !send} onClick={() => save({ stories: !s.stories })}>{s.stories ? 'Turn off' : 'Turn on'}</button>
         <span className={'status ' + (s.stories ? 'good' : 'neutral')}>{s.stories ? 'On' : 'Off'}</span>
+      </div>
+      <div className="dnc-control">
+        <span>AI pictures (Gemini, then Codex) on covers and memes</span>
+        <button className="action" disabled={busy || !send} onClick={() => save({ art: s.art === false })}>{s.art === false ? 'Turn on' : 'Turn off'}</button>
+        <span className={'status ' + (s.art === false ? 'neutral' : 'good')}>{s.art === false ? 'Off' : 'On'}</span>
       </div>
       {recent && <p className="analytics-info" role="status">{recent.message} · {time(recent.at)} IST</p>}
     </section>
@@ -239,7 +244,8 @@ export function DncControls({ data, busy, send, recent, time }: { data: DncData;
   </div>;
 }
 
-const stages: [string, string][] = [['researching', 'Find the story'], ['checking', 'Check sources'], ['rendering', 'Render slides'],
+const stages: [string, string][] = [['researching', 'Find the story'], ['joking', 'Write the meme'],
+  ['checking', 'Check it'], ['drawing', 'Draw the art'], ['rendering', 'Render slides'],
   ['voicing', 'Voice the reel'], ['posting', 'Post'], ['stories', 'Stories']];
 const countdown = (seconds: number) => seconds < 60 ? 'under a minute' : seconds < 3600 ? Math.round(seconds / 60) + ' min'
   : Math.floor(seconds / 3600) + ' h ' + Math.round((seconds % 3600) / 60) + ' min';

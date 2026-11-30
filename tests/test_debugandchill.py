@@ -186,3 +186,89 @@ class Stories(unittest.TestCase):
             row = dnc.find('r')
             self.assertEqual(row['instagram_story_id'], 'igs')
             self.assertIn('nope', row['facebook_story_error'])
+
+class Memes(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+        self.patches = [mock.patch.object(dnc, 'POSTS', self.root), mock.patch.object(dnc, 'QUEUE', self.root / 'queue.json'),
+                        mock.patch.object(dnc, 'CONTROL', self.root / 'missing-control.json')]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.folder.cleanup()
+
+    def test_memes_are_in_the_image_stream_only(self):
+        pillars = Counter(p for p, _ in dnc.rotation(CFG, 'image'))
+        self.assertEqual(pillars['meme'], 2)
+        self.assertTrue(all(f == 'image' for p, f in dnc.rotation(CFG, 'image') if p == 'meme'))
+        cfg = Config({'debugandchill': {'reel_rotation': [['meme', 'reel'], ['tip', 'reel']]}})
+        self.assertEqual(dnc.rotation(cfg, 'reel'), [['tip', 'reel']])
+
+    def test_an_unfunny_meme_is_rewritten_and_flavours_alternate(self):
+        flat = {'setup': 'Code', 'punchline': 'Works', 'art': 'a dev', 'caption': 'c', 'headline': 'flat'}
+        good = {'setup': 'Me after fixing one bug', 'punchline': 'Twelve new bugs: hello', 'art': 'a cat at a laptop',
+                'caption': 'Who else?', 'headline': 'Bug hydra', 'flavour': 'tech'}
+        replies = [(json.dumps(flat), 'claude'), (json.dumps({'ok': True, 'funny': 3}), 'qwen'),
+                   (json.dumps(good), 'claude'), (json.dumps({'ok': True, 'funny': 8}), 'qwen')]
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies) as ai:
+            meme = dnc.make_meme(CFG, [])
+        self.assertEqual(meme['setup'], good['setup'])
+        self.assertIn('Twelve', meme['body'])
+        self.assertIn('only 3/10 funny', ai.call_args_list[2].args[2])
+        self.assertIn('funny tech meme', ai.call_args_list[0].args[2])
+        self.assertIn('web search', ai.call_args_list[0].args[2])
+        self.assertTrue(ai.call_args_list[0].kwargs.get('web'))
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies[2:]) as ai:
+            dnc.make_meme(CFG, [{'pillar': 'meme', 'status': 'posted', 'headline': 'x'}])
+        self.assertIn('funny gamedev meme', ai.call_args_list[0].args[2])
+
+    def test_art_never_blocks_a_post(self):
+        post = {'headline': 'h', 'art': 'a robot debugging a rocket'}
+        with mock.patch.object(dnc.plan_ai, 'image', side_effect=dnc.plan_ai.PlanUnavailable('quota')):
+            self.assertIsNone(dnc.draw_art(CFG, post, 'tip', self.root))
+        self.assertIn('No art', json.loads((self.root / 'live.json').read_text())['events'][0]['text'])
+        self.assertIsNone(dnc.draw_art(Config({'debugandchill': {'art': False}}), post, 'tip', self.root))
+
+        def draw(cfg, prompt, out, refs=()):
+            self.assertIn('no text', prompt.lower())
+            out.write_bytes(b'png')
+            return out
+        with mock.patch.object(dnc.plan_ai, 'image', side_effect=draw), \
+                mock.patch('src.fact_posts.has_text', return_value=False):
+            self.assertEqual(dnc.draw_art(CFG, post, 'meme', self.root), self.root / 'art.png')
+
+    def test_meme_and_cover_templates_carry_the_art(self):
+        meme = {'setup': 'When <the> build passes', 'punchline': 'On the first try', 'flavour': 'gamedev'}
+        html = dnc.slide_html(meme, 'meme', {}, 0, 1, dnc.POST_SIZE, 1.0, 'data:image/png;base64,AAA')
+        self.assertIn('When &lt;the&gt; build passes', html)
+        self.assertIn('GAME DEV MEME', html)
+        self.assertIn('data:image/png;base64,AAA', html)
+        post = {'headline': 'h', 'body': 'b', 'slides': [{'kind': 'cover', 'title': 't'}, {'title': 'two'}]}
+        self.assertIn('class="art"', dnc.slide_html(post, 'tip', post['slides'][0], 0, 2, dnc.POST_SIZE, 1.0, 'data:x'))
+        self.assertNotIn('class="art"', dnc.slide_html(post, 'tip', post['slides'][1], 1, 2, dnc.POST_SIZE, 1.0, ''))
+
+    def test_meme_caption_has_no_sources(self):
+        fb, ig = dnc.captions(CFG, 'meme', {'headline': 'Bug hydra', 'caption': 'Who else?', 'hashtags': ['gamedev']})
+        self.assertTrue(fb.startswith('Who else?'))
+        self.assertNotIn('Sources', fb)
+        self.assertIn('#gamedev', ig)
+
+
+class ArtSwitch(unittest.TestCase):
+    def test_studio_hq_can_turn_ai_pictures_off(self):
+        from studio_hq import debugandchill_view as view
+        with tempfile.TemporaryDirectory() as folder:
+            control = Path(folder) / 'debugandchill.json'
+            control.write_text(json.dumps({'art': False}), encoding='utf-8')
+            with mock.patch.object(dnc, 'CONTROL', control), mock.patch.object(dnc.plan_ai, 'image') as draw:
+                self.assertIs(dnc.settings(CFG)['art'], False)
+                self.assertIs(dnc.schedule_view(CFG)['art'], False)
+                self.assertIsNone(dnc.draw_art(CFG, {'headline': 'x', 'art': 'a robot'}, 'news', Path(folder)))
+            draw.assert_not_called()
+        self.assertEqual(view.check({'action': 'dnc_settings', 'settings': {'art': False}}), 'art=False')
+        with self.assertRaises(ValueError):
+            view.check({'action': 'dnc_settings', 'settings': {'art': 'no'}})

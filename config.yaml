@@ -452,13 +452,23 @@ debugandchill:
     image_every_hours: 6
     reel_every_hours: 8
   stories: true                  # every reel also goes to the Instagram and Facebook Stories
-  approve_until: "2026-12-14"    # first two weeks: every post waits for the owner's OK in Telegram or Studio HQ
-  approve_news: true             # news always waits for the owner
+  approve_until: ""               # owner, 30 Nov 21:17 IST: no approval for any Debug and Chill post
+  approve_news: false            # news posts on its own too (owner, 30 Nov); the source checks still gate it
   make_ahead_hours: 12
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
-  image_rotation: [[repo, carousel], [news, image], [tip, carousel], [dyk, image], [repo, carousel], [tip, image]]
+  # Memes (owner, 30 Nov): original tech and game dev jokes, alternating, two in every eight image slots. They read
+  # a web search of what developers talk about this week, as inspiration only (no Reddit).
+  image_rotation: [[repo, carousel], [meme, image], [news, image], [tip, carousel], [meme, image], [dyk, image], [repo, carousel], [tip, image]]
+  art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
+  meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
+  # Reels in Histold's video style (owner, 30 Nov): animated code-editor scenes with typed text and code, one
+  # Chatterbox narration timed by forced alignment, burned captions, Histold's transition ticks and soft key clicks.
+  # "slides" = the older still-slide reel. Lo-fi tracks dropped in D:\StudioHQ\private\drafts\debugandchill\assets\music
+  # play under the voice at video.background_music.volume; with none there, reels are voice only, as Histold's are.
+  reel_style: motion
+  reel_captions: {fontsize: 64, outline: 4, margin_bottom: 470}
 
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
 local_ai:
