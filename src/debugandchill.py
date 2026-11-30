@@ -87,7 +87,8 @@ STYLE = {  # accent colour, file tab name, label
     'meme': ('#ff7b72', 'meme.txt', 'DEV MEME'),
 }
 # Where memes look for what is trending. Reddit refuses anonymous readers (403), so it needs an app login
-# (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET in .env, a free "script" app at reddit.com/prefs/apps); without it only
+# (a free "script" app at reddit.com/prefs/apps; its id and secret go in D:\histold\secrets\reddit-client-id.txt
+# and reddit-client-secret.txt, or REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET in the environment); without it only
 # Hacker News is read, and the writer may still web search what developers are joking about.
 MEME_SUBREDDITS = ('ProgrammerHumor', 'gamedev', 'IndieDev', 'Unity3D', 'csharp', 'webdev', 'linuxmemes')
 USER_AGENT = 'windows:debugandchill.trends:1.0 (read-only trend reader)'
