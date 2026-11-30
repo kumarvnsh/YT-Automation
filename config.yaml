@@ -435,27 +435,30 @@ fact_posts:
 # Debug and Chill tech posts on its own Facebook Page + Instagram @debugandchill (src/debugandchill.py,
 # scripts/run_debugandchill.py). Posted by the same Histold poster system user (META_ACCESS_TOKEN).
 # Plan approved by the owner on 30 Nov 2026: repos as the backbone, news with a developer angle, did you know,
-# Unity/C# dev tips; images, carousels and reels from day one; 2 posts a day while the old pages rebuild trust.
+# Unity/C# dev tips; images, carousels and reels from day one, on two streams (see image_every_hours below).
 debugandchill:
   enabled: true
   page_username: debugandchill   # page_id / ig_user_id are looked up from the token unless set here
   page_id: ""
   ig_user_id: ""
-  hours_utc: [8, 16]             # 1:30 PM and 9:30 PM IST, clear of Histold's fact posts (10, 14, 20) and Shorts
+  # Two streams (owner, 30 Nov): images and carousels every 3 hours, reels every 4 hours, never in the same hour
+  # (a reel that lands on an image hour moves one hour later). Studio HQ > Debug and Chill > Controls overrides these.
+  image_every_hours: 3
+  image_offset_utc: 1            # 1, 4, 7 ... UTC = 6:30 AM, 9:30 AM ... IST
+  reel_every_hours: 4
+  reel_offset_utc: 2             # 2, 6, 10 ... UTC = 7:30 AM, 11:30 AM ... IST
+  ramp:                          # gentler start while the old pages rebuild trust; the owner's HQ settings still win
+    until: "2026-12-14"
+    image_every_hours: 6
+    reel_every_hours: 8
+  stories: true                  # every reel also goes to the Instagram and Facebook Stories
   approve_until: "2026-12-14"    # first two weeks: every post waits for the owner's OK in Telegram or Studio HQ
-  always_approve_pillars: [news] # news always waits for the owner
-  make_ahead_hours: 30
+  approve_news: true             # news always waits for the owner
+  make_ahead_hours: 12
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
-  # Mon..Sun, [pillar, format] per posting hour: 5 repo, 3 news, 3 did you know, 3 tips, 5 reels a week.
-  week:
-    - [[repo, carousel], [news, image]]
-    - [[tip, carousel], [repo, reel]]
-    - [[dyk, image], [news, image]]
-    - [[repo, carousel], [dyk, reel]]
-    - [[tip, carousel], [repo, reel]]
-    - [[dyk, image], [news, reel]]
-    - [[repo, carousel], [tip, reel]]
+  image_rotation: [[repo, carousel], [news, image], [tip, carousel], [dyk, image], [repo, carousel], [tip, image]]
+  reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
 
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
 local_ai:

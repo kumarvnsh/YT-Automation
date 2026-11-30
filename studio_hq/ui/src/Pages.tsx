@@ -8,7 +8,7 @@ import { AssistantPanel, Calendar, ExperimentPanel, JobUsage, Money, PostingRule
 import { ChannelInsights } from './Insights';
 import { HistoldLiveControls, HistoldLiveOperations, PlanLimits } from './HistoldLive';
 import { FactPosts } from './FactPosts';
-import { DncPosts, DncStats } from './DebugAndChill';
+import { DncControls, DncLive, DncPosts, DncStats } from './DebugAndChill';
 import { ShotsnipPicks } from './ShotsnipPicks';
 import { BotsPage } from './Bots';
 import { ClipsPage } from './Media';
@@ -272,6 +272,13 @@ export function DebugAndChillPage({ snapshot, time, send, busy, sub }: PageProps
   const data = snapshot.debugandchill;
   if (!data) return <Waiting what="Debug and Chill" />;
   if (sub === 'stats') return <DncStats data={data} time={time} />;
+  if (sub === 'live') return <DncLive data={data} busy={busy} send={send} time={time}
+    recent={latest(snapshot.commands, 'dnc_make', 'dnc_schedule')} />;
+  if (sub === 'controls') return <DncControls data={data} busy={busy} send={send} time={time}
+    recent={latest(snapshot.commands, 'dnc_settings', 'dnc_schedule')} />;
+  if (sub === 'bots') return snapshot.phase3?.bots?.channels.debugandchill
+    ? <BotsPage data={snapshot.phase3.bots} channel="debugandchill" busy={busy} send={send} time={time} recent={latest(snapshot.commands, 'bot_action')} />
+    : <Waiting what="Debug and Chill bots (restart the dashboard once to start them)" />;
   return <DncPosts data={data} busy={busy} send={send} time={time}
     recent={latest(snapshot.commands, 'dnc_make', 'dnc_decide', 'dnc_schedule', 'dnc_retry', 'dnc_remove')} />;
 }

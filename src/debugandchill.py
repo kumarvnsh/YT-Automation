@@ -42,16 +42,18 @@ FORMATS = ('image', 'carousel', 'reel')
 POST_SIZE, REEL_SIZE = (1080, 1350), (1080, 1920)
 CONTEXT = 1500
 
-# Mon..Sun, two slots a day: 5 repo, 3 news, 3 did you know, 3 tips; 5 reels a week (owner: reels from day one).
-DEFAULT_WEEK = [
-    [['repo', 'carousel'], ['news', 'image']],
-    [['tip', 'carousel'], ['repo', 'reel']],
-    [['dyk', 'image'], ['news', 'image']],
-    [['repo', 'carousel'], ['dyk', 'reel']],
-    [['tip', 'carousel'], ['repo', 'reel']],
-    [['dyk', 'image'], ['news', 'reel']],
-    [['repo', 'carousel'], ['tip', 'reel']],
-]
+# Two posting streams, each with its own clock and pillar rotation (owner, 30 Nov: images every 3 hrs, reels every
+# 4 hrs, never at the same time). A 3 and a 4 hour clock meet every 12 hours, so a reel that lands on an image hour
+# moves one hour later. Each rotation entry is [pillar, format].
+DEFAULT_IMAGE_ROTATION = [['repo', 'carousel'], ['news', 'image'], ['tip', 'carousel'], ['dyk', 'image'],
+                          ['repo', 'carousel'], ['tip', 'image']]
+DEFAULT_REEL_ROTATION = [['repo', 'reel'], ['tip', 'reel'], ['dyk', 'reel'], ['news', 'reel'], ['repo', 'reel'], ['tip', 'reel']]
+EPOCH = datetime(2026, 11, 30, tzinfo=timezone.utc)
+CONTROL = Path(os.environ.get('HISTOLD_HOME', r'D:\histold')) / 'control' / 'debugandchill.json'
+# What Studio HQ's Controls page may change; its values win over config.yaml.
+LIVE_KEYS = {'image_every_hours': int, 'reel_every_hours': int, 'images_paused': bool, 'reels_paused': bool,
+             'stories': bool, 'approve_until': str, 'approve_news': bool}
+INTERVALS = (2, 3, 4, 6, 8, 12, 24)
 DEFAULT_DOMAINS = {
     'news': ['blog.google', 'googleblog.com', 'blogs.microsoft.com', 'news.microsoft.com', 'devblogs.microsoft.com',
              'apple.com', 'developer.apple.com', 'github.blog', 'openai.com', 'anthropic.com', 'blog.mozilla.org',
@@ -83,8 +85,23 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def settings(cfg: Config) -> dict:
-    return cfg.get('debugandchill', {}) or {}
+def live_settings() -> dict:
+    try:
+        data = json.loads(CONTROL.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return {k: data[k] for k, kind in LIVE_KEYS.items() if isinstance(data, dict) and type(data.get(k)) is kind}
+
+
+def settings(cfg: Config, when: datetime | None = None) -> dict:
+    """config.yaml, then the ramp while it lasts, then whatever the owner set in Studio HQ."""
+    base = dict(cfg.get('debugandchill', {}) or {})
+    ramp = base.get('ramp') or {}
+    today = (when or datetime.now(timezone.utc)).date().isoformat()
+    if ramp.get('until') and today <= str(ramp['until']):
+        base.update({k: v for k, v in ramp.items() if k != 'until'})
+    base.update(live_settings())
+    return base
 
 
 # ---------------------------------------------------------------- queue
@@ -118,23 +135,101 @@ def find(post_id: str) -> dict | None:
     return next((r for r in load_queue() if r.get('id') == post_id), None)
 
 
+# ---------------------------------------------------------------- live state (Studio HQ's Live tab)
+
+PHASES = {'idle': 'Idle', 'researching': 'Finding the story', 'checking': 'Checking it against sources', 'rendering': 'Rendering slides',
+          'voicing': 'Voicing and cutting the reel', 'posting': 'Posting to Facebook and Instagram', 'stories': 'Sharing to Stories'}
+
+
+def _live() -> dict:
+    try:
+        data = json.loads((POSTS / 'live.json').read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_live(data: dict) -> None:
+    try:
+        POSTS.mkdir(parents=True, exist_ok=True)
+        temporary = POSTS / f'live.{os.getpid()}.tmp'
+        temporary.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding='utf-8')
+        os.replace(temporary, POSTS / 'live.json')
+    except OSError:
+        pass  # the Live tab is a view; it must never stop a post
+
+
+def phase(name: str, post_id: str | None = None, detail: str = '') -> None:
+    """Record what the runner is doing right now, with a heartbeat."""
+    data = _live()
+    stamp = now()
+    if name != data.get('phase'):
+        data['stage_started'] = stamp
+    data.update(phase=name, label=PHASES.get(name, name), detail=detail[:200], heartbeat=stamp,
+                post_id=post_id if name != 'idle' else None, pid=os.getpid() if name != 'idle' else None)
+    if post_id and name != 'idle':
+        entry = find(post_id) or {}
+        data.update(pillar=entry.get('pillar'), format=entry.get('format'), for_slot=entry.get('for_slot'))
+    _write_live(data)
+
+
+def event(text: str, kind: str = 'info') -> None:
+    data = _live()
+    data['events'] = ([{'at': now(), 'kind': kind, 'text': str(text)[:300]}] + list(data.get('events') or []))[:40]
+    _write_live(data)
+
+
 # ---------------------------------------------------------------- schedule
 
-def hours(cfg: Config) -> list[int]:
-    return [int(h) for h in settings(cfg).get('hours_utc', [8, 16])]
+def _every(value, default: int) -> int:
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        return default
+    return value if value in INTERVALS else default
 
 
-def week(cfg: Config) -> list:
-    plan = settings(cfg).get('week') or DEFAULT_WEEK
-    return plan if len(plan) == 7 else DEFAULT_WEEK
+def day_slots(cfg: Config, day: datetime) -> list[tuple[int, str]]:
+    """[(hour_utc, 'image' | 'reel')] for one UTC day. Images keep their hours; a reel on an image hour moves later."""
+    s = settings(cfg, day)
+    image_hours = [] if s.get('images_paused') else \
+        [h for h in range(24) if (h - int(s.get('image_offset_utc', 1))) % _every(s.get('image_every_hours'), 3) == 0]
+    reel_hours = []
+    if not s.get('reels_paused'):
+        for h in range(24):
+            if (h - int(s.get('reel_offset_utc', 2))) % _every(s.get('reel_every_hours'), 4) == 0:
+                while h in image_hours or h in reel_hours:
+                    h += 1
+                if h < 24:
+                    reel_hours.append(h)
+    return sorted([(h, 'image') for h in image_hours] + [(h, 'reel') for h in reel_hours])
+
+
+def hours(cfg: Config, when: datetime | None = None) -> list[int]:
+    """Posting hours (UTC) of the day `when` falls on."""
+    when = when or datetime.now(timezone.utc)
+    return [h for h, _ in day_slots(cfg, when)]
+
+
+def rotation(cfg: Config, stream: str) -> list:
+    rows = settings(cfg).get(f'{stream}_rotation') or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
+    ok = [r for r in rows if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] in PILLARS and r[1] in FORMATS
+          and (r[1] == 'reel') == (stream == 'reel')]
+    return ok or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
+
+
+def stream_of(cfg: Config, slot: str) -> str | None:
+    when = datetime.strptime(slot, '%Y-%m-%dT%H').replace(tzinfo=timezone.utc)
+    return dict(day_slots(cfg, when)).get(when.hour)
 
 
 def plan_for(cfg: Config, slot: str) -> tuple[str, str]:
-    """(pillar, format) planned for a slot like 2026-12-01T08."""
-    when = datetime.strptime(slot, '%Y-%m-%dT%H')
-    day = week(cfg)[when.weekday()]
-    index = hours(cfg).index(when.hour) if when.hour in hours(cfg) else 0
-    pillar, fmt = day[min(index, len(day) - 1)]
+    """(pillar, format) for a slot like 2026-12-01T08: the next entry of that stream's rotation."""
+    when = datetime.strptime(slot, '%Y-%m-%dT%H').replace(tzinfo=timezone.utc)
+    stream = stream_of(cfg, slot) or 'image'
+    today = [h for h, kind in day_slots(cfg, when) if kind == stream]
+    position = (when.date() - EPOCH.date()).days * max(len(today), 1) + (today.index(when.hour) if when.hour in today else 0)
+    pillar, fmt = rotation(cfg, stream)[position % len(rotation(cfg, stream))]
     return pillar, fmt
 
 
@@ -142,28 +237,57 @@ def upcoming_slots(cfg: Config, when: datetime | None = None, days: int = 2) -> 
     when = when or datetime.now(timezone.utc)
     out = []
     for d in range(days + 1):
-        for h in sorted(hours(cfg)):
-            t = when.replace(hour=h, minute=0, second=0, microsecond=0) + timedelta(days=d)
+        day = when.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=d)
+        for h, _ in day_slots(cfg, day):
+            t = day.replace(hour=h)
             if t > when - timedelta(minutes=20):
                 out.append(t.strftime('%Y-%m-%dT%H'))
     return out
 
 
+def schedule_view(cfg: Config, when: datetime | None = None, count: int = 16) -> dict:
+    """What Studio HQ shows: the effective settings and the next posts, with what each will be."""
+    when = when or datetime.now(timezone.utc)
+    s = settings(cfg, when)
+    slots = []
+    for slot in upcoming_slots(cfg, when)[:count]:
+        pillar, fmt = plan_for(cfg, slot)
+        slots.append({'slot': slot, 'stream': stream_of(cfg, slot), 'pillar': pillar, 'format': fmt})
+    ramp = (cfg.get('debugandchill.ramp') or {})
+    return {'at': now(), 'image_every_hours': _every(s.get('image_every_hours'), 3), 'reel_every_hours': _every(s.get('reel_every_hours'), 4),
+            'images_paused': bool(s.get('images_paused')), 'reels_paused': bool(s.get('reels_paused')),
+            'stories': s.get('stories', True) is not False, 'approve_until': str(s.get('approve_until') or ''),
+            'approve_news': s.get('approve_news', True) is not False, 'ramp_until': str(ramp.get('until') or ''),
+            'owner_set': sorted(live_settings()), 'hours_today': hours(cfg, when), 'slots': slots}
+
+
+def write_schedule(cfg: Config) -> dict:
+    view = schedule_view(cfg)
+    POSTS.mkdir(parents=True, exist_ok=True)
+    (POSTS / 'schedule.json').write_text(json.dumps(view, indent=1), encoding='utf-8')
+    return view
+
+
 def needs_approval(cfg: Config, pillar: str = '', when: datetime | None = None) -> bool:
-    s = settings(cfg)
-    if s.get('always_approve') or pillar in (s.get('always_approve_pillars') or []):
+    s = settings(cfg, when)
+    if s.get('always_approve') or (pillar == 'news' and s.get('approve_news', True) is not False):
         return True
     until = str(s.get('approve_until') or '')
     return bool(until) and (when or datetime.now(timezone.utc)).date().isoformat() <= until
 
 
+_CURRENT: dict = {}  # the post being made in this process, for the Live tab
 LIVE = ('making', 'awaiting_approval', 'approved', 'posting', 'posted', 'partly_posted', 'waiting_plans')
 
 
 def next_to_make(cfg: Config, when: datetime | None = None) -> str | None:
     """The earliest upcoming slot that has no post being made, waiting or ready for it."""
+    when = when or datetime.now(timezone.utc)
+    horizon = when + timedelta(hours=int(settings(cfg).get('make_ahead_hours', 12)))
     taken = {r.get('for_slot') for r in load_queue() if r.get('status') in LIVE}
     for slot in upcoming_slots(cfg, when):
+        if datetime.strptime(slot, '%Y-%m-%dT%H').replace(tzinfo=timezone.utc) > horizon:
+            return None
         if slot not in taken:
             return slot
     return None
@@ -176,12 +300,14 @@ def ready(entry: dict) -> bool:
 def claim_slot(cfg: Config, slot: str, when: datetime | None = None) -> dict | None:
     """At a posting hour: the post made for this slot, else the oldest approved one left from a missed slot."""
     when = when or datetime.now(timezone.utc)
-    if slot != when.strftime('%Y-%m-%dT%H') or when.hour not in hours(cfg) or when.minute >= 20:
+    if slot != when.strftime('%Y-%m-%dT%H') or when.hour not in hours(cfg, when) or when.minute >= 20:
         return None
     rows = load_queue()
     if any(r.get('publish_slot') == slot for r in rows):
         return None
-    approved = [r for r in rows if r.get('status') == 'approved' and ready(r) and not r.get('facebook_id') and not r.get('instagram_id')]
+    reel = stream_of(cfg, slot) == 'reel'
+    approved = [r for r in rows if r.get('status') == 'approved' and ready(r) and not r.get('facebook_id') and not r.get('instagram_id')
+                and (r.get('format') == 'reel') == reel]  # a missed reel only fills a reel slot, and images likewise
     mine = [r for r in approved if r.get('for_slot') == slot]
     late = sorted([r for r in approved if (r.get('for_slot') or '') < slot], key=lambda r: r.get('for_slot') or '')
     pick = (mine or late or [None])[0]
@@ -340,6 +466,7 @@ def web_prompt(cfg: Config, pillar: str, fmt: str, avoid: list[str], note: str) 
 def find_web_post(cfg: Config, pillar: str, fmt: str, avoid: list[str], attempts: int = 3) -> dict:
     note, reasons = '', []
     for _ in range(attempts):
+        phase('researching', _CURRENT.get('id'), f'{pillar} for a {fmt}')
         post, provider = plan_ai.complete(cfg, 'research', web_prompt(cfg, pillar, fmt, avoid, note), web=True)
         post = _json(post)
         post['provider'] = provider
@@ -348,6 +475,7 @@ def find_web_post(cfg: Config, pillar: str, fmt: str, avoid: list[str], attempts
             note = 'The previous idea failed: its excerpts were not found word for word on approved pages. Choose another.\n'
             continue
         passages = [{'publisher': s.get('publisher'), 'quote': s.get('excerpt'), 'passage': s['context']} for s in sources]
+        phase('checking', _CURRENT.get('id'), str(post.get('headline') or '')[:120])
         checked = _checked(cfg, post, passages, reasons)
         if not checked:
             note = 'The previous idea overstated its sources. Choose another.\n'
@@ -456,8 +584,10 @@ def repo_post(cfg: Config, repo: dict, fmt: str) -> dict:
 def make_repo(cfg: Config, fmt: str, posted: set[str]) -> dict:
     reasons = []
     for _ in range(3):
+        phase('researching', _CURRENT.get('id'), 'new repos on GitHub')
         repo = find_repo(cfg, posted)
         post = repo_post(cfg, repo, fmt)
+        phase('checking', _CURRENT.get('id'), repo['full_name'] + ' against its README')
         passages = [{'publisher': repo['full_name'] + ' README', 'passage': repo['readme']},
                     {'publisher': 'GitHub API', 'passage': json.dumps({k: repo[k] for k in ('description', 'language', 'license', 'stars')})}]
         checked = _checked(cfg, post, passages, reasons)
@@ -653,6 +783,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
                             'created': now(), 'updated': now()}])
     folder = POSTS / post_id
     folder.mkdir(parents=True, exist_ok=True)
+    _CURRENT['id'] = post_id
     try:
         saved = None
         try:
@@ -670,6 +801,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         update(post_id, headline=str(post.get('headline'))[:120], body=str(post.get('body'))[:400],
                sources=[{'publisher': s.get('publisher'), 'url': s.get('url')} for s in post.get('verified_sources') or []],
                repo={k: (post.get('repo') or {}).get(k) for k in ('full_name', 'url', 'stars')} if pillar == 'repo' else None)
+        phase('rendering', post_id, str(post.get('headline') or '')[:120])
         for old in folder.glob('slide*.jpg'):
             old.unlink()
         if fmt == 'image':
@@ -678,6 +810,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
             files = render_slides(post, pillar, folder, POST_SIZE, 'slide')[:10]
         else:
             frames = render_slides(post, pillar, folder, REEL_SIZE, 'frame')
+            phase('voicing', post_id, f'{len(frames)} scenes')
             reel = build_reel(cfg, post, frames, folder)
             files = [reel, frames[0]]  # the reel and its cover frame (Telegram and Studio HQ preview)
         fb, ig = captions(cfg, pillar, post)
@@ -849,6 +982,23 @@ def instagram_carousel(user_token: str, page_id: str, ig_user: str, v: str, imag
                 cleanup()
 
 
+def share_stories(user_token: str, page_id: str, ig_user: str, v: str, url: str, post_id: str, results: dict) -> None:
+    """A reel also goes to the Instagram and Facebook Stories, once each, after it is on that platform.
+    Best effort: a Story that fails never marks the reel as failed."""
+    from .meta_uploader import _publish_facebook_story, _publish_instagram
+    entry = find(post_id) or {}
+    jobs = []
+    if results.get('instagram_id') and not entry.get('instagram_story_id'):
+        jobs.append(('instagram_story_id', lambda: _publish_instagram(user_token, ig_user, url, '', v, media_type='STORIES')))
+    if results.get('facebook_id') and not entry.get('facebook_story_id'):
+        jobs.append(('facebook_story_id', lambda: _publish_facebook_story(user_token, page_id, url, v)))
+    for key, job in jobs:
+        try:
+            update(post_id, **{key: job(), key.replace('_id', '_error'): None})
+        except Exception as exc:  # noqa: BLE001
+            update(post_id, **{key.replace('_id', '_error'): f'{type(exc).__name__}: {exc}'[:200]})
+
+
 def can_repost(entry: dict) -> bool:
     status = entry.get('status')
     return status == 'partly_posted' or (status == 'failed' and bool(entry.get('publish_attempted')) and ready(entry))
@@ -869,6 +1019,7 @@ def publish(cfg: Config, post_id: str) -> dict:
     files = [Path(f) for f in entry['files']]
     fmt, fb_text, ig_text = entry['format'], entry['caption'], entry.get('caption_ig') or entry['caption']
     update(post_id, status='posting', publish_attempted=entry.get('publish_attempted') or now())
+    phase('posting', post_id, str(entry.get('headline') or '')[:120])
     results = {k: entry.get(k) for k in ('facebook_id', 'instagram_id')}
     errors, hosted = [], None
     try:
@@ -905,6 +1056,9 @@ def publish(cfg: Config, post_id: str) -> dict:
                 update(post_id, **results)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f'Instagram: {exc}'[:300])
+        if fmt == 'reel' and settings(cfg).get('stories', True) is not False:
+            phase('stories', post_id)
+            share_stories(t, page_id, ig_user, v, hosted[0], post_id, results)
     finally:
         if hosted:
             hosted[1]()

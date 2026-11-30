@@ -40,11 +40,11 @@ SHOTSNIP = Path(os.environ.get('SHOTSNIP_HOME', r'D:\YT-Cliping-Automation'))
 APPROVAL_TTL = 3600
 PICK_TTL = 12 * 3600  # a Shotsnip pick can wait overnight; the clipper gives up on it after its own wait
 TEXT_LIMIT = 3900
-CHANNELS = ('histold', 'shotsnip')
+CHANNELS = ('histold', 'shotsnip', 'debugandchill')
 
 # Every action the phone can trigger. Arguments are validated against these patterns.
 ACTIONS = {
-    'fix_problem': {'label': 'Fix this problem now', 'args': {'channel': '^(histold|shotsnip)$', 'key': '^[a-z0-9-]{1,60}$'}},
+    'fix_problem': {'label': 'Fix this problem now', 'args': {'channel': '^(histold|shotsnip|debugandchill)$', 'key': '^[a-z0-9-]{1,60}$'}},
     'fact_post': {'label': 'Approve or skip a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$', 'choice': '^(approve|skip)$'}},
     'fact_post_retry': {'label': 'Retry a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$'}},
     'dnc_post': {'label': 'Approve or skip a Debug and Chill post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$', 'choice': '^(approve|skip)$'}},
@@ -52,11 +52,11 @@ ACTIONS = {
     # Shotsnip asks the owner to choose when it is not sure a clip is funny (owner, 29 Nov).
     'shotsnip_pick': {'label': 'Choose a Shotsnip clip', 'args': {'id': '^[0-9]{8}-[0-9]{6}-[0-9a-f]{6}$',
                                                                'choice': '^([1-3]|skip)$'}},
-    'dismiss_problem': {'label': 'Not a problem', 'args': {'channel': '^(histold|shotsnip)$', 'key': '^[a-z0-9-]{1,60}$'}},
+    'dismiss_problem': {'label': 'Not a problem', 'args': {'channel': '^(histold|shotsnip|debugandchill)$', 'key': '^[a-z0-9-]{1,60}$'}},
     'operator_run': {'label': 'Run the Operator now', 'args': {}},
     'operator_pause': {'label': 'Pause the Operator', 'args': {}},
     'operator_resume': {'label': 'Resume the Operator', 'args': {}},
-    'review': {'label': 'Run an Operations review', 'args': {'channel': '^(histold|shotsnip)$'}},
+    'review': {'label': 'Run an Operations review', 'args': {'channel': '^(histold|shotsnip|debugandchill)$'}},
     'restart_dashboard': {'label': 'Restart the dashboard', 'args': {}},
     'admin': {'label': 'Run an admin action', 'args': {'name': '^(ping|stop-elevated-dashboard|stop-stale-monitors|restart-tailscale)$'}},
 }
@@ -110,7 +110,7 @@ HELP = ('🏛 <b>Histold Control</b>\n<i>At your service, sir.</i>\n' + RULE + '
         '<i>The menu below the typing box has the everyday ones. Each button works once and expires after an hour.</i>')
 MORE = '⚙️ <b>Controls</b>\n' + RULE + '\n' + CONTROLS + '\n/help · everything I can do'
 NAMES = {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (funny animal and baby clips)'}
-SHORT = {'histold': '🏛 Histold', 'shotsnip': '🐾 Shotsnip'}
+SHORT = {'histold': '🏛 Histold', 'shotsnip': '🐾 Shotsnip', 'debugandchill': '🧑‍💻 Debug and Chill'}
 
 
 def now_utc() -> datetime:

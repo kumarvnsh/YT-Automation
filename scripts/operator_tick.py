@@ -110,8 +110,12 @@ def detect_issues(ledger, now):
     except (OSError, ValueError, KeyError):
         errors.append('Jarvis operations report unavailable')
     try:
-        issues += op.bot_finding_issues({repo: bot_findings.persistent_failures(HOME / 'bot-workspace', repo, now)
-                                         for repo in REPOS})
+        found = {repo: bot_findings.persistent_failures(HOME / 'bot-workspace', repo, now) for repo in REPOS}
+        # Debug and Chill's code lives in the Histold repo, so its problems are fixed there.
+        found['histold'] = list(found.get('histold') or []) + [
+            {**item, 'key': 'dnc-' + item['key'], 'title': 'Debug and Chill: ' + item['title']}
+            for item in bot_findings.persistent_failures(HOME / 'bot-workspace', 'debugandchill', now) or []]
+        issues += op.bot_finding_issues(found)
     except Exception as exc:  # findings are an extra signal; never block the other checks
         errors.append(f'Bot Office findings unavailable ({type(exc).__name__})')
     return issues, errors

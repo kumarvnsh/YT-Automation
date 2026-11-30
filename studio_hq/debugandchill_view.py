@@ -16,14 +16,14 @@ from .archive import atomic_json, read_json
 from .histold_live import clone, configured, control
 from .media import media_id
 
-ACTIONS = ('dnc_decide', 'dnc_make', 'dnc_schedule', 'dnc_remove', 'dnc_retry')
+ACTIONS = ('dnc_decide', 'dnc_make', 'dnc_schedule', 'dnc_remove', 'dnc_retry', 'dnc_settings')
+INTERVALS = (2, 3, 4, 6, 8, 12, 24)
 POST_ID = re.compile(r'\d{8}_\d{6}_[0-9a-f]{6}')
 PILLARS = {'repo': 'Repo of the day', 'news': 'Tech news', 'dyk': 'Did you know', 'tip': 'Dev tip'}
 FORMATS = ('image', 'carousel', 'reel')
 STATUS = {'making': 'Being made', 'awaiting_approval': 'Waiting for your OK', 'approved': 'Ready for its slot', 'posting': 'Posting',
           'posted': 'Posted', 'partly_posted': 'Partly posted', 'skipped': 'Skipped', 'failed': 'Failed',
           'waiting_plans': 'Waiting for plan limits', 'removed': 'Removed'}
-DEFAULT_HOURS = [8, 16]
 
 
 def folder(config) -> Path:
@@ -51,13 +51,24 @@ def _value(section: str, key: str):
 
 
 def schedule(config) -> dict:
+    """The switch, plus the upcoming posts the laptop runner last worked out (it knows the ramp and both streams)."""
     section = _section(config)
     switch = control(config) / 'debugandchill.json'
     data = read_json(switch) if switch.is_file() else None
-    hours = [int(h) for h in re.findall(r'\d+', _value(section, 'hours_utc') or '')] or DEFAULT_HOURS
-    enabled = data['enabled'] if isinstance(data, dict) and isinstance(data.get('enabled'), bool) else _value(section, 'enabled') == 'true'
-    return {'enabled': enabled, 'hours_utc': hours, 'approve_until': _value(section, 'approve_until'),
-            'changed_at': data.get('at') if isinstance(data, dict) else None}
+    data = data if isinstance(data, dict) else {}
+    plan = read_json(folder(config) / 'schedule.json') if (folder(config) / 'schedule.json').is_file() else {}
+    plan = plan if isinstance(plan, dict) else {}
+    enabled = data['enabled'] if isinstance(data.get('enabled'), bool) else _value(section, 'enabled') == 'true'
+    slots = [s for s in plan.get('slots') or [] if isinstance(s, dict) and isinstance(s.get('slot'), str)
+             and datetime.strptime(s['slot'], '%Y-%m-%dT%H').replace(tzinfo=timezone.utc) > datetime.now(timezone.utc) - timedelta(minutes=20)]
+    hours = [h for h in plan.get('hours_today') or [] if isinstance(h, int)]
+    return {'enabled': enabled, 'hours_utc': hours, 'approve_until': plan.get('approve_until') or _value(section, 'approve_until'),
+            'changed_at': data.get('at'), 'image_every_hours': plan.get('image_every_hours'), 'reel_every_hours': plan.get('reel_every_hours'),
+            'images_paused': bool(plan.get('images_paused')), 'reels_paused': bool(plan.get('reels_paused')),
+            'stories': plan.get('stories', True) is not False, 'approve_news': plan.get('approve_news', True) is not False,
+            'ramp_until': plan.get('ramp_until') or None, 'owner_set': [k for k in plan.get('owner_set') or [] if isinstance(k, str)],
+            'slots': [{k: s.get(k) for k in ('slot', 'stream', 'pillar', 'format')} for s in slots[:12]],
+            'planned_at': plan.get('at')}
 
 
 def _media(path: str, media: dict | None, root: Path) -> str | None:
@@ -104,25 +115,37 @@ def snapshot(config, media: dict | None) -> dict | None:
                                                                  'fb_reactions', 'fb_comments', 'fb_shares')}})
     today = datetime.now(timezone.utc).date().isoformat()
     facebook, instagram = stats.get('facebook') or {}, stats.get('instagram') or {}
-    return {'schedule': schedule(config), 'posts': rows,
+    return {'schedule': schedule(config), 'posts': rows, 'live': live(config),
             'posted_today': sum(1 for r in queue(config) if str(r.get('posted_at') or '').startswith(today)),
             'running': (control(config) / 'debugandchill.lock').is_file(),
             'accounts': {'facebook_followers': _num(facebook.get('followers')), 'instagram_followers': _num(instagram.get('followers')),
                          'instagram_posts': _num(instagram.get('posts')), 'synced_at': stats.get('at') if isinstance(stats.get('at'), str) else None,
-                         'errors': [str(e)[:120] for e in stats.get('errors') or []][:4]},
-            'next_slots': next_slots(config)}
+                         'errors': [str(e)[:120] for e in stats.get('errors') or []][:4]}}
 
 
-def next_slots(config, count: int = 4) -> list[str]:
-    hours = schedule(config)['hours_utc']
-    now = datetime.now(timezone.utc)
-    out = []
-    for day in range(3):
-        for hour in sorted(hours):
-            at = now.replace(hour=hour, minute=0, second=0, microsecond=0) + timedelta(days=day)
-            if at > now:
-                out.append(at.isoformat())
-    return out[:count]
+def live(config) -> dict:
+    """What the laptop runner is doing now, the queue's health and its recent events."""
+    data = read_json(folder(config) / 'live.json') if (folder(config) / 'live.json').is_file() else {}
+    data = data if isinstance(data, dict) else {}
+    rows = [r for r in queue(config) if isinstance(r, dict)]
+    day_ago = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
+    ready = [r for r in rows if r.get('status') == 'approved' and not r.get('posted_at')]
+    lock = control(config) / 'debugandchill.lock'
+    running = lock.is_file() and time.time() - lock.stat().st_mtime < 3600
+    phase = data.get('phase') if running else 'idle'
+    heartbeat = data.get('heartbeat') if isinstance(data.get('heartbeat'), str) else None
+    stale = bool(running and heartbeat and datetime.now(timezone.utc) - datetime.fromisoformat(heartbeat) > timedelta(minutes=25))
+    return {'phase': phase or 'idle', 'label': (data.get('label') if running else 'Idle') or 'Idle',
+            'detail': str(data.get('detail') or '')[:200] if running else '', 'post_id': data.get('post_id') if running else None,
+            'pillar': data.get('pillar') if running else None, 'format': data.get('format') if running else None,
+            'stage_started': data.get('stage_started') if running else None, 'heartbeat': heartbeat, 'stale': stale,
+            'ready_images': sum(1 for r in ready if r.get('format') != 'reel'), 'ready_reels': sum(1 for r in ready if r.get('format') == 'reel'),
+            'waiting_approval': sum(1 for r in rows if r.get('status') == 'awaiting_approval'),
+            'failed_24h': sum(1 for r in rows if r.get('status') == 'failed' and str(r.get('updated') or '') >= day_ago),
+            'posted_24h': sum(1 for r in rows if str(r.get('posted_at') or '') >= day_ago),
+            'stories_24h': sum(1 for r in rows if r.get('instagram_story_id') and str(r.get('posted_at') or '') >= day_ago),
+            'events': [{'at': e.get('at'), 'kind': e.get('kind') if e.get('kind') in ('info', 'good', 'error') else 'info',
+                        'text': str(e.get('text') or '')[:300]} for e in data.get('events') or [] if isinstance(e, dict)][:30]}
 
 
 def repostable(row: dict) -> bool:
@@ -151,6 +174,23 @@ def check(body) -> str:
         if not POST_ID.fullmatch(str(body.get('id'))):
             raise ValueError('Choose a failed post to retry.')
         return str(body['id'])
+    if action == 'dnc_settings':
+        settings = body.get('settings')
+        if not isinstance(settings, dict) or not settings:
+            raise ValueError('Choose a setting to change.')
+        for key, value in settings.items():
+            if key in ('image_every_hours', 'reel_every_hours'):
+                if type(value) is not int or value not in INTERVALS:
+                    raise ValueError('Choose an interval of 2, 3, 4, 6, 8, 12 or 24 hours.')
+            elif key in ('images_paused', 'reels_paused', 'stories', 'approve_news'):
+                if type(value) is not bool:
+                    raise ValueError('Choose on or off.')
+            elif key == 'approve_until':
+                if not isinstance(value, str) or (value and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value)):
+                    raise ValueError('Choose a date, or none.')
+            else:
+                raise ValueError('That setting cannot be changed here.')
+        return ','.join(f'{k}={v}' for k, v in sorted(settings.items()))
     if action == 'dnc_remove':
         if body.get('id') != 'failed' and not POST_ID.fullmatch(str(body.get('id'))):
             raise ValueError('Choose a failed post to remove.')
@@ -167,6 +207,15 @@ def _runner(config, args: list[str]) -> None:
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
 
 
+def _save_control(config, changes: dict) -> None:
+    """One file holds the on/off switch and the owner's settings; a change keeps every other value."""
+    path = control(config) / 'debugandchill.json'
+    current = read_json(path) if path.is_file() else {}
+    current = current if isinstance(current, dict) else {}
+    control(config).mkdir(parents=True, exist_ok=True)
+    atomic_json(path, {**current, **changes, 'by': 'studio_hq', 'at': datetime.now(timezone.utc).isoformat()})
+
+
 def _busy(config) -> bool:
     lock = control(config) / 'debugandchill.lock'
     return lock.is_file() and time.time() - lock.stat().st_mtime < 3600
@@ -175,10 +224,15 @@ def _busy(config) -> bool:
 def perform(config, body) -> str:
     action = body['action']
     if action == 'dnc_schedule':
-        control(config).mkdir(parents=True, exist_ok=True)
-        atomic_json(control(config) / 'debugandchill.json', {'enabled': body['enabled'], 'by': 'studio_hq',
-                                                             'at': datetime.now(timezone.utc).isoformat()})
+        _save_control(config, {'enabled': body['enabled']})
         return 'Debug and Chill posts now run on schedule.' if body['enabled'] else 'Scheduled Debug and Chill posts are paused.'
+    if action == 'dnc_settings':
+        _save_control(config, body['settings'])
+        try:
+            _runner(config, ['--schedule'])  # refresh the upcoming list shown here
+        except ValueError:
+            pass
+        return 'Saved. The upcoming posts update in a few seconds; posts already made keep their slot.'
     if action == 'dnc_make':
         if _busy(config):
             raise ValueError('A Debug and Chill post is already being made.')

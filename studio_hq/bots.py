@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import sqlite3
 
-CHANNELS = ('histold', 'shotsnip')
+CHANNELS = ('histold', 'shotsnip', 'debugandchill')
 INTERVALS = (0, 3600, 21600, 86400)
 ACTIONS = ('assign', 'cancel', 'retry', 'choose_decision', 'dismiss_decision', 'reopen_decision',
            'report_options', 'approve_problem', 'verify_problem', 'memory', 'routine')
@@ -99,7 +99,7 @@ def check(body):
     """Shape checks before queueing; the bot workspace validates everything again when it runs."""
     action, channel = body.get('bot_action'), body.get('channel')
     if action not in ACTIONS or channel not in CHANNELS:
-        raise ValueError('Choose a bot action for Histold or Shotsnip.')
+        raise ValueError('Choose a bot action for Histold, Shotsnip or Debug and Chill.')
     payload = {'action': action, 'channel': channel}
     if action in ('assign', 'memory', 'routine'):
         bot = body.get('bot')

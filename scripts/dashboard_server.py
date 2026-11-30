@@ -58,11 +58,38 @@ BOT_WORKSPACE = None
 BOT_WORKSPACE_LOCK = threading.Lock()
 
 
+def debugandchill_evidence():
+    """What the Debug and Chill producer and the Operations monitor read: the queue, stats, schedule and log."""
+    posts = Path(os.environ.get('DNC_POSTS', r'D:\StudioHQ\private\drafts\debugandchill'))
+    def load(name, default):
+        try:
+            return json.loads((posts/name).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return default
+    queue = load('queue.json', [])
+    stats = load('analytics.json', {})
+    per_post = stats.get('posts') if isinstance(stats, dict) and isinstance(stats.get('posts'), dict) else {}
+    rows = [{**{k: r.get(k) for k in ('id', 'pillar', 'format', 'status', 'for_slot', 'headline', 'created', 'posted_at', 'error',
+                                      'instagram_story_error', 'facebook_story_error')},
+             'facebook': bool(r.get('facebook_id')), 'instagram': bool(r.get('instagram_id')), 'stats': per_post.get(r.get('id'))}
+            for r in (queue if isinstance(queue, list) else [])[-40:] if isinstance(r, dict)]
+    try:
+        log = (Path(os.environ.get('HISTOLD_HOME', r'D:\histold'))/'control'/'debugandchill.log').read_text(encoding='utf-8', errors='replace').splitlines()[-40:]
+    except OSError:
+        log = []
+    return {'channel': 'debugandchill', 'what': 'Tech posts (repos, news, did you know, dev tips) as images, carousels and reels '
+            'on the Debug and Chill Facebook Page and Instagram @debugandchill. Posting is automatic; bots only advise.',
+            'accounts': {k: stats.get(k) for k in ('at', 'facebook', 'instagram', 'errors')} if isinstance(stats, dict) else {},
+            'schedule': load('schedule.json', {}), 'posts': rows, 'runner_log_tail': log}
+
+
 def bot_workspace(state):
     global BOT_WORKSPACE
     with BOT_WORKSPACE_LOCK:
         if BOT_WORKSPACE is None:
             def evidence(channel):
+                if channel == 'debugandchill':
+                    return debugandchill_evidence()
                 if channel == 'shotsnip':
                     d=clipping_dashboard.collect();s=d.get('scheduler',{})
                     return {'channel':channel,'built':d.get('built'),'agent_review':d.get('agent'),
