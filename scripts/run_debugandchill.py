@@ -8,6 +8,7 @@
   --post ID                     post an approved post (again, for a partly posted one)
   --retry-post ID               remake a failed or waiting post, keeping its checked research
   --sync                        refresh followers and post stats for Studio HQ
+  --schedule                    rewrite the upcoming schedule Studio HQ shows (after a Controls change)
 
 Started by scripts/dispatch.py, the Telegram buttons and Studio HQ. On the laptop run it with
 .\\.venv\\Scripts\\python.exe or the histold-local runtime, never plain python.
@@ -18,7 +19,7 @@ import argparse
 import os
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,9 +31,14 @@ LOCK = HOME / 'control' / 'debugandchill.lock'
 LOG = HOME / 'control' / 'debugandchill.log'
 
 
-def log(*parts):
+def log(*parts, kind: str = 'info'):
     line = datetime.now().strftime('%Y-%m-%d %H:%M:%S ') + ' '.join(str(p) for p in parts)
     print(line, flush=True)
+    try:  # the same line shows in Studio HQ's Live tab
+        from src import debugandchill
+        debugandchill.event(' '.join(str(p) for p in parts), kind)
+    except Exception:  # noqa: BLE001
+        pass
     try:
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open('a', encoding='utf-8') as handle:
@@ -81,7 +87,7 @@ def make(cfg, slot: str = '', pillar: str = '', fmt: str = '', resume: str | Non
                                     'to reset. It is retried quietly.')
         return 0
     except Exception as exc:  # noqa: BLE001
-        log('post failed:', type(exc).__name__, exc)
+        log('post failed:', type(exc).__name__, exc, kind='error')
         failed = [r for r in dnc.load_queue() if r.get('status') == 'failed']
         telegram_control.notify(f'❌ Sir, a Debug and Chill post could not be made ({str(exc)[:160]}).',
                                 retry_button(failed[-1]['id']) if failed else None)
@@ -101,33 +107,37 @@ def prepare(cfg) -> int:
     if any(r.get('status') == 'waiting_plans' for r in rows):
         log('waiting for the plans to reset')
         return 0
-    slot = dnc.next_to_make(cfg)
-    if not slot:
-        log('every upcoming slot already has a post')
-        return 0
-    when = datetime.strptime(slot, '%Y-%m-%dT%H').replace(tzinfo=timezone.utc)
-    if when - datetime.now(timezone.utc) > timedelta(hours=int(dnc.settings(cfg).get('make_ahead_hours', 30))):
-        log('next empty slot is too far ahead:', slot)
-        return 0
-    return make(cfg, slot)
+    code, started = 0, time.time()
+    for _ in range(3):  # at full rate there are up to 14 posts a day, so one run may make a few
+        slot = dnc.next_to_make(cfg)
+        if not slot:
+            log('every slot in the next hours already has a post')
+            break
+        code = make(cfg, slot)
+        if code or time.time() - started > 35 * 60:
+            break
+    return code
 
 
 def scheduled(cfg, slot: str) -> int:
     from src import debugandchill as dnc, telegram_control
     entry = dnc.claim_slot(cfg, slot)
     if entry:
-        return post(cfg, entry['id'])
+        code = post(cfg, entry['id'])
+        prepare(cfg)  # posting hours are most hours at full rate, so make the next posts right after
+        return code
     waiting = [r for r in dnc.load_queue() if r.get('for_slot') == slot and r.get('status') == 'awaiting_approval']
     if waiting:
         telegram_control.notify('⏰ Sir, the Debug and Chill post for now is still waiting for your OK. It goes out as soon as you tap Post it.')
     log('nothing to post for', slot)
-    return 0
+    return prepare(cfg)
 
 
 def post(cfg, post_id: str) -> int:
     from src import debugandchill as dnc, telegram_control
     entry = dnc.publish(cfg, post_id)
-    log('post', post_id, entry['status'], entry.get('error') or '')
+    log('posted' if entry['status'] == 'posted' else 'post', post_id, entry['status'], entry.get('error') or '',
+        kind='good' if entry['status'] == 'posted' else 'error')
     if entry['status'] == 'posted':
         return 0
     again = ' Tap Retry to send it again.' if dnc.can_repost(entry) else ''
@@ -140,7 +150,7 @@ def post(cfg, post_id: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = ap.add_mutually_exclusive_group(required=True)
-    for flag in ('--check', '--make', '--prepare', '--scheduled', '--sync'):
+    for flag in ('--check', '--make', '--prepare', '--scheduled', '--sync', '--schedule'):
         group.add_argument(flag, action='store_true')
     group.add_argument('--post')
     group.add_argument('--retry-post')
@@ -152,6 +162,12 @@ def main() -> int:
     cfg = load_config()
     environment(cfg)
     from src import debugandchill as dnc
+    try:  # Studio HQ shows the upcoming posts from this file
+        dnc.write_schedule(cfg)
+    except Exception as exc:  # noqa: BLE001
+        log('schedule not written:', type(exc).__name__, exc)
+    if args.schedule:
+        return 0
     if args.check:
         lines = dnc.check(cfg)
         for ok, text in lines:
@@ -192,6 +208,7 @@ def main() -> int:
             return make(cfg, resume=args.retry_post)
         return make(cfg, args.slot, args.pillar, args.format)
     finally:
+        dnc.phase('idle')
         os.close(fd)
         LOCK.unlink(missing_ok=True)
 

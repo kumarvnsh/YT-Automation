@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ConfirmPanel, type CommandEvent, type Pending, type Send } from './Controls';
 import { ArrowUpRight, Pause, Play, RotateCw, Trash2, WandSparkles } from './icons';
 import { mediaUrl } from './Media';
@@ -13,8 +13,15 @@ export type DncPost = {
   posted_at: string | null; error: string | null; facebook_url: string | null; instagram: boolean; repost: boolean; stats: Stats;
 };
 export type DncData = {
-  schedule: { enabled: boolean; hours_utc: number[]; approve_until: string | null; changed_at: string | null };
-  posts: DncPost[]; posted_today: number; running: boolean; next_slots: string[];
+  schedule: { enabled: boolean; hours_utc: number[]; approve_until: string | null; changed_at: string | null;
+    image_every_hours: number | null; reel_every_hours: number | null; images_paused: boolean; reels_paused: boolean;
+    stories: boolean; approve_news: boolean; ramp_until: string | null; owner_set: string[]; planned_at: string | null;
+    slots: { slot: string; stream: 'image' | 'reel' | null; pillar: string; format: string }[] };
+  posts: DncPost[]; posted_today: number; running: boolean;
+  live: { phase: string; label: string; detail: string; post_id: string | null; pillar: string | null; format: string | null;
+    stage_started: string | null; heartbeat: string | null; stale: boolean; ready_images: number; ready_reels: number;
+    waiting_approval: number; failed_24h: number; posted_24h: number; stories_24h: number;
+    events: { at: string; kind: 'info' | 'good' | 'error'; text: string }[] };
   accounts: { facebook_followers: number | null; instagram_followers: number | null; instagram_posts: number | null;
     synced_at: string | null; errors: string[] };
 };
@@ -59,7 +66,7 @@ export function DncPosts({ data, busy, send, recent, time }: { data: DncData; bu
         <p>New repos, tech news, did you know and dev tips as images, carousels and reels on Facebook and Instagram @debugandchill.</p></div>
         <span className={'status ' + (data.schedule.enabled ? 'good' : 'neutral')}>{data.schedule.enabled ? 'On schedule' : 'Paused'}</span></div>
       <div className="live-metrics">
-        <div><small>Posted today</small><strong>{data.posted_today} of {data.schedule.hours_utc.length || 2}</strong></div>
+        <div><small>Posted today</small><strong>{data.posted_today} of {data.schedule.hours_utc.length || '—'}</strong></div>
         <div><small>Waiting for your OK</small><strong>{waiting.length}</strong></div>
         <div><small>Daily times (IST)</small><strong className="small-strong">{data.schedule.hours_utc.map(ist).join(' · ') || '—'}</strong></div>
       </div>
@@ -79,8 +86,8 @@ export function DncPosts({ data, busy, send, recent, time }: { data: DncData; bu
           ? <button className="action" disabled={busy} onClick={() => setPending({ title: 'Pause Debug and Chill posts?',
               detail: 'Nothing is made or posted at the daily times until you turn it back on. Waiting posts stay here.',
               command: command({ action: 'dnc_schedule', enabled: false }) })}><Pause size={16}/>Pause schedule</button>
-          : <button className="action" disabled={busy} onClick={() => setPending({ title: 'Post twice a day?',
-              detail: 'Posts are made ahead on your plans and go out at the daily times.',
+          : <button className="action" disabled={busy} onClick={() => setPending({ title: 'Start posting on schedule?',
+              detail: 'Posts are made ahead on your plans and go out at the times on the Controls page.',
               command: command({ action: 'dnc_schedule', enabled: true }) })}><Play size={16}/>Start schedule</button>}
         {failed > 0 && <button className="action" disabled={busy} onClick={() => setPending({
           title: `Remove ${failed === 1 ? 'the failed post' : `all ${failed} failed posts`} from the list?`,
@@ -167,6 +174,137 @@ export function DncStats({ data, time }: { data: DncData; time: Time }) {
             <td>{num(post.stats.ig_likes)}</td><td>{num(post.stats.fb_reactions)}</td>
           </tr>)}</tbody>
         </table></div>}
+    </section>
+  </div>;
+}
+
+const intervals = [2, 3, 4, 6, 8, 12, 24];
+const pillarName: Record<string, string> = { repo: 'Repo', news: 'News', dyk: 'Did you know', tip: 'Dev tip' };
+
+/** Posting rhythm: how often images and reels go out, Stories, approvals, and the next posts. */
+export function DncControls({ data, busy, send, recent, time }: { data: DncData; busy: boolean; send?: Send; recent?: CommandEvent; time: Time }) {
+  const s = data.schedule;
+  const [until, setUntil] = useState(s.approve_until ?? '');
+  const save = (settings: Record<string, string | number | boolean>) => send?.({ action: 'dnc_settings', channel: 'histold', settings });
+  const ramping = s.ramp_until && new Date(s.ramp_until + 'T23:59:59Z').getTime() >= Date.now();
+  const every = (key: 'image_every_hours' | 'reel_every_hours', label: string, paused: boolean, pauseKey: 'images_paused' | 'reels_paused') =>
+    <div className="dnc-control">
+      <label className="dnc-pick">{label} every <select value={s[key] ?? ''} disabled={busy || !send}
+        onChange={event => save({ [key]: Number(event.target.value) })}>
+        {intervals.map(hours => <option key={hours} value={hours}>{hours} hours</option>)}</select></label>
+      <button className="action" disabled={busy || !send} onClick={() => save({ [pauseKey]: !paused })}>
+        {paused ? <><Play size={14}/>Resume</> : <><Pause size={14}/>Pause</>}</button>
+      {paused && <span className="status neutral">Paused</span>}
+    </div>;
+  return <div className="page-stack">
+    <section className="panel live-controls" aria-labelledby="dnc-controls-heading">
+      <div className="panel-head"><div><h2 id="dnc-controls-heading">Posting rhythm</h2>
+        <p>Images and carousels run on one clock, reels on another. They never post in the same hour: a reel that lands on an image hour moves one hour later.</p></div></div>
+      {ramping && !s.owner_set.includes('image_every_hours') && <p className="analytics-info">Gentle start until {s.ramp_until}: half rate while the pages rebuild trust, then every 3 and 4 hours. Changing an interval here ends the ramp for that stream.</p>}
+      {every('image_every_hours', 'Images and carousels', s.images_paused, 'images_paused')}
+      {every('reel_every_hours', 'Reels', s.reels_paused, 'reels_paused')}
+      <div className="dnc-control">
+        <span>Reels also go to Instagram and Facebook Stories</span>
+        <button className="action" disabled={busy || !send} onClick={() => save({ stories: !s.stories })}>{s.stories ? 'Turn off' : 'Turn on'}</button>
+        <span className={'status ' + (s.stories ? 'good' : 'neutral')}>{s.stories ? 'On' : 'Off'}</span>
+      </div>
+      {recent && <p className="analytics-info" role="status">{recent.message} · {time(recent.at)} IST</p>}
+    </section>
+    <section className="panel live-controls" aria-labelledby="dnc-approval-heading">
+      <div className="panel-head"><div><h2 id="dnc-approval-heading">Approvals</h2>
+        <p>Waiting posts reach you in Telegram with Post it and Skip, and show on the Posts page.</p></div></div>
+      <div className="dnc-control">
+        <label className="dnc-pick">Every post waits for my OK until <input type="date" value={until} disabled={busy || !send}
+          onChange={event => setUntil(event.target.value)} /></label>
+        <button className="action" disabled={busy || !send || until === (s.approve_until ?? '')} onClick={() => save({ approve_until: until })}>Save</button>
+        <button className="action" disabled={busy || !send || !s.approve_until} onClick={() => { setUntil(''); save({ approve_until: '' }); }}>Stop asking</button>
+      </div>
+      <div className="dnc-control">
+        <span>News always waits for my OK</span>
+        <button className="action" disabled={busy || !send} onClick={() => save({ approve_news: !s.approve_news })}>{s.approve_news ? 'Turn off' : 'Turn on'}</button>
+        <span className={'status ' + (s.approve_news ? 'good' : 'warn')}>{s.approve_news ? 'On' : 'Off'}</span>
+      </div>
+    </section>
+    <section className="panel" aria-labelledby="dnc-next-heading">
+      <div className="panel-head"><div><h2 id="dnc-next-heading">Next posts</h2>
+        <p>{s.planned_at ? 'Worked out ' + time(s.planned_at) + ' IST by the laptop.' : 'Appears after the laptop runs once.'}</p></div></div>
+      {s.slots.length === 0 ? <p className="empty">Nothing planned. Check that the schedule is on.</p>
+        : <div className="table-scroll"><table>
+          <thead><tr><th>When (IST)</th><th>Stream</th><th>Post</th></tr></thead>
+          <tbody>{s.slots.map(slot => <tr key={slot.slot}>
+            <td>{time(slot.slot + ':00:00Z')}</td><td>{slot.stream === 'reel' ? 'Reel' : 'Image'}</td>
+            <td>{pillarName[slot.pillar] ?? slot.pillar} {slot.format}</td></tr>)}</tbody>
+        </table></div>}
+    </section>
+  </div>;
+}
+
+const stages: [string, string][] = [['researching', 'Find the story'], ['checking', 'Check sources'], ['rendering', 'Render slides'],
+  ['voicing', 'Voice the reel'], ['posting', 'Post'], ['stories', 'Stories']];
+const countdown = (seconds: number) => seconds < 60 ? 'under a minute' : seconds < 3600 ? Math.round(seconds / 60) + ' min'
+  : Math.floor(seconds / 3600) + ' h ' + Math.round((seconds % 3600) / 60) + ' min';
+
+/** Live operations: what the laptop is doing for Debug and Chill right now, the next post and recent events. */
+export function DncLive({ data, busy, send, recent, time }: { data: DncData; busy: boolean; send?: Send; recent?: CommandEvent; time: Time }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 15000); return () => window.clearInterval(id); }, []);
+  const live = data.live;
+  const working = live.phase !== 'idle';
+  const active = stages.findIndex(([id]) => id === live.phase);
+  const next = data.schedule.slots[0] ?? null;
+  const nextAt = next ? Date.parse(next.slot + ':00:00Z') : null;
+  const minutesIn = working && live.stage_started ? Math.floor((now - Date.parse(live.stage_started)) / 60000) : null;
+  const chip = !data.schedule.enabled ? ['Paused', 'neutral'] : live.stale ? ['Stage looks stuck', 'warn'] : working ? ['Working now', 'good'] : ['On schedule', 'good'];
+  return <div className="page-stack">
+    <section className="panel live-timers-card" aria-labelledby="dnc-live-heading">
+      <div className="panel-head"><div><h2 id="dnc-live-heading">Debug and Chill live operations</h2>
+        <p>What the laptop is doing right now, and what goes out next. Times are IST.</p></div>
+        <span className={'status ' + chip[1]}>{chip[0]}</span></div>
+      <div className="schedule-hero">
+        <div className="schedule-next">
+          <small>Next post</small>
+          {!data.schedule.enabled ? <strong className="schedule-time">Paused</strong>
+            : next && nextAt ? <><strong className="schedule-time">{time(next.slot + ':00:00Z')}</strong>
+                <span className="schedule-wait">{(pillarName[next.pillar] ?? next.pillar) + ' ' + next.format}
+                  {nextAt > now ? ' · in ' + countdown((nextAt - now) / 1000) : ' · due now'}</span></>
+            : <strong className="schedule-time">Not planned yet</strong>}
+        </div>
+        <div className="schedule-next">
+          <small>Right now</small>
+          <strong className="schedule-time">{live.label}</strong>
+          {working && <span className="schedule-wait">{[live.pillar && (pillarName[live.pillar] ?? live.pillar), live.format, live.detail,
+            minutesIn != null ? minutesIn + ' min in' : ''].filter(Boolean).join(' · ')}</span>}
+        </div>
+      </div>
+      <ol className="live-stages" aria-label="Making and posting stages">
+        {stages.map(([id, label], index) => <li key={id} aria-current={index === active ? 'step' : undefined}>{label}</li>)}
+      </ol>
+      {live.stale && <p className="chart-note">No heartbeat for over 25 minutes. If it stays like this, the run is stuck; the lock clears itself after an hour.</p>}
+      <div className="live-metrics">
+        <div><small>Ready images</small><strong>{live.ready_images}</strong></div>
+        <div><small>Ready reels</small><strong>{live.ready_reels}</strong></div>
+        <div><small>Waiting for your OK</small><strong>{live.waiting_approval}</strong></div>
+        <div><small>Posted, last 24 h</small><strong>{live.posted_24h}</strong></div>
+        <div><small>Stories, last 24 h</small><strong>{live.stories_24h}</strong></div>
+        <div><small>Failed, last 24 h</small><strong>{live.failed_24h}</strong></div>
+      </div>
+      <div className="planning-detail">
+        {live.heartbeat && <span>Last heartbeat {time(live.heartbeat)} IST</span>}
+        <span>Images every {data.schedule.image_every_hours ?? '—'} h{data.schedule.images_paused ? ' (paused)' : ''} · reels every {data.schedule.reel_every_hours ?? '—'} h{data.schedule.reels_paused ? ' (paused)' : ''}</span>
+      </div>
+      {send && <div className="live-buttons">
+        <button className="action primary" disabled={busy || working} onClick={() => send({ action: 'dnc_make', channel: 'histold', pillar: '', format: '' })}>
+          <WandSparkles size={16}/>Make the next post now</button>
+        <button className="action" disabled={busy} onClick={() => send({ action: 'dnc_schedule', channel: 'histold', enabled: !data.schedule.enabled })}>
+          {data.schedule.enabled ? <><Pause size={16}/>Pause everything</> : <><Play size={16}/>Resume</>}</button>
+      </div>}
+      {recent && <p className="analytics-info" role="status">{recent.message} · {time(recent.at)} IST</p>}
+    </section>
+    <section className="panel" aria-labelledby="dnc-events-heading">
+      <div className="panel-head"><div><h2 id="dnc-events-heading">Recent events</h2><p>From the laptop runner, newest first.</p></div></div>
+      {live.events.length === 0 ? <p className="empty">No events yet. They appear once the laptop makes or posts something.</p>
+        : <ol className="dnc-events">{live.events.map((item, index) => <li key={item.at + index} className={'dnc-event ' + item.kind}>
+          <time dateTime={item.at}>{time(item.at)}</time><span>{item.text}</span></li>)}</ol>}
     </section>
   </div>;
 }

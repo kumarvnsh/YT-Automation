@@ -11,7 +11,7 @@ type Problem = { key: string; title: string; plain: string; evidence: string; la
 export type BotChannel = { bots: { id: string; name: string; role: string; mission: string }[]; tasks: Task[]; notes: Record<string, string>;
   routines: { bot: string; engine: string; instruction: string; interval: number; next_at: string | null }[];
   decisions: Decision[]; problems: Problem[] };
-export type BotWorkspace = { scope: string; channels: Record<'histold' | 'shotsnip', BotChannel> };
+export type BotWorkspace = { scope: string; channels: Partial<Record<'histold' | 'shotsnip' | 'debugandchill', BotChannel>> };
 
 const intervals = [[0, 'Off'], [3600, 'Hourly'], [21600, 'Every 6 h'], [86400, 'Daily']] as const;
 const tone = (status: string) => status === 'completed' ? 'good' : ['failed', 'interrupted'].includes(status) ? 'warn' : 'neutral';
@@ -45,11 +45,12 @@ function BotCard({ bot, channel, routine, note, busy, send }: { bot: BotChannel[
   </section>;
 }
 
-export function BotsPage({ data, channel, busy, send, recent, time }: { data: BotWorkspace; channel: 'histold' | 'shotsnip'; busy: boolean;
+export function BotsPage({ data, channel, busy, send, recent, time }: { data: BotWorkspace; channel: 'histold' | 'shotsnip' | 'debugandchill'; busy: boolean;
   send?: Send; recent?: CommandEvent; time: Time }) {
   const view = data.channels[channel];
   const [limit, setLimit] = useState(8);
   const act = (extra: Record<string, string | number>) => send?.({ action: 'bot_action', channel, ...extra });
+  if (!view) return <section className="panel empty">No bots for this channel yet. They appear after the dashboard restarts.</section>;
   const name = (id: string) => view.bots.find(bot => bot.id === id)?.name ?? id;
   const pending = view.decisions.filter(item => item.status === 'pending');
   const resolved = view.decisions.filter(item => item.status !== 'pending');

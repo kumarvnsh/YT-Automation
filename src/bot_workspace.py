@@ -23,10 +23,15 @@ BOTS = [
      'mission':'Find a supported content opportunity and propose one measurable experiment.'},
     {'id':'shotsnip','name':'Shotsnip producer','role':'Clipping strategy','scope':'shotsnip',
      'mission':'Compare creator results at similar upload ages and recommend the next clipping test.'},
+    {'id':'debugandchill','name':'Debug and Chill producer','role':'Tech content strategy','scope':'debugandchill',
+     'mission':'Compare reach, saves and shares by pillar and format on Facebook and Instagram, and propose one '
+               'measurable change to the rotation, posting times or post style.'},
     {'id':'operations','name':'Operations monitor','role':'Reliability','scope':'both',
      'mission':'Explain current blockers, distinguish historical errors, and propose concrete recovery checks.'},
 ]
-CHANNELS = ('histold','shotsnip')
+CHANNELS = ('histold','shotsnip','debugandchill')
+# Debug and Chill starts with its producer daily and the Operations monitor every 6 hours; the owner can change both.
+DEFAULT_ROUTINES = (('debugandchill','debugandchill',86400),('operations','debugandchill',21600))
 INTERVALS = (0,3600,21600,86400)
 
 
@@ -443,7 +448,8 @@ class Workspace:
                     str(len(findings['suspect_metrics']))+' suspect metric(s)')
         if task['bot']=='operations':self.request_repair(task)
         if new and self.notify:
-            channel={'histold':'Histold (history channel)','shotsnip':'Shotsnip (funny animal and baby clips)'}.get(task['channel'],task['channel'])
+            channel={'histold':'Histold (history channel)','shotsnip':'Shotsnip (funny animal and baby clips)',
+                     'debugandchill':'Debug and Chill (tech posts)'}.get(task['channel'],task['channel'])
             lines=['• '+(f.get('plain') or f['title']) for f in new[:3]]
             text=('⚠️ Sir, something needs fixing on '+channel+':\n\n'+'\n'.join(lines)+
                   '\n\nIf it is still happening at the next hourly check, it will be fixed automatically. '
@@ -518,5 +524,8 @@ class Workspace:
             self.worker_lock=lock
             with self.db() as db:
                 db.execute("UPDATE tasks SET status='interrupted',stage='Dashboard restarted; inspect before retrying' WHERE status='running'")
+                for bot,channel,interval in DEFAULT_ROUTINES:
+                    mission=next(b['mission'] for b in BOTS if b['id']==bot)
+                    db.execute('INSERT OR IGNORE INTO routines VALUES(?,?,?,?,?,?)',(bot,channel,'analyst',mission,interval,time.time()+600))
             self.thread=threading.Thread(target=self.loop,daemon=True,name='bot-workspace')
             self.thread.start()

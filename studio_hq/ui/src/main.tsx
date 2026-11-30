@@ -23,7 +23,7 @@ const sections = [
   { id: 'histold', label: 'Histold', icon: BookOpen, intro: 'Video making on this PC, topics, experiments, the assistant, approvals, and strategy controls.',
     subs: [['live', 'Live'], ['posts', 'Posts'], ['topics', 'Topics'], ['experiments', 'Experiments'], ['assistant', 'Assistant'], ['approvals', 'Approvals'], ['controls', 'Controls'], ['bots', 'Bots']] },
   { id: 'debugandchill', label: 'Debug and Chill', icon: Code, intro: 'Tech posts for the Debug and Chill Facebook Page and Instagram: repos, news, did you know and dev tips.',
-    subs: [['posts', 'Posts'], ['stats', 'Stats']] },
+    subs: [['live', 'Live'], ['posts', 'Posts'], ['controls', 'Controls'], ['stats', 'Stats'], ['bots', 'Bots']] },
   { id: 'plan', label: 'Plan', icon: CalendarDays, intro: 'The publishing calendar, earnings, and costs.',
     subs: [['calendar', 'Calendar'], ['money', 'Money'], ['jobs', 'Job usage']] },
   { id: 'system', label: 'System', icon: Server, intro: 'Storage, background jobs, AI settings, the archive, and original tools.',

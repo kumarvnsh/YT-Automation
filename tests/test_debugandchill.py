@@ -9,8 +9,7 @@ from unittest import mock
 from src import debugandchill as dnc
 from src.config import Config
 
-CFG = Config({'debugandchill': {'hours_utc': [8, 16], 'approve_until': '2026-12-14', 'always_approve_pillars': ['news']},
-              'meta': {'api_version': 'v21.0'}})
+CFG = Config({'debugandchill': {'approve_until': '2026-12-14'}, 'meta': {'api_version': 'v21.0'}})
 
 
 class Queue(unittest.TestCase):
@@ -18,7 +17,8 @@ class Queue(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         root = Path(self.folder.name)
         self.patches = [mock.patch.object(dnc, 'POSTS', root), mock.patch.object(dnc, 'QUEUE', root / 'queue.json'),
-                        mock.patch.object(dnc, 'IDS', root / 'ids.json'), mock.patch.object(dnc, 'ANALYTICS', root / 'a.json')]
+                        mock.patch.object(dnc, 'IDS', root / 'ids.json'), mock.patch.object(dnc, 'ANALYTICS', root / 'a.json'),
+                        mock.patch.object(dnc, 'CONTROL', root / 'missing-control.json')]
         for p in self.patches:
             p.start()
         self.card = root / 'slide01.jpg'
@@ -29,35 +29,50 @@ class Queue(unittest.TestCase):
             p.stop()
         self.folder.cleanup()
 
-    def test_week_mix_matches_the_approved_plan(self):
-        week = dnc.week(CFG)
-        self.assertEqual(Counter(p for day in week for p, _ in day), {'repo': 5, 'news': 3, 'dyk': 3, 'tip': 3})
-        self.assertEqual(sum(f == 'reel' for day in week for _, f in day), 5)
-        self.assertEqual(dnc.plan_for(CFG, '2026-12-01T16'), ('repo', 'reel'))  # Tuesday evening
+    def test_images_every_3_and_reels_every_4_hours_never_share_an_hour(self):
+        slots = dnc.day_slots(CFG, datetime(2026, 12, 20, tzinfo=timezone.utc))
+        images = [h for h, kind in slots if kind == 'image']
+        reels = [h for h, kind in slots if kind == 'reel']
+        self.assertEqual(images, [1, 4, 7, 10, 13, 16, 19, 22])
+        self.assertEqual(reels, [2, 6, 11, 14, 18, 23])  # 10 and 22 belong to images, so those reels move an hour
+        self.assertFalse(set(images) & set(reels))
+        self.assertEqual(dnc.plan_for(CFG, '2026-12-20T02')[1], 'reel')
+        self.assertNotEqual(dnc.plan_for(CFG, '2026-12-20T01')[1], 'reel')
+
+    def test_ramp_then_owner_settings_win(self):
+        cfg = Config({'debugandchill': {'ramp': {'until': '2026-12-14', 'image_every_hours': 6, 'reel_every_hours': 8}}})
+        early = dnc.day_slots(cfg, datetime(2026, 12, 1, tzinfo=timezone.utc))
+        self.assertEqual(len(early), 7)
+        self.assertEqual(len(dnc.day_slots(cfg, datetime(2026, 12, 15, tzinfo=timezone.utc))), 14)
+        with mock.patch.object(dnc, 'CONTROL', Path(self.folder.name) / 'control.json'):
+            dnc.CONTROL.write_text(json.dumps({'enabled': True, 'reels_paused': True, 'image_every_hours': 12}))
+            self.assertEqual(dnc.day_slots(cfg, datetime(2026, 12, 1, tzinfo=timezone.utc)), [(1, 'image'), (13, 'image')])
 
     def test_approval_rules(self):
         self.assertTrue(dnc.needs_approval(CFG, 'repo', datetime(2026, 12, 14, 20, tzinfo=timezone.utc)))
         self.assertFalse(dnc.needs_approval(CFG, 'repo', datetime(2026, 12, 15, 1, tzinfo=timezone.utc)))
         self.assertTrue(dnc.needs_approval(CFG, 'news', datetime(2027, 1, 1, tzinfo=timezone.utc)))
+        self.assertFalse(dnc.needs_approval(Config({'debugandchill': {'approve_news': False}}), 'news'))
 
     def test_next_slot_to_make_skips_slots_that_have_a_post(self):
-        when = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
-        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-01T16')
-        dnc.save_queue([{'id': 'a', 'status': 'approved', 'for_slot': '2026-12-01T16'}])
-        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-02T08')
-        dnc.save_queue([{'id': 'a', 'status': 'failed', 'for_slot': '2026-12-01T16'}])
-        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-01T16')
+        when = datetime(2026, 12, 20, 2, 30, tzinfo=timezone.utc)
+        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T04')
+        dnc.save_queue([{'id': 'a', 'status': 'approved', 'for_slot': '2026-12-20T04'}])
+        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T06')
+        dnc.save_queue([{'id': 'a', 'status': 'failed', 'for_slot': '2026-12-20T04'}])
+        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T04')
+        self.assertIsNone(dnc.next_to_make(Config({'debugandchill': {'make_ahead_hours': 1}}), when))
 
-    def test_claim_takes_its_own_slot_then_a_missed_one_and_never_twice(self):
+    def test_claim_takes_its_own_slot_then_a_missed_one_of_the_same_kind(self):
         files = [str(self.card)]
-        dnc.save_queue([{'id': 'old', 'status': 'approved', 'for_slot': '2026-12-01T08', 'files': files, 'caption': 'x'},
-                        {'id': 'mine', 'status': 'approved', 'for_slot': '2026-12-01T16', 'files': files, 'caption': 'x'},
-                        {'id': 'wait', 'status': 'awaiting_approval', 'for_slot': '2026-12-01T16', 'files': files, 'caption': 'x'}])
-        when = datetime(2026, 12, 1, 16, 2, tzinfo=timezone.utc)
-        self.assertEqual(dnc.claim_slot(CFG, '2026-12-01T16', when)['id'], 'mine')
-        self.assertIsNone(dnc.claim_slot(CFG, '2026-12-01T16', when))
-        self.assertEqual(dnc.claim_slot(CFG, '2026-12-02T08', datetime(2026, 12, 2, 8, 1, tzinfo=timezone.utc))['id'], 'old')
-        self.assertIsNone(dnc.claim_slot(CFG, '2026-12-02T09', datetime(2026, 12, 2, 9, 1, tzinfo=timezone.utc)))
+        dnc.save_queue([{'id': 'old', 'status': 'approved', 'format': 'carousel', 'for_slot': '2026-12-20T01', 'files': files, 'caption': 'x'},
+                        {'id': 'oldreel', 'status': 'approved', 'format': 'reel', 'for_slot': '2026-12-20T02', 'files': files, 'caption': 'x'},
+                        {'id': 'mine', 'status': 'approved', 'format': 'image', 'for_slot': '2026-12-20T04', 'files': files, 'caption': 'x'}])
+        self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T04', datetime(2026, 12, 20, 4, 2, tzinfo=timezone.utc))['id'], 'mine')
+        self.assertIsNone(dnc.claim_slot(CFG, '2026-12-20T04', datetime(2026, 12, 20, 4, 3, tzinfo=timezone.utc)))
+        self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T06', datetime(2026, 12, 20, 6, 1, tzinfo=timezone.utc))['id'], 'oldreel')
+        self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T07', datetime(2026, 12, 20, 7, 1, tzinfo=timezone.utc))['id'], 'old')
+        self.assertIsNone(dnc.claim_slot(CFG, '2026-12-20T08', datetime(2026, 12, 20, 8, 1, tzinfo=timezone.utc)))
 
     def test_approving_a_future_post_waits_for_its_slot(self):
         dnc.save_queue([{'id': 'p', 'status': 'awaiting_approval', 'for_slot': '2026-12-01T16'},
@@ -135,6 +150,14 @@ class Publish(unittest.TestCase):
 
 
 class StudioView(unittest.TestCase):
+    def test_settings_are_validated(self):
+        from studio_hq import debugandchill_view as view
+        self.assertEqual(view.check({'action': 'dnc_settings', 'settings': {'reel_every_hours': 4, 'stories': False}}),
+                         'reel_every_hours=4,stories=False')
+        for bad in ({'reel_every_hours': 5}, {'stories': 'yes'}, {'page_id': '1'}, {'approve_until': 'soon'}, {}):
+            with self.assertRaises(ValueError):
+                view.check({'action': 'dnc_settings', 'settings': bad})
+
     def test_check(self):
         from studio_hq import debugandchill_view as view
         self.assertEqual(view.check({'action': 'dnc_make', 'pillar': 'tip', 'format': 'reel'}), 'tip:reel')
@@ -147,3 +170,19 @@ class StudioView(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Stories(unittest.TestCase):
+    def test_reel_goes_to_both_stories_once_and_a_failure_is_only_noted(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(dnc, 'POSTS', Path(folder)), \
+                mock.patch.object(dnc, 'QUEUE', Path(folder) / 'q.json'):
+            dnc.save_queue([{'id': 'r', 'status': 'posting', 'format': 'reel'}])
+            with mock.patch('src.meta_uploader._publish_instagram', return_value='igs') as ig, \
+                    mock.patch('src.meta_uploader._publish_facebook_story', side_effect=RuntimeError('nope')):
+                dnc.share_stories('T', 'P', 'I', 'v21.0', 'https://x/reel.mp4', 'r', {'instagram_id': '1', 'facebook_id': '2'})
+                self.assertEqual(ig.call_args.kwargs['media_type'], 'STORIES')
+                dnc.share_stories('T', 'P', 'I', 'v21.0', 'https://x/reel.mp4', 'r', {'instagram_id': '1', 'facebook_id': '2'})
+                self.assertEqual(ig.call_count, 1)
+            row = dnc.find('r')
+            self.assertEqual(row['instagram_story_id'], 'igs')
+            self.assertIn('nope', row['facebook_story_error'])

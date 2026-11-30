@@ -226,8 +226,14 @@ def debugandchill(now: datetime, slot: str, state: dict, dry_run: bool) -> bool:
         enabled = bool(posts.get('enabled'))
     if not enabled or not python.is_file():
         return False
+    try:  # the posting hours come from two streams (images, reels) and Studio HQ's Controls
+        sys.path.insert(0, str(ROOT))
+        from src.debugandchill import hours as dnc_hours
+        posting_hours = dnc_hours(cfg, now)
+    except Exception:  # noqa: BLE001
+        posting_hours = []
     modes = []
-    if now.hour in (posts.get('hours_utc') or []) and now.minute < PUBLISH_WINDOW_MIN and state.get('debugandchill') != slot:
+    if now.hour in posting_hours and now.minute < PUBLISH_WINDOW_MIN and state.get('debugandchill') != slot:
         modes.append(['--scheduled', '--slot', slot])
         state['debugandchill'] = slot
     else:

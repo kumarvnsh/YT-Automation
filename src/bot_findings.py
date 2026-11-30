@@ -25,7 +25,7 @@ from pathlib import Path
 
 MARKER = 'FINDINGS_JSON:'
 FILE = 'findings.json'
-CHANNELS = ('histold', 'shotsnip')
+CHANNELS = ('histold', 'shotsnip', 'debugandchill')
 PLATFORMS = ('fb', 'ig', 'yt')
 MAX_FAILURES = 5
 MAX_SUSPECTS = 40
