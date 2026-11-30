@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T01:00:45.164416+00:00",
+  "updated": "2026-11-30T05:00:53.302888+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 107
+      "measured_videos": 106
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
         "Which Chinese Word Is Hiding in Your Morning Cup?"
       ],
-      "measured_videos": 113
+      "measured_videos": 112
     }
   },
   "evaluation_metric": "likes / views",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 87,
-          "mean_like_rate": 0.003071
+          "measured_videos": 86,
+          "mean_like_rate": 0.003107
         },
         "fb": {
-          "measured_videos": 86,
-          "mean_like_rate": 0.002075
+          "measured_videos": 85,
+          "mean_like_rate": 0.002099
         },
         "ig": {
-          "measured_videos": 96,
-          "mean_like_rate": 0.152795
+          "measured_videos": 95,
+          "mean_like_rate": 0.15434
         }
       },
       "Museum object": {
@@ -162,10 +162,10 @@
       }
     }
   },
-  "videos_scored": 107,
+  "videos_scored": 106,
   "weights": {
     "series": {
-      "school_myths": 0.0686,
+      "school_myths": 0.0685,
       "mistakes": 0.0693,
       "almost": 0.0693,
       "erased": 0.0703,
@@ -181,50 +181,50 @@
       "found_by_accident": 0.0703
     },
     "region": {
-      "india": 0.1128,
+      "india": 0.1127,
       "africa": 0.1132,
       "japan": 0.1172,
       "china": 0.1159,
-      "russia": 0.1149,
+      "russia": 0.1148,
       "middle_east": 0.103,
-      "europe": 0.117,
+      "europe": 0.1169,
       "americas": 0.103,
-      "asia_pacific": 0.103
+      "asia_pacific": 0.1033
     },
     "duration_variant": {
-      "concise": 0.5281,
-      "story": 0.4719
+      "concise": 0.5277,
+      "story": 0.4723
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "weird_dark": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "spy_gadgets": {
         "n": 0,
@@ -236,7 +236,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "worst_jobs": {
         "n": 0,
@@ -244,21 +244,21 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "found_by_accident": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.448
       }
     },
     "region": {
       "india": {
         "n": 11,
-        "mean_score": 0.491
+        "mean_score": 0.49
       },
       "africa": {
         "n": 11,
@@ -274,23 +274,23 @@
       },
       "russia": {
         "n": 9,
-        "mean_score": 0.499
+        "mean_score": 0.498
       },
       "middle_east": {
         "n": 9,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.508
+        "mean_score": 0.507
       },
       "americas": {
         "n": 9,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "asia_pacific": {
-        "n": 9,
-        "mean_score": 0.449
+        "n": 8,
+        "mean_score": 0.448
       }
     },
     "duration_variant": {
@@ -299,7 +299,7 @@
         "mean_score": 0.515
       },
       "story": {
-        "n": 39,
+        "n": 38,
         "mean_score": 0.473
       }
     }
