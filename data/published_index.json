@@ -9674,5 +9674,71 @@
     "production_profile": 2,
     "facebook_id": "2354393665337241",
     "instagram_id": "17958138930320486"
+  },
+  {
+    "video_id": "U1riGM13MvQ",
+    "run_id": "",
+    "stage_dir_name": "20261201_023009_956766_short",
+    "title": "Old Lighthouses Wasted Most of Their Own Light",
+    "published_at": "2026-11-30T23:02:52.660897+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Moving atlas",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 37,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 36,
+      "lane": "ingenious_solutions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "Lighthouses on dangerous coasts such as North Carolina's Outer Banks lost most of their lamp light to scattering, and the brightest beams could be seen only 8-12 miles away. Augustin Fresnel's 1822 lens used rings of glass prisms to bend the scattered rays into one beam, cutting light loss to at most 20% and letting the light reach the horizon, more than 20 miles out.",
+          "opening_visual": "A simple diagram of an open flame with light rays escaping in every direction, labelled 'nearly 97% lost', then switching to a beehive-shaped Fresnel lens with the rays bent into a single horizontal beam.",
+          "payoff": "The fix was not a bigger fire. Shaped glass collected light that was already being wasted. NPS says a reflector loses 60-80% of a light and a Fresnel lens at most 20%, and that by 1859 almost all of North Carolina's lighthouses had these lenses. Limitation: the loss figures and ranges come from one NPS page, which does not say how or when the tests were done. Real visibility also depends on conditions, and the page does not claim the lens ended shipwrecks.",
+          "viewer_reason": "It is easy to picture, and the cause is surprising: glass that bends light did more than a stronger flame would. The same prism idea is still in use, and NPS says many lighthouses still run on Fresnel lenses.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Benjamin Franklin's pointed iron lightning rod protected buildings from lightning fires by carrying the strike safely into the ground.",
+          "opening_visual": "A rooftop iron rod with a diagram of the charge path down into the earth.",
+          "payoff": "A plain sharpened rod and a ground connection made buildings safer.",
+          "viewer_reason": "Most people know the name, and lightning rods are still in use.",
+          "rejection_reason": "My search for this on approved institutions returned only non-approved sources (fi.edu, founders.archives.gov, ushistory.org, AIP). The one Smithsonian result was about Joseph Henry, not Franklin's rod. The core mechanism could not be cited from approved hosts."
+        },
+        {
+          "premise": "Frederic Tudor, the Boston 'Ice King', shipped ice harvested from frozen ponds by train and ship to cities around the world (from the supplied NPS icebox page).",
+          "opening_visual": "The 1850 catalogue illustration of ice saws and grapples, followed by a map of shipping routes.",
+          "payoff": "Ice cut from winter ponds and packed in sawdust lasted into summer and reached distant markets.",
+          "viewer_reason": "It is surprising that ice was harvested and shipped long distances as a product.",
+          "rejection_reason": "It overlaps closely with recent subjects ('How Did Kitchens Stay Cold Before Electricity?' and 'Could a Desert Keep Ice Frozen Through the Hottest Summer?'). It is also mostly a business story, not a dangerous or expensive problem solved by an unexpected mechanism."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "It is the only premise with a clear problem and mechanism that one fetched approved page supports directly. It turns into simple diagrams easily, it does not repeat a recent subject, and the qualified version (much longer range and far less light lost, not the end of shipwrecks) fits comfortably in 35 seconds."
+    },
+    "voice": "chatterbox",
+    "category": "ingenious_solutions",
+    "editorial_slot": 165,
+    "editorial_region": "global",
+    "editorial_series": "Ingenious Solutions",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Old lighthouses threw away most of their light.",
+    "duration": 34.852625,
+    "production_profile": 2,
+    "facebook_id": "1860364725159036",
+    "instagram_id": "17932611105428224"
   }
 ]
