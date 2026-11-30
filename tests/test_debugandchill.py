@@ -201,6 +201,11 @@ class Memes(unittest.TestCase):
             p.stop()
         self.folder.cleanup()
 
+    def test_the_image_stream_has_no_carousels(self):
+        self.assertEqual({f for _, f in dnc.rotation(CFG, 'image')}, {'image'})
+        from src.config import load_config
+        self.assertEqual({f for _, f in dnc.rotation(load_config(), 'image')}, {'image'})
+
     def test_memes_are_in_the_image_stream_only(self):
         pillars = Counter(p for p, _ in dnc.rotation(CFG, 'image'))
         self.assertEqual(pillars['meme'], 2)
