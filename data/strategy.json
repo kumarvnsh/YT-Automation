@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:02:08.481229+00:00",
+  "updated": "2026-11-30T13:00:54.476331+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -20,7 +20,7 @@
         "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
         "Which Chinese Word Is Hiding in Your Morning Cup?"
       ],
-      "measured_videos": 111
+      "measured_videos": 112
     }
   },
   "evaluation_metric": "likes / views",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 85,
-          "mean_like_rate": 0.003144
-        },
-        "ig": {
-          "measured_videos": 94,
-          "mean_like_rate": 0.154209
+          "measured_videos": 84,
+          "mean_like_rate": 0.003181
         },
         "fb": {
           "measured_videos": 84,
           "mean_like_rate": 0.002124
+        },
+        "ig": {
+          "measured_videos": 93,
+          "mean_like_rate": 0.157125
         }
       },
       "Museum object": {
@@ -56,16 +56,16 @@
       },
       "Graphic novel": {
         "yt": {
-          "measured_videos": 3,
+          "measured_videos": 4,
           "mean_like_rate": 0.0
         },
         "fb": {
-          "measured_videos": 3,
-          "mean_like_rate": 0.002855
+          "measured_videos": 4,
+          "mean_like_rate": 0.002141
         },
         "ig": {
-          "measured_videos": 3,
-          "mean_like_rate": 0.168651
+          "measured_videos": 4,
+          "mean_like_rate": 0.376488
         }
       },
       "Moving atlas": {
@@ -75,7 +75,7 @@
         },
         "ig": {
           "measured_videos": 4,
-          "mean_like_rate": 0.788462
+          "mean_like_rate": 0.705128
         },
         "yt": {
           "measured_videos": 2,
@@ -89,7 +89,7 @@
         },
         "ig": {
           "measured_videos": 4,
-          "mean_like_rate": 0.188792
+          "mean_like_rate": 0.188772
         },
         "yt": {
           "measured_videos": 3,
@@ -107,7 +107,7 @@
         },
         "ig": {
           "measured_videos": 3,
-          "mean_like_rate": 0.185185
+          "mean_like_rate": 0.184211
         }
       },
       "Annotated blueprint": {
@@ -149,7 +149,7 @@
         },
         "ig": {
           "measured_videos": 3,
-          "mean_like_rate": 0.058582
+          "mean_like_rate": 0.05858
         }
       }
     },
@@ -181,19 +181,19 @@
       "found_by_accident": 0.0703
     },
     "region": {
-      "india": 0.1137,
-      "africa": 0.113,
-      "japan": 0.1171,
-      "china": 0.1158,
-      "russia": 0.1147,
-      "middle_east": 0.1029,
-      "europe": 0.1168,
-      "americas": 0.1029,
-      "asia_pacific": 0.1032
+      "india": 0.1136,
+      "africa": 0.114,
+      "japan": 0.1169,
+      "china": 0.1156,
+      "russia": 0.1146,
+      "middle_east": 0.1028,
+      "europe": 0.1167,
+      "americas": 0.1028,
+      "asia_pacific": 0.1031
     },
     "duration_variant": {
-      "concise": 0.5284,
-      "story": 0.4716
+      "concise": 0.5272,
+      "story": 0.4728
     }
   },
   "stats": {
@@ -261,8 +261,8 @@
         "mean_score": 0.494
       },
       "africa": {
-        "n": 11,
-        "mean_score": 0.491
+        "n": 10,
+        "mean_score": 0.496
       },
       "japan": {
         "n": 9,
@@ -295,11 +295,11 @@
     },
     "duration_variant": {
       "concise": {
-        "n": 67,
-        "mean_score": 0.515
+        "n": 68,
+        "mean_score": 0.514
       },
       "story": {
-        "n": 38,
+        "n": 37,
         "mean_score": 0.473
       }
     }
@@ -312,11 +312,11 @@
     "Coal Miners Sent a Caged Canary Underground Before Going Back In"
   ],
   "losers": [
-    "A Glass Beehive Fixed Lighthouses That Were Wasting Their Light",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Washington's Answer to Smallpox Was a Planned Dose of Smallpox",
     "Voyager's Team Turned Down the Pale Blue Dot Photo Several Times",
-    "An Open Lighthouse Flame Lost Nearly 97% of Its Light"
+    "An Open Lighthouse Flame Lost Nearly 97% of Its Light",
+    "The Smithsonian Began With a Backup Clause in a Foreigner's Will"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
