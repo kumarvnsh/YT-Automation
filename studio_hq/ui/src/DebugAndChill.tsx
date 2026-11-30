@@ -244,7 +244,7 @@ export function DncControls({ data, busy, send, recent, time }: { data: DncData;
   </div>;
 }
 
-const stages: [string, string][] = [['researching', 'Find the story'], ['trending', 'Read the trends'], ['joking', 'Write the meme'],
+const stages: [string, string][] = [['researching', 'Find the story'], ['joking', 'Write the meme'],
   ['checking', 'Check it'], ['drawing', 'Draw the art'], ['rendering', 'Render slides'],
   ['voicing', 'Voice the reel'], ['posting', 'Post'], ['stories', 'Stories']];
 const countdown = (seconds: number) => seconds < 60 ? 'under a minute' : seconds < 3600 ? Math.round(seconds / 60) + ' min'

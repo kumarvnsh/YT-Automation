@@ -208,32 +208,21 @@ class Memes(unittest.TestCase):
         cfg = Config({'debugandchill': {'reel_rotation': [['meme', 'reel'], ['tip', 'reel']]}})
         self.assertEqual(dnc.rotation(cfg, 'reel'), [['tip', 'reel']])
 
-    def test_trends_read_hacker_news_without_a_reddit_login_and_are_cached(self):
-        hn = [{'source': 'Hacker News', 'title': 'Show HN: a tiny shader toy', 'score': 300}]
-        with mock.patch.object(dnc, '_reddit_titles', side_effect=RuntimeError('no Reddit app login')), \
-                mock.patch.object(dnc, '_hn_titles', return_value=hn) as reader:
-            first = dnc.trending()
-            second = dnc.trending()
-        self.assertEqual(first['items'], hn)
-        self.assertIn('Reddit', first['errors'][0])
-        self.assertEqual(second['items'], hn)
-        self.assertEqual(reader.call_count, 1)
-
     def test_an_unfunny_meme_is_rewritten_and_flavours_alternate(self):
         flat = {'setup': 'Code', 'punchline': 'Works', 'art': 'a dev', 'caption': 'c', 'headline': 'flat'}
         good = {'setup': 'Me after fixing one bug', 'punchline': 'Twelve new bugs: hello', 'art': 'a cat at a laptop',
                 'caption': 'Who else?', 'headline': 'Bug hydra', 'flavour': 'tech'}
         replies = [(json.dumps(flat), 'claude'), (json.dumps({'ok': True, 'funny': 3}), 'qwen'),
                    (json.dumps(good), 'claude'), (json.dumps({'ok': True, 'funny': 8}), 'qwen')]
-        with mock.patch.object(dnc, 'trending', return_value={'items': [], 'errors': []}), \
-                mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies) as ai:
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies) as ai:
             meme = dnc.make_meme(CFG, [])
         self.assertEqual(meme['setup'], good['setup'])
         self.assertIn('Twelve', meme['body'])
         self.assertIn('only 3/10 funny', ai.call_args_list[2].args[2])
         self.assertIn('funny tech meme', ai.call_args_list[0].args[2])
-        with mock.patch.object(dnc, 'trending', return_value={'items': [], 'errors': []}), \
-                mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies[2:]) as ai:
+        self.assertIn('web search', ai.call_args_list[0].args[2])
+        self.assertTrue(ai.call_args_list[0].kwargs.get('web'))
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies[2:]) as ai:
             dnc.make_meme(CFG, [{'pillar': 'meme', 'status': 'posted', 'headline': 'x'}])
         self.assertIn('funny gamedev meme', ai.call_args_list[0].args[2])
 

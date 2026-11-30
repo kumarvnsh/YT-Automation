@@ -458,7 +458,7 @@ debugandchill:
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
   # Memes (owner, 30 Nov): original tech and game dev jokes, alternating, two in every eight image slots. They read
-  # what is trending on Reddit (needs D:\histold\secrets\reddit-client-id.txt and reddit-client-secret.txt) and Hacker News as inspiration only.
+  # a web search of what developers talk about this week, as inspiration only (no Reddit).
   image_rotation: [[repo, carousel], [meme, image], [news, image], [tip, carousel], [meme, image], [dyk, image], [repo, carousel], [tip, image]]
   art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
   meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued

@@ -151,11 +151,6 @@ def tool_env(cfg) -> tuple[dict, list[str]]:
             missing.append(key)  # without it Facebook and Instagram posts would silently stop
         else:
             log(f'{key} not set; stock footage fallback is unavailable')
-    # Debug and Chill memes read Reddit with a free "script" app (reddit.com/prefs/apps); without it, Hacker News only.
-    for key, name in (('REDDIT_CLIENT_ID', 'reddit-client-id.txt'), ('REDDIT_CLIENT_SECRET', 'reddit-client-secret.txt')):
-        value = os.environ.get(key) or secret_text(name)
-        if value:
-            env[key] = value
     token = run([gh(), 'auth', 'token']).stdout.strip()
     if token:
         env['GITHUB_TOKEN'] = token  # hosts the mp4 as a release asset for Meta, as in the cloud
