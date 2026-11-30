@@ -432,6 +432,31 @@ fact_posts:
   always_approve: false
   ready_buffer: 3              # reuse finished cards first; prepare one replacement per hourly run
 
+# Debug and Chill tech posts on its own Facebook Page + Instagram @debugandchill (src/debugandchill.py,
+# scripts/run_debugandchill.py). Posted by the same Histold poster system user (META_ACCESS_TOKEN).
+# Plan approved by the owner on 30 Nov 2026: repos as the backbone, news with a developer angle, did you know,
+# Unity/C# dev tips; images, carousels and reels from day one; 2 posts a day while the old pages rebuild trust.
+debugandchill:
+  enabled: true
+  page_username: debugandchill   # page_id / ig_user_id are looked up from the token unless set here
+  page_id: ""
+  ig_user_id: ""
+  hours_utc: [8, 16]             # 1:30 PM and 9:30 PM IST, clear of Histold's fact posts (10, 14, 20) and Shorts
+  approve_until: "2026-12-14"    # first two weeks: every post waits for the owner's OK in Telegram or Studio HQ
+  always_approve_pillars: [news] # news always waits for the owner
+  make_ahead_hours: 30
+  repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
+  hashtags: ["#DebugAndChill", "#coding", "#developer"]
+  # Mon..Sun, [pillar, format] per posting hour: 5 repo, 3 news, 3 did you know, 3 tips, 5 reels a week.
+  week:
+    - [[repo, carousel], [news, image]]
+    - [[tip, carousel], [repo, reel]]
+    - [[dyk, image], [news, image]]
+    - [[repo, carousel], [dyk, reel]]
+    - [[tip, carousel], [repo, reel]]
+    - [[dyk, image], [news, reel]]
+    - [[repo, carousel], [tip, reel]]
+
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
 local_ai:
   order: [claude, codex, antigravity, qwen]   # antigravity = Google Antigravity app (must be open); never researches

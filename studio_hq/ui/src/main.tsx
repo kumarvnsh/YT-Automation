@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BookOpen, CalendarDays, CircleAlert, Home, IconContext, RefreshCw, Scissors, Server, ShieldCheck, StudioLogo } from './icons';
+import { BookOpen, CalendarDays, CircleAlert, Code, Home, IconContext, RefreshCw, Scissors, Server, ShieldCheck, StudioLogo } from './icons';
 import type { Command, Send } from './Controls';
-import { HistoldPage, HomePage, PlanPage, ShotsnipPage, SystemPage, bytes, type PageProps, type Snapshot } from './Pages';
+import { DebugAndChillPage, HistoldPage, HomePage, PlanPage, ShotsnipPage, SystemPage, bytes, type PageProps, type Snapshot } from './Pages';
 import './styles.css';
 
 const formatTime = new Intl.DateTimeFormat('en-IN', {
@@ -17,11 +17,13 @@ function timestamp(value: string | null) {
 /** Five sections, each with at most one row of sub-pages. Every page has its own address. */
 const sections = [
   { id: 'home', label: 'Home', icon: Home, intro: 'Channel performance across every platform.',
-    subs: [['histold', 'Histold'], ['shotsnip', 'Shotsnip']] },
+    subs: [['histold', 'Histold'], ['shotsnip', 'Shotsnip'], ['debugandchill', 'Debug and Chill']] },
   { id: 'shotsnip', label: 'Shotsnip', icon: Scissors, intro: 'Live clipping, the clip queue, sources, and the agent.',
     subs: [['live', 'Live'], ['clips', 'Clips'], ['queue', 'Queue'], ['targets', 'Targets'], ['agent', 'Agent'], ['bots', 'Bots']] },
   { id: 'histold', label: 'Histold', icon: BookOpen, intro: 'Video making on this PC, topics, experiments, the assistant, approvals, and strategy controls.',
     subs: [['live', 'Live'], ['posts', 'Posts'], ['topics', 'Topics'], ['experiments', 'Experiments'], ['assistant', 'Assistant'], ['approvals', 'Approvals'], ['controls', 'Controls'], ['bots', 'Bots']] },
+  { id: 'debugandchill', label: 'Debug and Chill', icon: Code, intro: 'Tech posts for the Debug and Chill Facebook Page and Instagram: repos, news, did you know and dev tips.',
+    subs: [['posts', 'Posts'], ['stats', 'Stats']] },
   { id: 'plan', label: 'Plan', icon: CalendarDays, intro: 'The publishing calendar, earnings, and costs.',
     subs: [['calendar', 'Calendar'], ['money', 'Money'], ['jobs', 'Job usage']] },
   { id: 'system', label: 'System', icon: Server, intro: 'Storage, background jobs, AI settings, the archive, and original tools.',
@@ -143,7 +145,7 @@ function App() {
     snapshot, time: timestamp, send: snapshot.controls_enabled ? send : undefined,
     busy: sending || !!tracking || stale || issue, sub, rest,
   };
-  const Page = { home: HomePage, shotsnip: ShotsnipPage, histold: HistoldPage, plan: PlanPage, system: SystemPage }[section.id];
+  const Page = { home: HomePage, shotsnip: ShotsnipPage, histold: HistoldPage, debugandchill: DebugAndChillPage, plan: PlanPage, system: SystemPage }[section.id];
 
   const nav = (className: string) => <nav className={className} aria-label="Sections">
     {sections.map(item => <a key={item.id} href={'#/' + item.id} aria-current={item.id === section.id ? 'page' : undefined}>

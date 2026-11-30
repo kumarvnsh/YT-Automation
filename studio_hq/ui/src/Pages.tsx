@@ -8,6 +8,7 @@ import { AssistantPanel, Calendar, ExperimentPanel, JobUsage, Money, PostingRule
 import { ChannelInsights } from './Insights';
 import { HistoldLiveControls, HistoldLiveOperations, PlanLimits } from './HistoldLive';
 import { FactPosts } from './FactPosts';
+import { DncPosts, DncStats } from './DebugAndChill';
 import { ShotsnipPicks } from './ShotsnipPicks';
 import { BotsPage } from './Bots';
 import { ClipsPage } from './Media';
@@ -27,6 +28,7 @@ export type Snapshot = {
   video_insights?: Partial<Record<'histold' | 'shotsnip', import('./VideoInsights').ChannelVideoInsights | null>> | null;
   histold_live?: import('./HistoldLive').HistoldLiveData | null;
   fact_posts?: import('./FactPosts').FactPostsData | null;
+  debugandchill?: import('./DebugAndChill').DncData | null;
   shotsnip_picks?: import('./ShotsnipPicks').ShotsnipPick[] | null;
   phase3?: PlanningData;
   shotsnip_workspace?: ShotsnipWorkspace;
@@ -101,6 +103,7 @@ function Feed({ items, time, limit }: { items: Item[]; time: Time; limit: number
 }
 
 export function HomePage({ snapshot, time, sub }: PageProps) {
+  if (sub === 'debugandchill') return snapshot.debugandchill ? <DncStats data={snapshot.debugandchill} time={time} /> : <Waiting what="Debug and Chill" />;
   const channel: StudioChannel = sub === 'shotsnip' ? 'shotsnip' : 'histold';
   if (!snapshot.analytics) return <Waiting what="analytics" />;
   return <div className={'scope-' + channel}>
@@ -263,4 +266,12 @@ export function SystemPage({ snapshot, time, send, busy, sub }: PageProps) {
     </div>
     <CommandHistory commands={snapshot.commands} time={time} />
   </div>;
+}
+
+export function DebugAndChillPage({ snapshot, time, send, busy, sub }: PageProps) {
+  const data = snapshot.debugandchill;
+  if (!data) return <Waiting what="Debug and Chill" />;
+  if (sub === 'stats') return <DncStats data={data} time={time} />;
+  return <DncPosts data={data} busy={busy} send={send} time={time}
+    recent={latest(snapshot.commands, 'dnc_make', 'dnc_decide', 'dnc_schedule', 'dnc_retry', 'dnc_remove')} />;
 }

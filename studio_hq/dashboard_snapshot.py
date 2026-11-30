@@ -275,6 +275,14 @@ def _fact_posts(config, media):
         return None
 
 
+def _debugandchill(config, media):
+    try:
+        from .debugandchill_view import snapshot as dnc_snapshot
+        return dnc_snapshot(config, media)
+    except Exception:  # noqa: BLE001 - the Debug and Chill page shows "waiting" instead
+        return None
+
+
 def _shotsnip_picks(config, media):
     try:
         from .shotsnip_picks_view import snapshot as picks_snapshot
@@ -349,6 +357,7 @@ def snapshot(config, previews=None, *, include_finance=False, media=None):
         video_insights=video_summary(config) if include_finance else None,
         histold_live=_histold_live(config) if include_finance else None,
         fact_posts=_fact_posts(config, media) if include_finance else None,
+        debugandchill=_debugandchill(config, media) if include_finance else None,
         shotsnip_picks=_shotsnip_picks(config, media) if include_finance else None,
         phase3=phase3(config, source, roots['shotsnip'], rows, approvals, now, include_finance=include_finance, media=media),
         shotsnip_workspace=shotsnip_workspace(roots['shotsnip']),

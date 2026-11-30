@@ -47,6 +47,8 @@ ACTIONS = {
     'fix_problem': {'label': 'Fix this problem now', 'args': {'channel': '^(histold|shotsnip)$', 'key': '^[a-z0-9-]{1,60}$'}},
     'fact_post': {'label': 'Approve or skip a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$', 'choice': '^(approve|skip)$'}},
     'fact_post_retry': {'label': 'Retry a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$'}},
+    'dnc_post': {'label': 'Approve or skip a Debug and Chill post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$', 'choice': '^(approve|skip)$'}},
+    'dnc_retry': {'label': 'Retry a Debug and Chill post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$'}},
     # Shotsnip asks the owner to choose when it is not sure a clip is funny (owner, 29 Nov).
     'shotsnip_pick': {'label': 'Choose a Shotsnip clip', 'args': {'id': '^[0-9]{8}-[0-9]{6}-[0-9a-f]{6}$',
                                                                'choice': '^([1-3]|skip)$'}},
@@ -318,6 +320,8 @@ def offer_rows(approvals: Approvals, offers) -> list[list[tuple[str, str]]]:
             choices.append((label, 'a:' + approvals.create(action, args, label, ttl=PICK_TTL) + ':y'))
         elif action == 'fact_post':
             choices.append((label, 'a:' + approvals.create(action, args, label) + ':y'))
+        elif action == 'dnc_post':  # made up to a day ahead, so the buttons must last that long
+            choices.append((label, 'a:' + approvals.create(action, args, label, ttl=36 * 3600) + ':y'))
         else:
             rows.append(offer(approvals, action, args, label))
     return ([choices] if choices else []) + rows
@@ -653,6 +657,12 @@ class Controller:
         if action == 'fact_post_retry':
             from src import fact_posts
             return True, fact_posts.retry(args['id'])
+        if action == 'dnc_post':
+            from src import debugandchill
+            return True, debugandchill.decide(args['id'], args['choice'])
+        if action == 'dnc_retry':
+            from src import debugandchill
+            return True, debugandchill.retry(args['id'])
         if action == 'shotsnip_pick':
             return decide_shotsnip_pick(args['id'], args['choice'])
         if action == 'dismiss_problem':

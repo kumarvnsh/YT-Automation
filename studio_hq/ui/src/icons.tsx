@@ -14,6 +14,7 @@ export {
   BookOpenText as BookOpen,
   CalendarDots as CalendarDays,
   Clock,
+  Code,
   HourglassMedium as Hourglass,
   Record,
   Check,
