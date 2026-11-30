@@ -206,6 +206,7 @@ tts:
   # the script on CPU (wav2vec2, no API cost) and tries OpenAI Whisper only if that
   # worker fails and OPENAI_API_KEY is set; "openai" uses Whisper transcription.
   alignment_provider: "local"
+  alignment_torch_home: 'D:\YT-Automation-env\torch-home'   # holds the wav2vec2 model; skipped if absent
   alignment_timeout: 300       # seconds, including the one-time ~360 MB model download
   # Chatterbox is an expressive local model (the Shotsnip venv, GPU when free).
   # If it fails, or its audio does not force-align to the script, Kokoro runs,
@@ -213,8 +214,9 @@ tts:
   provider: "chatterbox"
   chatterbox_python: 'D:\YT-Automation-env\chatterbox-venv\Scripts\python.exe'
   chatterbox_hf_home: 'D:\YT-Automation-env\hf-home'
-  chatterbox_exaggeration: 0.65  # 0.5 = neutral, 0.7+ gets theatrical
-  chatterbox_cfg_weight: 0.4     # lower = livelier pacing
+  chatterbox_exaggeration: 0.6   # 0.5 = neutral, 0.7+ gets theatrical and fast
+  chatterbox_cfg_weight: 0.3     # lower = slower, more deliberate; offsets exaggeration's speed-up
+  max_words_per_minute: 175      # slower takes are stretched to this pace (scripts assume ~150)
   chatterbox_seed: 7
   chatterbox_timeout: 900
   kokoro_voice: "am_michael"

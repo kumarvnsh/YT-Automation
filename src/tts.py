@@ -178,14 +178,16 @@ def _synthesize_chatterbox(cfg: Config, text: str, out_path: Path) -> Voiceover:
         wav = Path(scratch) / "voice.wav"
         request.write_text(json.dumps({
             "text": text, "output": str(wav),
-            "exaggeration": cfg.get("tts.chatterbox_exaggeration", 0.65),
-            "cfg_weight": cfg.get("tts.chatterbox_cfg_weight", 0.4),
+            "exaggeration": cfg.get("tts.chatterbox_exaggeration", 0.6),
+            "cfg_weight": cfg.get("tts.chatterbox_cfg_weight", 0.3),
             "seed": cfg.get("tts.chatterbox_seed", 7),
         }), encoding="utf-8")
         child_env = {**os.environ, "TEMP": scratch, "TMP": scratch}
-        hf_home = os.environ.get("HF_HOME") or cfg.get("tts.chatterbox_hf_home")
-        if hf_home:
-            child_env["HF_HOME"] = hf_home
+        # The Chatterbox weights live in their own cache; the publisher's HF_HOME
+        # points elsewhere and would trigger a fresh multi-GB download.
+        hf_home = cfg.get("tts.chatterbox_hf_home")
+        if hf_home and Path(hf_home).is_dir():
+            child_env["HF_HOME"] = str(hf_home)
         subprocess.run([
             os.environ.get("CHATTERBOX_PYTHON") or cfg.get("tts.chatterbox_python") or sys.executable,
             str(worker), str(request),
@@ -197,8 +199,27 @@ def _synthesize_chatterbox(cfg: Config, text: str, out_path: Path) -> Voiceover:
                         "loudnorm=I=-16:TP=-1.5:LRA=11",
                         "-ar", "24000", str(out_path)], check=True, timeout=120)
     duration = _ffprobe_duration(out_path)
+    duration = _cap_pace(cfg, text, out_path, duration)
     rough = Voiceover(out_path, duration, _estimate_word_timings(text, duration), "estimated")
     return _align_local(cfg, rough, text)
+
+
+def _cap_pace(cfg: Config, text: str, path: Path, duration: float) -> float:
+    """Slow a take that races past tts.max_words_per_minute (pitch is kept).
+
+    Expressive Chatterbox settings speed speech up; Shorts are written for about
+    150 words a minute, so a 220 wpm take sounds rushed and runs short.
+    """
+    limit = float(cfg.get("tts.max_words_per_minute", 0) or 0)
+    words = len(text.split())
+    if not limit or duration <= 0 or words / duration * 60 <= limit:
+        return duration
+    tempo = max(0.75, limit / (words / duration * 60))
+    slowed = path.with_name(path.stem + ".paced" + path.suffix)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(path),
+                    "-af", f"atempo={tempo:.3f}", "-ar", "24000", str(slowed)], check=True, timeout=120)
+    os.replace(slowed, path)
+    return _ffprobe_duration(path)
 
 
 def _checked(cfg: Config, text: str, voiceover: Voiceover) -> Voiceover:
@@ -279,10 +300,16 @@ def _align_local(cfg: Config, voiceover: Voiceover, text: str) -> Voiceover:
         result = Path(scratch) / "result.json"
         request.write_text(json.dumps({"text": text, "audio": str(voiceover.audio_path.resolve())}),
                            encoding="utf-8")
+        child_env = dict(os.environ)
+        # Use the cache that already holds the wav2vec2 model, not the publisher's
+        # empty TORCH_HOME, so alignment never depends on a live download.
+        torch_home = cfg.get("tts.alignment_torch_home")
+        if torch_home and Path(torch_home).is_dir():
+            child_env["TORCH_HOME"] = str(torch_home)
         subprocess.run([
             os.environ.get("KOKORO_PYTHON", sys.executable), "-m", "src.forced_align",
             str(request), str(result),
-        ], cwd=Path(__file__).resolve().parent.parent, check=True,
+        ], cwd=Path(__file__).resolve().parent.parent, check=True, env=child_env,
             timeout=float(cfg.get("tts.alignment_timeout", 300)))
         data = json.loads(result.read_text(encoding="utf-8"))
     words = [WordTiming(w["word"], w["start"], w["end"]) for w in data["words"]]

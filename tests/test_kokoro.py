@@ -84,3 +84,14 @@ class ChatterboxTests(unittest.TestCase):
         self.assertTrue(all(len(p) <= 60 for p in pieces))
         self.assertEqual(' '.join(pieces), ' '.join(text.split()))
         self.assertTrue(all(p.endswith(('.', '?')) for p in pieces))
+
+    def test_rushed_take_is_slowed_to_the_pace_cap(self):
+        import shutil, subprocess
+        from src.tts import _cap_pace, _ffprobe_duration
+        if not shutil.which('ffmpeg'):
+            self.skipTest('ffmpeg missing')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=d=4', '-ar', '24000', str(self.path)], check=True)
+        cfg = Config({'tts': {'max_words_per_minute': 150}})
+        slowed = _cap_pace(cfg, ' '.join(['word'] * 12), self.path, _ffprobe_duration(self.path))  # 180 wpm
+        self.assertAlmostEqual(slowed, 4.8, delta=0.15)
+        self.assertEqual(_cap_pace(cfg, 'two words', self.path, slowed), slowed)  # already slow: untouched
