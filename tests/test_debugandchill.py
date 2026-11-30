@@ -267,3 +267,19 @@ class Memes(unittest.TestCase):
         self.assertTrue(fb.startswith('Who else?'))
         self.assertNotIn('Sources', fb)
         self.assertIn('#gamedev', ig)
+
+
+class ArtSwitch(unittest.TestCase):
+    def test_studio_hq_can_turn_ai_pictures_off(self):
+        from studio_hq import debugandchill_view as view
+        with tempfile.TemporaryDirectory() as folder:
+            control = Path(folder) / 'debugandchill.json'
+            control.write_text(json.dumps({'art': False}), encoding='utf-8')
+            with mock.patch.object(dnc, 'CONTROL', control), mock.patch.object(dnc.plan_ai, 'image') as draw:
+                self.assertIs(dnc.settings(CFG)['art'], False)
+                self.assertIs(dnc.schedule_view(CFG)['art'], False)
+                self.assertIsNone(dnc.draw_art(CFG, {'headline': 'x', 'art': 'a robot'}, 'news', Path(folder)))
+            draw.assert_not_called()
+        self.assertEqual(view.check({'action': 'dnc_settings', 'settings': {'art': False}}), 'art=False')
+        with self.assertRaises(ValueError):
+            view.check({'action': 'dnc_settings', 'settings': {'art': 'no'}})

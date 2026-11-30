@@ -58,7 +58,7 @@ EPOCH = datetime(2026, 11, 30, tzinfo=timezone.utc)
 CONTROL = Path(os.environ.get('HISTOLD_HOME', r'D:\histold')) / 'control' / 'debugandchill.json'
 # What Studio HQ's Controls page may change; its values win over config.yaml.
 LIVE_KEYS = {'image_every_hours': int, 'reel_every_hours': int, 'images_paused': bool, 'reels_paused': bool,
-             'stories': bool, 'approve_until': str, 'approve_news': bool}
+             'stories': bool, 'approve_until': str, 'approve_news': bool, 'art': bool}
 INTERVALS = (2, 3, 4, 6, 8, 12, 24)
 DEFAULT_DOMAINS = {
     'news': ['blog.google', 'googleblog.com', 'blogs.microsoft.com', 'news.microsoft.com', 'devblogs.microsoft.com',
@@ -275,7 +275,8 @@ def schedule_view(cfg: Config, when: datetime | None = None, count: int = 16) ->
     return {'at': now(), 'image_every_hours': _every(s.get('image_every_hours'), 3), 'reel_every_hours': _every(s.get('reel_every_hours'), 4),
             'images_paused': bool(s.get('images_paused')), 'reels_paused': bool(s.get('reels_paused')),
             'stories': s.get('stories', True) is not False, 'approve_until': str(s.get('approve_until') or ''),
-            'approve_news': s.get('approve_news', True) is not False, 'ramp_until': str(ramp.get('until') or ''),
+            'approve_news': s.get('approve_news', True) is not False, 'art': s.get('art', True) is not False,
+            'ramp_until': str(ramp.get('until') or ''),
             'owner_set': sorted(live_settings()), 'hours_today': hours(cfg, when), 'slots': slots}
 
 

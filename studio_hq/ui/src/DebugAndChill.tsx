@@ -15,7 +15,7 @@ export type DncPost = {
 export type DncData = {
   schedule: { enabled: boolean; hours_utc: number[]; approve_until: string | null; changed_at: string | null;
     image_every_hours: number | null; reel_every_hours: number | null; images_paused: boolean; reels_paused: boolean;
-    stories: boolean; approve_news: boolean; ramp_until: string | null; owner_set: string[]; planned_at: string | null;
+    stories: boolean; art?: boolean; approve_news: boolean; ramp_until: string | null; owner_set: string[]; planned_at: string | null;
     slots: { slot: string; stream: 'image' | 'reel' | null; pillar: string; format: string }[] };
   posts: DncPost[]; posted_today: number; running: boolean;
   live: { phase: string; label: string; detail: string; post_id: string | null; pillar: string | null; format: string | null;
@@ -208,6 +208,11 @@ export function DncControls({ data, busy, send, recent, time }: { data: DncData;
         <button className="action" disabled={busy || !send} onClick={() => save({ stories: !s.stories })}>{s.stories ? 'Turn off' : 'Turn on'}</button>
         <span className={'status ' + (s.stories ? 'good' : 'neutral')}>{s.stories ? 'On' : 'Off'}</span>
       </div>
+      <div className="dnc-control">
+        <span>AI pictures (Gemini, then Codex) on covers and memes</span>
+        <button className="action" disabled={busy || !send} onClick={() => save({ art: s.art === false })}>{s.art === false ? 'Turn on' : 'Turn off'}</button>
+        <span className={'status ' + (s.art === false ? 'neutral' : 'good')}>{s.art === false ? 'Off' : 'On'}</span>
+      </div>
       {recent && <p className="analytics-info" role="status">{recent.message} · {time(recent.at)} IST</p>}
     </section>
     <section className="panel live-controls" aria-labelledby="dnc-approval-heading">
@@ -239,7 +244,8 @@ export function DncControls({ data, busy, send, recent, time }: { data: DncData;
   </div>;
 }
 
-const stages: [string, string][] = [['researching', 'Find the story'], ['checking', 'Check sources'], ['rendering', 'Render slides'],
+const stages: [string, string][] = [['researching', 'Find the story'], ['trending', 'Read the trends'], ['joking', 'Write the meme'],
+  ['checking', 'Check it'], ['drawing', 'Draw the art'], ['rendering', 'Render slides'],
   ['voicing', 'Voice the reel'], ['posting', 'Post'], ['stories', 'Stories']];
 const countdown = (seconds: number) => seconds < 60 ? 'under a minute' : seconds < 3600 ? Math.round(seconds / 60) + ' min'
   : Math.floor(seconds / 3600) + ' h ' + Math.round((seconds % 3600) / 60) + ' min';
