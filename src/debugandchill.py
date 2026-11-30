@@ -51,8 +51,8 @@ CONTEXT = 1500
 # Two posting streams, each with its own clock and pillar rotation (owner, 30 Nov: images every 3 hrs, reels every
 # 4 hrs, never at the same time). A 3 and a 4 hour clock meet every 12 hours, so a reel that lands on an image hour
 # moves one hour later. Each rotation entry is [pillar, format].
-DEFAULT_IMAGE_ROTATION = [['repo', 'carousel'], ['meme', 'image'], ['news', 'image'], ['tip', 'carousel'],
-                          ['meme', 'image'], ['dyk', 'image'], ['repo', 'carousel'], ['tip', 'image']]
+DEFAULT_IMAGE_ROTATION = [['repo', 'image'], ['meme', 'image'], ['news', 'image'], ['tip', 'image'],
+                          ['meme', 'image'], ['dyk', 'image'], ['repo', 'image'], ['tip', 'image']]  # no carousels (owner, 30 Nov)
 DEFAULT_REEL_ROTATION = [['repo', 'reel'], ['tip', 'reel'], ['dyk', 'reel'], ['news', 'reel'], ['repo', 'reel'], ['tip', 'reel']]
 EPOCH = datetime(2026, 11, 30, tzinfo=timezone.utc)
 CONTROL = Path(os.environ.get('HISTOLD_HOME', r'D:\histold')) / 'control' / 'debugandchill.json'

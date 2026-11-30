@@ -33,7 +33,7 @@ const ist = (hour: number) => { const m = (hour * 60 + 330) % 1440; const h = Ma
 const num = (value: number | null | undefined) => value === null || value === undefined ? '—' : new Intl.NumberFormat('en-IN').format(value);
 const slotTime = (slot: string | null, time: Time) => slot ? time(slot.length === 13 ? slot + ':00:00Z' : slot) + ' IST' : '';
 const pillars: [string, string][] = [['', 'Planned for the next slot'], ['repo', 'Repo of the day'], ['news', 'Tech news'], ['dyk', 'Did you know'], ['tip', 'Dev tip'], ['meme', 'Meme (tech or game dev)']];
-const formats: [string, string][] = [['', 'Planned format'], ['image', 'Image'], ['carousel', 'Carousel'], ['reel', 'Reel']];
+const formats: [string, string][] = [['', 'Planned format'], ['image', 'Image'], ['reel', 'Reel']];
 
 function Preview({ post }: { post: DncPost }) {
   const [slide, setSlide] = useState(0);
