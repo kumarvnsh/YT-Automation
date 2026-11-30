@@ -452,8 +452,8 @@ debugandchill:
     image_every_hours: 6
     reel_every_hours: 8
   stories: true                  # every reel also goes to the Instagram and Facebook Stories
-  approve_until: "2026-12-14"    # first two weeks: every post waits for the owner's OK in Telegram or Studio HQ
-  approve_news: true             # news always waits for the owner
+  approve_until: ""               # owner, 30 Nov 21:17 IST: no approval for any Debug and Chill post
+  approve_news: false            # news posts on its own too (owner, 30 Nov); the source checks still gate it
   make_ahead_hours: 12
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
