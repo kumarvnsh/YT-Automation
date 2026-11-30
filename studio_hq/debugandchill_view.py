@@ -65,7 +65,7 @@ def schedule(config) -> dict:
     return {'enabled': enabled, 'hours_utc': hours, 'approve_until': plan.get('approve_until') or _value(section, 'approve_until'),
             'changed_at': data.get('at'), 'image_every_hours': plan.get('image_every_hours'), 'reel_every_hours': plan.get('reel_every_hours'),
             'images_paused': bool(plan.get('images_paused')), 'reels_paused': bool(plan.get('reels_paused')),
-            'stories': plan.get('stories', True) is not False, 'ai_art': plan.get('ai_art', True) is not False, 'approve_news': plan.get('approve_news', True) is not False,
+            'stories': plan.get('stories', True) is not False, 'approve_news': plan.get('approve_news', True) is not False,
             'ramp_until': plan.get('ramp_until') or None, 'owner_set': [k for k in plan.get('owner_set') or [] if isinstance(k, str)],
             'slots': [{k: s.get(k) for k in ('slot', 'stream', 'pillar', 'format')} for s in slots[:12]],
             'planned_at': plan.get('at')}
@@ -182,7 +182,7 @@ def check(body) -> str:
             if key in ('image_every_hours', 'reel_every_hours'):
                 if type(value) is not int or value not in INTERVALS:
                     raise ValueError('Choose an interval of 2, 3, 4, 6, 8, 12 or 24 hours.')
-            elif key in ('images_paused', 'reels_paused', 'stories', 'approve_news', 'ai_art'):
+            elif key in ('images_paused', 'reels_paused', 'stories', 'approve_news'):
                 if type(value) is not bool:
                     raise ValueError('Choose on or off.')
             elif key == 'approve_until':

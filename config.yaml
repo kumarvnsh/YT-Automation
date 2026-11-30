@@ -457,14 +457,18 @@ debugandchill:
   make_ahead_hours: 12
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
-  # A third of the image stream is tech and game dev memes (owner, 30 Nov). Memes are original jokes on a picture
-  # drawn fresh by Gemini (Codex as backup), never someone else's meme. Trending Reddit and Hacker News titles only
-  # suggest what to joke about.
-  image_rotation: [[meme, image], [repo, carousel], [news, image], [meme, image], [tip, carousel], [dyk, image], [meme, image], [repo, carousel], [tip, image]]
-  ai_art: true                   # Gemini/Codex pictures on memes and news/did-you-know images; plain template when off or out of quota
-  meme_min_funny: 7              # the reviewer's 1-10 score a meme needs
-  meme_trends: true              # read r/ProgrammerHumor, r/gamedev and friends plus Hacker News for today's topics
+  # Memes (owner, 30 Nov): original tech and game dev jokes, alternating, two in every eight image slots. They read
+  # what is trending on Reddit (needs REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET) and Hacker News as inspiration only.
+  image_rotation: [[repo, carousel], [meme, image], [news, image], [tip, carousel], [meme, image], [dyk, image], [repo, carousel], [tip, image]]
+  art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
+  meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
+  # Reels in Histold's video style (owner, 30 Nov): animated code-editor scenes with typed text and code, one
+  # Chatterbox narration timed by forced alignment, burned captions, Histold's transition ticks and soft key clicks.
+  # "slides" = the older still-slide reel. Lo-fi tracks dropped in D:\StudioHQ\private\drafts\debugandchill\assets\music
+  # play under the voice at video.background_music.volume; with none there, reels are voice only, as Histold's are.
+  reel_style: motion
+  reel_captions: {fontsize: 64, outline: 4, margin_bottom: 470}
 
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
 local_ai:

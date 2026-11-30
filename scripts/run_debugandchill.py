@@ -2,7 +2,7 @@
 """Make, post and check Debug and Chill tech posts on this laptop (see src/debugandchill.py).
 
   --check                       can the Histold poster publish to and read the Debug and Chill Page and Instagram?
-  --make [--pillar P --format F] make one post now (repo, news, dyk, tip / image, carousel, reel)
+  --make [--pillar P --format F] make one post now (repo, news, dyk, tip, meme / image, carousel, reel)
   --prepare                     make the post for the next empty slot, ahead of time
   --scheduled --slot HOUR       publish the post for this slot
   --post ID                     post an approved post (again, for a partly posted one)

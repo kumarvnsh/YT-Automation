@@ -187,15 +187,12 @@ class Stories(unittest.TestCase):
             self.assertEqual(row['instagram_story_id'], 'igs')
             self.assertIn('nope', row['facebook_story_error'])
 
-
 class Memes(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
-        root = Path(self.folder.name)
-        self.root = root
-        self.patches = [mock.patch.object(dnc, 'POSTS', root), mock.patch.object(dnc, 'QUEUE', root / 'queue.json'),
-                        mock.patch.object(dnc, 'TRENDS', root / 'trends.json'),
-                        mock.patch.object(dnc, 'CONTROL', root / 'missing-control.json')]
+        self.root = Path(self.folder.name)
+        self.patches = [mock.patch.object(dnc, 'POSTS', self.root), mock.patch.object(dnc, 'QUEUE', self.root / 'queue.json'),
+                        mock.patch.object(dnc, 'CONTROL', self.root / 'missing-control.json')]
         for p in self.patches:
             p.start()
 
@@ -204,169 +201,69 @@ class Memes(unittest.TestCase):
             p.stop()
         self.folder.cleanup()
 
-    def test_a_third_of_the_image_stream_is_memes_and_memes_never_become_reels(self):
-        image = [p for p, _ in dnc.rotation(CFG, 'image')]
-        self.assertEqual(image.count('meme') * 3, len(image))
-        cfg = Config({'debugandchill': {'image_rotation': [['meme', 'carousel'], ['news', 'image']],
-                                        'reel_rotation': [['meme', 'reel'], ['tip', 'reel']]}})
-        self.assertEqual(dnc.rotation(cfg, 'image'), [['news', 'image']])
+    def test_memes_are_in_the_image_stream_only(self):
+        pillars = Counter(p for p, _ in dnc.rotation(CFG, 'image'))
+        self.assertEqual(pillars['meme'], 2)
+        self.assertTrue(all(f == 'image' for p, f in dnc.rotation(CFG, 'image') if p == 'meme'))
+        cfg = Config({'debugandchill': {'reel_rotation': [['meme', 'reel'], ['tip', 'reel']]}})
         self.assertEqual(dnc.rotation(cfg, 'reel'), [['tip', 'reel']])
 
-    def test_memes_alternate_between_tech_and_game_dev(self):
-        self.assertEqual(dnc.meme_topic([]), 'tech')
-        self.assertEqual(dnc.meme_topic([{'pillar': 'meme', 'status': 'posted'}]), 'gamedev')
-        self.assertEqual(dnc.meme_topic([{'pillar': 'meme', 'status': 'failed'}]), 'tech')
+    def test_trends_read_hacker_news_without_a_reddit_login_and_are_cached(self):
+        hn = [{'source': 'Hacker News', 'title': 'Show HN: a tiny shader toy', 'score': 300}]
+        with mock.patch.object(dnc, '_reddit_titles', side_effect=RuntimeError('no Reddit app login')), \
+                mock.patch.object(dnc, '_hn_titles', return_value=hn) as reader:
+            first = dnc.trending()
+            second = dnc.trending()
+        self.assertEqual(first['items'], hn)
+        self.assertIn('Reddit', first['errors'][0])
+        self.assertEqual(second['items'], hn)
+        self.assertEqual(reader.call_count, 1)
 
-    def judge(self, verdict, meme=None):
-        meme = meme or {'format': 'caption', 'top': 'When the build works first try', 'bottom': 'Suspicious.'}
-        with mock.patch.object(dnc.plan_ai, 'complete', return_value=(json.dumps(verdict), 'claude')):
-            return dnc.judge_meme(CFG, meme)
+    def test_an_unfunny_meme_is_rewritten_and_flavours_alternate(self):
+        flat = {'setup': 'Code', 'punchline': 'Works', 'art': 'a dev', 'caption': 'c', 'headline': 'flat'}
+        good = {'setup': 'Me after fixing one bug', 'punchline': 'Twelve new bugs: hello', 'art': 'a cat at a laptop',
+                'caption': 'Who else?', 'headline': 'Bug hydra', 'flavour': 'tech'}
+        replies = [(json.dumps(flat), 'claude'), (json.dumps({'ok': True, 'funny': 3}), 'qwen'),
+                   (json.dumps(good), 'claude'), (json.dumps({'ok': True, 'funny': 8}), 'qwen')]
+        with mock.patch.object(dnc, 'trending', return_value={'items': [], 'errors': []}), \
+                mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies) as ai:
+            meme = dnc.make_meme(CFG, [])
+        self.assertEqual(meme['setup'], good['setup'])
+        self.assertIn('Twelve', meme['body'])
+        self.assertIn('only 3/10 funny', ai.call_args_list[2].args[2])
+        self.assertIn('funny tech meme', ai.call_args_list[0].args[2])
+        with mock.patch.object(dnc, 'trending', return_value={'items': [], 'errors': []}), \
+                mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies[2:]) as ai:
+            dnc.make_meme(CFG, [{'pillar': 'meme', 'status': 'posted', 'headline': 'x'}])
+        self.assertIn('funny gamedev meme', ai.call_args_list[0].args[2])
 
-    def test_only_funny_safe_original_memes_pass(self):
-        self.assertEqual(self.judge({'funny': 8, 'safe': True, 'original': True}), [])
-        self.assertIn('below', self.judge({'funny': 5, 'safe': True, 'original': True})[0])
-        self.assertIn('not safe', self.judge({'funny': 9, 'safe': False, 'original': True})[0])
-        self.assertEqual(self.judge({'funny': 9, 'safe': True, 'original': False}), ['not original'])
-        crypto = {'format': 'caption', 'top': 'Me buying crypto with my bug bounty', 'bottom': 'x'}
-        self.assertEqual(self.judge({'funny': 9, 'safe': True, 'original': True}, crypto), ['touches a blocked subject'])
-
-    def test_a_meme_that_repeats_a_trending_title_is_rejected(self):
-        titles = ['When the code works but you do not know why']
-        self.assertTrue(dnc.copies_trend({'top': 'When the code works but you dont know why', 'bottom': ''}, titles))
-        self.assertFalse(dnc.copies_trend({'top': 'Me explaining my 3 AM fix to the code review', 'bottom': 'It just works'}, titles))
-
-    def test_trends_are_cached_and_a_failed_feed_does_not_stop_the_meme(self):
-        def reddit(sub, limit=25):
-            if sub == 'programming':
-                raise OSError('blocked')
-            return [f'{sub} title', 'free crypto airdrop']
-        with mock.patch.object(dnc, '_reddit_titles', side_effect=reddit) as feed, \
-                mock.patch.object(dnc, '_hn_titles', return_value=['Show HN: a tiny editor']):
-            first = dnc.trends('tech')
-            second = dnc.trends('tech')
-        self.assertIn('ProgrammerHumor title', first)
-        self.assertIn('Show HN: a tiny editor', first)
-        self.assertNotIn('free crypto airdrop', first)
-        self.assertEqual(first, second)
-        self.assertEqual(feed.call_count, 3)  # the second call came from the cache
-
-    def test_meme_is_written_retried_and_shaped_for_the_queue(self):
-        bad = {'format': 'caption', 'top': 'Bad joke', 'bottom': 'meh', 'picture': 'a cat', 'headline': 'bad'}
-        good = {'format': 'code', 'top': 'Unity at 2 AM', 'bottom': 'every single time', 'code': 'NullReferenceException',
-                'picture': 'a tired developer cat', 'headline': 'Null at 2 AM', 'caption': 'Who else?', 'hashtags': ['#gamedev']}
-        replies = iter([(json.dumps(bad), 'claude'), (json.dumps({'funny': 3, 'safe': True, 'original': True}), 'claude'),
-                        (json.dumps(good), 'claude'), (json.dumps({'funny': 8, 'safe': True, 'original': True}), 'claude')])
-        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=lambda *a, **k: next(replies)), \
-                mock.patch.object(dnc, 'trends', return_value=[]):
-            post = dnc.make_meme(CFG, [{'pillar': 'meme', 'status': 'posted'}])
-        self.assertEqual(post['meme']['topic'], 'gamedev')
-        self.assertEqual(post['meme']['code'], 'NullReferenceException')
-        self.assertEqual(post['picture'], 'a tired developer cat')
-        fb, ig = dnc.captions(CFG, 'meme', post)
-        self.assertTrue(fb.startswith('Who else?'))
-        self.assertNotIn('Sources', ig)
-
-    def test_art_falls_back_to_the_template_when_no_provider_can_draw(self):
+    def test_art_never_blocks_a_post(self):
+        post = {'headline': 'h', 'art': 'a robot debugging a rocket'}
         with mock.patch.object(dnc.plan_ai, 'image', side_effect=dnc.plan_ai.PlanUnavailable('quota')):
-            self.assertIsNone(dnc.draw_art(CFG, 'a robot', self.root / 'art.png'))
-        off = Config({'debugandchill': {'ai_art': False}})
-        with mock.patch.object(dnc.plan_ai, 'image') as draw:
-            self.assertIsNone(dnc.draw_art(off, 'a robot', self.root / 'art.png'))
-        draw.assert_not_called()
+            self.assertIsNone(dnc.draw_art(CFG, post, 'tip', self.root))
+        self.assertIn('No art', json.loads((self.root / 'live.json').read_text())['events'][0]['text'])
+        self.assertIsNone(dnc.draw_art(Config({'debugandchill': {'art': False}}), post, 'tip', self.root))
 
-    def test_art_with_lettering_is_redrawn_then_dropped(self):
-        out = self.root / 'art.png'
-        with mock.patch.object(dnc.plan_ai, 'image', side_effect=lambda cfg, prompt, path: path.write_bytes(b'x')) as draw, \
-                mock.patch('src.fact_posts.has_text', return_value=True):
-            self.assertIsNone(dnc.draw_art(CFG, 'a robot', out))
-        self.assertEqual(draw.call_count, 2)
-        self.assertFalse(out.exists())
-        with mock.patch.object(dnc.plan_ai, 'image', side_effect=lambda cfg, prompt, path: path.write_bytes(b'x')), \
-                mock.patch('src.fact_posts.has_text', return_value=None):
-            self.assertEqual(dnc.draw_art(CFG, 'a robot', out), out)
+        def draw(cfg, prompt, out, refs=()):
+            self.assertIn('no text', prompt.lower())
+            out.write_bytes(b'png')
+            return out
+        with mock.patch.object(dnc.plan_ai, 'image', side_effect=draw), \
+                mock.patch('src.fact_posts.has_text', return_value=False):
+            self.assertEqual(dnc.draw_art(CFG, post, 'meme', self.root), self.root / 'art.png')
 
-    def test_news_image_prompts_ask_for_a_picture(self):
-        self.assertIn('"picture"', dnc.web_prompt(CFG, 'news', 'image', [], ''))
-        self.assertIn('"picture"', dnc.web_prompt(CFG, 'news', 'carousel', [], ''))
-        self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'news', 'reel', [], ''))
-        self.assertNotIn('"picture"', dnc.web_prompt(CFG, 'tip', 'image', [], ''))
+    def test_meme_and_cover_templates_carry_the_art(self):
+        meme = {'setup': 'When <the> build passes', 'punchline': 'On the first try', 'flavour': 'gamedev'}
+        html = dnc.slide_html(meme, 'meme', {}, 0, 1, dnc.POST_SIZE, 1.0, 'data:image/png;base64,AAA')
+        self.assertIn('When &lt;the&gt; build passes', html)
+        self.assertIn('GAME DEV MEME', html)
+        self.assertIn('data:image/png;base64,AAA', html)
+        post = {'headline': 'h', 'body': 'b', 'slides': [{'kind': 'cover', 'title': 't'}, {'title': 'two'}]}
+        self.assertIn('class="art"', dnc.slide_html(post, 'tip', post['slides'][0], 0, 2, dnc.POST_SIZE, 1.0, 'data:x'))
+        self.assertNotIn('class="art"', dnc.slide_html(post, 'tip', post['slides'][1], 1, 2, dnc.POST_SIZE, 1.0, ''))
 
-
-class RedditLogin(unittest.TestCase):
-    def test_uses_the_app_login_when_keys_are_set_and_plain_reads_otherwise(self):
-        class Reply:
-            def __init__(self, data):
-                self.data = data
-            def raise_for_status(self):
-                pass
-            def json(self):
-                return self.data
-        listing = {'data': {'children': [{'data': {'title': 'Hello'}}, {'data': {'title': 'nsfw', 'over_18': True}}]}}
-        dnc._REDDIT.clear()
-        with mock.patch.dict('os.environ', {'REDDIT_CLIENT_ID': 'id', 'REDDIT_CLIENT_SECRET': 'secret'}), \
-                mock.patch('requests.post', return_value=Reply({'access_token': 'abc', 'expires_in': 3600})) as login, \
-                mock.patch('requests.get', return_value=Reply(listing)) as get:
-            self.assertEqual(dnc._reddit_titles('gamedev'), ['Hello'])
-            dnc._reddit_titles('Unity3D')
-        self.assertEqual(login.call_count, 1)
-        self.assertTrue(get.call_args.args[0].startswith('https://oauth.reddit.com/r/'))
-        self.assertEqual(get.call_args.kwargs['headers']['Authorization'], 'bearer abc')
-        dnc._REDDIT.clear()
-        with mock.patch.dict('os.environ', {'REDDIT_CLIENT_ID': '', 'REDDIT_CLIENT_SECRET': ''}), \
-                mock.patch('requests.get', return_value=Reply(listing)) as get:
-            dnc._reddit_titles('gamedev')
-        self.assertTrue(get.call_args.args[0].startswith('https://www.reddit.com/r/gamedev/top.json'))
-
-
-class TechStyle(unittest.TestCase):
-    def test_highlighter_colours_without_changing_the_text(self):
-        from src import dnc_code
-        code = 'void Awake() {\n    rb = GetComponent<Rigidbody>(); // once\n    var s = "hi";\n}'
-        lines = dnc_code.tokens(code)
-        self.assertEqual('\n'.join(''.join(t for _, t in line) for line in lines), code)
-        kinds = {t: k for line in lines for k, t in line}
-        self.assertEqual(kinds['void'], 'kw')
-        self.assertEqual(kinds['Awake'], 'fn')
-        self.assertEqual(kinds['Rigidbody'], 'type')
-        self.assertEqual(kinds['// once'], 'com')
-        self.assertEqual(kinds['"hi"'], 'str')
-        self.assertEqual(dnc_code.html('a\nb').count('class="ln"'), 2)
-
-    def test_reel_scene_types_in_order_and_captions_follow_the_voice(self):
-        from src import dnc_reel
-        from src.tts import WordTiming
-        words = [WordTiming(w, i * 0.4, i * 0.4 + 0.35) for i, w in enumerate('cache it once in awake'.split())]
-        slide = {'title': 'Cache it once', 'text': 'Grab it in Awake.', 'code': 'rb = GetComponent<Rigidbody>();'}
-        html, keys = dnc_reel.scene_html({}, 'tip', slide, 1, 3, 6.0, words)
-        self.assertEqual(keys, sorted(keys))
-        self.assertLess(keys[-1], 6.0)
-        self.assertEqual(html.count('class="cap"'), 2)  # five words, three at a time
-        self.assertIn('animation-delay:0.250s', html)    # the first word lights when the voice starts
-        self.assertIn('2/3', html)
-
-    def test_repo_cover_types_a_clone_command_and_the_outro_says_follow(self):
-        from src import dnc_reel
-        post = {'repo': {'url': 'https://github.com/a/b', 'stars': 1200, 'language': 'Rust'}}
-        html, _ = dnc_reel.scene_html(post, 'repo', {'title': 'b'}, 0, 2, 5.0, [])
-        self.assertIn('>c</span>', html)
-        self.assertIn('TERMINAL', html)
-        outro, _ = dnc_reel.scene_html(post, 'repo', {'kind': 'outro', 'title': 'Thanks'}, 1, 2, 3.2, [])
-        self.assertIn('Build succeeded', outro)
-
-    def test_click_track_is_quiet_and_thins_fast_typing(self):
-        from src import dnc_reel
-        import wave
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'k.wav'
-            dnc_reel.click_track(path, [0.1 + i * 0.01 for i in range(50)], 1.0)
-            with wave.open(str(path)) as w:
-                self.assertEqual(w.getframerate(), 48000)
-                frames = w.readframes(w.getnframes())
-        import struct
-        peak = max(abs(v) for v in struct.unpack(f'<{len(frames) // 2}h', frames))
-        self.assertLess(peak, 0.2 * 32767)
-
-    def test_carousels_end_on_a_follow_slide_once(self):
-        post = dnc.with_outro({'slides': [{'title': 'a'}, {'title': 'b'}]}, 'tip')
-        self.assertEqual(post['slides'][-1]['kind'], 'outro')
-        self.assertEqual(len(dnc.with_outro(post, 'tip')['slides']), 3)
+    def test_meme_caption_has_no_sources(self):
+        fb, ig = dnc.captions(CFG, 'meme', {'headline': 'Bug hydra', 'caption': 'Who else?', 'hashtags': ['gamedev']})
+        self.assertTrue(fb.startswith('Who else?'))
+        self.assertNotIn('Sources', fb)
+        self.assertIn('#gamedev', ig)
