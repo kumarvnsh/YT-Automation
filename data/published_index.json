@@ -9608,5 +9608,71 @@
     "production_profile": 2,
     "facebook_id": "1104355422655048",
     "instagram_id": "17872707252658433"
+  },
+  {
+    "video_id": "Fk5E32-5Suo",
+    "run_id": "",
+    "stage_dir_name": "20261130_213011_190967_short",
+    "title": "Fort Monroe Protected Escapees With an Unsettling Argument",
+    "published_at": "2026-11-30T18:03:08.612622+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Graphic novel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 36,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 35,
+      "lane": "decisions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "Rose Kennedy recreated her family's 1917 kitchen with an antique icebox; damage from a later firebombing required its replacement.",
+          "opening_visual": "The restored kitchen and its wooden icebox.",
+          "payoff": "The displayed appliance represents the remembered household rather than surviving unchanged from Kennedy's childhood.",
+          "viewer_reason": "A familiar museum room reveals how historical interiors are reconstructed.",
+          "rejection_reason": "Derived from the supplied NPS page, but overlaps the recent kitchen-refrigeration subject and offers a weaker decision-to-consequence chain."
+        },
+        {
+          "premise": "Ohio's canal planners chose a route through the Cuyahoga Valley partly because nearby water sources could supply the canal at its summit.",
+          "opening_visual": "A simple canal profile showing water needed at the highest level.",
+          "payoff": "A canal's route depended on supplying water at the top, as well as connecting destinations.",
+          "viewer_reason": "The engineering constraint is understandable through one diagram.",
+          "rejection_reason": "Derived from the supplied NPS canal history, but substantially overlaps the recent Ohio canal-route story."
+        },
+        {
+          "premise": "In May 1861, Benjamin Butler refused to return three enslaved men, using the Confederacy's treatment of people as property to justify withholding their labor; this approach helped thousands seek refuge behind Union lines.",
+          "opening_visual": "The documented Fort Monroe gate, followed by a diagram connecting Confederate military labor, Butler's refusal, and refuge within Union lines.",
+          "payoff": "A property argument helped open a route toward freedom. The documented limitation is essential: refuge under this policy left legal freedom unresolved.",
+          "viewer_reason": "The reversal is immediately understandable, while the distinction between protection and freedom gives it a consequential ending.",
+          "rejection_reason": null
+        }
+      ],
+      "selected_index": 2,
+      "selection_reason": "The selected story is absent from the recent subjects, has a concrete decision and documented consequence, and supports a complete short explanation through NPS interpretation, Library of Congress interpretation, and a preserved official approval. These are editorial judgments, not predictions of audience performance."
+    },
+    "voice": "chatterbox",
+    "category": "decisions",
+    "editorial_slot": 164,
+    "editorial_region": "global",
+    "editorial_series": "Decisions With Consequences",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Fort Monroe protected escapees using slavery's own logic.",
+    "duration": 31.101667,
+    "production_profile": 2,
+    "facebook_id": "2354393665337241",
+    "instagram_id": "17958138930320486"
   }
 ]
