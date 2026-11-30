@@ -201,6 +201,12 @@ class Memes(unittest.TestCase):
             p.stop()
         self.folder.cleanup()
 
+    def test_no_carousels_in_the_rotation(self):
+        from src.config import load_config
+        for cfg in (CFG, load_config()):
+            self.assertEqual({f for _, f in dnc.rotation(cfg, 'image')}, {'image'})
+        mixed = Config({'debugandchill': {'image_rotation': [['repo', 'carousel'], ['tip', 'image']]}})
+        self.assertEqual(dnc.rotation(mixed, 'image'), [['tip', 'image']])
     def test_memes_are_in_the_image_stream_only(self):
         pillars = Counter(p for p, _ in dnc.rotation(CFG, 'image'))
         self.assertEqual(pillars['meme'], 2)

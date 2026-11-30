@@ -51,8 +51,9 @@ CONTEXT = 1500
 # Two posting streams, each with its own clock and pillar rotation (owner, 30 Nov: images every 3 hrs, reels every
 # 4 hrs, never at the same time). A 3 and a 4 hour clock meet every 12 hours, so a reel that lands on an image hour
 # moves one hour later. Each rotation entry is [pillar, format].
-DEFAULT_IMAGE_ROTATION = [['repo', 'carousel'], ['meme', 'image'], ['news', 'image'], ['tip', 'carousel'],
-                          ['meme', 'image'], ['dyk', 'image'], ['repo', 'carousel'], ['tip', 'image']]
+# Owner, 30 Nov: single images and reels only. Carousels can still be made by hand, never by the rotation.
+DEFAULT_IMAGE_ROTATION = [['repo', 'image'], ['meme', 'image'], ['news', 'image'], ['tip', 'image'],
+                          ['meme', 'image'], ['dyk', 'image'], ['repo', 'image'], ['tip', 'image']]
 DEFAULT_REEL_ROTATION = [['repo', 'reel'], ['tip', 'reel'], ['dyk', 'reel'], ['news', 'reel'], ['repo', 'reel'], ['tip', 'reel']]
 EPOCH = datetime(2026, 11, 30, tzinfo=timezone.utc)
 CONTROL = Path(os.environ.get('HISTOLD_HOME', r'D:\histold')) / 'control' / 'debugandchill.json'
@@ -227,7 +228,7 @@ def hours(cfg: Config, when: datetime | None = None) -> list[int]:
 def rotation(cfg: Config, stream: str) -> list:
     rows = settings(cfg).get(f'{stream}_rotation') or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
     ok = [r for r in rows if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] in PILLARS and r[1] in FORMATS
-          and (r[1] == 'reel') == (stream == 'reel') and (r[0] != 'meme' or r[1] == 'image')]
+          and r[1] != 'carousel' and (r[1] == 'reel') == (stream == 'reel') and (r[0] != 'meme' or r[1] == 'image')]
     return ok or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
 
 
@@ -998,7 +999,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
     else:
         if slot and not (pillar and fmt):
             pillar, fmt = plan_for(cfg, slot)
-        pillar, fmt = pillar or 'repo', fmt or 'carousel'
+        pillar, fmt = pillar or 'repo', fmt or 'image'
         if pillar == 'meme':
             fmt = 'image'  # memes are single pictures in the image stream
         if pillar not in PILLARS or fmt not in FORMATS:

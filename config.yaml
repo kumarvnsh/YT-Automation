@@ -441,7 +441,7 @@ debugandchill:
   page_username: debugandchill   # page_id / ig_user_id are looked up from the token unless set here
   page_id: ""
   ig_user_id: ""
-  # Two streams (owner, 30 Nov): images and carousels every 3 hours, reels every 4 hours, never in the same hour
+  # Two streams (owner, 30 Nov): images every 3 hours, reels every 4 hours, never in the same hour
   # (a reel that lands on an image hour moves one hour later). Studio HQ > Debug and Chill > Controls overrides these.
   image_every_hours: 3
   image_offset_utc: 1            # 1, 4, 7 ... UTC = 6:30 AM, 9:30 AM ... IST
@@ -459,7 +459,8 @@ debugandchill:
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
   # Memes (owner, 30 Nov): original tech and game dev jokes, alternating, two in every eight image slots. They read
   # a web search of what developers talk about this week, as inspiration only (no Reddit).
-  image_rotation: [[repo, carousel], [meme, image], [news, image], [tip, carousel], [meme, image], [dyk, image], [repo, carousel], [tip, image]]
+  # Owner, 30 Nov: single images and reels only, no carousels in the rotation.
+  image_rotation: [[repo, image], [meme, image], [news, image], [tip, image], [meme, image], [dyk, image], [repo, image], [tip, image]]
   art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
   meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
