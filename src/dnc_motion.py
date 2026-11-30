@@ -69,23 +69,37 @@ def typed(text: str, start: float, end: float, colour_of=None) -> tuple[str, lis
     parts = tokens(text) if colour_of == 'code' else [(text, 'plain')]
     chars = sum(len(t) for t, _ in parts)
     step = (end - start) / max(chars, 1)
-    html, times, i = [], [], 0
+    times, cells = [], []  # (char, html) in order
+    i = 0
     for chunk, kind in parts:
         colour = COLOURS.get(kind, COLOURS['plain']) if colour_of == 'code' else None
-        for word in re.split(r'(\s+)', chunk):
-            if not word:
-                continue
-            spans = []
-            for ch in word:
-                at = start + i * step
-                times.append(at)
-                style = f'animation-delay:{at:.3f}s,{at:.3f}s;animation-duration:.001s,{max(step, .03):.3f}s'
-                if colour:
-                    style += f';color:{colour}'
-                spans.append('<br>' if ch == '\n' else f'<span class="ch" style="{style}">{escape(ch)}</span>')
-                i += 1
-            # prose keeps words whole when it wraps; code keeps its indentation and may break anywhere
-            html.append(''.join(spans) if word.isspace() or colour_of == 'code' else '<span class="wd">' + ''.join(spans) + '</span>')
+        for ch in chunk:
+            at = start + i * step
+            times.append(at)
+            style = f'animation-delay:{at:.3f}s,{at:.3f}s;animation-duration:.001s,{max(step, .03):.3f}s'
+            if colour:
+                style += f';color:{colour}'
+            cells.append((ch, '<br>' if ch == '\n' else f'<span class="ch" style="{style}">{escape(ch)}</span>'))
+            i += 1
+    # Words never split across lines, in prose or code (a code word is everything between spaces, so
+    # GetComponent<Rigidbody>() stays together). Spaces and indentation stay as they are. A code word too long
+    # for one line, like a URL, is left breakable.
+    html, run = [], []
+
+    def flush():
+        if run:
+            word = ''.join(c for c, _ in run)
+            body = ''.join(h for _, h in run)
+            whole = colour_of != 'code' or len(word) <= 28
+            html.append('<span class="wd">' + body + '</span>' if whole else body)
+            run.clear()
+    for ch, cell in cells:
+        if ch.isspace():
+            flush()
+            html.append(cell)
+        else:
+            run.append((ch, cell))
+    flush()
     caret = f'<span class="caret" style="animation-delay:{end:.3f}s"></span>'
     return ''.join(html) + caret, times
 
@@ -132,7 +146,7 @@ h2 .k { color: var(--accent); }
 p { font-size: calc(54px * var(--s)); line-height: 1.36; color: #e6edf3; }
 .doc { border-left: 8px solid var(--accent); padding: 8px 0 8px 32px; }
 pre { font: calc(36px * var(--s))/1.55 'Cascadia Code', Consolas, monospace; background: #0d1117; border: 2px solid #30363d;
-  border-radius: 20px; padding: 30px 32px; white-space: pre-wrap; word-break: break-all; }
+  border-radius: 20px; padding: 30px 32px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .term { background: #010409; border-color: var(--accent); }
 .term .ps { color: var(--accent); }
 .art { flex: none; height: calc(520px * var(--s)); border-radius: 22px; border: 2px solid #30363d; overflow: hidden; }

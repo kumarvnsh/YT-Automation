@@ -32,7 +32,7 @@ class Motion(unittest.TestCase):
         self.assertIn('class="wd"', html)
         code, _ = m.typed('if x:\n    go()', 0, 1, 'code')
         self.assertIn('<br>', code)
-        self.assertNotIn('class="wd"', code)
+        self.assertEqual(code.count('class="wd"'), 3)  # if, x:, go()
         self.assertEqual(code.count('>&nbsp;<') + code.count('> <'), 5)  # the space after "if" and four of indent
 
     def test_scenes_start_when_their_line_is_spoken(self):
@@ -98,3 +98,13 @@ class Fallback(unittest.TestCase):
             self.assertEqual(files, [root / 'reel.mp4', root / 'frame01.jpg'])
             slides.assert_called_once()
             self.assertIn('Animated reel failed', (root / 'live.json').read_text())
+
+
+class CodeWrap(unittest.TestCase):
+    def test_code_words_stay_whole_but_long_urls_may_break(self):
+        from src import dnc_motion
+        html, _ = dnc_motion.typed('Rigidbody body = GetComponent<Rigidbody>();', 0, 2, 'code')
+        self.assertIn('<span class="wd">', html)
+        self.assertEqual(html.count('<span class="wd">'), 4)  # Rigidbody, body, =, GetComponent<Rigidbody>();
+        long, _ = dnc_motion.typed('https://github.com/someone/a-very-long-repository-name.git', 0, 2, 'code')
+        self.assertNotIn('<span class="wd">', long)
