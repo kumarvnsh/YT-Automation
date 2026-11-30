@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-11-30T18:00:43.817819+00:00",
+      "updated": "2026-11-30T19:00:35.865627+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,49 @@
         ]
       },
       "videos": [
+        {
+          "id": "Fk5E32-5Suo",
+          "title": "Fort Monroe Protected Escapees With an Unsettling Argument",
+          "description": "During America's Civil War, Benjamin Butler refused to return three enslaved men by treating them as enemy property. His approach helped thousands seek refuge, but left legal freedom unresolved. [National Park Service](https://www.nps.gov/people/benjaminfbutler.htm)\n\n#WorldHistory #FortMonroe #DecisionsWithConsequences",
+          "tags": [
+            "american civil war",
+            "benjamin butler",
+            "black history",
+            "contraband decision",
+            "decisions with consequences",
+            "did you know",
+            "education",
+            "everyday origins",
+            "fort monroe",
+            "freedom seekers",
+            "historical facts",
+            "history shorts",
+            "virginia history",
+            "world history"
+          ],
+          "publishedAt": "2026-11-30T18:03:32Z",
+          "thumbnail": "https://i.ytimg.com/vi/Fk5E32-5Suo/mqdefault.jpg",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-11-30",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "ZuRmfRCxKK8",
           "title": "A Bare Lighthouse Flame Wasted Nearly All of Its Light",
@@ -1005,7 +1048,7 @@
           ],
           "publishedAt": "2026-11-23T18:18:05Z",
           "thumbnail": "https://i.ytimg.com/vi/v7fM7kWvKF4/mqdefault.jpg",
-          "views": 52,
+          "views": 55,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2216,50 +2259,6 @@
           "average_watch_time_seconds": 54.0,
           "shares": 0,
           "analytics_views": 4,
-          "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-16",
-            "end_date": "2026-11-30",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "MiE8p9Ihz8o",
-          "title": "Why Did One Drink Deserve Its Own Book in Tang China?",
-          "description": "Tea was already a common drink across Tang dynasty China when the scholar Lu Yu wrote the Classic of Tea in the eighth century. Discover why an everyday beverage earned a whole book and what it covered. Follow for more surprising world history. #ChineseHistory #TangDynasty #TeaHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "ancient china",
-            "chajing",
-            "china tea",
-            "chinese history",
-            "classic of tea",
-            "did you know",
-            "education",
-            "everyday history",
-            "everyday origins",
-            "historical facts",
-            "history facts",
-            "history shorts",
-            "lu yu",
-            "tang dynasty",
-            "tea history",
-            "world history"
-          ],
-          "publishedAt": "2026-11-16T04:08:50Z",
-          "thumbnail": "https://i.ytimg.com/vi/MiE8p9Ihz8o/mqdefault.jpg",
-          "views": 21,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 42.15,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 12.0,
-          "shares": 0,
-          "analytics_views": 5,
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-16",
