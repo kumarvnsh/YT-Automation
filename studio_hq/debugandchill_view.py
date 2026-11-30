@@ -19,7 +19,7 @@ from .media import media_id
 ACTIONS = ('dnc_decide', 'dnc_make', 'dnc_schedule', 'dnc_remove', 'dnc_retry', 'dnc_settings')
 INTERVALS = (2, 3, 4, 6, 8, 12, 24)
 POST_ID = re.compile(r'\d{8}_\d{6}_[0-9a-f]{6}')
-PILLARS = {'repo': 'Repo of the day', 'news': 'Tech news', 'dyk': 'Did you know', 'tip': 'Dev tip'}
+PILLARS = {'repo': 'Repo of the day', 'news': 'Tech news', 'dyk': 'Did you know', 'tip': 'Dev tip', 'meme': 'Meme'}
 FORMATS = ('image', 'carousel', 'reel')
 STATUS = {'making': 'Being made', 'awaiting_approval': 'Waiting for your OK', 'approved': 'Ready for its slot', 'posting': 'Posting',
           'posted': 'Posted', 'partly_posted': 'Partly posted', 'skipped': 'Skipped', 'failed': 'Failed',

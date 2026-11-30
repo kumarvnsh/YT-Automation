@@ -32,7 +32,7 @@ const ist = (hour: number) => { const m = (hour * 60 + 330) % 1440; const h = Ma
   return `${(h % 12) || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const num = (value: number | null | undefined) => value === null || value === undefined ? '—' : new Intl.NumberFormat('en-IN').format(value);
 const slotTime = (slot: string | null, time: Time) => slot ? time(slot.length === 13 ? slot + ':00:00Z' : slot) + ' IST' : '';
-const pillars: [string, string][] = [['', 'Planned for the next slot'], ['repo', 'Repo of the day'], ['news', 'Tech news'], ['dyk', 'Did you know'], ['tip', 'Dev tip']];
+const pillars: [string, string][] = [['', 'Planned for the next slot'], ['repo', 'Repo of the day'], ['news', 'Tech news'], ['dyk', 'Did you know'], ['tip', 'Dev tip'], ['meme', 'Meme (tech or game dev)']];
 const formats: [string, string][] = [['', 'Planned format'], ['image', 'Image'], ['carousel', 'Carousel'], ['reel', 'Reel']];
 
 function Preview({ post }: { post: DncPost }) {
@@ -179,7 +179,7 @@ export function DncStats({ data, time }: { data: DncData; time: Time }) {
 }
 
 const intervals = [2, 3, 4, 6, 8, 12, 24];
-const pillarName: Record<string, string> = { repo: 'Repo', news: 'News', dyk: 'Did you know', tip: 'Dev tip' };
+const pillarName: Record<string, string> = { repo: 'Repo', news: 'News', dyk: 'Did you know', tip: 'Dev tip', meme: 'Meme' };
 
 /** Posting rhythm: how often images and reels go out, Stories, approvals, and the next posts. */
 export function DncControls({ data, busy, send, recent, time }: { data: DncData; busy: boolean; send?: Send; recent?: CommandEvent; time: Time }) {

@@ -457,7 +457,11 @@ debugandchill:
   make_ahead_hours: 12
   repo: {min_stars: 300, max_age_days: 30, min_commits: 10}
   hashtags: ["#DebugAndChill", "#coding", "#developer"]
-  image_rotation: [[repo, carousel], [news, image], [tip, carousel], [dyk, image], [repo, carousel], [tip, image]]
+  # Memes (owner, 30 Nov): original tech and game dev jokes, alternating, two in every eight image slots. They read
+  # what is trending on Reddit (needs REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET) and Hacker News as inspiration only.
+  image_rotation: [[repo, carousel], [meme, image], [news, image], [tip, carousel], [meme, image], [dyk, image], [repo, carousel], [tip, image]]
+  art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
+  meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
 
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
