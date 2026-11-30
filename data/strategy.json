@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T17:00:45.677575+00:00",
+  "updated": "2026-11-30T21:00:53.484995+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 83,
-          "mean_like_rate": 0.003219
+          "measured_videos": 82,
+          "mean_like_rate": 0.003259
         },
         "fb": {
-          "measured_videos": 83,
-          "mean_like_rate": 0.00215
+          "measured_videos": 82,
+          "mean_like_rate": 0.002176
         },
         "ig": {
-          "measured_videos": 92,
-          "mean_like_rate": 0.158745
+          "measured_videos": 91,
+          "mean_like_rate": 0.160031
         }
       },
       "Museum object": {
@@ -70,15 +70,15 @@
       },
       "Moving atlas": {
         "fb": {
-          "measured_videos": 4,
-          "mean_like_rate": 0.000977
+          "measured_videos": 5,
+          "mean_like_rate": 0.000781
         },
         "ig": {
-          "measured_videos": 4,
-          "mean_like_rate": 0.705128
+          "measured_videos": 5,
+          "mean_like_rate": 0.747436
         },
         "yt": {
-          "measured_videos": 2,
+          "measured_videos": 3,
           "mean_like_rate": 0.0
         }
       },
@@ -181,19 +181,19 @@
       "found_by_accident": 0.0703
     },
     "region": {
-      "india": 0.1133,
-      "africa": 0.1138,
-      "japan": 0.1185,
-      "china": 0.1154,
-      "russia": 0.1144,
-      "middle_east": 0.1026,
-      "europe": 0.1165,
-      "americas": 0.1026,
-      "asia_pacific": 0.1029
+      "india": 0.1132,
+      "africa": 0.1136,
+      "japan": 0.1183,
+      "china": 0.1168,
+      "russia": 0.1142,
+      "middle_east": 0.1024,
+      "europe": 0.1163,
+      "americas": 0.1024,
+      "asia_pacific": 0.1028
     },
     "duration_variant": {
-      "concise": 0.5279,
-      "story": 0.4721
+      "concise": 0.5267,
+      "story": 0.4733
     }
   },
   "stats": {
@@ -269,8 +269,8 @@
         "mean_score": 0.514
       },
       "china": {
-        "n": 9,
-        "mean_score": 0.502
+        "n": 8,
+        "mean_score": 0.508
       },
       "russia": {
         "n": 9,
@@ -295,12 +295,12 @@
     },
     "duration_variant": {
       "concise": {
-        "n": 67,
-        "mean_score": 0.515
+        "n": 68,
+        "mean_score": 0.514
       },
       "story": {
-        "n": 37,
-        "mean_score": 0.473
+        "n": 36,
+        "mean_score": 0.474
       }
     }
   },
@@ -312,11 +312,11 @@
     "Coal Miners Sent a Caged Canary Underground Before Going Back In"
   ],
   "losers": [
-    "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Washington's Answer to Smallpox Was a Planned Dose of Smallpox",
     "Voyager's Team Turned Down the Pale Blue Dot Photo Several Times",
     "An Open Lighthouse Flame Lost Nearly 97% of Its Light",
-    "The Smithsonian Began With a Backup Clause in a Foreigner's Will"
+    "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
+    "Edison Marketed His Phonograph for Office Dictation, Not Music"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
