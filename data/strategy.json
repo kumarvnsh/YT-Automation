@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T05:00:53.302888+00:00",
+  "updated": "2026-11-30T09:02:08.481229+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 106
+      "measured_videos": 105
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
         "Which Chinese Word Is Hiding in Your Morning Cup?"
       ],
-      "measured_videos": 112
+      "measured_videos": 111
     }
   },
   "evaluation_metric": "likes / views",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 86,
-          "mean_like_rate": 0.003107
-        },
-        "fb": {
           "measured_videos": 85,
-          "mean_like_rate": 0.002099
+          "mean_like_rate": 0.003144
         },
         "ig": {
-          "measured_videos": 95,
-          "mean_like_rate": 0.15434
+          "measured_videos": 94,
+          "mean_like_rate": 0.154209
+        },
+        "fb": {
+          "measured_videos": 84,
+          "mean_like_rate": 0.002124
         }
       },
       "Museum object": {
@@ -162,38 +162,38 @@
       }
     }
   },
-  "videos_scored": 106,
+  "videos_scored": 105,
   "weights": {
     "series": {
       "school_myths": 0.0685,
-      "mistakes": 0.0693,
-      "almost": 0.0693,
+      "mistakes": 0.0692,
+      "almost": 0.0692,
       "erased": 0.0703,
       "unsolved": 0.0703,
       "weird_dark": 0.0719,
       "photo_story": 0.0719,
-      "spy_gadgets": 0.0746,
-      "animals": 0.0746,
+      "spy_gadgets": 0.0747,
+      "animals": 0.0747,
       "secretly_deadly": 0.0719,
-      "worst_jobs": 0.0746,
+      "worst_jobs": 0.0747,
       "forgotten_rules": 0.0719,
       "behind_legend": 0.0703,
       "found_by_accident": 0.0703
     },
     "region": {
-      "india": 0.1127,
-      "africa": 0.1132,
-      "japan": 0.1172,
-      "china": 0.1159,
-      "russia": 0.1148,
-      "middle_east": 0.103,
-      "europe": 0.1169,
-      "americas": 0.103,
-      "asia_pacific": 0.1033
+      "india": 0.1137,
+      "africa": 0.113,
+      "japan": 0.1171,
+      "china": 0.1158,
+      "russia": 0.1147,
+      "middle_east": 0.1029,
+      "europe": 0.1168,
+      "americas": 0.1029,
+      "asia_pacific": 0.1032
     },
     "duration_variant": {
-      "concise": 0.5277,
-      "story": 0.4723
+      "concise": 0.5284,
+      "story": 0.4716
     }
   },
   "stats": {
@@ -257,20 +257,20 @@
     },
     "region": {
       "india": {
-        "n": 11,
-        "mean_score": 0.49
+        "n": 10,
+        "mean_score": 0.494
       },
       "africa": {
         "n": 11,
-        "mean_score": 0.492
+        "mean_score": 0.491
       },
       "japan": {
         "n": 9,
-        "mean_score": 0.508
+        "mean_score": 0.507
       },
       "china": {
         "n": 9,
-        "mean_score": 0.503
+        "mean_score": 0.502
       },
       "russia": {
         "n": 9,
@@ -295,7 +295,7 @@
     },
     "duration_variant": {
       "concise": {
-        "n": 68,
+        "n": 67,
         "mean_score": 0.515
       },
       "story": {
