@@ -36,3 +36,7 @@ data/private/
 node_modules/
 studio_hq/ui/dist/
 studio_hq/hub/target/
+
+# Voice reference clips stay off this public repo
+*.reference.wav
+histold_reference.wav

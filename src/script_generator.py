@@ -131,6 +131,29 @@ qualifications (for example access from the contiguous US, versus all road acces
 # The pre-existing hook rule, kept verbatim and in its original position inside
 # the Constraints list, for long-form and for any channel that has not opted
 # into the four beats. Changing this changes every channel.
+# Spoken delivery. The narrator is a TTS model that only "acts" from the words and
+# punctuation it is given, so energy has to be written into the script itself.
+_DELIVERY = """
+TELL IT AS A STORY (the voice reads exactly what you write, so the storytelling
+has to be in the words):
+- Tell it to one person, like a friend leaning in across the table. Not a
+  lecture, not an announcer, not a list of facts.
+- Put the viewer somewhere: a person, a place, a moment ("Picture a ship's deck
+  at midnight."). Facts arrive as things that happened to someone.
+- Chain beats with "but" and "so", never "and then": each sentence should
+  change what the viewer expects, building toward the reveal.
+- Before a reveal, slow down: a short setup line, a question the viewer is
+  already thinking, then the answer in its own short sentence
+  ("So what did he patent? A face cream.").
+- Mix lengths: short lines for tension and reveals, one longer line to carry
+  detail. Three or four word sentences are great right before or after a turn.
+- End sentences on the surprising word so the stress lands there.
+- Close quietly on the meaning, like the last line of a good story, not with
+  a slogan. At most one exclamation mark in the whole script.
+- Commas and full stops are the pauses. No ellipses, ALL CAPS, parentheses or
+  stage directions. Drama comes from the telling, never from bending facts.
+"""
+
 _LEGACY_HOOK = """- The FIRST segment is the hook and MUST be 8-15 words. It must NOT open with a
   dry date/setup ("In 1915, Alice Ball was a chemist who..."). Instead lead with
   the consequence, twist, or stakes, e.g. "She cured leprosy. Then a man stole
@@ -324,6 +347,8 @@ def _build_prompt(cfg: Config, fmt: str, topic_override: str | None = None) -> s
         if losers:
             perf_block += ("\nThese lost viewers FASTEST — avoid this kind of topic:\n- "
                            + "\n- ".join(losers))
+
+    structure_block += _DELIVERY
 
     return f"""{persona}
 

@@ -1,6 +1,7 @@
 """Text-to-speech voiceover generation.
 
-Histold uses CPU Kokoro with native token timing and Edge fallback.
+Histold uses expressive local Chatterbox (forced-aligned), then CPU Kokoro with
+native token timing, then Edge as the last fallback.
 ElevenLabs / OpenAI are optional providers.
 Estimated timings remain available for legacy jobs; strict production requires
 measured boundaries, optionally obtained through configured transcription.
@@ -164,26 +165,101 @@ def _synthesize_kokoro(cfg: Config, text: str, out_path: Path) -> Voiceover:
                      [WordTiming(**w) for w in data["words"]], "native")
 
 
+def _reference(cfg: Config) -> str:
+    """Optional storyteller reference clip; only a voice you own or licensed."""
+    ref = cfg.get("tts.chatterbox_reference")
+    return str(Path(ref).resolve()) if ref and Path(ref).is_file() else ""
+
+
+def _synthesize_chatterbox(cfg: Config, text: str, out_path: Path) -> Voiceover:
+    """Expressive local narration in the Chatterbox venv, timed by forced alignment.
+
+    Chatterbox gives no word timing, so the script is force-aligned to the audio.
+    The aligner rejects audio that skipped or garbled words, which is what sends a
+    bad take down to Kokoro instead of onto the channel.
+    """
+    worker = Path(__file__).with_name("chatterbox_voice.py")
+    with tempfile.TemporaryDirectory(prefix="histold-chatterbox-") as scratch:
+        request = Path(scratch) / "request.json"
+        wav = Path(scratch) / "voice.wav"
+        request.write_text(json.dumps({
+            "text": text, "output": str(wav),
+            "exaggeration": cfg.get("tts.chatterbox_exaggeration", 0.55),
+            "cfg_weight": cfg.get("tts.chatterbox_cfg_weight", 0.3),
+            "seed": cfg.get("tts.chatterbox_seed", 7),
+            "reference": _reference(cfg),
+        }), encoding="utf-8")
+        child_env = {**os.environ, "TEMP": scratch, "TMP": scratch}
+        # The Chatterbox weights live in their own cache; the publisher's HF_HOME
+        # points elsewhere and would trigger a fresh multi-GB download.
+        hf_home = cfg.get("tts.chatterbox_hf_home")
+        if hf_home and Path(hf_home).is_dir():
+            child_env["HF_HOME"] = str(hf_home)
+        subprocess.run([
+            os.environ.get("CHATTERBOX_PYTHON") or cfg.get("tts.chatterbox_python") or sys.executable,
+            str(worker), str(request),
+        ], check=True, timeout=float(cfg.get("tts.chatterbox_timeout", 900)), env=child_env)
+        # Trim dead air at both ends and match Kokoro's loudness.
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "-ar", "24000", str(out_path)], check=True, timeout=120)
+    duration = _ffprobe_duration(out_path)
+    duration = _cap_pace(cfg, text, out_path, duration)
+    rough = Voiceover(out_path, duration, _estimate_word_timings(text, duration), "estimated")
+    return _align_local(cfg, rough, text)
+
+
+def _cap_pace(cfg: Config, text: str, path: Path, duration: float) -> float:
+    """Slow a take that races past tts.max_words_per_minute (pitch is kept).
+
+    Expressive Chatterbox settings speed speech up; Shorts are written for about
+    150 words a minute, so a 220 wpm take sounds rushed and runs short.
+    """
+    limit = float(cfg.get("tts.max_words_per_minute", 0) or 0)
+    words = len(text.split())
+    if not limit or duration <= 0 or words / duration * 60 <= limit:
+        return duration
+    tempo = max(0.75, limit / (words / duration * 60))
+    slowed = path.with_name(path.stem + ".paced" + path.suffix)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(path),
+                    "-af", f"atempo={tempo:.3f}", "-ar", "24000", str(slowed)], check=True, timeout=120)
+    os.replace(slowed, path)
+    return _ffprobe_duration(path)
+
+
+def _checked(cfg: Config, text: str, voiceover: Voiceover) -> Voiceover:
+    from .alignment import build_storyboard
+    build_storyboard([{"narration": text}], voiceover.words,
+                     voiceover.duration, 30, voiceover.timing_source, strict=True)
+    return voiceover
+
+
 def synthesize(cfg: Config, text: str, out_path: Path) -> Voiceover:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     provider = cfg.get("tts.provider", "edge")
-    if provider == "kokoro":
+    voiceover = None
+    if provider == "chatterbox":
         try:
-            voiceover = _synthesize_kokoro(cfg, text, out_path)
-            from .alignment import build_storyboard
-            build_storyboard([{"narration": text}], voiceover.words,
-                             voiceover.duration, 30, voiceover.timing_source, strict=True)
+            voiceover = _checked(cfg, text, _synthesize_chatterbox(cfg, text, out_path))
+        except Exception as exc:
+            print(f"  ! Chatterbox unavailable or invalid ({type(exc).__name__}); using Kokoro voiceover.")
+            provider = "kokoro"
+    if voiceover is None and provider == "kokoro":
+        try:
+            voiceover = _checked(cfg, text, _synthesize_kokoro(cfg, text, out_path))
         except Exception as exc:
             print(f"  ! Kokoro unavailable or invalid ({type(exc).__name__}); using Edge voiceover.")
             voiceover = _synthesize_edge(cfg, text, out_path)
             provider = "edge"
-    elif provider == "edge":
+    elif voiceover is None and provider == "edge":
         voiceover = _synthesize_edge(cfg, text, out_path)
-    elif provider == "elevenlabs":
+    elif voiceover is None and provider == "elevenlabs":
         voiceover = _synthesize_elevenlabs(cfg, text, out_path)
-    elif provider == "openai":
+    elif voiceover is None and provider == "openai":
         voiceover = _synthesize_openai(cfg, text, out_path)
-    else:
+    elif voiceover is None:
         raise ValueError(f"Unknown tts.provider: {provider}")
     strict = cfg.get("production.strict_timing", False)
     aligner = cfg.get("tts.alignment_provider", "")
@@ -231,10 +307,16 @@ def _align_local(cfg: Config, voiceover: Voiceover, text: str) -> Voiceover:
         result = Path(scratch) / "result.json"
         request.write_text(json.dumps({"text": text, "audio": str(voiceover.audio_path.resolve())}),
                            encoding="utf-8")
+        child_env = dict(os.environ)
+        # Use the cache that already holds the wav2vec2 model, not the publisher's
+        # empty TORCH_HOME, so alignment never depends on a live download.
+        torch_home = cfg.get("tts.alignment_torch_home")
+        if torch_home and Path(torch_home).is_dir():
+            child_env["TORCH_HOME"] = str(torch_home)
         subprocess.run([
             os.environ.get("KOKORO_PYTHON", sys.executable), "-m", "src.forced_align",
             str(request), str(result),
-        ], cwd=Path(__file__).resolve().parent.parent, check=True,
+        ], cwd=Path(__file__).resolve().parent.parent, check=True, env=child_env,
             timeout=float(cfg.get("tts.alignment_timeout", 300)))
         data = json.loads(result.read_text(encoding="utf-8"))
     words = [WordTiming(w["word"], w["start"], w["end"]) for w in data["words"]]
