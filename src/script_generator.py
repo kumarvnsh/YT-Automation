@@ -131,6 +131,23 @@ qualifications (for example access from the contiguous US, versus all road acces
 # The pre-existing hook rule, kept verbatim and in its original position inside
 # the Constraints list, for long-form and for any channel that has not opted
 # into the four beats. Changing this changes every channel.
+# Spoken delivery. The narrator is a TTS model that only "acts" from the words and
+# punctuation it is given, so energy has to be written into the script itself.
+_DELIVERY = """
+DELIVERY (the voice reads exactly what you write, so write the energy in):
+- Sound like someone who just found this out and cannot wait to tell a friend.
+  Curious, amazed, a little playful. Never flat, never a lecture.
+- Mix lengths: a short punchy line, then a longer one that carries the detail,
+  then a short one again. Three or four word sentences are great for impact.
+- End sentences on the surprising word, so the stress lands there
+  ("It was made of paper." not "Paper was what it was made of.").
+- Talk to the viewer: "you", "picture this", "think about that". One or two
+  real questions are fine; at most one exclamation mark in the whole script.
+- Use commas and full stops to create pauses before reveals. No ellipses,
+  no ALL CAPS, no parentheses, no stage directions in brackets.
+- Energy comes from wording, never from exaggerating the facts.
+"""
+
 _LEGACY_HOOK = """- The FIRST segment is the hook and MUST be 8-15 words. It must NOT open with a
   dry date/setup ("In 1915, Alice Ball was a chemist who..."). Instead lead with
   the consequence, twist, or stakes, e.g. "She cured leprosy. Then a man stole
@@ -324,6 +341,8 @@ def _build_prompt(cfg: Config, fmt: str, topic_override: str | None = None) -> s
         if losers:
             perf_block += ("\nThese lost viewers FASTEST — avoid this kind of topic:\n- "
                            + "\n- ".join(losers))
+
+    structure_block += _DELIVERY
 
     return f"""{persona}
 

@@ -12,7 +12,8 @@ channel:
     Explain surprising origins, forgotten people, misconceptions and real
     decisions from around the world. Start with a specific surprise, explain
     it promptly and finish with a satisfying answer. Use accessible English,
-    clear context and a warm documentary voice. Avoid graphic detail, forced
+    clear context and an energetic storyteller's voice, the friend who
+    can't wait to tell you what they just found out. Avoid graphic detail, forced
     outrage and clickbait. Never withhold the answer for another video.
   language: "en"
   # Extra script rules (appended to the task context).
@@ -206,9 +207,18 @@ tts:
   # worker fails and OPENAI_API_KEY is set; "openai" uses Whisper transcription.
   alignment_provider: "local"
   alignment_timeout: 300       # seconds, including the one-time ~360 MB model download
-  provider: "kokoro"           # CPU open-weight narrator; Edge fallback
+  # Chatterbox is an expressive local model (the Shotsnip venv, GPU when free).
+  # If it fails, or its audio does not force-align to the script, Kokoro runs,
+  # then Edge. Word timing for Chatterbox comes from local forced alignment.
+  provider: "chatterbox"
+  chatterbox_python: 'D:\YT-Automation-env\chatterbox-venv\Scripts\python.exe'
+  chatterbox_hf_home: 'D:\YT-Automation-env\hf-home'
+  chatterbox_exaggeration: 0.65  # 0.5 = neutral, 0.7+ gets theatrical
+  chatterbox_cfg_weight: 0.4     # lower = livelier pacing
+  chatterbox_seed: 7
+  chatterbox_timeout: 900
   kokoro_voice: "am_michael"
-  kokoro_speed: 0.95
+  kokoro_speed: 1.05           # was 0.95, which dragged
   kokoro_timeout: 300          # seconds, including cold model downloads
   edge_voice: "en-US-GuyNeural"        # try en-US-AriaNeural, en-GB-RyanNeural
   edge_rate: "+8%"

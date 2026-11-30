@@ -1,6 +1,7 @@
 """Text-to-speech voiceover generation.
 
-Histold uses CPU Kokoro with native token timing and Edge fallback.
+Histold uses expressive local Chatterbox (forced-aligned), then CPU Kokoro with
+native token timing, then Edge as the last fallback.
 ElevenLabs / OpenAI are optional providers.
 Estimated timings remain available for legacy jobs; strict production requires
 measured boundaries, optionally obtained through configured transcription.
@@ -164,26 +165,73 @@ def _synthesize_kokoro(cfg: Config, text: str, out_path: Path) -> Voiceover:
                      [WordTiming(**w) for w in data["words"]], "native")
 
 
+def _synthesize_chatterbox(cfg: Config, text: str, out_path: Path) -> Voiceover:
+    """Expressive local narration in the Chatterbox venv, timed by forced alignment.
+
+    Chatterbox gives no word timing, so the script is force-aligned to the audio.
+    The aligner rejects audio that skipped or garbled words, which is what sends a
+    bad take down to Kokoro instead of onto the channel.
+    """
+    worker = Path(__file__).with_name("chatterbox_voice.py")
+    with tempfile.TemporaryDirectory(prefix="histold-chatterbox-") as scratch:
+        request = Path(scratch) / "request.json"
+        wav = Path(scratch) / "voice.wav"
+        request.write_text(json.dumps({
+            "text": text, "output": str(wav),
+            "exaggeration": cfg.get("tts.chatterbox_exaggeration", 0.65),
+            "cfg_weight": cfg.get("tts.chatterbox_cfg_weight", 0.4),
+            "seed": cfg.get("tts.chatterbox_seed", 7),
+        }), encoding="utf-8")
+        child_env = {**os.environ, "TEMP": scratch, "TMP": scratch}
+        hf_home = os.environ.get("HF_HOME") or cfg.get("tts.chatterbox_hf_home")
+        if hf_home:
+            child_env["HF_HOME"] = hf_home
+        subprocess.run([
+            os.environ.get("CHATTERBOX_PYTHON") or cfg.get("tts.chatterbox_python") or sys.executable,
+            str(worker), str(request),
+        ], check=True, timeout=float(cfg.get("tts.chatterbox_timeout", 900)), env=child_env)
+        # Trim dead air at both ends and match Kokoro's loudness.
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "-ar", "24000", str(out_path)], check=True, timeout=120)
+    duration = _ffprobe_duration(out_path)
+    rough = Voiceover(out_path, duration, _estimate_word_timings(text, duration), "estimated")
+    return _align_local(cfg, rough, text)
+
+
+def _checked(cfg: Config, text: str, voiceover: Voiceover) -> Voiceover:
+    from .alignment import build_storyboard
+    build_storyboard([{"narration": text}], voiceover.words,
+                     voiceover.duration, 30, voiceover.timing_source, strict=True)
+    return voiceover
+
+
 def synthesize(cfg: Config, text: str, out_path: Path) -> Voiceover:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     provider = cfg.get("tts.provider", "edge")
-    if provider == "kokoro":
+    voiceover = None
+    if provider == "chatterbox":
         try:
-            voiceover = _synthesize_kokoro(cfg, text, out_path)
-            from .alignment import build_storyboard
-            build_storyboard([{"narration": text}], voiceover.words,
-                             voiceover.duration, 30, voiceover.timing_source, strict=True)
+            voiceover = _checked(cfg, text, _synthesize_chatterbox(cfg, text, out_path))
+        except Exception as exc:
+            print(f"  ! Chatterbox unavailable or invalid ({type(exc).__name__}); using Kokoro voiceover.")
+            provider = "kokoro"
+    if voiceover is None and provider == "kokoro":
+        try:
+            voiceover = _checked(cfg, text, _synthesize_kokoro(cfg, text, out_path))
         except Exception as exc:
             print(f"  ! Kokoro unavailable or invalid ({type(exc).__name__}); using Edge voiceover.")
             voiceover = _synthesize_edge(cfg, text, out_path)
             provider = "edge"
-    elif provider == "edge":
+    elif voiceover is None and provider == "edge":
         voiceover = _synthesize_edge(cfg, text, out_path)
-    elif provider == "elevenlabs":
+    elif voiceover is None and provider == "elevenlabs":
         voiceover = _synthesize_elevenlabs(cfg, text, out_path)
-    elif provider == "openai":
+    elif voiceover is None and provider == "openai":
         voiceover = _synthesize_openai(cfg, text, out_path)
-    else:
+    elif voiceover is None:
         raise ValueError(f"Unknown tts.provider: {provider}")
     strict = cfg.get("production.strict_timing", False)
     aligner = cfg.get("tts.alignment_provider", "")

@@ -40,3 +40,47 @@ class KokoroTests(unittest.TestCase):
         from src.kokoro_voice import token_timings
         with self.assertRaises(ValueError):
             token_timings([Token(text='hello', start_ts=None, end_ts=None)], 0)
+
+
+class ChatterboxTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / 'voice.mp3'
+        self.cfg = Config({'tts': {'provider': 'chatterbox'}, 'production': {'strict_timing': True}})
+        self.good = Voiceover(self.path, 1, [WordTiming('hello', .1, .6)], 'forced_aligned')
+
+    def test_selected_provider(self):
+        with patch('src.tts._synthesize_chatterbox', return_value=self.good), patch('src.tts._synthesize_kokoro') as kokoro:
+            voice = synthesize(self.cfg, 'hello', self.path)
+            self.assertIs(voice, self.good)
+            self.assertEqual(voice.provider, 'chatterbox')
+            kokoro.assert_not_called()
+
+    def test_failure_falls_back_to_kokoro(self):
+        kokoro = Voiceover(self.path, 1, [WordTiming('hello', .1, .6)], 'native')
+        with patch('src.tts._synthesize_chatterbox', side_effect=RuntimeError('cuda out of memory')), \
+                patch('src.tts._synthesize_kokoro', return_value=kokoro), patch('src.tts._synthesize_edge') as edge:
+            voice = synthesize(self.cfg, 'hello', self.path)
+            self.assertEqual(voice.provider, 'kokoro')
+            edge.assert_not_called()
+
+    def test_misaligned_take_falls_back(self):
+        bad = Voiceover(self.path, 1, [WordTiming('wrong', .1, .6)], 'forced_aligned')
+        kokoro = Voiceover(self.path, 1, [WordTiming('hello', .1, .6)], 'native')
+        with patch('src.tts._synthesize_chatterbox', return_value=bad), patch('src.tts._synthesize_kokoro', return_value=kokoro):
+            self.assertEqual(synthesize(self.cfg, 'hello', self.path).provider, 'kokoro')
+
+    def test_both_local_voices_fail_to_edge(self):
+        edge = Voiceover(self.path, 1, [WordTiming('hello', .1, .6)], 'native')
+        with patch('src.tts._synthesize_chatterbox', side_effect=OSError), patch('src.tts._synthesize_kokoro', side_effect=OSError), \
+                patch('src.tts._synthesize_edge', return_value=edge):
+            self.assertEqual(synthesize(self.cfg, 'hello', self.path).provider, 'edge')
+
+    def test_chunks_keep_whole_sentences_under_limit(self):
+        from src.chatterbox_voice import chunks
+        text = 'Short one. ' * 30 + 'And a final question?'
+        pieces = chunks(text, 60)
+        self.assertTrue(all(len(p) <= 60 for p in pieces))
+        self.assertEqual(' '.join(pieces), ' '.join(text.split()))
+        self.assertTrue(all(p.endswith(('.', '?')) for p in pieces))

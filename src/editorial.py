@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta
 
 DESIGNS = (
     ('Museum object', 'A spotlit artifact with macro cutaways and cream labels',
-     'Speak like a curator handling one strange object. Use exact physical details and quiet pauses'),
+     'Speak like a curator who cannot believe what this object reveals. Use exact physical details and a beat before the reveal'),
     ('Graphic novel', 'Ink-heavy comic panels in black and vermilion, with sequential reveals',
      'Enter mid-action with clipped verbs, then slow down at the reversal'),
     ('Moving atlas', 'Cobalt and cream cartographic layers, with sourced location reveals',
