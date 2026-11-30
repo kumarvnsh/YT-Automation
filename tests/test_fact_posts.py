@@ -45,7 +45,8 @@ class Queue(unittest.TestCase):
             {'headline': 'Wright Flyer', 'fact': 'Wood went to the Moon.', 'verified_sources': [{'publisher': 'NASA', 'url': 'https://nasa.gov/x'}]}))
         fp.update(pid, status='failed')
         with mock.patch.object(fp, 'find_fact') as research,                 mock.patch.object(fp, 'find_reference', return_value=None),                 mock.patch.object(fp, 'illustrate', side_effect=lambda cfg, fact, ref, out: out),                 mock.patch.object(fp, 'render_card', side_effect=lambda fact, sources, art, out: out),                 mock.patch.object(fp, 'check_card', return_value=[]), mock.patch.object(fp, 'caption', return_value='c'):
-            entry = fp.make_post(CFG, resume=pid)
+            # Pin the approval window open: CFG's date has passed, which flips the status to 'approved'.
+            entry = fp.make_post(Config({**CFG.raw, 'fact_posts': {'always_approve': True}}), resume=pid)
         research.assert_not_called()  # the checked fact is kept: no new research
         self.assertEqual((entry['id'], entry['headline'], entry['status']), (pid, 'Wright Flyer', 'awaiting_approval'))
         self.assertEqual(len(fp.load_queue()), 1)
