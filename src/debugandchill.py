@@ -10,7 +10,9 @@ Pillars (owner approved the plan on 30 Nov 2026):
   meme  - an original tech or game dev joke (owner, 30 Nov), image stream only. What is trending on Reddit and
           Hacker News is read as inspiration only: titles, never anyone's meme image or joke text.
 
-Formats: a 1080x1350 image, a carousel of up to 8 slides, or a 1080x1920 voiced reel built from the same slides.
+Formats: a 1080x1350 image, a carousel of up to 8 slides, or a 1080x1920 reel in Histold's video style: animated
+code-editor scenes where text and code are typed as they are spoken, one Chatterbox narration, burned captions and
+quiet ticks and key clicks (src/dnc_motion.py; the older still-slide reel is the fallback).
 Covers and memes carry an illustration drawn by Gemini (Antigravity), with Codex as backup (plan_ai.image, the
 same path Histold's fact posts use). Every word is still rendered from our own HTML templates (never AI drawn
 text), and facts are checked against their sources before a post can be queued. Facebook gets the photo,
@@ -811,6 +813,7 @@ def slide_html(post: dict, pillar: str, slide: dict, index: int, total: int, siz
                art: str = '') -> str:
     if pillar == 'meme':
         return meme_html(post, size, scale, art)
+    from .dnc_motion import highlight
     accent, tab, label = STYLE[pillar]
     w, h = size
     reel = h > w * 1.3
@@ -818,7 +821,8 @@ def slide_html(post: dict, pillar: str, slide: dict, index: int, total: int, siz
     title = slide.get('title') or post.get('headline') or ''
     text = slide.get('text') or ''
     code = slide.get('code') or ''
-    cover = slide.get('kind') == 'cover' or (total == 1)
+    cover = slide.get('kind') == 'cover' or index == 0 or total == 1
+    last = total > 1 and index == total - 1
     repo = post.get('repo') or {}
     stats = ''
     if pillar == 'repo' and cover and repo:
@@ -827,46 +831,65 @@ def slide_html(post: dict, pillar: str, slide: dict, index: int, total: int, siz
     publishers = ' · '.join(dict.fromkeys(str(s.get('publisher') or s.get('institution')) for s in post.get('verified_sources') or []))
     if total == 1:
         title, text = post.get('headline') or title, post.get('body') or text
-    big = 76 if cover else 64
+    big = 64 if (art and cover) else 80 if cover else 62
     picture = f'<div class="art" style="background-image:url(\'{art}\')"></div>' if art and cover else ''
-    if picture:
-        big = 64
+    step = f'<div class="step">{index:02d}</div>' if not cover and not last else ''
+    heading = f'<div class="label">// {escape(label)}</div>' if cover else ''
+    snippet = (f'<div class="code"><div class="file">{escape(tab)}</div><pre>{highlight(str(code))}</pre></div>' if code else '')
+    swipe = '<div class="swipe">Swipe <b>→</b></div>' if cover and total > 1 else ''
+    cta = ('<div class="cta"><span>🔖 Save for later</span><span>↗ Send to a dev friend</span></div>' if last or total == 1 else '')
+    dots = ''.join(f'<i class="{"on" if i == index else ""}"></i>' for i in range(total)) if total > 1 else ''
+    gutter = '<br>'.join(str(n) for n in range(1, 40))
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 {_fonts()}
 * {{ box-sizing: border-box; margin: 0; }}
 body {{ width: {w}px; height: {h}px; overflow: hidden; background: #0d1117; color: #e6edf3; font-family: Sans, sans-serif;
   background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
   background-size: 54px 54px; }}
-.glow {{ position: absolute; width: 900px; height: 900px; right: -300px; top: -300px; border-radius: 50%;
-  background: radial-gradient(circle, {accent}33, transparent 65%); }}
-.window {{ position: absolute; left: 56px; right: 56px; top: {top}px; bottom: {bottom}px; border: 2px solid #30363d;
-  border-radius: 28px; background: #161b22ee; display: flex; flex-direction: column; overflow: hidden; }}
-.bar {{ height: 74px; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 2px solid #30363d; background: #0d1117; }}
+.glow {{ position: absolute; width: 1000px; height: 1000px; right: -340px; top: -340px; border-radius: 50%;
+  background: radial-gradient(circle, {accent}38, transparent 65%); }}
+.window {{ position: absolute; left: 48px; right: 48px; top: {top}px; bottom: {bottom}px; border: 2px solid #30363d;
+  border-radius: 30px; background: #161b22f2; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 30px 90px #0009; }}
+.bar {{ height: 76px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 2px solid #30363d; background: #0d1117; }}
 .dot {{ width: 18px; height: 18px; border-radius: 50%; }}
-.tab {{ margin-left: 18px; font: 24px 'Cascadia Code', Consolas, 'Courier New', monospace; color: #8b949e; }}
-.count {{ margin-left: auto; font: 24px 'Cascadia Code', Consolas, monospace; color: #8b949e; }}
-.content {{ flex: 1; padding: 56px 60px 40px; display: flex; flex-direction: column; justify-content: center; gap: {int(30*scale)}px; overflow: hidden; }}
-.label {{ font: 700 {int(26*scale)}px 'Cascadia Code', Consolas, monospace; letter-spacing: .16em; color: {accent}; }}
-h1 {{ font-weight: 700; font-size: {int(big*scale)}px; line-height: 1.12; color: #f0f6fc; }}
-p {{ font-size: {int(40*scale)}px; line-height: 1.42; color: #c9d1d9; }}
-pre {{ font: {int(32*scale)}px/1.5 'Cascadia Code', Consolas, monospace; background: #0d1117; border: 2px solid #30363d;
-  border-left: 6px solid {accent}; border-radius: 16px; padding: 26px 30px; white-space: pre-wrap; word-break: break-word; color: #e6edf3; }}
-.stats {{ display: flex; gap: 18px; flex-wrap: wrap; }}
-.stats span {{ font: {int(28*scale)}px 'Cascadia Code', Consolas, monospace; padding: 10px 20px; border-radius: 99px; border: 2px solid {accent}88; color: {accent}; }}
-.foot {{ display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 40px; border-top: 2px solid #30363d; }}
-.brand {{ font: 700 28px 'Cascadia Code', Consolas, monospace; color: #f0f6fc; white-space: nowrap; }}
+.tab {{ margin-left: 18px; padding: 9px 20px; border-radius: 12px 12px 0 0; background: #161b22; border: 2px solid #30363d; border-bottom: 0;
+  font: 24px 'Cascadia Code', Consolas, monospace; color: #e6edf3; transform: translateY(13px); }}
+.tab b {{ color: {accent}; font-weight: 400; }}
+.brand {{ margin-left: auto; font: 700 24px 'Cascadia Code', Consolas, monospace; color: #8b949e; white-space: nowrap; }}
 .brand b {{ color: {accent}; }}
-.src {{ font-size: 20px; color: #8b949e; text-align: right; }}
-.art {{ flex: none; height: {int((620 if reel else 430) * scale)}px; border-radius: 20px; border: 2px solid #30363d;
+.editor {{ flex: 1; display: flex; overflow: hidden; }}
+.gutter {{ width: 64px; flex: none; padding: 40px 14px 0 0; text-align: right; border-right: 2px solid #21262d;
+  font: 22px/2.1 'Cascadia Code', Consolas, monospace; color: #484f58; }}
+.content {{ flex: 1; padding: 44px 50px 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: {int(28*scale)}px; overflow: hidden; }}
+.content > * {{ flex-shrink: 0; }}  /* overflow must show, so the type is shrunk instead */
+.label {{ font: 700 {int(26*scale)}px 'Cascadia Code', Consolas, monospace; letter-spacing: .14em; color: {accent}; }}
+.step {{ font: 700 {int(110*scale)}px/1 'Cascadia Code', Consolas, monospace; color: transparent; -webkit-text-stroke: 2px {accent}; }}
+h1 {{ font-weight: 700; font-size: {int(big*scale)}px; line-height: 1.1; color: #f0f6fc; }}
+p {{ font-size: {int(40*scale)}px; line-height: 1.42; color: #c9d1d9; border-left: 6px solid {accent}; padding-left: 26px; }}
+.code {{ border: 2px solid #30363d; border-radius: 18px; overflow: hidden; background: #0d1117; }}
+.file {{ padding: 12px 24px; font: {int(22*scale)}px 'Cascadia Code', Consolas, monospace; color: #8b949e; border-bottom: 2px solid #21262d; background: #010409; }}
+pre {{ font: {int(31*scale)}px/1.55 'Cascadia Code', Consolas, monospace; padding: 24px 28px; white-space: pre-wrap; word-break: break-all; color: #e6edf3; }}
+.stats {{ display: flex; gap: 16px; flex-wrap: wrap; }}
+.stats span {{ font: {int(27*scale)}px 'Cascadia Code', Consolas, monospace; padding: 10px 20px; border-radius: 99px; border: 2px solid {accent}88; color: {accent}; }}
+.art {{ flex: none; height: {int((620 if reel else 450) * scale)}px; border-radius: 20px; border: 2px solid #30363d;
   background: #0d1117 center / cover no-repeat; }}
+.swipe {{ align-self: flex-end; font: 700 {int(28*scale)}px 'Cascadia Code', Consolas, monospace; color: #0d1117; background: {accent};
+  padding: 12px 26px; border-radius: 99px; }}
+.cta {{ display: flex; gap: 16px; flex-wrap: wrap; }}
+.cta span {{ font-size: {int(28*scale)}px; padding: 12px 24px; border-radius: 14px; background: #21262d; color: #f0f6fc; }}
+.foot {{ flex: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 36px; border-top: 2px solid #30363d; }}
+.src {{ font-size: 20px; color: #8b949e; }}
+.dots {{ display: flex; gap: 10px; }}
+.dots i {{ width: 14px; height: 14px; border-radius: 50%; background: #30363d; }}
+.dots i.on {{ width: 40px; border-radius: 7px; background: {accent}; }}
 </style></head><body><div class="glow"></div>
 <div class="window"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span>
-<span class="dot" style="background:#27c93f"></span><span class="tab">{escape(tab)}</span>
-<span class="count">{f"{index + 1}/{total}" if total > 1 else ""}</span></div>
-<div class="content" id="content">{picture}<div class="label">{escape(label)}</div>{stats}
-<h1>{escape(str(title))}</h1>{f"<p>{escape(str(text))}</p>" if text else ""}{f"<pre>{escape(str(code))}</pre>" if code else ""}</div>
-<div class="foot"><div class="brand"><b>{{</b> Debug and Chill <b>}}</b></div>
-<div class="src">{escape(("Source: " + publishers) if publishers else HANDLE)}</div></div></div>
+<span class="dot" style="background:#27c93f"></span><span class="tab"><b>●</b> {escape(tab)}</span>
+<span class="brand"><b>{{</b> Debug and Chill <b>}}</b></span></div>
+<div class="editor"><div class="gutter">{gutter}</div>
+<div class="content" id="content">{picture}{heading}{step}{stats}
+<h1>{escape(str(title))}</h1>{f"<p>{escape(str(text))}</p>" if text else ""}{snippet}{cta}{swipe}</div></div>
+<div class="foot"><div class="src">{escape(("Source: " + publishers) if publishers else HANDLE)}</div><div class="dots">{dots}</div></div></div>
 </body></html>'''
 
 
@@ -990,6 +1013,27 @@ def build_reel(cfg: Config, post: dict, frames: list[Path], folder: Path) -> Pat
     return reel
 
 
+def make_reel(cfg: Config, post: dict, pillar: str, folder: Path, art: Path | None, post_id: str) -> list[Path]:
+    """Histold-style reel (animated editor scenes, one Chatterbox narration, burned captions, ticks and key clicks).
+    If that cannot be built, the older slideshow reel is made instead, so the slot is still filled."""
+    from . import dnc_motion
+    accent, tab, label = STYLE[pillar]
+    if settings(cfg).get('reel_style', 'motion') == 'motion':
+        phase('voicing', post_id, f"{len(post.get('slides') or [])} animated scenes")
+        try:
+            reel, cover = dnc_motion.build_reel(cfg, post, pillar, folder, accent=accent, tab=tab, label=label,
+                                                fonts_css=_fonts(), art=art, music_root=POSTS)
+            length = _duration(reel)
+            if not 5 <= length <= 90:
+                raise RuntimeError(f'Reel is {length:.0f}s; it should be 5 to 90 seconds')
+            return [reel, cover]
+        except Exception as exc:  # noqa: BLE001 - the slideshow still fills the slot
+            event(f'Animated reel failed ({type(exc).__name__}: {str(exc)[:160]}); making the slideshow reel', 'warn')
+    frames = render_slides(post, pillar, folder, REEL_SIZE, 'frame', art)
+    phase('voicing', post_id, f'{len(frames)} scenes')
+    return [build_reel(cfg, post, frames, folder), frames[0]]
+
+
 # ---------------------------------------------------------------- caption
 
 def captions(cfg: Config, pillar: str, post: dict) -> tuple[str, str]:
@@ -1068,10 +1112,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         elif fmt == 'carousel':
             files = render_slides(post, pillar, folder, POST_SIZE, 'slide', art)[:10]
         else:
-            frames = render_slides(post, pillar, folder, REEL_SIZE, 'frame', art)
-            phase('voicing', post_id, f'{len(frames)} scenes')
-            reel = build_reel(cfg, post, frames, folder)
-            files = [reel, frames[0]]  # the reel and its cover frame (Telegram and Studio HQ preview)
+            files = make_reel(cfg, post, pillar, folder, art, post_id)  # the reel and its cover frame
         fb, ig = captions(cfg, pillar, post)
         status = 'awaiting_approval' if needs_approval(cfg, pillar) else 'approved'
         return update(post_id, status=status, files=[str(f) for f in files], caption=fb, caption_ig=ig,

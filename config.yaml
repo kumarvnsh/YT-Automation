@@ -463,6 +463,12 @@ debugandchill:
   art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
   meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
+  # Reels in Histold's video style (owner, 30 Nov): animated code-editor scenes with typed text and code, one
+  # Chatterbox narration timed by forced alignment, burned captions, Histold's transition ticks and soft key clicks.
+  # "slides" = the older still-slide reel. Lo-fi tracks dropped in D:\StudioHQ\private\drafts\debugandchill\assets\music
+  # play under the voice at video.background_music.volume; with none there, reels are voice only, as Histold's are.
+  reel_style: motion
+  reel_captions: {fontsize: 64, outline: 4, margin_bottom: 470}
 
 # Provider order for local runs (src/plan_ai.py). Cloud runs never use this.
 local_ai:
