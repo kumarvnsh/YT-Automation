@@ -9806,5 +9806,71 @@
     "production_profile": 2,
     "facebook_id": "2216137516450694",
     "instagram_id": "18219330937362961"
+  },
+  {
+    "video_id": "H2RFFOR7uWo",
+    "run_id": "",
+    "stage_dir_name": "20261201_213008_024927_short",
+    "title": "Your Jeans' Pocket Rivets Were Borrowed From a Completely Different Job",
+    "published_at": "2026-12-01T18:02:19.167975+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Paper theater",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 39,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 38,
+      "lane": "everyday_origins",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "The metal rivets on jeans pockets started with horse blankets: tailor Jacob W. Davis testified that, asked in January 1871 to make a woman's husband strong pants, he reused the rivets he had been using to attach straps to horse blankets, then patented the pocket rivet in 1873 and later went to court with partner Levi Strauss to defend it.",
+          "opening_visual": "Close-up of a copper rivet at the corner of a modern jeans pocket, cutting to the archival 1873 patent for 'improvement in fastening pocket openings' and the National Archives court case file.",
+          "payoff": "A small metal dot millions of people wear every day was a reused horse-blanket fastener, and it was worth a lawsuit. Limitation: the origin account is Davis's own testimony as a plaintiff in his patent suit, and it comes from a single National Archives page. The court backed the patent holders but awarded only $2,000. This does not claim Davis or Strauss invented jeans.",
+          "viewer_reason": "Nearly everyone owns jeans, and most have never wondered why the pockets have rivets. A horse-blanket origin is an instantly understandable surprise.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Before it was called a zipper, the slide fastener was Whitcomb Judson's 'clasp locker', which had little commercial success, and the name 'zipper' came decades later from a boot maker.",
+          "opening_visual": "A zipper sliding shut, then Judson's clasp-locker patent drawing.",
+          "payoff": "The zipper's familiar name and form came long after its first patent.",
+          "viewer_reason": "A universal object with a forgotten name.",
+          "rejection_reason": "The only approved-host source was a Smithsonian Libraries blog that I did not retrieve and verify. The 'zipper' naming by B.F. Goodrich appeared only on non-approved sites, and the story slides into the 'first inventor' lineage claims the brief warns against."
+        },
+        {
+          "premise": "Electric Christmas lights trace to Thomas Edison and Edward H. Johnson, according to a Library of Congress Everyday Mysteries post.",
+          "opening_visual": "A string of Christmas lights switching on, then an 1880s electric tree illustration.",
+          "payoff": "Holiday lights began as an electric-company showcase.",
+          "viewer_reason": "A seasonal, recognizable object.",
+          "rejection_reason": "This is a single-inventor 'who invented it' claim, which the brief tells us to avoid. The LOC page was seen only as a search snippet and not fetched or verified, and the surprise is weaker because Edison is the expected answer."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "The jeans-rivet story offers the strongest instant surprise (horse blankets), broad relevance, and a concrete, renderable opening (pocket rivet \u2192 patent \u2192 court file). It is also the only candidate whose core facts I fetched and quoted from an approved host (prologue.blogs.archives.gov, part of archives.gov). The premise is deliberately narrow: it covers the pocket rivet only, not the invention of jeans."
+    },
+    "voice": "chatterbox",
+    "category": "everyday_origins",
+    "editorial_slot": 167,
+    "editorial_region": "global",
+    "editorial_series": "Everyday Objects, Unexpected Histories",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Jeans pocket rivets started on horse blankets.",
+    "duration": 34.091833,
+    "production_profile": 2,
+    "facebook_id": "2615822388883766",
+    "instagram_id": "18199981714400961"
   }
 ]
