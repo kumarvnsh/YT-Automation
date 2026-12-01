@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-01T18:00:42.919325+00:00",
+      "updated": "2026-12-01T19:00:37.274351+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,52 @@
         ]
       },
       "videos": [
+        {
+          "id": "H2RFFOR7uWo",
+          "title": "Your Jeans' Pocket Rivets Were Borrowed From a Completely Different Job",
+          "description": "Jacob Davis testified that in January 1871 a woman asked him to make strong pants for her husband. He said he noticed the rivets he had been using to fasten straps to horse blankets and used them on the pockets instead. He later patented the pocket rivet, and he and his partner Levi Strauss defended that patent in court, as records at the U.S. National Archives show.\n#history #jeans #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Levi Strauss: Unknown author, Public domain, via Wikimedia Commons",
+          "tags": [
+            "clothing history",
+            "denim",
+            "did you know",
+            "education",
+            "everyday objects",
+            "everyday origins",
+            "historical facts",
+            "history",
+            "history shorts",
+            "horse blankets",
+            "jacob davis",
+            "jeans",
+            "levi strauss",
+            "national archives",
+            "patent",
+            "rivets",
+            "world history"
+          ],
+          "publishedAt": "2026-12-01T18:02:50Z",
+          "thumbnail": "https://i.ytimg.com/vi/H2RFFOR7uWo/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-12-01",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "lvrEqGYCv_E",
           "title": "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector",
@@ -147,7 +193,7 @@
           ],
           "publishedAt": "2026-11-30T18:03:32Z",
           "thumbnail": "https://i.ytimg.com/vi/Fk5E32-5Suo/mqdefault.jpg",
-          "views": 7,
+          "views": 8,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2216,50 +2262,6 @@
           "shares": 0,
           "analytics_views": 17,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-16",
-            "end_date": "2026-12-01",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "bLKPvWMmM4g",
-          "title": "The Ancient Trade Secret Hidden Where No Customs Officer Would Look",
-          "description": "Around 4,000 years ago, Old Assyrian merchants carried textiles and tin across the mountains to Kanesh in Anatolia. Their clay letters and about 23,000 tablets show how this ancient trade worked. #AncientHistory #TradeHistory #Cuneiform",
-          "tags": [
-            "anatolia",
-            "ancient history",
-            "ancient merchants",
-            "bronze age trade",
-            "cuneiform tablets",
-            "did you know",
-            "education",
-            "everyday origins",
-            "hidden history",
-            "historical facts",
-            "history shorts",
-            "kanesh",
-            "mesopotamia",
-            "old assyrian traders",
-            "tin trade",
-            "world history"
-          ],
-          "publishedAt": "2026-11-16T15:13:31Z",
-          "thumbnail": "https://i.ytimg.com/vi/bLKPvWMmM4g/mqdefault.jpg",
-          "views": 1,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 0.0,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 0.0,
-          "shares": 0,
-          "analytics_views": 1,
-          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-01",
