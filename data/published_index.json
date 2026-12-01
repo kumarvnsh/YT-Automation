@@ -9740,5 +9740,71 @@
     "production_profile": 2,
     "facebook_id": "1860364725159036",
     "instagram_id": "17932611105428224"
+  },
+  {
+    "video_id": "lvrEqGYCv_E",
+    "run_id": "",
+    "stage_dir_name": "20261201_143010_584747_short",
+    "title": "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector",
+    "published_at": "2026-12-01T11:02:09.710223+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Archive dossier",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 38,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 37,
+      "lane": "decisions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "In 1913 Congress and President Wilson approved San Francisco's dam in the Hetch Hetchy Valley inside Yosemite National Park; the controversy over that decision helped build the case for a federal parks agency, created by the 1916 Organic Act.",
+          "opening_visual": "Locator map of California with pins at San Francisco and the Hetch Hetchy Valley in Yosemite, then a simple diagram of a valley filling with water to about 300 feet.",
+          "payoff": "A park lost a valley, and within three years the parks gained an agency to protect them. Limitation: sources call the dam fight one of the driving forces that 'helped' justify the Park Service, not the sole cause.",
+          "viewer_reason": "Familiar subjects (Yosemite, the National Park Service) with a clear reversal: a conservation defeat helped bring about a conservation institution.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "James Smithson, who never visited the United States, left his estate to his nephew with a clause sending it to the U.S. if the nephew died without heirs; the nephew's childless death in 1835 led to the Smithsonian.",
+          "opening_visual": "Archival image of Smithson's will with the backup clause highlighted.",
+          "payoff": "A backup clause in a will founded America's national museum complex.",
+          "viewer_reason": "A recognizable institution with a surprising founding.",
+          "rejection_reason": "The consequence depended on chance (the nephew dying childless) more than on a decision, and Smithson's motive is described as mysterious, which weakens the cause-and-effect story. I didn't fetch or verify the si.edu pages for this session."
+        },
+        {
+          "premise": "The U.S. Soil Conservation Service encouraged and paid Southern farmers to plant kudzu against erosion in the 1930s\u201340s, helping spread a vine later treated as invasive.",
+          "opening_visual": "Diagram of a kudzu vine covering a tree canopy and building.",
+          "payoff": "A government fix for erosion became a famous invasive pest.",
+          "viewer_reason": "A widely known plant with a clear backfire story.",
+          "rejection_reason": "The core claim (SCS payments and acreage planted) appeared only on non-approved hosts and mirrors (invasive.org, a UNT web archive, JSTOR Daily). The live nps.gov kudzu pages confirm only introduction for erosion control and later invasiveness, not the government planting program."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "Two independent approved publishers (National Archives and National Park Service) directly support both the 1913 decision and its documented role in creating the Park Service in 1916. The cause-and-effect story is clear, the story suits a locator map and a simple diagram, and the subject repeats none of the recent titles."
+    },
+    "voice": "chatterbox",
+    "category": "decisions",
+    "editorial_slot": 166,
+    "editorial_region": "global",
+    "editorial_series": "Decisions With Consequences",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Yosemite lost a whole valley to a dam.",
+    "duration": 34.487333,
+    "production_profile": 2,
+    "facebook_id": "2216137516450694",
+    "instagram_id": "18219330937362961"
   }
 ]
