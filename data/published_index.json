@@ -9872,5 +9872,71 @@
     "production_profile": 2,
     "facebook_id": "2615822388883766",
     "instagram_id": "18199981714400961"
+  },
+  {
+    "video_id": "-v5MJCw1nr8",
+    "run_id": "",
+    "stage_dir_name": "20261202_023008_107113_short",
+    "title": "Hawai\u02bbi's Rat-Hunting Mongooses Worked the Wrong Shift",
+    "published_at": "2026-12-01T23:02:26.560909+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Annotated blueprint",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 40,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 39,
+      "lane": "decisions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "In the 1880s, sugarcane growers in Hawai\u02bbi brought in mongooses to cut down rat numbers in the cane fields. According to the National Park Service, the plan failed because rats are active at night while mongooses are usually active by day. The mongooses went on to badly harm native birds instead, especially birds that nest on the ground, such as the threatened n\u0113n\u0113.",
+          "opening_visual": "Present-day locator map of Hawai\u02bbi Island with a pin at Hawai\u02bbi Volcanoes National Park, then a simple day/night diagram: a sun over a 'mongoose active' bar and a moon over a 'rats active' bar, with the two bars not overlapping.",
+          "payoff": "The predator brought in to catch rats was awake at the wrong time of day, so ground-nesting birds took the hit. NPS says mongooses 'devastated the native bird populations' and that n\u0113n\u0113 eggs, goslings and occasionally adults are taken. Limits: the approved pages give the date only as 'the 1880s' (the specific year 1883 does not appear on them). The day/night explanation is NPS's own summary. NPS also lists dogs, cats, rats and pigs as n\u0113n\u0113 predators, so the bird decline is not blamed on mongooses alone.",
+          "viewer_reason": "Most people have seen a 'fix' that made things worse. A daily schedule mismatch is easy to grasp in seconds, and the n\u0113n\u0113 gives the story a concrete, recognizable victim.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Farmers in the U.S. South were encouraged to plant kudzu to control soil erosion, and the vine then became an invasive pest.",
+          "opening_visual": "Kudzu covering trees along a roadside.",
+          "payoff": "An erosion-control plant became a pest that land managers now have to remove.",
+          "viewer_reason": "Recognizable plant with an ironic reversal.",
+          "rejection_reason": "The NPS search results only state general reasons the plant was introduced ('to control erosion, for livestock feed and folk art'). The documented government decision (Soil Conservation Service promotion, per-acre payments, the 1962 reversal) appeared only on non-approved sources (JSTOR Daily, aces.edu, Wikipedia), so the decision-to-consequence chain could not be cited from approved institutions."
+        },
+        {
+          "premise": "Seward's 1867 purchase of Alaska, mocked as 'Seward's Folly', later proved valuable.",
+          "opening_visual": "The Treasury warrant for the purchase of Alaska from the National Archives.",
+          "payoff": "A widely mocked purchase later looked far-sighted.",
+          "viewer_reason": "Famous reversal story with an archival object.",
+          "rejection_reason": "Approved search results support the purchase timeline but not a specific, cited later consequence. The 'Folly' label was attributed only through a non-approved source (cfr.org). It is also a famous origin-style claim being pushed into the format, and it closely matches the recent 'Jefferson's Envoys Went to Buy New Orleans' purchase story."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "This is the only candidate whose whole chain (the decision, why it failed, and the consequence) is stated directly on fetched approved pages. It has a clear surprise (the predator was awake at the wrong time), a renderable diagram and map, and a recognizable victim. It also does not repeat any recent subject."
+    },
+    "voice": "chatterbox",
+    "category": "decisions",
+    "editorial_slot": 168,
+    "editorial_region": "global",
+    "editorial_series": "Decisions With Consequences",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Hawai\u02bbi's rat hunters worked the wrong shift.",
+    "duration": 34.122792,
+    "production_profile": 2,
+    "facebook_id": "1728462452204182",
+    "instagram_id": "18152746894490049"
   }
 ]
