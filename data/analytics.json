@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-01T11:00:37.453908+00:00",
+      "updated": "2026-12-01T12:00:35.902103+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,51 @@
         ]
       },
       "videos": [
+        {
+          "id": "lvrEqGYCv_E",
+          "title": "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector",
+          "description": "In 1913, Congress approved San Francisco's plan to dam the Hetch Hetchy Valley inside Yosemite National Park, and the valley now lies under about 300 feet of water. The fight over that decision helped build the case for a federal agency to look after the parks, and in 1916 President Woodrow Wilson signed the act creating the National Park Service. Sources from the U.S. National Archives and the National Park Service call the dam fight one of the driving forces, not the only cause.\n#history #yosemite #nationalparks\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Woodrow Wilson: Harris & Ewing, photographer, Public domain, via Wikimedia Commons",
+          "tags": [
+            "american history",
+            "conservation history",
+            "decisions with consequences",
+            "did you know",
+            "education",
+            "everyday origins",
+            "hetch hetchy",
+            "historical facts",
+            "history shorts",
+            "john muir",
+            "national park service",
+            "raker act",
+            "san francisco",
+            "woodrow wilson",
+            "world history",
+            "yosemite"
+          ],
+          "publishedAt": "2026-12-01T11:02:35Z",
+          "thumbnail": "https://i.ytimg.com/vi/lvrEqGYCv_E/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-12-01",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "U1riGM13MvQ",
           "title": "Old Lighthouses Wasted Most of Their Own Light",
@@ -2214,50 +2259,6 @@
           "average_watch_time_seconds": 0.0,
           "shares": 0,
           "analytics_views": 1,
-          "engaged_views": 0,
-          "analytics_period": {
-            "start_date": "2026-11-16",
-            "end_date": "2026-12-01",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "IeZApCwr2NE",
-          "title": "The Ancient Trade Secret Hidden Where No Customs Officer Would Look",
-          "description": "Around 4,000 years ago, Old Assyrian merchants carried textiles and tin across the mountains to Kanesh in Anatolia. Their clay letters and about 23,000 tablets show how this ancient trade worked. #AncientHistory #TradeHistory #Cuneiform",
-          "tags": [
-            "anatolia",
-            "ancient history",
-            "ancient merchants",
-            "bronze age trade",
-            "cuneiform tablets",
-            "did you know",
-            "education",
-            "everyday origins",
-            "hidden history",
-            "historical facts",
-            "history shorts",
-            "kanesh",
-            "mesopotamia",
-            "old assyrian traders",
-            "tin trade",
-            "world history"
-          ],
-          "publishedAt": "2026-11-16T14:49:35Z",
-          "thumbnail": "https://i.ytimg.com/vi/IeZApCwr2NE/mqdefault.jpg",
-          "views": 3,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 0.0,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 0.0,
-          "shares": 0,
-          "analytics_views": 3,
           "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-16",
