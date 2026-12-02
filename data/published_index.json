@@ -9938,5 +9938,71 @@
     "production_profile": 2,
     "facebook_id": "1728462452204182",
     "instagram_id": "18152746894490049"
+  },
+  {
+    "video_id": "pfVd4BQUrAM",
+    "run_id": "",
+    "stage_dir_name": "20261202_143018_029003_short",
+    "title": "Lighting a Christmas Tree With Electricity Once Meant Hiring a Wireman",
+    "published_at": "2026-12-02T11:03:40.944681+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Split-screen comparison",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 41,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 40,
+      "lane": "everyday_origins",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "Electric Christmas tree lights started in Thomas Edison's circle as a show of his new electric light. According to the Library of Congress, they took almost 40 years to become a tradition because wiring them was expensive.",
+          "opening_visual": "A modern string of Christmas lights cuts to a simple timeline card: 1880 Menlo Park lab, 1882 hand-wired tree, 1903 ready-made kits. A present-day locator pin marks Menlo Park, New Jersey.",
+          "payoff": "Ready-made light kits, which General Electric began offering in 1903, made the lights more affordable. Before that, hiring a wireman for one tree cost about $2,000 in the dollars of 2017, when the source was written. Limitation: the claim of a 'very first' string rests on a single Library of Congress blog post, and a reader comment on that post questions a separate later 'first' claim. So the narration attributes the 1882 tree to the Library of Congress and does not call it a definitive first.",
+          "viewer_reason": "Nearly everyone puts up these lights in December. Most people don't know they began as an expensive electrical novelty that needed a hired wireman.",
+          "rejection_reason": null
+        },
+        {
+          "premise": "Quick-frozen food is tied to fish that Clarence Birdseye saw freezing almost instantly while he was a fur trader in Labrador.",
+          "opening_visual": "A frozen-food freezer aisle, then a locator map of Labrador, Canada.",
+          "payoff": "Freezing food very quickly kept its taste and texture.",
+          "viewer_reason": null,
+          "rejection_reason": "The current loc.gov Everyday Mysteries page on frozen food returned HTTP 403 and could not be fetched. The only copy of the Labrador wording found is an archive on webarchive.library.unt.edu, which is not an approved host. A blogs.loc.gov post I could fetch mentions Birdseye's patents but not Labrador or the Inuit, so the core connection cannot be cited verbatim from an approved page."
+        },
+        {
+          "premise": "The microwave oven grew out of World War II radar: a Raytheon engineer saw a radar magnetron give off heat.",
+          "opening_visual": "A kitchen microwave beside a diagram of a radar magnetron.",
+          "payoff": "A military radar part became a household appliance.",
+          "viewer_reason": null,
+          "rejection_reason": "Search snippets point to Smithsonian object records, but every si.edu page (si.edu, www.si.edu, americanhistory.si.edu, insider.si.edu) returned HTTP 403. No excerpt could be copied from a live page, and supporting text otherwise came only from IEEE Spectrum and Wikipedia, which are not approved. Its 'first oven' framing also leans toward a single-inventor claim."
+        }
+      ],
+      "selected_index": 0,
+      "selection_reason": "This is the only candidate whose core facts could be fetched and quoted verbatim from an approved institution (blogs.loc.gov, part of loc.gov). It is a familiar object, it's in season, and it carries a clear surprise: the lights began as an expensive novelty from an electric-light company and took decades to spread. The selected premise is narrower than 'Edison invented Christmas lights' and attributes the 1882 tree to the Library of Congress account."
+    },
+    "voice": "chatterbox",
+    "category": "everyday_origins",
+    "editorial_slot": 169,
+    "editorial_region": "global",
+    "editorial_series": "Everyday Objects, Unexpected Histories",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Electric Christmas lights once needed a hired wireman.",
+    "duration": 35.247542,
+    "production_profile": 2,
+    "facebook_id": "29260093600319369",
+    "instagram_id": "18050115167836091"
   }
 ]
