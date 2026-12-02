@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-02T18:00:49.477031+00:00",
+      "updated": "2026-12-02T19:00:39.237145+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,50 @@
         ]
       },
       "videos": [
+        {
+          "id": "X7ZpjovOMLc",
+          "title": "Fire Island's Lighthouse Had More Than a Lamp Inside",
+          "description": "Fire Island's lighthouse began operating in 1858 with a revolving glass-prism lens driven by clockwork. See how moving lenses created flashes sailors could match to charts to recognize a lighthouse.\n\n#History #Lighthouses #IngeniousSolutions",
+          "tags": [
+            "did you know",
+            "education",
+            "engineering history",
+            "everyday origins",
+            "fire island",
+            "fresnel lens",
+            "historical facts",
+            "historical inventions",
+            "history",
+            "history shorts",
+            "ingenious solutions",
+            "lighthouses",
+            "maritime history",
+            "navigation",
+            "world history"
+          ],
+          "publishedAt": "2026-12-02T18:04:57Z",
+          "thumbnail": "https://i.ytimg.com/vi/X7ZpjovOMLc/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-12-02",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "pfVd4BQUrAM",
           "title": "Lighting a Christmas Tree With Electricity Once Meant Hiring a Wireman",
@@ -510,7 +554,7 @@
           ],
           "publishedAt": "2026-11-29T05:01:17Z",
           "thumbnail": "https://i.ytimg.com/vi/oqzR8WQ92AI/mqdefault.jpg",
-          "views": 5,
+          "views": 6,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2215,50 +2259,6 @@
           "shares": 0,
           "analytics_views": 9,
           "engaged_views": 4,
-          "analytics_period": {
-            "start_date": "2026-11-16",
-            "end_date": "2026-12-02",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "_LG3VzPRgp0",
-          "title": "Your Lipstick Might Be Crawling With This Cactus Bug",
-          "description": "Cochineal is a red dye made from a scale insect that lives on cactus plants in Latin America. Indigenous peoples of the Americas used it long before European contact, and it once ranked among the world's most important dyes. Its reds still appear in cosmetics, textiles and medicines today.",
-          "tags": [
-            "cactus insect",
-            "cochineal",
-            "did you know",
-            "did you know history",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "indigenous americas",
-            "latin america history",
-            "mesoamerican history",
-            "natural dye",
-            "red dye",
-            "textile history",
-            "weird history",
-            "world history"
-          ],
-          "publishedAt": "2026-11-16T17:02:35Z",
-          "thumbnail": "https://i.ytimg.com/vi/_LG3VzPRgp0/mqdefault.jpg",
-          "views": 1,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 0.0,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 0.0,
-          "shares": 0,
-          "analytics_views": 1,
-          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
