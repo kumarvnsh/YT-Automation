@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T10:00:08.517166+00:00",
+  "updated": "2026-12-02T07:00:09.003495+00:00",
   "status": "holding: last change 2026-11-23, measuring its effect",
   "hours_utc": [
     11,
@@ -48,44 +48,44 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 13,
-      "mean": 0.495,
-      "shrunk": 0.496
+      "n": 12,
+      "mean": 0.498,
+      "shrunk": 0.499
     },
     "07": {
       "n": 10,
-      "mean": 0.518,
-      "shrunk": 0.514
+      "mean": 0.523,
+      "shrunk": 0.518
     },
     "11": {
       "n": 3,
-      "mean": 0.342,
-      "shrunk": 0.421
+      "mean": 0.347,
+      "shrunk": 0.424
     },
     "12": {
-      "n": 13,
-      "mean": 0.535,
-      "shrunk": 0.528
+      "n": 12,
+      "mean": 0.518,
+      "shrunk": 0.514
     },
     "16": {
-      "n": 10,
-      "mean": 0.505,
-      "shrunk": 0.504
+      "n": 9,
+      "mean": 0.524,
+      "shrunk": 0.518
     },
     "17": {
       "n": 1,
-      "mean": 0.365,
-      "shrunk": 0.466
+      "mean": 0.369,
+      "shrunk": 0.467
     },
     "18": {
-      "n": 13,
-      "mean": 0.44,
-      "shrunk": 0.451
+      "n": 12,
+      "mean": 0.429,
+      "shrunk": 0.444
     },
     "23": {
       "n": 5,
-      "mean": 0.555,
-      "shrunk": 0.534
+      "mean": 0.561,
+      "shrunk": 0.538
     }
   },
   "masked_metrics": [
