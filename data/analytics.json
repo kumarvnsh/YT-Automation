@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-02T11:00:43.333789+00:00",
+      "updated": "2026-12-02T12:00:38.678117+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,52 @@
         ]
       },
       "videos": [
+        {
+          "id": "pfVd4BQUrAM",
+          "title": "Lighting a Christmas Tree With Electricity Once Meant Hiring a Wireman",
+          "description": "Today you can plug in a string of tree lights in seconds. In the 1880s, electric lights first glowed outside Thomas Edison's laboratory, and Edison's partner Edward Johnson wired bulbs onto a Christmas tree by hand. Wiring lights was expensive and needed a hired wireman until General Electric began offering ready-made kits in 1903. Even so, the Library of Congress says it took almost forty years for electric tree lights to become a tradition.\n#history #christmaslights #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Thomas Edison: Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke, Public domain, via Wikimedia Commons",
+          "tags": [
+            "christmas lights",
+            "christmas tree",
+            "did you know",
+            "education",
+            "edward johnson",
+            "electric lights",
+            "everyday objects",
+            "everyday origins",
+            "general electric",
+            "historical facts",
+            "history",
+            "history shorts",
+            "invention history",
+            "library of congress",
+            "menlo park",
+            "thomas edison",
+            "world history"
+          ],
+          "publishedAt": "2026-12-02T11:04:26Z",
+          "thumbnail": "https://i.ytimg.com/vi/pfVd4BQUrAM/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-12-02",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "-v5MJCw1nr8",
           "title": "Hawai\u02bbi's Rat-Hunting Mongooses Worked the Wrong Shift",
@@ -2213,52 +2259,6 @@
           "shares": 0,
           "analytics_views": 1,
           "engaged_views": 0,
-          "analytics_period": {
-            "start_date": "2026-11-16",
-            "end_date": "2026-12-02",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "Chyn8YLkKO0",
-          "title": "The Caption Calls Them Rebels Turned Loyal. Can a 1901 Photo Prove It?",
-          "description": "A 1901 stereograph from the Library of Congress shows Filipino police in Manila, with a caption calling them former insurgents. The photo's own title is the only source for that claim, so the story behind it is about what the caption says and what can be verified. Part of The Story Behind This Photo series. #PhilippineHistory #PhotoHistory #HiddenHistory",
-          "tags": [
-            "archive photos",
-            "colonial history",
-            "did you know",
-            "education",
-            "everyday origins",
-            "hidden history",
-            "historical facts",
-            "history shorts",
-            "library of congress",
-            "manila",
-            "old photographs",
-            "philippine american war",
-            "philippine history",
-            "photo history",
-            "stereograph",
-            "story behind this photo",
-            "vintage photography",
-            "world history"
-          ],
-          "publishedAt": "2026-11-16T16:59:01Z",
-          "thumbnail": "https://i.ytimg.com/vi/Chyn8YLkKO0/mqdefault.jpg",
-          "views": 11,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 17.01,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 5.0,
-          "shares": 0,
-          "analytics_views": 11,
-          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
