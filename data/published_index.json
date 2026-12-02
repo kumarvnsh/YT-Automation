@@ -10004,5 +10004,83 @@
     "production_profile": 2,
     "facebook_id": "29260093600319369",
     "instagram_id": "18050115167836091"
+  },
+  {
+    "video_id": "X7ZpjovOMLc",
+    "run_id": "",
+    "stage_dir_name": "20261202_213009_326857_short",
+    "title": "Fire Island's Lighthouse Had More Than a Lamp Inside",
+    "published_at": "2026-12-02T18:04:14.558440+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Illustrated newsreel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": "histold-clear-stories-v1",
+    "experiment_slot": 42,
+    "ab_test": null,
+    "creative_test": null,
+    "growth_trial": {
+      "id": "histold-clear-stories-v1",
+      "index": 41,
+      "lane": "ingenious_solutions",
+      "planned_posts": 42
+    },
+    "editorial_selection": {
+      "candidates": [
+        {
+          "premise": "An insulated icebox used melting ice to keep food cool when electric refrigeration was expensive.",
+          "opening_visual": "An open historic icebox showing the ice compartment above the food shelves.",
+          "payoff": "Cooling depended on delivered ice and circulating cold air.",
+          "viewer_reason": "Connects a familiar household appliance to an unfamiliar mechanism.",
+          "rejection_reason": "Directly repeats the recent kitchen-refrigeration subject.",
+          "source_ids": [
+            "S5"
+          ]
+        },
+        {
+          "premise": "Ohio's canal builders supplied water at a continental divide from the Cuyahoga River and nearby Portage Lakes.",
+          "opening_visual": "A simple canal cross-section showing water supplied to its summit.",
+          "payoff": "Crossing the divide required supplying water to the canal's highest section.",
+          "viewer_reason": "Makes a hidden requirement of canal engineering visible.",
+          "rejection_reason": "Overlaps the recent Ohio canal story and requires more geographic setup than the selected mechanism.",
+          "source_ids": [
+            "S6"
+          ]
+        },
+        {
+          "premise": "Revolving Fresnel lenses gave lighthouses distinctive flash patterns that helped sailors distinguish lights; Fire Island's 1858 clockwork apparatus provides a concrete example.",
+          "opening_visual": "An NPS photograph of Fire Island's glass-prism lens, followed by a labeled diagram of the lens rotating around a lamp.",
+          "payoff": "Moving glass turned concentrated beams into recognizable flashes. The evidence supports improved identification, but does not quantify a reduction in shipwrecks.",
+          "viewer_reason": "Explains the familiar blinking lighthouse through a surprising, easily animated mechanical action.",
+          "rejection_reason": null,
+          "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        }
+      ],
+      "selected_index": 2,
+      "selection_reason": "The selected story offers an immediate visual question, a documented navigation problem, and a complete mechanism explainable in about 35 seconds. It avoids recent subjects and needs no invention-priority claim or dramatic casualty estimate."
+    },
+    "voice": "chatterbox",
+    "category": "ingenious_solutions",
+    "editorial_slot": 170,
+    "editorial_region": "global",
+    "editorial_series": "Ingenious Solutions",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Moving glass made this lighthouse flash. That blink helped sailors recognize the light.",
+    "duration": 30.353417,
+    "production_profile": 2,
+    "facebook_id": "1154479273831830",
+    "instagram_id": "18000311067108089"
   }
 ]
