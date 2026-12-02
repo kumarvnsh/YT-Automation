@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T13:00:54.581717+00:00",
+  "updated": "2026-12-02T17:01:07.572967+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,17 +10,17 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 100
+      "measured_videos": 99
     },
     "facebook": {
       "winners": [
         "Could an Empire Run Its Records on Knots Alone?",
-        "Why Did China's Money Start as a Receipt?",
         "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
         "Which Chinese Word Is Hiding in Your Morning Cup?",
-        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
+        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+        "The Smithsonian Hinged on One Clause About a Nephew's Heir"
       ],
-      "measured_videos": 108
+      "measured_videos": 107
     }
   },
   "evaluation_metric": "likes / views",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 74,
-          "mean_like_rate": 0.003496
+          "measured_videos": 73,
+          "mean_like_rate": 0.003544
         },
         "fb": {
-          "measured_videos": 74,
-          "mean_like_rate": 0.002043
+          "measured_videos": 73,
+          "mean_like_rate": 0.001929
         },
         "ig": {
-          "measured_videos": 83,
-          "mean_like_rate": 0.166903
+          "measured_videos": 82,
+          "mean_like_rate": 0.168385
         }
       },
       "Museum object": {
@@ -168,69 +168,69 @@
       }
     }
   },
-  "videos_scored": 100,
+  "videos_scored": 99,
   "weights": {
     "series": {
       "school_myths": 0.0686,
-      "mistakes": 0.0694,
-      "almost": 0.0694,
+      "mistakes": 0.0693,
+      "almost": 0.0693,
       "erased": 0.0704,
       "unsolved": 0.0704,
       "weird_dark": 0.0719,
       "photo_story": 0.0719,
-      "spy_gadgets": 0.0745,
-      "animals": 0.0745,
+      "spy_gadgets": 0.0746,
+      "animals": 0.0746,
       "secretly_deadly": 0.0719,
-      "worst_jobs": 0.0745,
+      "worst_jobs": 0.0746,
       "forgotten_rules": 0.0719,
       "behind_legend": 0.0704,
       "found_by_accident": 0.0704
     },
     "region": {
-      "india": 0.1028,
-      "africa": 0.1152,
-      "japan": 0.1206,
-      "china": 0.1171,
-      "russia": 0.1162,
-      "middle_east": 0.1031,
-      "europe": 0.1183,
-      "americas": 0.1031,
-      "asia_pacific": 0.1036
+      "india": 0.1026,
+      "africa": 0.115,
+      "japan": 0.1204,
+      "china": 0.1187,
+      "russia": 0.1159,
+      "middle_east": 0.1029,
+      "europe": 0.1181,
+      "americas": 0.1029,
+      "asia_pacific": 0.1034
     },
     "duration_variant": {
-      "concise": 0.5338,
-      "story": 0.4662
+      "concise": 0.5344,
+      "story": 0.4656
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "weird_dark": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "spy_gadgets": {
         "n": 0,
@@ -242,7 +242,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "worst_jobs": {
         "n": 0,
@@ -250,41 +250,41 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "found_by_accident": {
         "n": 2,
-        "mean_score": 0.45
+        "mean_score": 0.449
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "africa": {
         "n": 9,
-        "mean_score": 0.503
+        "mean_score": 0.502
       },
       "japan": {
         "n": 7,
         "mean_score": 0.526
       },
       "china": {
-        "n": 8,
-        "mean_score": 0.511
+        "n": 7,
+        "mean_score": 0.519
       },
       "russia": {
         "n": 8,
-        "mean_score": 0.507
+        "mean_score": 0.506
       },
       "middle_east": {
         "n": 8,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "europe": {
         "n": 7,
@@ -292,17 +292,17 @@
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.45
+        "mean_score": 0.449
       },
       "asia_pacific": {
         "n": 7,
-        "mean_score": 0.45
+        "mean_score": 0.449
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 68,
-        "mean_score": 0.516
+        "n": 67,
+        "mean_score": 0.517
       },
       "story": {
         "n": 32,
@@ -433,18 +433,6 @@
       "platform": "yt",
       "views": 9,
       "reason": "Viewing percentage missing in the recent export gap."
-    },
-    {
-      "video_id": "N12YUvX0VQE",
-      "platform": "fb",
-      "views": 0,
-      "reason": "Zero Facebook views more than two weeks after posting while Instagram recorded 123."
-    },
-    {
-      "video_id": "XoeVilvOqLo",
-      "platform": "fb",
-      "views": 0,
-      "reason": "Zero Facebook views more than a week after posting while Instagram recorded 113."
     }
   ]
 }
