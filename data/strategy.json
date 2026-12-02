@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T17:01:07.572967+00:00",
+  "updated": "2026-12-02T21:01:06.888520+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 73,
-          "mean_like_rate": 0.003544
+          "measured_videos": 72,
+          "mean_like_rate": 0.003593
         },
         "fb": {
-          "measured_videos": 73,
-          "mean_like_rate": 0.001929
+          "measured_videos": 72,
+          "mean_like_rate": 0.001956
         },
         "ig": {
-          "measured_videos": 82,
-          "mean_like_rate": 0.168385
+          "measured_videos": 81,
+          "mean_like_rate": 0.158118
         }
       },
       "Museum object": {
@@ -56,16 +56,16 @@
       },
       "Graphic novel": {
         "yt": {
-          "measured_videos": 4,
+          "measured_videos": 5,
           "mean_like_rate": 0.0
         },
         "fb": {
-          "measured_videos": 4,
-          "mean_like_rate": 0.002141
+          "measured_videos": 5,
+          "mean_like_rate": 0.002626
         },
         "ig": {
-          "measured_videos": 4,
-          "mean_like_rate": 0.376479
+          "measured_videos": 5,
+          "mean_like_rate": 0.306663
         }
       },
       "Moving atlas": {
@@ -187,19 +187,19 @@
       "found_by_accident": 0.0704
     },
     "region": {
-      "india": 0.1026,
-      "africa": 0.115,
-      "japan": 0.1204,
-      "china": 0.1187,
-      "russia": 0.1159,
-      "middle_east": 0.1029,
-      "europe": 0.1181,
-      "americas": 0.1029,
-      "asia_pacific": 0.1034
+      "india": 0.1024,
+      "africa": 0.1148,
+      "japan": 0.1202,
+      "china": 0.1185,
+      "russia": 0.1175,
+      "middle_east": 0.1028,
+      "europe": 0.1179,
+      "americas": 0.1028,
+      "asia_pacific": 0.1032
     },
     "duration_variant": {
-      "concise": 0.5344,
-      "story": 0.4656
+      "concise": 0.5334,
+      "story": 0.4666
     }
   },
   "stats": {
@@ -279,8 +279,8 @@
         "mean_score": 0.519
       },
       "russia": {
-        "n": 8,
-        "mean_score": 0.506
+        "n": 7,
+        "mean_score": 0.514
       },
       "middle_east": {
         "n": 8,
@@ -301,11 +301,11 @@
     },
     "duration_variant": {
       "concise": {
-        "n": 67,
-        "mean_score": 0.517
+        "n": 68,
+        "mean_score": 0.516
       },
       "story": {
-        "n": 32,
+        "n": 31,
         "mean_score": 0.465
       }
     }
@@ -318,11 +318,11 @@
     "Coal Miners Sent a Caged Canary Underground Before Going Back In"
   ],
   "losers": [
-    "Edison Marketed His Phonograph for Office Dictation, Not Music",
     "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "Your Phone's Keyboard Outlasted a Rival Layout the U.S. Navy Tested",
     "Old Lighthouse Flames Wasted Nearly All Their Light",
-    "George Washington Carver's Patents Tell a Different Peanut Story"
+    "George Washington Carver's Patents Tell a Different Peanut Story",
+    "Fort Monroe Protected Escapees With an Unsettling Argument"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
