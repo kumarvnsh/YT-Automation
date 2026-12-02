@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-02T19:00:39.237145+00:00",
+      "updated": "2026-12-02T20:00:37.867108+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -291,20 +291,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 1,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "Fk5E32-5Suo",
@@ -334,20 +333,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 78.91,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 25.0,
+          "shares": 0,
+          "analytics_views": 7,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
-            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "ZuRmfRCxKK8",
@@ -426,12 +424,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 68.27,
+          "avg_view_pct": 244.49999999999997,
           "subs_gained": 0,
-          "average_watch_time_seconds": 27.0,
+          "average_watch_time_seconds": 97.0,
           "shares": 0,
-          "analytics_views": 6,
-          "engaged_views": 2,
+          "analytics_views": 14,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
@@ -783,12 +781,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 10.85,
+          "avg_view_pct": 38.03,
           "subs_gained": 0,
-          "average_watch_time_seconds": 4.0,
+          "average_watch_time_seconds": 15.0,
           "shares": 0,
-          "analytics_views": 12,
-          "engaged_views": 2,
+          "analytics_views": 13,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
@@ -1055,7 +1053,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 13.0,
           "shares": 0,
-          "analytics_views": 14,
+          "analytics_views": 15,
           "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-16",
@@ -1319,12 +1317,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 36.79,
+          "avg_view_pct": 32.6,
           "subs_gained": 0,
-          "average_watch_time_seconds": 13.0,
+          "average_watch_time_seconds": 11.0,
           "shares": 0,
-          "analytics_views": 52,
-          "engaged_views": 5,
+          "analytics_views": 55,
+          "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-16",
             "end_date": "2026-12-02",
