@@ -110,6 +110,21 @@ def dnc_growth(growth_lab, ask, tell):
                     base_rotations=base,retry=retry)
 
 
+def shotsnip_channel_stats(analytics):
+    """Channel-wide Shotsnip numbers for the bots. sync_analytics.py writes them as subscribers/total_views and
+    owner_analytics; nothing ever wrote a channel_stats field, so the Operations monitor kept seeing null and
+    reported the totals as missing even while they were present."""
+    owner=analytics.get('owner_analytics') if isinstance(analytics.get('owner_analytics'),dict) else {}
+    daily=[row for row in owner.get('daily') or [] if isinstance(row,dict)]
+    total=lambda name:sum(row.get(name) or 0 for row in daily) if daily else None
+    return {'subscribers':analytics.get('subscribers'),'total_views':analytics.get('total_views'),
+            'total_views_source':analytics.get('total_views_source'),'videos_counted':analytics.get('total_videos_counted'),
+            'owner_analytics':{'status':owner.get('status') or 'missing','reason':str(owner.get('reason') or '')[:200] or None,
+                               'window':[owner.get('start'),owner.get('end')],'views':total('views'),
+                               'minutes_watched':total('estimatedMinutesWatched'),'subscribers_gained':total('subscribersGained'),
+                               'subscribers_lost':total('subscribersLost'),'videos_reported':len(owner.get('videos') or [])}}
+
+
 def shotsnip_growth(growth_lab, ask, tell):
     """Shotsnip's animal Shorts: rows from its upload ledger, the test arm from each clip's metadata, YouTube views."""
     root=clipping_dashboard.CLIP_ROOT
@@ -144,7 +159,8 @@ def bot_workspace(state):
                 if channel == 'shotsnip':
                     d=clipping_dashboard.collect();s=d.get('scheduler',{})
                     return {'channel':channel,'built':d.get('built'),'agent_review':d.get('agent'),
-                            'analytics':{k:d.get('analytics',{}).get(k) for k in ('checked_at','channel_stats','videos')},
+                            'analytics':{**{k:d.get('analytics',{}).get(k) for k in ('checked_at','videos')},
+                                         'channel_stats':shotsnip_channel_stats(d.get('analytics') or {})},
                             'age_performance':d.get('age_performance'),
                             'facebook_analytics':{k:d.get('facebook_analytics',{}).get(k) for k in
                                 ('status','name','checked_at','followers','page_likes','video_views','window_views','view_definition','coverage','videos','daily')},

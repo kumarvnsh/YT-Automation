@@ -134,3 +134,20 @@ class DashboardTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ShotsnipChannelStatsTests(unittest.TestCase):
+    def test_channel_stats_come_from_the_fields_sync_analytics_writes(self):
+        stats = dashboard.shotsnip_channel_stats({
+            'subscribers': 16, 'total_views': 28000, 'total_views_source': 'public', 'total_videos_counted': 50,
+            'owner_analytics': {'status': 'connected', 'start': '2026-11-04', 'end': '2026-12-01', 'videos': [{}, {}],
+                                'daily': [{'views': 100, 'estimatedMinutesWatched': 5, 'subscribersGained': 2, 'subscribersLost': 1},
+                                          {'views': 50, 'estimatedMinutesWatched': 3, 'subscribersGained': 1, 'subscribersLost': 0}]}})
+        self.assertEqual(stats['subscribers'], 16)
+        self.assertEqual(stats['owner_analytics']['status'], 'connected')
+        self.assertEqual((stats['owner_analytics']['views'], stats['owner_analytics']['subscribers_gained']), (150, 3))
+
+    def test_missing_owner_analytics_is_reported_as_missing_not_null(self):
+        stats = dashboard.shotsnip_channel_stats({'subscribers': None})
+        self.assertEqual(stats['owner_analytics']['status'], 'missing')
+        self.assertIsNone(stats['owner_analytics']['views'])
