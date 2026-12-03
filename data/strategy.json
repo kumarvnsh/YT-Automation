@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T21:01:06.888520+00:00",
+  "updated": "2026-12-03T01:00:59.020125+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 99
+      "measured_videos": 100
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "The Smithsonian Hinged on One Clause About a Nephew's Heir"
       ],
-      "measured_videos": 107
+      "measured_videos": 108
     }
   },
   "evaluation_metric": "likes / views",
@@ -70,15 +70,15 @@
       },
       "Moving atlas": {
         "fb": {
-          "measured_videos": 5,
-          "mean_like_rate": 0.000781
+          "measured_videos": 6,
+          "mean_like_rate": 0.000651
         },
         "ig": {
-          "measured_videos": 5,
-          "mean_like_rate": 0.547436
+          "measured_videos": 6,
+          "mean_like_rate": 0.53953
         },
         "yt": {
-          "measured_videos": 3,
+          "measured_videos": 4,
           "mean_like_rate": 0.0
         }
       },
@@ -168,20 +168,20 @@
       }
     }
   },
-  "videos_scored": 99,
+  "videos_scored": 100,
   "weights": {
     "series": {
       "school_myths": 0.0686,
-      "mistakes": 0.0693,
-      "almost": 0.0693,
+      "mistakes": 0.0694,
+      "almost": 0.0694,
       "erased": 0.0704,
       "unsolved": 0.0704,
       "weird_dark": 0.0719,
       "photo_story": 0.0719,
-      "spy_gadgets": 0.0746,
-      "animals": 0.0746,
+      "spy_gadgets": 0.0745,
+      "animals": 0.0745,
       "secretly_deadly": 0.0719,
-      "worst_jobs": 0.0746,
+      "worst_jobs": 0.0745,
       "forgotten_rules": 0.0719,
       "behind_legend": 0.0704,
       "found_by_accident": 0.0704
@@ -198,39 +198,39 @@
       "asia_pacific": 0.1032
     },
     "duration_variant": {
-      "concise": 0.5334,
-      "story": 0.4666
+      "concise": 0.5328,
+      "story": 0.4672
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "weird_dark": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "spy_gadgets": {
         "n": 0,
@@ -242,7 +242,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "worst_jobs": {
         "n": 0,
@@ -250,25 +250,25 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "found_by_accident": {
         "n": 2,
-        "mean_score": 0.449
+        "mean_score": 0.45
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "africa": {
         "n": 9,
-        "mean_score": 0.502
+        "mean_score": 0.503
       },
       "japan": {
         "n": 7,
@@ -280,11 +280,11 @@
       },
       "russia": {
         "n": 7,
-        "mean_score": 0.514
+        "mean_score": 0.515
       },
       "middle_east": {
         "n": 8,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "europe": {
         "n": 7,
@@ -292,21 +292,21 @@
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.449
+        "mean_score": 0.45
       },
       "asia_pacific": {
         "n": 7,
-        "mean_score": 0.449
+        "mean_score": 0.45
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 68,
-        "mean_score": 0.516
+        "n": 69,
+        "mean_score": 0.515
       },
       "story": {
         "n": 31,
-        "mean_score": 0.465
+        "mean_score": 0.466
       }
     }
   },
@@ -318,11 +318,11 @@
     "Coal Miners Sent a Caged Canary Underground Before Going Back In"
   ],
   "losers": [
-    "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "Your Phone's Keyboard Outlasted a Rival Layout the U.S. Navy Tested",
     "Old Lighthouse Flames Wasted Nearly All Their Light",
     "George Washington Carver's Patents Tell a Different Peanut Story",
-    "Fort Monroe Protected Escapees With an Unsettling Argument"
+    "Fort Monroe Protected Escapees With an Unsettling Argument",
+    "Old Lighthouses Wasted Most of Their Own Light"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
