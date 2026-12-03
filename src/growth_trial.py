@@ -102,8 +102,15 @@ def record(root,index,youtube,facebook,now=None):
 def summarize(data,now=None):
     now=now or datetime.now(timezone.utc)
     groups={}
-    for video in data.get('videos',{}).values():
-        trial=video['trial'];group=groups.setdefault((trial['id'],trial['lane']),{'id':trial['id'],'lane':trial['lane'],'published':0,'youtube':[],'facebook':[],'youtube_rates':[],'facebook_rates':[]})
+    seen=set()
+    # A trial slot published twice (a retry that went out as a second video) counts once: the first post is the
+    # assignment, so lane totals match the planned slots and the repeat does not tilt the lane comparison.
+    for video in sorted(data.get('videos',{}).values(),key=lambda v:str(v.get('published_at') or '')):
+        trial=video['trial'];group=groups.setdefault((trial['id'],trial['lane']),{'id':trial['id'],'lane':trial['lane'],'published':0,'repeated':0,'youtube':[],'facebook':[],'youtube_rates':[],'facebook_rates':[]})
+        slot=(trial['id'],trial.get('index'))
+        if trial.get('index') is not None and slot in seen:
+            group['repeated']+=1;continue
+        seen.add(slot)
         group['published']+=1
         for platform,metric in [('youtube','views'),('facebook','plays')]:
             metrics = video.get('checkpoints',{}).get('72h',{}).get(platform,{}).get('metrics',{})
@@ -114,6 +121,7 @@ def summarize(data,now=None):
     rows=[]
     for group in groups.values():
         row={k:group[k] for k in ('id','lane','published')}
+        if group['repeated']:row['repeated_slots']=group['repeated']
         for platform in ('youtube','facebook'):
             vals=group[platform];row[platform]={'measured_72h':len(vals),'median_72h':statistics.median(vals) if vals else None}
             rates = group[platform + '_rates']

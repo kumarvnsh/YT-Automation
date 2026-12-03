@@ -119,3 +119,15 @@ def test_selected_opening_visual_reaches_cinematic_scene_request():
     prompt=client.beta.messages.stream.call_args.kwargs['messages'][0]['content']
     assert 'Cutaway of the ice compartment and airflow' in prompt
     assert 'YouTube Shorts world-history' in prompt and 'Do not start with a series card' in prompt
+
+
+def test_a_slot_published_twice_counts_once():
+    video = lambda index, lane, at, views: {'trial': {'id': 'trial', 'index': index, 'lane': lane}, 'published_at': at,
+                                            'checkpoints': {'72h': {'youtube': {'metrics': {'views': views}}}}}
+    data = {'videos': {'a': video(0, 'decisions', '2026-11-22T18:31:00+00:00', 100),
+                       'b': video(0, 'decisions', '2026-11-23T11:16:00+00:00', 900),
+                       'c': video(1, 'origins', '2026-11-22T19:00:00+00:00', 50)}}
+    lanes = {row['lane']: row for row in trial.summarize(data)['lanes']}
+    assert lanes['decisions']['published'] == 1 and lanes['decisions']['repeated_slots'] == 1
+    assert lanes['decisions']['youtube']['median_72h'] == 100  # the repeat's views stay out of the lane
+    assert lanes['origins']['published'] == 1 and 'repeated_slots' not in lanes['origins']
