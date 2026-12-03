@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T07:00:09.003495+00:00",
+  "updated": "2026-12-03T03:00:09.171371+00:00",
   "status": "holding: last change 2026-11-23, measuring its effect",
   "hours_utc": [
     11,
@@ -49,43 +49,43 @@
   "hour_stats": {
     "04": {
       "n": 12,
-      "mean": 0.498,
-      "shrunk": 0.499
+      "mean": 0.503,
+      "shrunk": 0.502
     },
     "07": {
-      "n": 10,
-      "mean": 0.523,
-      "shrunk": 0.518
+      "n": 9,
+      "mean": 0.545,
+      "shrunk": 0.534
     },
     "11": {
       "n": 3,
-      "mean": 0.347,
-      "shrunk": 0.424
+      "mean": 0.352,
+      "shrunk": 0.426
     },
     "12": {
-      "n": 12,
-      "mean": 0.518,
-      "shrunk": 0.514
+      "n": 11,
+      "mean": 0.503,
+      "shrunk": 0.502
     },
     "16": {
-      "n": 9,
-      "mean": 0.524,
-      "shrunk": 0.518
+      "n": 8,
+      "mean": 0.494,
+      "shrunk": 0.496
     },
     "17": {
       "n": 1,
-      "mean": 0.369,
-      "shrunk": 0.467
+      "mean": 0.372,
+      "shrunk": 0.468
     },
     "18": {
-      "n": 12,
-      "mean": 0.429,
-      "shrunk": 0.444
+      "n": 11,
+      "mean": 0.44,
+      "shrunk": 0.453
     },
     "23": {
       "n": 5,
-      "mean": 0.561,
-      "shrunk": 0.538
+      "mean": 0.566,
+      "shrunk": 0.541
     }
   },
   "masked_metrics": [
@@ -196,18 +196,6 @@
       "platform": "yt",
       "views": 9,
       "reason": "Viewing percentage missing in the recent export gap."
-    },
-    {
-      "video_id": "N12YUvX0VQE",
-      "platform": "fb",
-      "views": 0,
-      "reason": "Zero Facebook views more than two weeks after posting while Instagram recorded 123."
-    },
-    {
-      "video_id": "XoeVilvOqLo",
-      "platform": "fb",
-      "views": 0,
-      "reason": "Zero Facebook views more than a week after posting while Instagram recorded 113."
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
