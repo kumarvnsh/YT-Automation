@@ -1,0 +1,13 @@
+{
+  "active": {
+    "id": "ct-20261203-0701",
+    "instruction": "Open on one concrete, familiar object or named person and ask the specific why/how question the Short answers. Keep the single deciding cause (one clause, one decision, one pressure) out of the title and reveal it only in the last few seconds.",
+    "hypothesis": "The winning titles name something concrete and point to a hidden cause they don't explain (a nephew's heir clause, a Japanese name, landowner pressure). Losers either give away the payoff in the title (lighthouses wasted their light) or stay vague (a 'different' story, an 'unsettling' argument), so ",
+    "start_slot": 174,
+    "posts": 20,
+    "started": "2026-12-03T07:01:54.544601+00:00"
+  },
+  "measuring": [],
+  "learned": [],
+  "history": []
+}
