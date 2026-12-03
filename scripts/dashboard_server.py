@@ -78,9 +78,60 @@ def debugandchill_evidence():
     except OSError:
         log = []
     return {'channel': 'debugandchill', 'what': 'Tech posts (repos, news, did you know, dev tips) as images, carousels and reels '
-            'on the Debug and Chill Facebook Page and Instagram @debugandchill. Posting is automatic; bots only advise.',
+            'on the Debug and Chill Facebook Page and Instagram @debugandchill. Posting is automatic. The growth lab runs '
+            'style split tests and weekly pillar-mix moves by itself within fixed limits; see growth_lab.',
             'accounts': {k: stats.get(k) for k in ('at', 'facebook', 'instagram', 'errors')} if isinstance(stats, dict) else {},
-            'schedule': load('schedule.json', {}), 'posts': rows, 'runner_log_tail': log}
+            'schedule': load('schedule.json', {}), 'posts': rows, 'runner_log_tail': log, 'growth_lab': _growth_view()}
+
+
+def _growth_view():
+    try:
+        from src import growth_lab
+        return growth_lab.view('debugandchill')
+    except Exception:  # noqa: BLE001 - evidence still builds without the lab
+        return None
+
+
+def dnc_growth(growth_lab, ask, tell):
+    posts=Path(os.environ.get('DNC_POSTS', r'D:\StudioHQ\private\drafts\debugandchill'))
+    try:
+        rows=json.loads((posts/'queue.json').read_text(encoding='utf-8'))
+        stats=json.loads((posts/'analytics.json').read_text(encoding='utf-8')).get('posts') or {}
+    except (OSError, ValueError):
+        return
+    try:
+        from src import debugandchill
+        cfg=load_config()
+        base={'image':debugandchill.rotation(cfg,'image'),'reel':debugandchill.rotation(cfg,'reel')}
+        retry=debugandchill.retry
+    except Exception:
+        base,retry=None,None
+    growth_lab.tick('debugandchill',rows if isinstance(rows,list) else [],stats,analyst=ask,notify=tell,
+                    base_rotations=base,retry=retry)
+
+
+def shotsnip_growth(growth_lab, ask, tell):
+    """Shotsnip's animal Shorts: rows from its upload ledger, the test arm from each clip's metadata, YouTube views."""
+    root=clipping_dashboard.CLIP_ROOT
+    def read(path, default):
+        try:
+            return json.loads(Path(path).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return default
+    state=read(root/'work'/'scheduler'/'state.json',{})
+    views={v.get('id'):{'views':v.get('views')} for v in (read(root/'work'/'dashboard'/'analytics.json',{}).get('videos') or [])
+           if isinstance(v,dict)}
+    rows=[]
+    for record in (state.get('uploads') or [])[-200:]:
+        source=record.get('source') or {}
+        if record.get('status')!='uploaded' or not record.get('video_id') or source.get('game')!='animals':
+            continue
+        meta=read(Path(record.get('file') or '.').parent/'metadata.json',{}) if record.get('file') else {}
+        rows.append({'id':record['video_id'],'posted_at':record.get('finished_at'),'format':'short',
+                     'pillar':source.get('mix') or 'animals','headline':record.get('title'),'growth':meta.get('growth')})
+    own=(read(root/'scheduler.json',{}).get('animal_shorts') or {})
+    base=None if 'query_mix' in own else {'animals':1,'kids':1,'fails':1}  # the owner's own mix is never moved
+    growth_lab.tick('shotsnip',rows,views,analyst=ask,notify=tell,base_weights=base)
 
 
 def bot_workspace(state):
@@ -129,7 +180,16 @@ def bot_workspace(state):
                 # PAUSE file, caps and cooldowns decide whether it acts.
                 result=subprocess.run(['schtasks','/Run','/TN','Histold Operator'],capture_output=True,text=True,timeout=30)
                 if result.returncode:raise RuntimeError('schtasks exit '+str(result.returncode))
-            BOT_WORKSPACE=Workspace(DATA_ROOT.parent/'bot-workspace',evidence,analyst,notify,repair)
+            def growth():
+                # The growth lab (src/growth_lab.py): style split tests, weekly mix moves and safe retries, within limits.
+                from src import growth_lab
+                ask=lambda prompt:analyst(prompt,order=['claude','codex','local'])
+                tell=lambda text,key:notify(text,key)
+                try:
+                    dnc_growth(growth_lab,ask,tell)
+                finally:
+                    shotsnip_growth(growth_lab,ask,tell)
+            BOT_WORKSPACE=Workspace(DATA_ROOT.parent/'bot-workspace',evidence,analyst,notify,repair,growth)
             BOT_WORKSPACE.start()
         return BOT_WORKSPACE
 # Only messages that look like a change request go through the (local) action extractor.
@@ -1006,6 +1066,10 @@ def make_handler(state: State, key: str, icons: dict):
                     elif action=='verify_problem':result=workspace.verify_problem(body)
                     elif action=='memory':workspace.memory(body);result={'message':'Bot notes saved'}
                     elif action=='routine':workspace.routine(body);result={'message':'Routine updated'}
+                    elif action=='growth':
+                        from src import growth_lab
+                        if body.get('channel') not in growth_lab.PROFILES:raise ValueError('Histold tests are run by the Operator')
+                        result={'message':growth_lab.owner_action(body['channel'],str(body.get('growth_action')))}
                     else:raise ValueError('Unknown bot action')
                     workspace.wake.set()
                     return self.send(200,json.dumps(result),'application/json')

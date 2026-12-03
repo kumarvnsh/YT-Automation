@@ -34,7 +34,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import plan_ai
+from . import growth_lab, plan_ai
 from .config import Config, base_dir
 
 POSTS = Path(os.environ.get('DNC_POSTS', r'D:\StudioHQ\private\drafts\debugandchill'))
@@ -225,7 +225,9 @@ def hours(cfg: Config, when: datetime | None = None) -> list[int]:
 
 
 def rotation(cfg: Config, stream: str) -> list:
-    rows = settings(cfg).get(f'{stream}_rotation') or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
+    # The growth lab's rotation wins once it has moved a slot; it is validated below like any other.
+    rows = growth_lab.rotation('debugandchill', stream) or settings(cfg).get(f'{stream}_rotation') \
+        or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
     ok = [r for r in rows if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] in PILLARS and r[1] in FORMATS
           and (r[1] == 'reel') == (stream == 'reel') and (r[0] != 'meme' or r[1] == 'image')]
     return ok or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
@@ -290,7 +292,14 @@ def needs_approval(cfg: Config, pillar: str = '', when: datetime | None = None) 
     return bool(until) and (when or datetime.now(timezone.utc)).date().isoformat() <= until
 
 
-_CURRENT: dict = {}  # the post being made in this process, for the Live tab
+_CURRENT: dict = {}  # the post being made in this process, for the Live tab and its growth-test arm
+
+
+def _growth_note() -> str:
+    try:
+        return growth_lab.prompt_note('debugandchill', _CURRENT.get('growth'))
+    except Exception:  # noqa: BLE001 - a broken lab file never stops a post
+        return ''
 LIVE = ('making', 'awaiting_approval', 'approved', 'posting', 'posted', 'partly_posted', 'waiting_plans')
 
 
@@ -475,7 +484,7 @@ def web_prompt(cfg: Config, pillar: str, fmt: str, avoid: list[str], note: str) 
     return (ask + ' Use web search and web fetch on these approved sites only: ' + ', '.join(domains(cfg, pillar)) + '. '
             f'Cite {count} source{"s" if count > 1 else ""}; fetch each page and copy a supporting excerpt word for word, '
             'because every excerpt is checked against the live page.\nAvoid these recent topics: '
-            + '; '.join(avoid[-40:]) + '.\n' + note + SHAPE.replace('SLIDES', str(_slides_for(fmt))))
+            + '; '.join(avoid[-40:]) + '.\n' + note + SHAPE.replace('SLIDES', str(_slides_for(fmt))) + _growth_note())
 
 
 def find_web_post(cfg: Config, pillar: str, fmt: str, avoid: list[str], attempts: int = 3) -> dict:
@@ -575,7 +584,8 @@ def repo_post(cfg: Config, repo: dict, fmt: str) -> dict:
               'go star it; <=22 words each"], "caption": "2-3 short sentences, <=380 characters, no hashtags, no '
               'links", "hashtags": ["3 to 5 topic hashtags"], "art": "one sentence describing a cover illustration '
               'of what the tool does: objects, setting and mood only, no words, logos or real people"}\n'
-              + json.dumps({k: repo[k] for k in ('full_name', 'description', 'language', 'readme')}, ensure_ascii=False))
+              + json.dumps({k: repo[k] for k in ('full_name', 'description', 'language', 'readme')}, ensure_ascii=False)
+              + _growth_note())
     post, provider = plan_ai.complete(cfg, 'research', prompt)
     post = _json(post)
     install = post.get('install') if isinstance(post.get('install'), str) and post['install'].strip() else None
@@ -638,7 +648,7 @@ def meme_prompt(flavour: str, avoid: list[str], note: str) -> str:
             'title, a known meme caption or a famous template name.\n'
             'Rules: no real people, no named companies or products being mocked, no politics, religion, sex, slurs, '
             'violence or punching down, no copyrighted characters. Avoid these recent memes: '
-            + '; '.join(avoid[-30:]) + '.\n' + note + MEME_SHAPE)
+            + '; '.join(avoid[-30:]) + '.\n' + note + MEME_SHAPE + _growth_note())
 
 
 def review_meme(cfg: Config, meme: dict) -> list[str]:
@@ -994,6 +1004,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         if not entry or entry.get('status') not in ('failed', 'waiting_plans'):
             raise ValueError('Only a failed or waiting post can be retried.')
         post_id, slot, pillar, fmt = resume, entry.get('for_slot') or '', entry['pillar'], entry['format']
+        _CURRENT['growth'] = entry.get('growth')
         update(post_id, status='making', error=None, retry_at=None, retried=now())
     else:
         if slot and not (pillar and fmt):
@@ -1004,8 +1015,13 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         if pillar not in PILLARS or fmt not in FORMATS:
             raise ValueError('Unknown pillar or format')
         post_id = datetime.now().strftime('%Y%m%d_%H%M%S_') + uuid.uuid4().hex[:6]
+        try:  # alternate scheduled posts get the style under test (variant) or not (control)
+            growth = growth_lab.assign('debugandchill', rows) if slot else None
+        except Exception:  # noqa: BLE001
+            growth = None
+        _CURRENT['growth'] = growth
         save_queue(rows + [{'id': post_id, 'status': 'making', 'pillar': pillar, 'format': fmt, 'for_slot': slot or None,
-                            'created': now(), 'updated': now()}])
+                            'created': now(), 'updated': now(), **({'growth': growth} if growth else {})}])
     folder = POSTS / post_id
     folder.mkdir(parents=True, exist_ok=True)
     _CURRENT['id'] = post_id

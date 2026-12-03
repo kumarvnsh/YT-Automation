@@ -16,7 +16,8 @@ import sqlite3
 CHANNELS = ('histold', 'shotsnip', 'debugandchill')
 INTERVALS = (0, 3600, 21600, 86400)
 ACTIONS = ('assign', 'cancel', 'retry', 'choose_decision', 'dismiss_decision', 'reopen_decision',
-           'report_options', 'approve_problem', 'verify_problem', 'memory', 'routine')
+           'report_options', 'approve_problem', 'verify_problem', 'memory', 'routine', 'growth')
+GROWTH_ACTIONS = ('pause', 'resume', 'veto', 'stop_test')
 IDENTITY = re.compile(r'[0-9a-f]{32}')
 REPORT_CHARS = 8000
 
@@ -92,6 +93,13 @@ def snapshot(config):
                              for r in db.execute('SELECT * FROM routines WHERE channel=?', (channel,))],
                 'decisions': decisions, 'problems': problems,
             }
+    try:
+        from src import growth_lab
+        for name in ('debugandchill', 'shotsnip'):
+            result['channels'][name]['growth'] = growth_lab.view(name)
+        result['channels']['histold']['growth'] = growth_lab.histold_view()
+    except (ImportError, OSError, ValueError, KeyError):
+        pass
     return result
 
 
@@ -132,6 +140,10 @@ def check(body):
         payload['option'] = body['option']
     if action in ('choose_decision', 'dismiss_decision') and isinstance(body.get('version'), (int, float)):
         payload['version'] = body['version']
+    if action == 'growth':
+        if channel not in ('debugandchill', 'shotsnip') or body.get('growth_action') not in GROWTH_ACTIONS:
+            raise ValueError('Choose pause, resume, veto or stop for the Debug and Chill or Shotsnip growth lab.')
+        payload['growth_action'] = body['growth_action']
     if action in ('approve_problem', 'verify_problem'):
         if not isinstance(body.get('key'), str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,80}', body['key']):
             raise ValueError('Choose a problem.')

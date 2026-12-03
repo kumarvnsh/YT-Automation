@@ -30,14 +30,17 @@ BOTS = [
      'mission':'Explain current blockers, distinguish historical errors, and propose concrete recovery checks.'},
 ]
 CHANNELS = ('histold','shotsnip','debugandchill')
-# Debug and Chill starts with its producer daily and the Operations monitor every 6 hours; the owner can change both.
-DEFAULT_ROUTINES = (('debugandchill','debugandchill',86400),('operations','debugandchill',21600))
+# Debug and Chill starts with its producer daily and the Operations monitor hourly (owner, 3 Dec: repair problems
+# as they appear; a problem is fixed after two consecutive sightings, so hourly checks mean fixes within hours).
+DEFAULT_ROUTINES = (('debugandchill','debugandchill',86400),('operations','debugandchill',3600))
 INTERVALS = (0,3600,21600,86400)
 
 
 class Workspace:
-    def __init__(self, directory, evidence=None, analyst=None, notify=None, repair=None):
+    def __init__(self, directory, evidence=None, analyst=None, notify=None, repair=None, growth=None):
         self.directory=Path(directory)
+        self.growth=growth  # the growth lab's hourly tick (src/growth_lab.py); runs its own tests within limits
+        self.growth_at=0
         self.evidence=evidence
         self.analyst=analyst
         self.notify=notify
@@ -490,6 +493,10 @@ class Workspace:
     def loop(self):
         while True:
             task=None
+            if self.growth and time.time()-self.growth_at>=3600:
+                self.growth_at=time.time()
+                try:self.growth()
+                except Exception:pass  # the lab logs its own trouble; it never stops assignments
             try:
                 self.scheduled();task=self.claim()
                 if task:
@@ -527,5 +534,10 @@ class Workspace:
                 for bot,channel,interval in DEFAULT_ROUTINES:
                     mission=next(b['mission'] for b in BOTS if b['id']==bot)
                     db.execute('INSERT OR IGNORE INTO routines VALUES(?,?,?,?,?,?)',(bot,channel,'analyst',mission,interval,time.time()+600))
+                marker=self.directory/'routines-hourly-operations.done'
+                if not marker.exists():  # once: every channel's Operations monitor checks hourly (owner, 3 Dec)
+                    db.execute("UPDATE routines SET interval=3600,next_at=MIN(next_at,?) WHERE bot='operations' AND interval>3600",
+                               (time.time()+600,))
+                    marker.write_text('3 Dec 2026: Operations monitor set to hourly on every channel',encoding='utf-8')
             self.thread=threading.Thread(target=self.loop,daemon=True,name='bot-workspace')
             self.thread.start()
