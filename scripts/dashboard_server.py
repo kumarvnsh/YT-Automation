@@ -42,7 +42,7 @@ from src.growth import PLAN, propose, problem, settings  # noqa: E402
 from src.strategy import OVERRIDES, apply_overrides  # noqa: E402
 from src.assistant_voice import LocalVoice  # noqa: E402
 from src.ai_providers import Providers  # noqa: E402
-from src.ollama_policy import compact_local_prompt  # noqa: E402
+from src.ollama_policy import chat_model, compact_local_prompt, writer_model  # noqa: E402
 from src.bot_workspace import Workspace  # noqa: E402
 from src import metric_gaps, telegram_control  # noqa: E402
 from weekly_review import ensure_server, ollama  # noqa: E402
@@ -50,7 +50,7 @@ from weekly_review import ensure_server, ollama  # noqa: E402
 KEY_FILE = ROOT.parent / 'dashboard_key.txt'
 LOG = ROOT.parent / 'strategist.log'
 REFRESH_SECONDS = 300  # server-side re-read of exports/plan; the page polls /api/pulse every 15 s
-MODEL = os.environ.get('REVIEW_MODEL', 'qwen3:8b')
+MODEL = chat_model()  # chat, tool calls, nicknames; written analyst reports use writer_model()
 OLLAMA = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
 VOICE = LocalVoice()
 PROVIDERS = Providers(None)  # local-only until main() points it at the settings file
@@ -112,7 +112,7 @@ def bot_workspace(state):
                 def local():
                     ensure_server(OLLAMA)
                     compact=compact_local_prompt(prompt)
-                    text=ollama(OLLAMA,'/api/chat',{'model':MODEL,'stream':False,'think':False,
+                    text=ollama(OLLAMA,'/api/chat',{'model':writer_model(OLLAMA),'stream':False,'think':False,
                         'messages':[{'role':'user','content':compact}],
                         'options':{'temperature':.2,'num_ctx':8192,'num_predict':900}},timeout=240).get('message',{}).get('content','')
                     return text+ ('\n\nLocal evidence was abbreviated for memory limits.' if compact!=prompt else '')

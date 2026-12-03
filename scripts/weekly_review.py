@@ -24,11 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.config import load_config  # noqa: E402
 from src.strategy import WINDOW_DAYS, build, peaks, rows, score  # noqa: E402
-from src.ollama_policy import bounded_request,server_environment  # noqa: E402
+from src.ollama_policy import bounded_request,server_environment,writer_model  # noqa: E402
 
 MIN_VIDEOS = 10
 EACH_END = 25        # rows sent to the model: best 25 + worst 25 (stats still cover every video)
-NUM_CTX = 8192       # fits 50 rows + instructions + answer and keeps an 8B model fully in 8 GB VRAM
+NUM_CTX = 8192       # fits 50 rows + instructions + answer; the 9B writer spills ~12% to CPU here, fine for a background job
 NUM_PREDICT = 2000   # hard stop: a full answer is ~800 tokens; small models can loop on JSON lists
 
 
@@ -99,11 +99,15 @@ def collect(cfg, now: datetime) -> tuple[list[dict], dict]:
     return videos, build(cfg, index, best, now)
 
 
+def shown(videos: list[dict]) -> list[dict]:
+    """The rows the model sees: best and worst EACH_END."""
+    return videos[:EACH_END] + videos[-EACH_END:] if len(videos) > 2 * EACH_END else videos
+
+
 def prompt_for(cfg, videos: list[dict], strategy: dict) -> str:
     series = '\n'.join(f"- {s['id']}: {s['name']}" for s in cfg.get('editorial.series') or [])
     regions = '\n'.join(f"- {r['id']}: {r['label']}" for r in cfg.get('editorial.regions') or [])
-    if len(videos) > 2 * EACH_END:
-        videos = videos[:EACH_END] + videos[-EACH_END:]
+    videos = shown(videos)
     table = '\n'.join(
         f"{v['score']:.2f} | {v['series']} | {v['region']} | {v['duration_variant']} | {v.get('fb_views', '-')} | "
         f"{viewed(v['yt_pct'])} | {pct(v['yt_like_rate'], 1)} | {pct(v['ig_like_rate'], 1)} | "
@@ -135,15 +139,17 @@ Write this week's review. Rules:
 - Be concise and specific."""
 
 
-def schema(cfg) -> dict:
-    """Bounded JSON schema: Ollama turns it into a grammar, so list sizes are hard limits."""
+def schema(cfg, titles: list[str] | None = None) -> dict:
+    """Bounded JSON schema: Ollama turns it into a grammar, so list sizes are hard limits.
+    With titles, examples can only be exact table titles (models otherwise append scores or regions)."""
     def text(n):
         return {'type': 'string', 'maxLength': n}
 
     def items(of, lo, hi):
         return {'type': 'array', 'items': of, 'minItems': lo, 'maxItems': hi}
 
-    finding = {'type': 'object', 'properties': {'finding': text(300), 'examples': items(text(140), 1, 3)},
+    example = {'type': 'string', 'enum': list(dict.fromkeys(titles))} if titles else text(140)
+    finding = {'type': 'object', 'properties': {'finding': text(300), 'examples': items(example, 1, 3)},
                'required': ['finding', 'examples']}
     idea = {'type': 'object', 'properties': {
         'title': text(120),
@@ -210,7 +216,7 @@ def render(review: dict, videos: list[dict], strategy: dict, model: str, now: da
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--model', default=os.environ.get('REVIEW_MODEL', 'qwen3:8b'))
+    ap.add_argument('--model', help='Ollama model (default: the writer model, see src/ollama_policy.py)')
     ap.add_argument('--host', default=os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434'))
     ap.add_argument('--out', help='output path (default data/reviews/<ISO week>.md)')
     ap.add_argument('--stdout', action='store_true', help='print the report instead of writing it')
@@ -230,10 +236,11 @@ def main() -> int:
         return 0
 
     ensure_server(args.host)
+    args.model = args.model or writer_model(args.host, cfg)
     started = time.monotonic()
     resp = ollama(args.host, '/api/generate', {
         'model': args.model, 'prompt': prompt_for(cfg, videos, strategy), 'stream': False, 'think': False,
-        'format': schema(cfg), 'options': {'temperature': 0.3, 'num_ctx': NUM_CTX, 'num_predict': NUM_PREDICT,
+        'format': schema(cfg, [v['title'] for v in shown(videos)]), 'options': {'temperature': 0.3, 'num_ctx': NUM_CTX, 'num_predict': NUM_PREDICT,
                     'repeat_penalty': 1.1}}, timeout=900)
     if resp.get('done_reason') == 'length':
         raise SystemExit(f'review: model hit the {NUM_PREDICT}-token cap without finishing; not writing a report')

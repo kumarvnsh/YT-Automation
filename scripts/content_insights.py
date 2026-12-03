@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from build_dashboard import collect
 from weekly_review import ensure_server, ollama
 from src.insights import evidence
+from src.ollama_policy import writer_model
 
 
 def main():
@@ -36,8 +37,8 @@ def main():
     if facts['fb_coverage'] < 10:
         raise RuntimeError('Need at least ten mature videos with Facebook data.')
     host = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
-    model = os.environ.get('REVIEW_MODEL', 'qwen3:8b')
     ensure_server(host)
+    model = writer_model(host)
     def ids(key):
         values = [g['id'] for g in facts[key]]
         return {'type': 'array', 'items': {'type': 'string', **({'enum': values} if values else {})},

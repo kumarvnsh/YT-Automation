@@ -1,4 +1,16 @@
 """Resource limits for the always-on 16 GB automation laptop."""
+import json
+import os
+import urllib.request
+
+# Two local models, one loaded at a time (OLLAMA_MAX_LOADED_MODELS=1):
+# - chat model: fast, strict-format jobs (chat, tool calls, clip scoring, nicknames); fully in 8 GB VRAM.
+# - writer model: background written analysis (weekly review, content insights, analyst reports).
+#   qwen3.5:9b won the 3 Dec 2026 benchmark on reasoning and write-ups but is ~40% slower at 8K
+#   context and slips on strict formats, so it never serves chat. Always call it with think=False:
+#   with thinking on it overran 3,000 tokens without answering.
+CHAT_MODEL='qwen3:8b'
+WRITER_MODEL='qwen3.5:9b'
 
 SERVER_SETTINGS={
     'OLLAMA_KEEP_ALIVE':'60s',
@@ -19,6 +31,33 @@ def bounded_request(payload):
     options['num_ctx']=max(1024,min(8192,int(options.get('num_ctx',4096))))
     result['options']=options
     return result
+
+
+def chat_model():
+    return os.environ.get('REVIEW_MODEL') or CHAT_MODEL
+
+
+def writer_model(host,cfg=None):
+    """The written-analysis model: WRITER_MODEL env, then config local_ai.writer_model, then the default.
+    Falls back to the chat model when the writer is not pulled, so a fresh machine still writes reviews."""
+    wanted=os.environ.get('WRITER_MODEL')
+    if not wanted:
+        try:
+            if cfg is None:
+                from src.config import load_config
+                cfg=load_config()
+            wanted=cfg.get('local_ai.writer_model')
+        except Exception:
+            wanted=None
+    wanted=wanted or WRITER_MODEL
+    try:
+        with urllib.request.urlopen(host+'/api/tags',timeout=5) as resp:
+            names={m.get('name') for m in json.loads(resp.read()).get('models',[])}
+    except (OSError,ValueError):
+        return wanted  # let the real request report the server problem
+    if wanted in names or (':' not in wanted and wanted+':latest' in names):
+        return wanted
+    return chat_model()
 
 
 def compact_local_prompt(text,limit=18000):

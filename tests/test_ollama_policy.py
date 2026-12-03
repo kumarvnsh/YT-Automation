@@ -1,4 +1,33 @@
+import json
+from unittest import mock
+
+from src import ollama_policy
 from src.ollama_policy import bounded_request,server_environment,compact_local_prompt
+
+
+class _Tags:
+    def __init__(self,names):self.body=json.dumps({'models':[{'name':n} for n in names]}).encode()
+    def __enter__(self):return self
+    def __exit__(self,*a):return False
+    def read(self):return self.body
+
+
+def _writer(names,env=None,cfg=None):
+    with mock.patch.dict('os.environ',env or {},clear=True), \
+         mock.patch.object(ollama_policy.urllib.request,'urlopen',return_value=_Tags(names)):
+        return ollama_policy.writer_model('http://x',cfg or {})
+
+
+class _Cfg(dict):
+    def get(self,key,default=None):return super().get(key,default)
+
+
+def test_writer_model_uses_the_9b_when_pulled_and_falls_back_to_the_chat_model():
+    assert _writer(['qwen3:8b','qwen3.5:9b'])=='qwen3.5:9b'
+    assert _writer(['qwen3:8b'])=='qwen3:8b'
+    assert _writer(['qwen3:8b'],{'REVIEW_MODEL':'other:7b'})=='other:7b'
+    assert _writer(['qwen3:8b','big:14b'],cfg=_Cfg({'local_ai.writer_model':'big:14b'}))=='big:14b'
+    assert _writer(['qwen3:8b','env:1b'],{'WRITER_MODEL':'env:1b'})=='env:1b'
 
 
 def test_memory_policy_overrides_unbounded_caller_settings_without_mutating_input():
