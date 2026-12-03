@@ -36,6 +36,9 @@ const rooms: Room[] = [
   { id: 'ops', x: 644, y: 340, w: 304, h: 256, label: 'OPS & CAFÉ', color: '#ff9f5a', top: false, floor: 'cafe' },
 ];
 
+const roomShort: Record<string, string> = { histold: 'Histold', command: 'Strategy', shotsnip: 'Shotsnip', debugandchill: 'Debug & Chill',
+  studio: 'Studio', ops: 'Ops & café' };
+
 type Desk = { x: number; y: number; w: number; boss?: boolean; accent: string };
 /** Each bot's own desk; the seat is where its feet go, just behind the desk top. */
 const homes: Record<string, Desk> = {
@@ -474,6 +477,13 @@ const deskStatus = (s: Status) => s !== 'idle' && s !== 'uploading';
 export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected: string | null; select: (id: string) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const layer = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  /** On phones the office is wider than the screen: glide sideways to a point (logical x). */
+  const glideTo = (x: number, smooth = true) => {
+    const box = scroller.current;
+    if (!box || box.scrollWidth <= box.clientWidth + 2) return;
+    box.scrollTo({ left: x / W * box.scrollWidth - box.clientWidth / 2, behavior: smooth && !reduced() ? 'smooth' : 'auto' });
+  };
   const agents = useRef(new Map<string, Agent>());
   const live = useRef({ bots, selected });
   live.current = { bots, selected };
@@ -509,6 +519,19 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
       }
     });
   }, [bots]);
+
+  const opened = useRef(false);
+  useEffect(() => {
+    // The first time, wait for layout and jump; later, glide to the bot that was tapped.
+    const first = !opened.current;
+    opened.current = true;
+    const id = window.setTimeout(() => {
+      const agent = selected ? agents.current.get(selected) : undefined;
+      if (agent) glideTo((agent.path.at(-1) ?? agent.pos).x, !first);
+    }, first ? 200 : 0);
+    return () => window.clearTimeout(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
 
   useEffect(() => {
     const el = canvas.current!;
@@ -656,10 +679,13 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
         const chip = host.querySelector<HTMLElement>(`[data-chip="${bot.id}"]`);
         if (!a || !tag) return;
         const headY = a.pos.y - (a.seated ? 40 : 46) - (bot.id === 'debugandchill' ? 4 : 0);
-        tag.style.left = (a.pos.x / W * 100) + '%'; tag.style.top = (headY / H * 100) + '%';
+        const width = host.clientWidth || 1;
+        // a tag near the edge slides inward so it is never cut off
+        const inside = (el: HTMLElement) => { const half = el.offsetWidth / 2 / width * 100 + .5; return Math.min(100 - half, Math.max(half, a.pos.x / W * 100)) + '%'; };
+        tag.style.left = inside(tag); tag.style.top = (headY / H * 100) + '%';
         if (chip) {
           const d = homes[bot.id];
-          chip.style.left = (a.pos.x / W * 100) + '%';
+          chip.style.left = inside(chip);
           chip.style.top = ((a.seated && d ? d.y + (d.boss ? 42 : 36) : a.pos.y + 5) / H * 100) + '%';
         }
       });
@@ -668,7 +694,13 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  return <div className="office-stage">
+  return <div className="office-wrap">
+    <div className="office-rooms" role="group" aria-label="Jump to a room">
+      {rooms.map(room => <button key={room.id} onClick={() => glideTo(room.x + room.w / 2)} style={{ ['--tag' as string]: room.color }}>
+        <i aria-hidden="true" />{roomShort[room.id] ?? room.label}</button>)}
+    </div>
+    <div className="office-scroll" ref={scroller}>
+    <div className="office-stage">
     <canvas ref={canvas} className="office-canvas" role="img"
       aria-label={'Bot office: ' + bots.map(bot => bot.name + ', ' + statusLabel[bot.status].toLowerCase()).join('; ')} />
     <div className="office-layer" ref={layer}>
@@ -682,6 +714,9 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
       {bots.filter(bot => bot.chip).map(bot => <span key={bot.id} data-chip={bot.id} className={'office-chip ' + bot.status} aria-hidden="true">
         {bot.chip.length > 38 ? bot.chip.slice(0, 37) + '…' : bot.chip}</span>)}
     </div>
+    </div>
+    </div>
+    <p className="office-hint" aria-hidden="true">Swipe to look around · tap a name for details</p>
   </div>;
 }
 
@@ -760,7 +795,10 @@ export function OfficePage({ data, time, busy, send, activity = {} }: { data: Bo
     </div>
     {labs.length > 0 && <GrowthLabs labs={labs} time={time} busy={busy} send={send} />}
     <section className="office-roster" aria-label="Bots">
-      {bots.map(row => <button key={row.id} className={'office-card' + (row.id === selected ? ' on' : '')} onClick={() => setPicked(row.id)}>
+      {bots.map(row => <button key={row.id} className={'office-card' + (row.id === selected ? ' on' : '')} onClick={() => {
+        setPicked(row.id);
+        if (window.matchMedia('(max-width: 760px)').matches) document.querySelector('.office-panel')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      }}>
         <Face id={row.id} />
         <span><strong>{row.name}</strong><small>{row.chip || row.role}</small></span>
         <span className={'status ' + statusTone[row.status]}><span aria-hidden="true" />{statusLabel[row.status]}</span>
