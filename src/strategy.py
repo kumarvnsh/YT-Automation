@@ -31,6 +31,50 @@ def like_rate(row: dict) -> float | None:
     return likes / views if likes is not None and views and views > 0 else None
 
 
+# Pooled like lift (editorial.like_rate_pool: all). Per-video like rates on one platform are
+# mostly 0 at Histold's volume (Dec 2026: 98 of 110 Shorts had 0 YouTube likes from ~13 views),
+# so every zero tied and the weights rested on ~12 videos. Lift = (likes + k) / (expected + k):
+# likes over all platforms against what each platform's channel-wide rate predicts for the
+# video's views there. Platforms with very different norms (Facebook ~0.1%, Instagram ~3%)
+# then count fairly, and k pseudo-likes pull small samples toward 1 (channel average), so
+# 0 likes from many views ranks below 0 likes from a few.
+SMOOTH_LIKES = 2.0
+ROW_COUNTS = {'yt': ('yt_likes_n', 'yt_views_n'), 'fb': ('fb_likes_n', 'fb_views_n'), 'ig': ('ig_likes_n', 'ig_views_n')}
+
+
+def add_like_lift(videos: list[dict], counts: dict = ROW_COUNTS) -> dict:
+    """Set video['like_lift'] (None without any measured platform); return each platform's channel rate."""
+    rates = {}
+    for platform, (lk, vk) in counts.items():
+        measured = [v for v in videos if v.get(lk) is not None and (v.get(vk) or 0) > 0]
+        views = sum(v[vk] for v in measured)
+        rates[platform] = sum(v[lk] for v in measured) / views if views else None
+    for video in videos:
+        observed = expected = 0.0
+        for platform, (lk, vk) in counts.items():
+            rate, likes, views = rates[platform], video.get(lk), video.get(vk) or 0
+            if rate and likes is not None and views > 0:
+                observed += likes
+                expected += views * rate
+        video['like_lift'] = (observed + SMOOTH_LIKES) / (expected + SMOOTH_LIKES) if expected else None
+    return rates
+
+
+def scoring_platform(cfg) -> str:
+    """The `platform` argument for score(): 'pooled' when like rates are pooled across platforms."""
+    if cfg.get('editorial.like_rate_only', False) and cfg.get('editorial.like_rate_pool') == 'all':
+        return 'pooled'
+    return cfg.get('editorial.primary_platform', 'combined')
+
+
+def scorable(video: dict, platform: str) -> bool:
+    """Whether a row carries the like-rate measurement score(platform, like_rate_only=True) ranks."""
+    if platform == 'pooled':
+        return any(video.get(lk) is not None and (video.get(vk) or 0) > 0 for lk, vk in ROW_COUNTS.values())
+    metrics = [LIKE_RATE_METRICS[platform]] if platform in LIKE_RATE_METRICS else LIKE_RATE_METRICS.values()
+    return any(video.get(m) is not None for m in metrics)
+
+
 def peaks(root: Path, since: str) -> dict:
     """Highest-view snapshot per video from every committed analytics export since `since`.
 
@@ -99,6 +143,8 @@ def rows(index: list[dict], best: dict, now: datetime) -> list[dict]:
             'yt_like_rate': like_rate(yt),
             'ig_like_rate': like_rate(ig),
             'fb_like_rate': like_rate(fb),
+            **{f'{key}_likes_n': p.get('likes') for key, p in (('yt', yt), ('fb', fb), ('ig', ig))},
+            **{f'{key}_views_n': p.get('views') for key, p in (('yt', yt), ('fb', fb), ('ig', ig))},
             'fb_views': math.log1p(fb['views']) if fb.get('views') is not None else None,
             'log_views': math.log1p(sum(views)) if views else None,
         })
@@ -112,7 +158,10 @@ def score(videos: list[dict], platform='combined', *, like_rate_only=False) -> N
     """Add 'score' in [0, 1]: weighted mean percentile rank of each video's available metrics."""
     metric_weights={'yt_pct':2,'yt_engaged':2,'yt_views':1,'yt_like_rate':1} if platform=='youtube' else (
         {'fb_plays':1} if platform=='facebook' else METRIC_WEIGHTS)
-    if like_rate_only:
+    if like_rate_only and platform == 'pooled':
+        add_like_lift(videos)
+        metric_weights = {'like_lift': 1}
+    elif like_rate_only:
         metrics = [LIKE_RATE_METRICS[platform]] if platform in LIKE_RATE_METRICS else LIKE_RATE_METRICS.values()
         metric_weights = dict.fromkeys(metrics, 1)
     elif platform=='youtube':
@@ -145,7 +194,7 @@ def weights(videos: list[dict], dim: str, options: list[str]) -> dict:
 def build(cfg, index: list[dict], best: dict, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     videos = rows(index, best, now)
-    platform=cfg.get('editorial.primary_platform','combined')
+    platform = scoring_platform(cfg)
     rate_only = cfg.get('editorial.like_rate_only', False)
     import copy
     platform_results={}
@@ -156,8 +205,7 @@ def build(cfg, index: list[dict], best: dict, now: datetime | None = None) -> di
         platform_results[name]={'winners':[v['title'] for v in sorted(separate,key=lambda v:v['score'],reverse=True)[:5]],
                                 'measured_videos': len(separate)}
     if rate_only:
-        metrics = [LIKE_RATE_METRICS[platform]] if platform in LIKE_RATE_METRICS else LIKE_RATE_METRICS.values()
-        videos = [video for video in videos if any(video.get(metric) is not None for metric in metrics)]
+        videos = [video for video in videos if scorable(video, platform)]
     score(videos, platform, like_rate_only=rate_only)
     options = {'series': [s['id'] for s in cfg.get('editorial.series') or []],
                'region': [r['id'] for r in cfg.get('editorial.regions') or []],
@@ -172,8 +220,8 @@ def build(cfg, index: list[dict], best: dict, now: datetime | None = None) -> di
                       for o in opts}
     return {
         'updated': now.isoformat(),
-        'primary_platform':platform,'platforms':platform_results,
-        'evaluation_metric': 'likes / views' if rate_only else 'legacy',
+        'primary_platform':cfg.get('editorial.primary_platform','combined'),'platforms':platform_results,
+        'evaluation_metric': ('smoothed like lift, all platforms' if platform == 'pooled' else 'likes / views') if rate_only else 'legacy',
         'design_like_rates': format_like_rates(index, best, now) if rate_only else {},
         'videos_scored': len(videos),
         'weights': {dim: weights(videos, dim, opts) for dim, opts in options.items() if opts},

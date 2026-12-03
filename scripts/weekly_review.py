@@ -23,9 +23,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.config import load_config  # noqa: E402
-from src.strategy import WINDOW_DAYS, build, peaks, rows, score  # noqa: E402
+from src.strategy import WINDOW_DAYS, build, peaks, rows, scorable, score, scoring_platform  # noqa: E402
 from src.ollama_policy import bounded_request,server_environment,writer_model  # noqa: E402
 
+SCORE_MEANING = {
+    False: 'Score is the percentile rank of YouTube likes per view.',
+    True: ('Score is the percentile rank of smoothed like lift: likes on YouTube, Facebook and Instagram together, divided by '
+           "the likes each platform's channel-wide rate predicts for the video's views (1 = channel average). Small samples "
+           'are pulled toward average, so a score near the middle often means too few views to tell.'),
+}
 MIN_VIDEOS = 10
 EACH_END = 25        # rows sent to the model: best 25 + worst 25 (stats still cover every video)
 NUM_CTX = 8192       # fits 50 rows + instructions + answer; the 9B writer spills ~12% to CPU here, fine for a background job
@@ -81,8 +87,9 @@ def collect(cfg, now: datetime) -> tuple[list[dict], dict]:
     index = json.loads((ROOT / 'data/published_index.json').read_text())
     best = peaks(ROOT, since)
     videos = rows(index, best, now)
-    videos = [v for v in videos if v['yt_like_rate'] is not None]
-    score(videos, 'youtube', like_rate_only=True)
+    platform = scoring_platform(cfg)
+    videos = [v for v in videos if scorable(v, platform)]
+    score(videos, platform, like_rate_only=True)
     unique = {}
     for v in videos:  # republished titles appear twice in the index; keep the better copy
         if v['title'] not in unique or v['score'] > unique[v['title']]['score']:
@@ -116,7 +123,7 @@ def prompt_for(cfg, videos: list[dict], strategy: dict) -> str:
     stats = json.dumps(strategy['stats'], separators=(',', ':'))
     return f"""You analyse performance data for Histold, a history Shorts channel on Facebook, YouTube and Instagram. Facebook is the priority: it is the only monetized platform. The target audience is in the USA and Europe.
 
-Score is the percentile rank of YouTube likes per view. Evaluate changes by likes per view on each platform; reach and retention are context. "new" marks videos published in the last 7 days.
+{SCORE_MEANING[scoring_platform(cfg) == 'pooled']} Evaluate changes by likes per view on each platform; reach and retention are context. "new" marks videos published in the last 7 days.
 
 Series:
 {series}

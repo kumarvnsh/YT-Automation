@@ -54,6 +54,7 @@ editorial:
   enabled: true                 # new automatic Histold Shorts only; manual topics stay fixed
   primary_platform: "youtube"
   like_rate_only: true
+  like_rate_pool: all           # score = smoothed like lift over YouTube+Facebook+Instagram (src/strategy.py); "primary" = primary_platform only
   rotate_design: true
   growth_trial:
     enabled: true
