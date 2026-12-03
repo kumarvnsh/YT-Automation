@@ -80,3 +80,57 @@ class TopicReservationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+LIGHTHOUSE_RUN = [
+    "Old Lighthouse Flames Wasted Nearly All of Their Light",
+    "A Glass Beehive Fixed Lighthouses That Were Wasting Their Light",
+    "An Open Lighthouse Flame Lost Nearly 97% of Its Light",
+    "Old Lighthouse Flames Wasted Nearly All Their Light",
+    "A Bare Lighthouse Flame Wasted Nearly All of Its Light",
+    "Old Lighthouses Wasted Most of Their Own Light",
+]
+
+
+class SameStoryTests(unittest.TestCase):
+    def test_reworded_lighthouse_titles_are_the_same_story(self) -> None:
+        for later in LIGHTHOUSE_RUN[1:]:
+            self.assertTrue(topics.same_story(LIGHTHOUSE_RUN[0], later), later)
+
+    def test_other_real_repeats_are_caught(self) -> None:
+        self.assertTrue(topics.same_story("The Smithsonian Began as a Backup Plan in One Man's Will",
+                                          "The Smithsonian Began With a Backup Clause in a Foreigner's Will"))
+        self.assertTrue(topics.same_story("They Went to Sleep on September 2 — and Woke Up on the 14th",
+                                          "Millions Went to Sleep — and Lost 10 Days Forever"))
+
+    def test_different_stories_with_shared_words_are_allowed(self) -> None:
+        pairs = [("Before Paper, What Were Ancient Egyptians Writing On?",
+                  "How Did Ancient Egyptians Keep Time Once the Sun Went Down?"),
+                 ("What Did Ancient Indian Cities Hide Under Their Streets?",
+                  "Which Indian Board Game Hides Inside Your Childhood Ludo Set?"),
+                 ("One Forecast Almost Cancelled D-Day | History's Almost Moments",
+                  "One Alarm Almost Cancelled the Moon Landing | History's Almost Moments")]
+        for left, right in pairs:
+            self.assertFalse(topics.same_story(left, right), (left, right))
+
+    def test_overused_subjects_skip_rotation_words(self) -> None:
+        titles = LIGHTHOUSE_RUN[:3] + ["Japan's First Postal Stamp", "Japan Built a Bridge", "Japan Banned Guns"]
+        found = topics.overused_subjects(titles)
+        self.assertIn("lighthouse", found)
+        self.assertIn("japan", found)
+        self.assertNotIn("japan", topics.overused_subjects(titles, protected={"Japan"}))
+
+
+class SameStoryReservationTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        patcher = patch("src.topics.base_dir", return_value=Path(self._tmp.name))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_reworded_repeat_is_rejected_at_reservation(self) -> None:
+        topics.reserve_topic(LIGHTHOUSE_RUN[0], "short", "morning", "job-1")
+        with self.assertRaisesRegex(ValueError, "same subject"):
+            topics.reserve_topic(LIGHTHOUSE_RUN[1], "short", "evening", "job-2")
+        topics.reserve_topic("Early Tin Cans Were Hand-Soldered at a Delaware Cannery", "short", "evening", "job-3")

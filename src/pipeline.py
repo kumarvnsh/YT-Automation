@@ -345,7 +345,8 @@ def _step_research(cfg: Config, stage: Path, st: dict) -> None:
     leads = []
     if st.get('editorial') and not st.get('overrides', {}).get('topic'):
         from .editorial import brief
-        topic = brief(st['editorial'], topics.recent_titles())
+        recent = topics.recent_titles()
+        topic = brief(st['editorial'], recent, topics.overused_subjects(recent, protected=topics.rotation_words(cfg)))
         leads = cfg.get('research.regional_source_leads', {}).get(st['editorial_region'], [])
         if st.get('growth_trial'):
             leads=cfg.get('research.growth_source_leads') or leads

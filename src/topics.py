@@ -151,6 +151,76 @@ def _fingerprint_is_near(left: str, right: str) -> bool:
     return SequenceMatcher(None, left, right).ratio() >= 0.82
 
 
+# Words that say nothing about WHAT a story is about. Without them, two titles about the same subject share their
+# subject words however they are reworded ("Old Lighthouse Flames Wasted Nearly All of Their Light" and "A Bare
+# Lighthouse Flame Wasted Nearly All of Its Light"), which the letter-by-letter fingerprint above missed: six
+# lighthouse Shorts went out between 25 Nov and 2 Dec 2026.
+_FILLER = set("""a an and the of to in on at by for from with into onto as is was were be been being it its it's their his
+her them they he she we you this that these those than then there here what why how who whom which when where while had ancient
+has have did do does done made make makes making became become could would should can will may might must one two three
+first new old more most less least nearly almost just only all some any every each own other another such no not out up
+down over under after before behind without within about against between through during again still even ever never
+always also very much many few our your my thing things way ways once really real true actually secret history historic
+historical story stories day days year years time times people man men woman women world inside got get called named name
+instead because nobody somebody everyone everybody nothing something saw seen see came come coming back but didn't
+couldn't wasn't weren't wouldn't don't doesn't isn't won't early late hand handed won win pass passed began begin started
+start end ended ending lost lose meant mean different same left right turn turned kept keep cancelled canceled took take
+taken gave give found find tried try work worked used use small big long short last next until since ago hide hides hid
+hidden""".split())
+
+
+def _stem(word: str) -> str:
+    word = re.sub(r"'s$", "", word)
+    for suffix, replacement in (("ies", "y"), ("sses", "ss")):
+        if word.endswith(suffix) and len(word) > 4:
+            return word[: -len(suffix)] + replacement
+    if word.endswith("ing") and len(word) > 5:
+        return word[:-3]
+    if word.endswith("ed") and len(word) > 4:
+        return word[:-2]
+    if word.endswith("s") and not word.endswith("ss") and len(word) > 3:
+        return word[:-1]
+    return word
+
+
+def subject_words(title: str) -> set[str]:
+    """The words that say what a title is about, reduced to their root ("Lighthouses" -> "lighthouse")."""
+    text = str(title).split(" | ")[0].lower().replace("’", "'")  # drop a series tag such as "| History's Almost Moments"
+    words = re.findall(r"[a-z0-9']+", text)
+    return {_stem(w) for w in words if len(w) > 2 and w not in _FILLER and _stem(w) not in _FILLER}
+
+
+def same_story(left: str, right: str) -> bool:
+    """True when two titles are about the same subject, however they are worded.
+    Tuned on 398 real Histold titles: it flags the lighthouse, Smithsonian and European-empire repeats and no
+    genuinely different stories."""
+    a, b = subject_words(left), subject_words(right)
+    shared = a & b
+    return len(shared) >= 3 or (len(shared) >= 2 and len(shared) / max(1, min(len(a), len(b))) >= 0.5)
+
+
+def rotation_words(cfg) -> set[str]:
+    """Region, country and series words the editorial rotation repeats on purpose."""
+    words: set[str] = set()
+    for item in list(cfg.get("editorial.regions") or []) + list(cfg.get("editorial.series") or []):
+        if isinstance(item, dict):
+            for key in ("id", "label", "name"):
+                words |= subject_words(str(item.get(key) or "").replace("_", " "))
+    words |= subject_words(str(cfg.get("series.name") or ""))
+    return words
+
+
+def overused_subjects(titles: list[str], window: int = 21, min_count: int = 3, protected: set[str] | None = None) -> list[str]:
+    """Subject words in at least `min_count` of the last `window` titles: about a week of posts.
+    `protected` words (the rotating regions and series names) are never listed, since rotation repeats them on purpose."""
+    keep = {_stem(w.lower()) for w in (protected or set())}
+    counts: dict[str, int] = {}
+    for title in titles[-window:]:
+        for word in subject_words(title):
+            counts[word] = counts.get(word, 0) + 1
+    return sorted((w for w, n in counts.items() if n >= min_count and w not in keep), key=lambda w: (-counts[w], w))
+
+
 def reserve_topic(title: str, fmt: str, slot: str, job_id: str, enforce_unique: bool = True) -> dict:
     """Reserve a topic for one job, rejecting near-duplicates across slots.
 
@@ -173,6 +243,10 @@ def reserve_topic(title: str, fmt: str, slot: str, job_id: str, enforce_unique: 
         recent += [topic_fingerprint(t) for t in recent_titles(60)]
         if any(_fingerprint_is_near(fingerprint, other) for other in recent):
             raise ValueError(f"duplicate topic rejected: {title}")
+        earlier = [item.get("title", "") for item in entries[-60:]] + recent_titles(60)
+        twin = next((other for other in earlier if other and same_story(title, other)), None)
+        if twin:
+            raise ValueError(f"duplicate topic rejected: {title} (same subject as: {twin})")
     reservation = {
         "job_id": job_id,
         "title": title,

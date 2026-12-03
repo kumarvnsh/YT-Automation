@@ -53,6 +53,12 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('anniversary', text)
         self.assertIn('History Got This Wrong', text)
 
+    def test_brief_names_overused_subjects_outright(self):
+        text = brief(assignment(self.config(), 1), ['Old border story'], ['lighthouse', 'flame'])
+        self.assertIn('Do NOT choose a story about any of them', text)
+        self.assertIn('lighthouse, flame', text)
+        self.assertNotIn('Do NOT choose', brief(assignment(self.config(), 1), ['Old border story']))
+
     def test_inflight_stages_reserve_distinct_assignments_and_snapshot_duration(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
