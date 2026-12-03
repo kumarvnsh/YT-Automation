@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Robot, Warning } from '@phosphor-icons/react';
 import type { CommandEvent, Send } from './Controls';
+import { GrowthLab, type GrowthView } from './GrowthLab';
 
 type Time = (value: string | null) => string;
 type Task = { id: string; bot: string; engine: string; status: string; stage: string; instruction: string; created: string | null;
@@ -10,7 +11,7 @@ type Decision = { id: string; bot: string; status: string; selected: string | nu
 type Problem = { key: string; title: string; plain: string; evidence: string; last_seen: string | null; fix: { state: string; label: string } };
 export type BotChannel = { bots: { id: string; name: string; role: string; mission: string }[]; tasks: Task[]; notes: Record<string, string>;
   routines: { bot: string; engine: string; instruction: string; interval: number; next_at: string | null }[];
-  decisions: Decision[]; problems: Problem[] };
+  decisions: Decision[]; problems: Problem[]; growth?: GrowthView };
 export type BotWorkspace = { scope: string; channels: Partial<Record<'histold' | 'shotsnip' | 'debugandchill', BotChannel>> };
 
 const intervals = [[0, 'Off'], [3600, 'Hourly'], [21600, 'Every 6 h'], [86400, 'Daily']] as const;
@@ -57,6 +58,7 @@ export function BotsPage({ data, channel, busy, send, recent, time }: { data: Bo
   return <div className="page-stack">
     <p className="insights-updated">{data.scope}</p>
     {recent && <p className="analytics-info" role="status">{recent.message} · {time(recent.at)} IST</p>}
+    {view.growth && <GrowthLab data={view.growth} time={time} busy={busy} send={send} />}
     {view.problems.length > 0 && <section className="panel">
       <div className="panel-head"><div><h2>Open problems</h2><p>Found by the operations bot. Repairs keep the Operator’s normal checks.</p></div></div>
       {view.problems.map(problem => <article className="control-row" key={problem.key}>

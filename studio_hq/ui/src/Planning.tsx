@@ -4,7 +4,7 @@ import type { CommandEvent, Send } from './Controls';
 
 export type JobLink = { channel: 'histold' | 'shotsnip'; id: string };
 type JobCharge = { attempts: number; failed: number; priced: number; cost: string | null };
-type CalendarEvent = { at: string; channel: 'histold' | 'shotsnip'; title: string; state: string; source: string; url: string | null };
+export type CalendarEvent = { at: string; channel: 'histold' | 'shotsnip' | 'debugandchill'; title: string; state: string; source: string; url: string | null };
 type Observation = { platform: string; media: string; value: number | null; metric: string; likes: number | null;
   comments: number | null; observed_at: string | null; age_hours: number | null };
 export type Trace = {
@@ -116,13 +116,16 @@ function CadenceEditor({ data, busy, send, recent, time }: {
 const weekdayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const monthDay = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const kindLabel = (event: CalendarEvent) => event.state === 'Published'
-  ? (event.source === 'Manual clip' ? 'Manual clip' : 'Published') : 'Planned slot';
+  ? (event.source === 'Manual clip' ? 'Manual clip' : 'Published')
+  : event.source === 'Ready post' ? 'Made, waiting for its slot' : event.source === 'Needs approval' ? 'Waiting for your OK' : 'Planned slot';
+const calendarChannels = ['histold', 'shotsnip', 'debugandchill'] as const;
+const calendarNames: Record<CalendarEvent['channel'], string> = { ...channelNames, debugandchill: 'Debug and Chill' };
 
 /** Two-week overview beside a day agenda: counts in the grid, full detail in the agenda. */
-export function Calendar({ data }: { data: PlanningData['calendar']; time: (value: string | null) => string }) {
+export function Calendar({ data, extra = [] }: { data: PlanningData['calendar']; time: (value: string | null) => string; extra?: CalendarEvent[] }) {
   const [selected, setSelected] = useState(data.today);
-  const [filter, setFilter] = useState<'all' | 'histold' | 'shotsnip'>('all');
-  const visible = data.events.filter(event => filter === 'all' || event.channel === filter)
+  const [filter, setFilter] = useState<'all' | CalendarEvent['channel']>('all');
+  const visible = [...data.events, ...extra].filter(event => filter === 'all' || event.channel === filter)
     .sort((a, b) => a.at.localeCompare(b.at));
   const byDay = new Map<string, CalendarEvent[]>();
   for (const event of visible) {
@@ -144,20 +147,20 @@ export function Calendar({ data }: { data: PlanningData['calendar']; time: (valu
   const upcoming = visible.filter(event => Date.parse(event.at) > now);
   const next = upcoming[0];
   const todayItems = byDay.get(data.today) ?? [];
-  const total = (channel: 'histold' | 'shotsnip') => visible.filter(event => event.channel === channel && event.state === 'Published').length;
+  const total = (channel: CalendarEvent['channel']) => visible.filter(event => event.channel === channel && event.state === 'Published').length;
   const nowIndex = selected === data.today ? chosen.findIndex(event => Date.parse(event.at) > now) : -1;
 
   return <div className="calendar-layout">
     <div className="calendar-summary">
       <div className="summary-tile accent"><span>Next up</span>
         <strong>{next ? localClock.format(new Date(next.at)) : '—'}</strong>
-        <small>{next ? channelNames[next.channel] + ' · ' + next.title : 'Nothing planned'}</small></div>
+        <small>{next ? calendarNames[next.channel] + ' · ' + next.title : 'Nothing planned'}</small></div>
       <div className="summary-tile"><span>Today</span><strong>{todayItems.length}</strong>
         <small>{todayItems.filter(e => e.state === 'Published').length} published · {todayItems.filter(e => e.state !== 'Published').length} planned</small></div>
-      <div className="summary-tile"><span>Published in this period</span><strong>{total('histold') + total('shotsnip')}</strong>
-        <small><i className="swatch histold"/>Histold {total('histold')} · <i className="swatch shotsnip"/>Shotsnip {total('shotsnip')}</small></div>
+      <div className="summary-tile"><span>Published in this period</span><strong>{total('histold') + total('shotsnip') + total('debugandchill')}</strong>
+        <small><i className="swatch histold"/>Histold {total('histold')} · <i className="swatch shotsnip"/>Shotsnip {total('shotsnip')} · <i className="swatch debugandchill"/>Debug and Chill {total('debugandchill')}</small></div>
       <div className="summary-tile"><span>Planned ahead</span><strong>{upcoming.length}</strong>
-        <small>Histold dispatch slots · Shotsnip posts {data.shotsnip.cadence_minutes ? 'every ' + data.shotsnip.cadence_minutes / 60 + ' h' : 'on schedule'}</small></div>
+        <small>Histold dispatch slots · Shotsnip posts {data.shotsnip.cadence_minutes ? 'every ' + data.shotsnip.cadence_minutes / 60 + ' h' : 'on schedule'} · Debug and Chill slots</small></div>
     </div>
     <div className="calendar-columns">
       <section className="panel calendar-panel">
@@ -165,8 +168,8 @@ export function Calendar({ data }: { data: PlanningData['calendar']; time: (valu
           <div><h2>{monthDay.format(new Date(start))} to {monthDay.format(new Date(end))}</h2>
             <p>Tap a day to see its posts · IST</p></div>
           <div className="filters" role="group" aria-label="Calendar channel">
-            {(['all','histold','shotsnip'] as const).map(channel => <button key={channel} aria-pressed={channel === filter}
-              onClick={() => setFilter(channel)}>{channel !== 'all' && <i className={'swatch ' + channel}/>}{channel === 'all' ? 'All' : channelNames[channel]}</button>)}
+            {(['all', ...calendarChannels] as const).map(channel => <button key={channel} aria-pressed={channel === filter}
+              onClick={() => setFilter(channel)}>{channel !== 'all' && <i className={'swatch ' + channel}/>}{channel === 'all' ? 'All' : calendarNames[channel]}</button>)}
           </div>
         </div>
         <div className="calendar-grid" role="group" aria-label="Days" onKeyDown={event => {
@@ -184,18 +187,16 @@ export function Calendar({ data }: { data: PlanningData['calendar']; time: (valu
               onClick={() => setSelected(day)} aria-label={longDay.format(new Date(day)) + ': ' + items.length + ' posts' + (planned ? ', ' + planned + ' planned' : '')}>
               <span className="calendar-date">{Number(day.slice(8))}{day === data.today && <em>Today</em>}</span>
               {items.length > 0 && <span className="calendar-counts">
-                {count('histold') > 0 && <span className="count histold" title="Histold">{count('histold')}</span>}
-                {count('shotsnip') > 0 && <span className="count shotsnip" title="Shotsnip">{count('shotsnip')}</span>}
+                {calendarChannels.map(channel => count(channel) > 0 && <span key={channel} className={'count ' + channel} title={calendarNames[channel]}>{count(channel)}</span>)}
               </span>}
               {items.length > 0 && <span className="calendar-bar" aria-hidden="true">
-                {count('histold') > 0 && <i className="histold" style={{ flexGrow: count('histold') }}/>}
-                {count('shotsnip') > 0 && <i className="shotsnip" style={{ flexGrow: count('shotsnip') }}/>}
+                {calendarChannels.map(channel => count(channel) > 0 && <i key={channel} className={channel} style={{ flexGrow: count(channel) }}/>)}
               </span>}
             </button>;
           })}
         </div>
         <div className="calendar-legend" aria-hidden="true">
-          <span><i className="swatch histold"/>Histold</span><span><i className="swatch shotsnip"/>Shotsnip</span>
+          <span><i className="swatch histold"/>Histold</span><span><i className="swatch shotsnip"/>Shotsnip</span><span><i className="swatch debugandchill"/>Debug and Chill</span>
           <span>Arrow keys move between days</span></div>
         {!data.histold_available && <p className="chart-note">Histold planned slots are unavailable. Recorded posts are shown.</p>}
       </section>
@@ -212,8 +213,8 @@ export function Calendar({ data }: { data: PlanningData['calendar']; time: (valu
           {index === nowIndex && <span className="now-line" aria-label="Now"><b>Now</b></span>}
           <time dateTime={event.at}>{localClock.format(new Date(event.at))}</time>
           <span className="agenda-text"><strong>{event.title}</strong>
-            <small><i className={'swatch ' + event.channel}/>{channelNames[event.channel]} · {kindLabel(event)}</small></span>
-          {event.url ? <a className="icon-link" href={event.url} aria-label={'Watch ' + event.title} target="_blank" rel="noreferrer"><ArrowUpRight size={15}/></a> : <span />}
+            <small><i className={'swatch ' + event.channel}/>{calendarNames[event.channel]} · {kindLabel(event)}{event.channel === 'debugandchill' && event.source && !['Ready post', 'Needs approval', 'Planned slot'].includes(event.source) ? ' · ' + event.source : ''}</small></span>
+          {event.url ? <a className="icon-link" href={event.url} aria-label={'Open ' + event.title} target="_blank" rel="noreferrer"><ArrowUpRight size={15}/></a> : <span />}
         </li>)}
           {nowIndex === -1 && selected === data.today && chosen.length > 0 && <li className="now-end"><span className="now-line"><b>Now</b></span></li>}
         </ol> : <p className="empty">Nothing published or planned on this day.</p>}

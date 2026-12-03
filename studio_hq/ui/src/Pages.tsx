@@ -8,9 +8,10 @@ import { AssistantPanel, Calendar, ExperimentPanel, JobUsage, Money, PostingRule
 import { ChannelInsights } from './Insights';
 import { HistoldLiveControls, HistoldLiveOperations, PlanLimits } from './HistoldLive';
 import { FactPosts } from './FactPosts';
-import { DncControls, DncLive, DncPosts, DncStats } from './DebugAndChill';
+import { DncControls, DncLive, DncPosts, DncStats, dncCalendarEvents } from './DebugAndChill';
 import { ShotsnipPicks } from './ShotsnipPicks';
 import { BotsPage } from './Bots';
+import { OfficePage } from './Office';
 import { ClipsPage } from './Media';
 import { AiSettingsPanel, AskShotsnip, CommentaryControl, HistoldStrategyControls, WatchWorker } from './Owner';
 import { AgentPanel, LiveOperations, LiveTimers, OriginalTools, Targets, type ShotsnipWorkspace } from './Workspaces';
@@ -126,9 +127,6 @@ export function ShotsnipPage({ snapshot, time, send, busy, sub }: PageProps) {
     </div>
   </div>;
   if (sub === 'clips') return phase3?.clips ? <ClipsPage data={phase3.clips} time={time} /> : <Waiting what="clip library" />;
-  if (sub === 'bots') return phase3?.bots
-    ? <BotsPage data={phase3.bots} channel="shotsnip" busy={busy} send={send} time={time} recent={latest(snapshot.commands, 'bot_action')} />
-    : <Waiting what="bot workspace" />;
   if (sub === 'targets') return workspace?.target_list
     ? <Targets list={workspace.target_list} revision={workspace.targets_revision ?? null} send={send} busy={busy} time={time}
         recent={latest(snapshot.commands, 'target_add', 'target_toggle')} />
@@ -189,9 +187,6 @@ export function HistoldPage({ snapshot, time, send, busy, sub, rest }: PageProps
       <SixReelExperiment data={phase3} />
     </div>
   </div>;
-  if (sub === 'bots') return phase3.bots
-    ? <BotsPage data={phase3.bots} channel="histold" busy={busy} send={send} time={time} recent={latest(snapshot.commands, 'bot_action')} />
-    : <Waiting what="bot workspace" />;
   if (sub === 'controls') return phase3.strategy_controls
     ? <HistoldStrategyControls data={phase3.strategy_controls} busy={busy} send={send} time={time}
         recent={latest(snapshot.commands, 'histold_strategy', 'histold_research')} />
@@ -215,7 +210,7 @@ export function PlanPage({ snapshot, time, sub, rest }: PageProps) {
       ? <JobUsage key={focus ? focus.channel + focus.id : 'all'} data={phase3.job_usage} focus={focus} time={time} />
       : <Waiting what="job usage" />;
   }
-  return <Calendar data={phase3.calendar} time={time} />;
+  return <Calendar data={phase3.calendar} time={time} extra={snapshot.debugandchill ? dncCalendarEvents(snapshot.debugandchill) : []} />;
 }
 
 function ArchiveList({ items, time, send, busy }: { items: ArchiveRow[]; time: Time; send?: Send; busy: boolean }) {
@@ -268,6 +263,15 @@ export function SystemPage({ snapshot, time, send, busy, sub }: PageProps) {
   </div>;
 }
 
+/** Bots: the office floor, then one management page per channel. */
+export function BotsSection({ snapshot, time, send, busy, sub }: PageProps) {
+  const bots = snapshot.phase3?.bots;
+  if (!bots) return <Waiting what="bot workspace" />;
+  if (sub === 'office') return <OfficePage data={bots} time={time} busy={busy} send={send} />;
+  const channel = sub === 'shotsnip' || sub === 'debugandchill' ? sub : 'histold';
+  return <BotsPage data={bots} channel={channel} busy={busy} send={send} time={time} recent={latest(snapshot.commands, 'bot_action')} />;
+}
+
 export function DebugAndChillPage({ snapshot, time, send, busy, sub }: PageProps) {
   const data = snapshot.debugandchill;
   if (!data) return <Waiting what="Debug and Chill" />;
@@ -276,9 +280,6 @@ export function DebugAndChillPage({ snapshot, time, send, busy, sub }: PageProps
     recent={latest(snapshot.commands, 'dnc_make', 'dnc_schedule')} />;
   if (sub === 'controls') return <DncControls data={data} busy={busy} send={send} time={time}
     recent={latest(snapshot.commands, 'dnc_settings', 'dnc_schedule')} />;
-  if (sub === 'bots') return snapshot.phase3?.bots?.channels.debugandchill
-    ? <BotsPage data={snapshot.phase3.bots} channel="debugandchill" busy={busy} send={send} time={time} recent={latest(snapshot.commands, 'bot_action')} />
-    : <Waiting what="Debug and Chill bots (restart the dashboard once to start them)" />;
   return <DncPosts data={data} busy={busy} send={send} time={time}
     recent={latest(snapshot.commands, 'dnc_make', 'dnc_decide', 'dnc_schedule', 'dnc_retry', 'dnc_remove')} />;
 }

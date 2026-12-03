@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { ConfirmPanel, type CommandEvent, type Pending, type Send } from './Controls';
 import { ArrowUpRight, Pause, Play, RotateCw, Trash2, WandSparkles } from './icons';
 import { mediaUrl } from './Media';
+import { DncInsights } from './DncInsights';
+import type { CalendarEvent } from './Planning';
 
 type Time = (value: string | null) => string;
 type Stats = Record<'ig_reach' | 'ig_saved' | 'ig_likes' | 'ig_comments' | 'ig_shares' | 'ig_views'
@@ -136,46 +138,9 @@ export function DncPosts({ data, busy, send, recent, time }: { data: DncData; bu
 }
 
 /** Followers on both accounts and how each posted piece did, best first. */
+/** Debug and Chill analytics, laid out like the Histold and Shotsnip channel pages. */
 export function DncStats({ data, time }: { data: DncData; time: Time }) {
-  const posted = data.posts.filter(post => post.posted_at);
-  const score = (post: DncPost) => (post.stats.ig_saved ?? 0) * 3 + (post.stats.ig_shares ?? 0) * 3 + (post.stats.ig_reach ?? 0) / 100;
-  const byPillar = pillars.slice(1).map(([id, label]) => {
-    const rows = posted.filter(post => post.pillar === id);
-    const reach = rows.reduce((sum, post) => sum + (post.stats.ig_reach ?? 0), 0);
-    return { id, label, count: rows.length, reach: rows.length ? Math.round(reach / rows.length) : null };
-  });
-  return <div className="page-stack">
-    <section className="panel live-controls" aria-labelledby="dnc-stats-heading">
-      <div className="panel-head"><div><h2 id="dnc-stats-heading">Debug and Chill accounts</h2>
-        <p>Refreshed every 3 hours{data.accounts.synced_at ? ', last at ' + time(data.accounts.synced_at) + ' IST' : ''}.</p></div></div>
-      <div className="live-metrics">
-        <div><small>Facebook followers</small><strong>{num(data.accounts.facebook_followers)}</strong></div>
-        <div><small>Instagram followers</small><strong>{num(data.accounts.instagram_followers)}</strong></div>
-        <div><small>Instagram posts</small><strong>{num(data.accounts.instagram_posts)}</strong></div>
-      </div>
-      {data.accounts.errors.length > 0 && <p className="analytics-info">Could not read: {data.accounts.errors.join(' · ')}</p>}
-    </section>
-    <section className="panel" aria-labelledby="dnc-pillars-heading">
-      <div className="panel-head"><div><h2 id="dnc-pillars-heading">Average Instagram reach by pillar</h2>
-        <p>After 3 to 4 weeks this decides how the weekly mix changes.</p></div></div>
-      <div className="live-metrics">
-        {byPillar.map(row => <div key={row.id}><small>{row.label} ({row.count})</small><strong>{num(row.reach)}</strong></div>)}
-      </div>
-    </section>
-    <section className="panel" aria-labelledby="dnc-top-heading">
-      <div className="panel-head"><div><h2 id="dnc-top-heading">Posts, best first</h2><p>Ranked by saves and shares, then reach.</p></div></div>
-      {posted.length === 0 ? <p className="empty">Nothing posted yet.</p>
-        : <div className="table-scroll"><table>
-          <thead><tr><th>Post</th><th>Type</th><th>Reach</th><th>Saves</th><th>Shares</th><th>Likes</th><th>FB reactions</th></tr></thead>
-          <tbody>{[...posted].sort((a, b) => score(b) - score(a)).slice(0, 30).map(post => <tr key={post.id}>
-            <td>{post.headline}<br /><small>{time(post.posted_at)} IST</small></td>
-            <td>{post.pillar_label} · {post.format}</td>
-            <td>{num(post.stats.ig_reach)}</td><td>{num(post.stats.ig_saved)}</td><td>{num(post.stats.ig_shares)}</td>
-            <td>{num(post.stats.ig_likes)}</td><td>{num(post.stats.fb_reactions)}</td>
-          </tr>)}</tbody>
-        </table></div>}
-    </section>
-  </div>;
+  return <div className="scope-debugandchill"><DncInsights data={data} time={time} /></div>;
 }
 
 const intervals = [2, 3, 4, 6, 8, 12, 24];
@@ -313,4 +278,30 @@ export function DncLive({ data, busy, send, recent, time }: { data: DncData; bus
           <time dateTime={item.at}>{time(item.at)}</time><span>{item.text}</span></li>)}</ol>}
     </section>
   </div>;
+}
+
+const formatLabel: Record<string, string> = { image: 'Image', carousel: 'Carousel', reel: 'Reel' };
+const slotAt = (slot: string) => slot.length === 13 ? slot + ':00:00Z' : slot;
+
+/** Debug and Chill posts for the Plan calendar: what went out, what is made and waiting, and the next planned slots. */
+export function dncCalendarEvents(data: DncData): CalendarEvent[] {
+  const events: CalendarEvent[] = [];
+  const taken = new Set<string>();
+  for (const post of data.posts) {
+    const title = post.headline ?? post.pillar_label;
+    if (post.posted_at) {
+      events.push({ at: post.posted_at, channel: 'debugandchill', title, state: 'Published',
+        source: post.pillar_label + ' · ' + (formatLabel[post.format] ?? post.format), url: post.facebook_url });
+    } else if (post.for_slot && ['approved', 'awaiting_approval', 'making', 'posting', 'waiting_plans'].includes(post.status)) {
+      taken.add(post.for_slot);
+      events.push({ at: slotAt(post.for_slot), channel: 'debugandchill', title, state: 'Planned',
+        source: post.status === 'awaiting_approval' ? 'Needs approval' : 'Ready post', url: null });
+    }
+  }
+  for (const slot of data.schedule.slots) {
+    if (taken.has(slot.slot)) continue;
+    events.push({ at: slotAt(slot.slot), channel: 'debugandchill', title: (pillarName[slot.pillar] ?? slot.pillar) + ' · ' + (formatLabel[slot.format] ?? slot.format),
+      state: 'Planned', source: 'Planned slot', url: null });
+  }
+  return events.filter(event => Number.isFinite(Date.parse(event.at)));
 }

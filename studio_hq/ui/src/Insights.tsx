@@ -11,12 +11,12 @@ type Video = Series['videos'][number] & { platform: Platform };
 /* Validated categorical order (dataviz validator, dark surface #151d2b): all checks pass. */
 const platformColor: Record<Platform, string> = { youtube: '#d9463f', facebook: '#3987e5', instagram: '#24a88a' };
 const platformName: Record<Platform, string> = { youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram' };
-const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
-const whole = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-const percent = new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: 1 });
-const dayLabel = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const axis = { fill: '#aebbd0', fontSize: 11 };
-const tooltipStyle = { background: '#1b2637', border: '1px solid #41516b', borderRadius: 10, color: '#edf2fa', fontSize: 12 };
+export const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+export const whole = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+export const percent = new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: 1 });
+export const dayLabel = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+export const axis = { fill: '#aebbd0', fontSize: 11 };
+export const tooltipStyle = { background: '#1b2637', border: '1px solid #41516b', borderRadius: 10, color: '#edf2fa', fontSize: 12 };
 
 /** Per-video series that share a comparable "views" meaning; legacy Facebook views stay out of comparisons. */
 function platformSeries(series: Series[]) {
@@ -26,21 +26,21 @@ function platformSeries(series: Series[]) {
     .filter((row): row is { platform: Platform; series: Series } => !!row.series);
 }
 
-function median(values: number[]) {
+export function median(values: number[]) {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function lastDays(count: number, end: string) {
+export function lastDays(count: number, end: string) {
   const days: string[] = [];
   const last = new Date(end + 'T00:00:00Z');
   for (let i = count - 1; i >= 0; i--) days.push(new Date(last.getTime() - i * 86400000).toISOString().slice(0, 10));
   return days;
 }
 
-function ChartPanel({ title, note, children, wide }: { title: string; note: string; children: React.ReactNode; wide?: boolean }) {
+export function ChartPanel({ title, note, children, wide }: { title: string; note: string; children: React.ReactNode; wide?: boolean }) {
   return <section className={'panel chart-panel' + (wide ? ' wide' : '')}>
     <div className="panel-head"><div><h2>{title}</h2><p>{note}</p></div></div>
     <div className="chart-body">{children}</div>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BookOpen, CalendarDays, CircleAlert, Code, Home, IconContext, RefreshCw, Scissors, Server, ShieldCheck, StudioLogo } from './icons';
+import { BookOpen, CalendarDays, CircleAlert, Code, Home, IconContext, RefreshCw, Robot, Scissors, Server, ShieldCheck, StudioLogo } from './icons';
 import type { Command, Send } from './Controls';
-import { DebugAndChillPage, HistoldPage, HomePage, PlanPage, ShotsnipPage, SystemPage, bytes, type PageProps, type Snapshot } from './Pages';
+import { BotsSection, DebugAndChillPage, HistoldPage, HomePage, PlanPage, ShotsnipPage, SystemPage, bytes, type PageProps, type Snapshot } from './Pages';
 import './styles.css';
 
 const formatTime = new Intl.DateTimeFormat('en-IN', {
@@ -19,11 +19,13 @@ const sections = [
   { id: 'home', label: 'Home', icon: Home, intro: 'Channel performance across every platform.',
     subs: [['histold', 'Histold'], ['shotsnip', 'Shotsnip'], ['debugandchill', 'Debug and Chill']] },
   { id: 'shotsnip', label: 'Shotsnip', icon: Scissors, intro: 'Live clipping, the clip queue, sources, and the agent.',
-    subs: [['live', 'Live'], ['clips', 'Clips'], ['queue', 'Queue'], ['targets', 'Targets'], ['agent', 'Agent'], ['bots', 'Bots']] },
+    subs: [['live', 'Live'], ['clips', 'Clips'], ['queue', 'Queue'], ['targets', 'Targets'], ['agent', 'Agent']] },
   { id: 'histold', label: 'Histold', icon: BookOpen, intro: 'Video making on this PC, topics, experiments, the assistant, approvals, and strategy controls.',
-    subs: [['live', 'Live'], ['posts', 'Posts'], ['topics', 'Topics'], ['experiments', 'Experiments'], ['assistant', 'Assistant'], ['approvals', 'Approvals'], ['controls', 'Controls'], ['bots', 'Bots']] },
+    subs: [['live', 'Live'], ['posts', 'Posts'], ['topics', 'Topics'], ['experiments', 'Experiments'], ['assistant', 'Assistant'], ['approvals', 'Approvals'], ['controls', 'Controls']] },
   { id: 'debugandchill', label: 'Debug and Chill', icon: Code, intro: 'Tech posts for the Debug and Chill Facebook Page and Instagram: repos, news, did you know and dev tips.',
-    subs: [['live', 'Live'], ['posts', 'Posts'], ['controls', 'Controls'], ['stats', 'Stats'], ['bots', 'Bots']] },
+    subs: [['live', 'Live'], ['posts', 'Posts'], ['controls', 'Controls'], ['stats', 'Stats']] },
+  { id: 'bots', label: 'Bots', icon: Robot, intro: 'The bot office: who is working, on which channel, and what each bot is doing right now.',
+    subs: [['office', 'Office'], ['histold', 'Histold'], ['shotsnip', 'Shotsnip'], ['debugandchill', 'Debug and Chill']] },
   { id: 'plan', label: 'Plan', icon: CalendarDays, intro: 'The publishing calendar, earnings, and costs.',
     subs: [['calendar', 'Calendar'], ['money', 'Money'], ['jobs', 'Job usage']] },
   { id: 'system', label: 'System', icon: Server, intro: 'Storage, background jobs, AI settings, the archive, and original tools.',
@@ -32,7 +34,9 @@ const sections = [
 type SectionId = typeof sections[number]['id'];
 
 function parseRoute() {
-  const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  let parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  // Bots used to live under each channel; old links open the same channel in the Bots section.
+  if (parts[1] === 'bots' && ['histold', 'shotsnip', 'debugandchill'].includes(parts[0])) parts = ['bots', parts[0]];
   const section = sections.find(item => item.id === parts[0]) ?? sections[0];
   const sub = section.subs.find(([id]) => id === parts[1])?.[0] ?? section.subs[0]?.[0] ?? '';
   return { section, sub, rest: section.subs.some(([id]) => id === parts[1]) ? parts.slice(2) : [] };
@@ -145,7 +149,7 @@ function App() {
     snapshot, time: timestamp, send: snapshot.controls_enabled ? send : undefined,
     busy: sending || !!tracking || stale || issue, sub, rest,
   };
-  const Page = { home: HomePage, shotsnip: ShotsnipPage, histold: HistoldPage, debugandchill: DebugAndChillPage, plan: PlanPage, system: SystemPage }[section.id];
+  const Page = { home: HomePage, shotsnip: ShotsnipPage, histold: HistoldPage, debugandchill: DebugAndChillPage, bots: BotsSection, plan: PlanPage, system: SystemPage }[section.id];
 
   const nav = (className: string) => <nav className={className} aria-label="Sections">
     {sections.map(item => <a key={item.id} href={'#/' + item.id} aria-current={item.id === section.id ? 'page' : undefined}>

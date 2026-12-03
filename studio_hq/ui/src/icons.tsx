@@ -17,6 +17,7 @@ export {
   Code,
   HourglassMedium as Hourglass,
   Record,
+  Robot,
   Check,
   WarningCircle as CircleAlert,
   FilmSlate as Clapperboard,
