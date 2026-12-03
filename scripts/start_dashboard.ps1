@@ -41,9 +41,14 @@ if ($Prior) {
             if ($KnownProcess -and ($KnownProcess.ProcessId -eq [int]$Prior.pid -or $KnownProcess.ParentProcessId -eq [int]$Prior.pid)) {
                 try {
                     $LocalKey = (Get-Content -LiteralPath (Join-Path $HomeDir 'dashboard_key.txt') -Raw).Trim()
-                    $Proof = Invoke-WebRequest "http://127.0.0.1:$Port/api/data" -Headers @{ Cookie = "hk=$LocalKey" } -UseBasicParsing -TimeoutSec 5
-                    $ProofData = $Proof.Content | ConvertFrom-Json
-                    if ($Proof.StatusCode -eq 200 -and $null -ne $ProofData.videos -and $ProofData.built) {
+                    # Windows PowerShell 5.1 silently drops a Cookie passed through -Headers, so the
+                    # server answered with its sign-in page and every check failed. Use a cookie jar.
+                    $ProofSession = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+                    $ProofSession.Cookies.Add((New-Object System.Net.Cookie('hk', $LocalKey, '/', '127.0.0.1')))
+                    $Proof = Invoke-WebRequest "http://127.0.0.1:$Port/api/data" -WebSession $ProofSession -UseBasicParsing -TimeoutSec 20
+                    # Match fields instead of ConvertFrom-Json, which fails above ~2 MB in 5.1.
+                    if ($Proof.StatusCode -eq 200 -and "$($Proof.Headers['Content-Type'])" -like 'application/json*' -and
+                        $Proof.Content -match '"built"\s*:\s*"' -and $Proof.Content -match '"videos"\s*:\s*\[') {
                         $ManagedDashboard = $true
                         $Proc = $KnownProcess
                     }
@@ -63,7 +68,11 @@ if ($Prior) {
         foreach ($Entry in @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)) {
             $Serving=Get-CimInstance Win32_Process -Filter ('ProcessId='+[string]$Entry.OwningProcess) -ErrorAction SilentlyContinue
             if ($Serving -and ($Serving.ProcessId -eq $Proc.ProcessId -or $Serving.ParentProcessId -eq $Proc.ProcessId -or $Serving.ParentProcessId -eq [int]$Prior.pid)) {
-                Stop-Process -Id $Serving.ProcessId -Force -ErrorAction Stop
+                try { Stop-Process -Id $Serving.ProcessId -Force -ErrorAction Stop }
+                catch {
+                    # The admin runner starts the dashboard elevated; a normal shell may not stop it.
+                    throw "Dashboard (PID $($Serving.ProcessId)) is verified but could not be stopped: $($_.Exception.Message) It probably runs elevated; restart it from an elevated shell or let the hourly runner do it."
+                }
             }
         }
         if (Get-Process -Id $Proc.ProcessId -ErrorAction SilentlyContinue) { try { Stop-Process -Id $Proc.ProcessId -Force -ErrorAction Stop } catch [Microsoft.PowerShell.Commands.ProcessCommandException] { } }  # it may exit once its child stops
