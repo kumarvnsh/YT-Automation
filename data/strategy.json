@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T13:01:02.750795+00:00",
+  "updated": "2026-12-03T19:01:18.510940+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 101
+      "measured_videos": 104
     },
     "facebook": {
       "winners": [
@@ -20,24 +20,24 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "The Smithsonian Hinged on One Clause About a Nephew's Heir"
       ],
-      "measured_videos": 106
+      "measured_videos": 105
     }
   },
-  "evaluation_metric": "likes / views",
+  "evaluation_metric": "smoothed like lift, all platforms",
   "design_like_rates": {
     "short": {
       "Unassigned": {
-        "fb": {
-          "measured_videos": 69,
-          "mean_like_rate": 0.00176
+        "yt": {
+          "measured_videos": 74,
+          "mean_like_rate": 0.003496
         },
         "ig": {
-          "measured_videos": 78,
-          "mean_like_rate": 0.163014
+          "measured_videos": 76,
+          "mean_like_rate": 0.167178
         },
-        "yt": {
-          "measured_videos": 72,
-          "mean_like_rate": 0.003593
+        "fb": {
+          "measured_videos": 67,
+          "mean_like_rate": 0.001749
         }
       },
       "Museum object": {
@@ -98,16 +98,16 @@
       },
       "Paper theater": {
         "yt": {
-          "measured_videos": 3,
-          "mean_like_rate": 0.027778
+          "measured_videos": 4,
+          "mean_like_rate": 0.020833
         },
         "fb": {
-          "measured_videos": 3,
+          "measured_videos": 4,
           "mean_like_rate": 0.0
         },
         "ig": {
-          "measured_videos": 3,
-          "mean_like_rate": 0.184211
+          "measured_videos": 4,
+          "mean_like_rate": 0.23042
         }
       },
       "Annotated blueprint": {
@@ -131,7 +131,7 @@
         },
         "ig": {
           "measured_videos": 4,
-          "mean_like_rate": 0.583333
+          "mean_like_rate": 0.619048
         },
         "yt": {
           "measured_videos": 2,
@@ -168,69 +168,69 @@
       }
     }
   },
-  "videos_scored": 101,
+  "videos_scored": 114,
   "weights": {
     "series": {
-      "school_myths": 0.0683,
-      "mistakes": 0.0688,
-      "almost": 0.0695,
-      "erased": 0.0705,
-      "unsolved": 0.0705,
-      "weird_dark": 0.0721,
-      "photo_story": 0.0721,
-      "spy_gadgets": 0.0747,
-      "animals": 0.0747,
-      "secretly_deadly": 0.0721,
-      "worst_jobs": 0.0747,
-      "forgotten_rules": 0.0721,
-      "behind_legend": 0.0695,
-      "found_by_accident": 0.0705
+      "school_myths": 0.0665,
+      "mistakes": 0.0417,
+      "almost": 0.0888,
+      "erased": 0.0572,
+      "unsolved": 0.0622,
+      "weird_dark": 0.0724,
+      "photo_story": 0.0598,
+      "spy_gadgets": 0.0731,
+      "animals": 0.0731,
+      "secretly_deadly": 0.0884,
+      "worst_jobs": 0.0731,
+      "forgotten_rules": 0.0874,
+      "behind_legend": 0.0802,
+      "found_by_accident": 0.076
     },
     "region": {
-      "india": 0.1023,
-      "africa": 0.1149,
-      "japan": 0.1203,
-      "china": 0.1187,
-      "russia": 0.1159,
-      "middle_east": 0.1033,
-      "europe": 0.118,
-      "americas": 0.1033,
-      "asia_pacific": 0.1033
+      "india": 0.0949,
+      "africa": 0.1363,
+      "japan": 0.0974,
+      "china": 0.1236,
+      "russia": 0.0921,
+      "middle_east": 0.0958,
+      "europe": 0.1403,
+      "americas": 0.1341,
+      "asia_pacific": 0.0854
     },
     "duration_variant": {
-      "concise": 0.5341,
-      "story": 0.4659
+      "concise": 0.6211,
+      "story": 0.3789
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 5,
+        "n": 6,
         "mean_score": 0.45
       },
       "mistakes": {
-        "n": 4,
-        "mean_score": 0.45
+        "n": 5,
+        "mean_score": 0.201
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.45
+        "mean_score": 0.642
       },
       "erased": {
-        "n": 2,
-        "mean_score": 0.45
+        "n": 3,
+        "mean_score": 0.332
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.45
+        "mean_score": 0.36
       },
       "weird_dark": {
-        "n": 1,
-        "mean_score": 0.45
+        "n": 2,
+        "mean_score": 0.491
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.224
       },
       "spy_gadgets": {
         "n": 0,
@@ -242,7 +242,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.776
       },
       "worst_jobs": {
         "n": 0,
@@ -250,79 +250,79 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.45
+        "mean_score": 0.759
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.45
+        "mean_score": 0.566
       },
       "found_by_accident": {
-        "n": 2,
-        "mean_score": 0.45
+        "n": 3,
+        "mean_score": 0.528
       }
     },
     "region": {
       "india": {
-        "n": 10,
-        "mean_score": 0.45
+        "n": 9,
+        "mean_score": 0.379
       },
       "africa": {
         "n": 9,
-        "mean_score": 0.503
+        "mean_score": 0.538
       },
       "japan": {
-        "n": 7,
-        "mean_score": 0.527
+        "n": 9,
+        "mean_score": 0.389
       },
       "china": {
-        "n": 7,
-        "mean_score": 0.52
+        "n": 8,
+        "mean_score": 0.493
       },
       "russia": {
-        "n": 8,
-        "mean_score": 0.507
+        "n": 9,
+        "mean_score": 0.366
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.45
+        "mean_score": 0.374
       },
       "europe": {
-        "n": 7,
-        "mean_score": 0.517
+        "n": 8,
+        "mean_score": 0.554
       },
       "americas": {
-        "n": 7,
-        "mean_score": 0.45
+        "n": 8,
+        "mean_score": 0.532
       },
       "asia_pacific": {
         "n": 7,
-        "mean_score": 0.45
+        "mean_score": 0.323
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 68,
-        "mean_score": 0.517
+        "n": 76,
+        "mean_score": 0.56
       },
       "story": {
-        "n": 33,
-        "mean_score": 0.465
+        "n": 38,
+        "mean_score": 0.38
       }
     }
   },
   "winners": [
-    "The Smithsonian Hinged on One Clause About a Nephew's Heir",
-    "Why Does the Rickshaw Carry a Japanese Name?",
-    "The Automobile Has No Single, Simple Inventor Story",
     "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-    "Coal Miners Sent a Caged Canary Underground Before Going Back In"
+    "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
+    "Could an Empire Run Its Records on Knots Alone?",
+    "The Smithsonian Hinged on One Clause About a Nephew's Heir",
+    "Why Does the Rickshaw Carry a Japanese Name?"
   ],
   "losers": [
-    "Old Lighthouse Flames Wasted Nearly All Their Light",
-    "George Washington Carver's Patents Tell a Different Peanut Story",
-    "Fort Monroe Protected Escapees With an Unsettling Argument",
-    "Old Lighthouses Wasted Most of Their Own Light",
-    "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector"
+    "Did Russia Need Permission to Build a Fort in California?",
+    "Why Did Italy's Army Lose to an African Empire in 1896?",
+    "Why Did Some Indian Monuments Descend Instead of Rise?",
+    "How Did Desert Towns Drink Without a Single Pump?",
+    "Sichuan's Ancient Water Scheme Manages a River Without Blocking It"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
@@ -397,24 +397,6 @@
       "platform": "yt",
       "views": 1,
       "reason": "The viewing percentage is still unavailable more than five days after publication, consistent with the ongoing reporting gap."
-    },
-    {
-      "video_id": "SfvGGm6eaok",
-      "platform": "yt",
-      "views": 6,
-      "reason": "Viewing percentage is 0.0% with 6 recorded views."
-    },
-    {
-      "video_id": "sMUpVI79w2M",
-      "platform": "yt",
-      "views": 4,
-      "reason": "Viewing percentage is 0.0% with 4 recorded views."
-    },
-    {
-      "video_id": "wUYjpa6ICeU",
-      "platform": "yt",
-      "views": 4,
-      "reason": "Viewing percentage is 0.0% with 2 recorded views."
     }
   ]
 }
