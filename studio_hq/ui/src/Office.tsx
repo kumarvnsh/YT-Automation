@@ -13,18 +13,18 @@ import { GrowthLabs, type GrowthView } from './GrowthLab';
 type Time = (value: string | null) => string;
 type ChannelId = 'histold' | 'shotsnip' | 'debugandchill';
 type Task = BotChannel['tasks'][number];
-type Status = 'uploading' | 'working' | 'producing' | 'approval' | 'alert' | 'error' | 'queued' | 'idle';
+type Status = 'uploading' | 'working' | 'producing' | 'approval' | 'alert' | 'error' | 'queued' | 'onduty' | 'idle';
 type Point = { x: number; y: number };
 
 const W = 960, H = 600, CORRIDOR = 314;
 const channelName: Record<ChannelId, string> = { histold: 'Histold', shotsnip: 'Shotsnip', debugandchill: 'Debug and Chill' };
 const channelColor: Record<ChannelId, string> = { histold: '#7fb0ff', shotsnip: '#ffcf35', debugandchill: '#4fd8c4' };
 const statusLabel: Record<Status, string> = { uploading: 'Uploading', working: 'Working', producing: 'Making a post', approval: 'Needs your decision',
-  alert: 'Problem found', error: 'Last run failed', queued: 'Queued', idle: 'On a break' };
+  alert: 'Problem found', error: 'Last run failed', queued: 'Queued', onduty: 'On duty', idle: 'On a break' };
 const statusTone: Record<Status, string> = { uploading: 'good', working: 'good', producing: 'good', approval: 'warn', alert: 'warn', error: 'warn',
-  queued: 'neutral', idle: 'neutral' };
+  queued: 'neutral', onduty: 'good', idle: 'neutral' };
 const screenColor: Record<Status, string> = { uploading: '#ff5c8a', working: '#3ddc97', producing: '#7c8cff', approval: '#ffb300', alert: '#ff7043',
-  error: '#ff5252', queued: '#4fc3f7', idle: '#1c2230' };
+  error: '#ff5252', queued: '#4fc3f7', onduty: '#5aa9e6', idle: '#1c2230' };
 
 type Room = { id: string; x: number; y: number; w: number; h: number; label: string; color: string; top: boolean; floor: 'oak' | 'studio' | 'cafe' | 'carpet' };
 const rooms: Room[] = [
@@ -123,12 +123,18 @@ export function officeBots(data: BotWorkspace, activity: Activity = {}): OfficeB
     else if (bot.problems) status = 'alert';
     else if (task && ['failed', 'interrupted'].includes(task.status)) status = 'error';
     else if (task?.status === 'queued') status = 'queued';
+    const own = bot.id in channelColor ? bot.id as ChannelId : null;
+    const test = own ? data.channels[own]?.growth?.active : null;
+    const next = bot.routines.map(r => r.next_at ? Date.parse(r.next_at) : NaN).filter(Number.isFinite).sort((a, b) => a - b)[0];
+    if (status === 'idle' && (test || (next && next - Date.now() < 3 * 3600_000))) status = 'onduty';
     const channel = (['working', 'queued', 'error'].includes(status) ? task!.channel : null)
       ?? (live ? bot.id as ChannelId : null) ?? focus.get(bot.id) ?? task?.channel ?? (bot.id in channelColor ? bot.id as ChannelId : null);
     const chip = status === 'uploading' ? 'Uploading' + (live?.title ? ': ' + live.title : '') : status === 'producing' ? live!.label
       : status === 'working' ? (task!.stage || 'Working') : status === 'approval' ? bot.decisions + ' decision' + (bot.decisions > 1 ? 's' : '') + ' for you'
       : status === 'alert' ? bot.problems + ' open problem' + (bot.problems > 1 ? 's' : '') : status === 'error' ? 'Run ' + task!.status
-      : status === 'queued' ? 'Waiting for a free slot' : '';
+      : status === 'queued' ? 'Waiting for a free slot'
+      : status === 'onduty' ? (test ? 'Testing: ' + test.instruction : 'On duty · next check ' + (next && next > Date.now()
+        ? 'in ' + Math.max(1, Math.round((next - Date.now()) / 60000)) + ' min' : 'now')) : '';
     return { ...bot, status, channel, chip };
   }).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
 }
@@ -236,6 +242,9 @@ function monitor(c: Ctx, d: Desk, status: Status, t: number) {
   if (status === 'uploading') {
     rect(c, mx + 4, my + 7, 22, 4, '#2a2f3d'); rect(c, mx + 4, my + 7, Math.round(22 * ((t * .25) % 1)), 4, screenColor.uploading);
     rect(c, mx + 12, my + 13, 6, 3, '#fff');
+  } else if (status === 'onduty') {
+    for (let i = 0; i < 5; i++) rect(c, mx + 4 + i * 5, my + 15 - Math.round(4 + 3 * Math.sin(t * .6 + i)), 3, Math.round(4 + 3 * Math.sin(t * .6 + i)), i % 2 ? '#5aa9e6' : '#3ddc97');
+    rect(c, mx + 4, my + 3, 16, 2, 'rgba(255,255,255,.45)');
   } else if (status === 'working' || status === 'producing') {
     const col = screenColor[status];
     for (let i = 0; i < 4; i++) rect(c, mx + 4, my + 3 + i * 4, 4 + ((Math.floor(t * 3) + i * 7) % 18), 2, i % 2 ? col : 'rgba(255,255,255,.55)');
@@ -766,7 +775,7 @@ export function OfficePage({ data, time, busy, send, activity = {} }: { data: Bo
   const selected = picked && bots.some(bot => bot.id === picked) ? picked
     : (bots.find(bot => bot.status === 'uploading') ?? bots.find(bot => bot.status === 'working') ?? bots.find(bot => bot.status !== 'idle') ?? bots[0])?.id ?? null;
   const bot = bots.find(row => row.id === selected);
-  const counts = (['uploading', 'working', 'producing', 'approval', 'alert', 'error', 'queued', 'idle'] as const)
+  const counts = (['uploading', 'working', 'producing', 'approval', 'alert', 'error', 'queued', 'onduty', 'idle'] as const)
     .map(s => [s, bots.filter(b => b.status === s).length] as const).filter(([, n]) => n);
   const feed = useMemo(() => (['histold', 'shotsnip', 'debugandchill'] as const).flatMap(channel => (data.channels[channel]?.tasks ?? [])
     .flatMap(task => task.events.map(event => ({ ...event, bot: task.bot, channel, id: task.id }))))

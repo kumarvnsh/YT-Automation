@@ -22,6 +22,7 @@ sys.path.insert(0, str(CODE))
 from src import operator_agent as op  # noqa: E402
 from src import bot_findings  # noqa: E402
 from src import telegram_control  # noqa: E402
+from src import ai_router  # noqa: E402
 
 HOME = Path(os.environ.get('HISTOLD_HOME', r'D:\histold'))
 STATE = HOME / 'operator'
@@ -193,6 +194,98 @@ def ask_claude(prompt, path, repo):
                 'summary': '', 'owner_action': 'Check that Claude Code is signed in on this PC.'}, None
 
 
+CODE_SUFFIXES = ('.py', '.ps1', '.js', '.ts', '.tsx', '.html', '.css', '.yaml', '.yml', '.toml', '.md')
+MAX_FILE_CHARS = 60000
+MAX_CONTEXT_CHARS = 140000
+
+
+def repo_files(path):
+    code, out = run(['git', 'ls-files'], cwd=path)
+    return [f for f in out.splitlines() if f.endswith(CODE_SUFFIXES) and not f.startswith(('data/', 'assets/', 'work/'))]
+
+
+def pick_files(prompt, files):
+    """Local Qwen names the files the fix needs (Neon High if Qwen is out). Returns known paths only."""
+    ask = ('A code fix is needed. ISSUE:\n' + prompt[:6000] + '\n\nREPOSITORY FILES:\n' + '\n'.join(files[:1500])
+           + '\n\nReply with ONLY a JSON list of up to 8 repository paths a careful engineer must read to fix it, '
+           'most important first.')
+    for engine in (ai_router.qwen, ai_router.neon):
+        try:
+            reply = engine(ask)
+            chosen = json.loads(reply[reply.index('['):reply.rindex(']') + 1])
+            known = [f for f in chosen if isinstance(f, str) and f in files][:8]
+            if known:
+                return known
+        except (ai_router.Unavailable, ValueError):
+            continue
+    return []
+
+
+def patch_prompt(prompt, path, chosen, error=''):
+    parts, used = [], 0
+    for name in chosen:
+        try:
+            text = (path / name).read_text(encoding='utf-8', errors='replace')[:MAX_FILE_CHARS]
+        except OSError:
+            continue
+        if used + len(text) > MAX_CONTEXT_CHARS:
+            break
+        used += len(text)
+        parts.append(f'=== FILE {name} ===\n{text}')
+    retry = ('\n\nYOUR PREVIOUS PATCH DID NOT APPLY (git apply said: ' + error[:600] + '). Produce a corrected patch '
+             'against the files exactly as shown.') if error else ''
+    return (prompt + '\n\nYou cannot run tools or tests. Work only from the files below. If the fix needs code changes, '
+            'return them as ONE unified diff (git format, paths like a/src/x.py and b/src/x.py, with correct @@ hunk '
+            'headers and enough context lines) inside a ```diff fenced block. Then end with the verdict JSON line the '
+            'instructions ask for. If no code change can fix it, return no diff and status no_code_fix.\n\n'
+            + '\n\n'.join(parts) + retry)
+
+
+def apply_patch(path, reply):
+    """Apply the diff from a model reply in the Operator's own clone. Returns an error text, or '' when applied."""
+    import re as _re
+    found = _re.search(r'```(?:diff|patch)?\s*\n(.*?)```', reply, _re.S)
+    diff = found.group(1) if found else ''
+    if 'diff --git' not in diff and '--- a/' not in diff:
+        return 'no diff in the reply'
+    patch = STATE / 'runs' / 'neon.patch'
+    patch.parent.mkdir(parents=True, exist_ok=True)
+    patch.write_text(diff if diff.endswith('\n') else diff + '\n', encoding='utf-8')
+    code, out = run(['git', 'apply', '--whitespace=fix', '--recount', str(patch)], cwd=path)
+    return '' if code == 0 else (out.strip()[-600:] or 'git apply failed')
+
+
+def ask_neon(prompt, path, repo):
+    """Owner (4 Dec 2026): fixes are worked out by local Qwen (which files matter) and Antigravity Gemini Neon High
+    (the patch), with no tools; the patch is applied here, then the usual diff checks, tests and auto-revert decide."""
+    chosen = pick_files(prompt, repo_files(path))
+    if not chosen:
+        raise ai_router.Unavailable('no files chosen (Qwen and Neon High could not name them)')
+    error = ''
+    for attempt in range(2):
+        reply = ai_router.neon(patch_prompt(prompt, path, chosen, error), timeout=1200)
+        runs = STATE / 'runs'
+        (runs / (datetime.now().strftime('%Y%m%d-%H%M%S') + f'-{repo}-neon.txt')).write_text(reply, encoding='utf-8')
+        verdict = op.parse_verdict(reply)
+        if verdict['status'] != 'fixed':
+            return verdict
+        error = apply_patch(path, reply)
+        if not error:
+            return verdict
+        run(['git', 'checkout', '--', '.'], cwd=path)
+    return {**verdict, 'status': 'no_code_fix', 'root_cause': verdict['root_cause'] + ' (the Neon High patch did not apply: '
+            + error[:200] + ')'}
+
+
+def ask_fixer(prompt, path, repo):
+    """Qwen and Neon High first; Claude Code only when both are unavailable."""
+    try:
+        return ask_neon(prompt, path, repo), None
+    except ai_router.Unavailable as exc:
+        log('Qwen/Neon High unavailable for this fix (' + str(exc)[:160] + '); using Claude Code')
+        return ask_claude(prompt, path, repo)
+
+
 def run_tests(path, repo):
     """(usable, failing test ids, output tail). Exit 0/1 means the suite ran; anything else
     (collection error, crash, timeout) is unusable and blocks a deploy."""
@@ -244,7 +337,7 @@ def attempt_change(repo, prompt, allowed, dry_run):
                 'summary': '', 'owner_action': 'Check the test environment: ' + tail[-200:]}
     if baseline:
         prompt += '\n\nTests already failing before your change (ignore these):\n' + '\n'.join(sorted(baseline))
-    verdict, cost = ask_claude(prompt, path, repo)
+    verdict, cost = ask_fixer(prompt, path, repo)
     result = {**verdict, 'cost_usd': cost}
     run(['git', 'add', '-A'], cwd=path)
     _, diff = run(['git', 'diff', '--cached'], cwd=path)
@@ -317,7 +410,22 @@ def creative_scores(test, now):
 
 
 def propose_instruction(guidance, strategy):
-    """Ask Claude (no tools) for one new style instruction. Returns (instruction, hypothesis) or None."""
+    """One new style instruction from Antigravity Neon High; Claude (no tools) only if Neon High is out.
+    Returns (instruction, hypothesis) or None."""
+    try:
+        text = ai_router.neon(op.creative_prompt(strategy, guidance), timeout=600)
+        for line in reversed(text.strip().splitlines()):
+            line = line.strip().strip('`')
+            if line.startswith('{') and line.endswith('}'):
+                reply = json.loads(line)
+                return str(reply.get('instruction', '')).strip(), str(reply.get('hypothesis', '')).strip()
+        log('creative proposal from Neon High had no JSON line')
+        return None
+    except ai_router.Unavailable as exc:
+        log('Neon High unavailable for the creative proposal (' + str(exc)[:120] + '); using Claude')
+    except ValueError:
+        log('creative proposal from Neon High was not valid JSON')
+        return None
     cmd = [claude_exe(), '-p', '--output-format', 'json', '--no-session-persistence',
            '--disallowedTools', 'Bash', 'Edit', 'Write', 'Read', 'Glob', 'Grep', 'WebFetch', 'WebSearch']
     code, out = run(cmd, cwd=STATE, timeout=600, env=tool_env('histold'), stdin=op.creative_prompt(strategy, guidance))

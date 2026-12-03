@@ -44,6 +44,7 @@ from src.assistant_voice import LocalVoice  # noqa: E402
 from src.ai_providers import Providers  # noqa: E402
 from src.ollama_policy import chat_model, compact_local_prompt, writer_model  # noqa: E402
 from src.bot_workspace import Workspace  # noqa: E402
+from src.ai_router import UNVERIFIED  # noqa: E402
 from src import metric_gaps, telegram_control, web_tools  # noqa: E402
 from weekly_review import ensure_server, ollama  # noqa: E402
 
@@ -92,6 +93,19 @@ def _growth_view():
         return None
 
 
+def research_notes(channel, limit=3):
+    """The channel bot's latest checked research reports, for the growth lab's next test idea."""
+    import sqlite3
+    try:
+        db=sqlite3.connect((DATA_ROOT.parent/'bot-workspace'/'tasks.sqlite').resolve().as_uri()+'?mode=ro',uri=True,timeout=2)
+        rows=db.execute("SELECT result FROM tasks WHERE bot=? AND channel=? AND status='completed' ORDER BY updated DESC LIMIT 6",
+                        (channel,channel)).fetchall()
+        db.close()
+    except sqlite3.Error:
+        return []
+    return [r[0][:1500] for r in rows if r[0] and UNVERIFIED not in r[0]][:limit]
+
+
 def dnc_growth(growth_lab, ask, tell):
     posts=Path(os.environ.get('DNC_POSTS', r'D:\StudioHQ\private\drafts\debugandchill'))
     try:
@@ -107,7 +121,7 @@ def dnc_growth(growth_lab, ask, tell):
     except Exception:
         base,retry=None,None
     growth_lab.tick('debugandchill',rows if isinstance(rows,list) else [],stats,analyst=ask,notify=tell,
-                    base_rotations=base,retry=retry)
+                    base_rotations=base,retry=retry,notes=research_notes('debugandchill'))
 
 
 def shotsnip_channel_stats(analytics):
@@ -146,7 +160,7 @@ def shotsnip_growth(growth_lab, ask, tell):
                      'pillar':source.get('mix') or 'animals','headline':record.get('title'),'growth':meta.get('growth')})
     own=(read(root/'scheduler.json',{}).get('animal_shorts') or {})
     base=None if 'query_mix' in own else {'animals':1,'kids':1,'fails':1}  # the owner's own mix is never moved
-    growth_lab.tick('shotsnip',rows,views,analyst=ask,notify=tell,base_weights=base)
+    growth_lab.tick('shotsnip',rows,views,analyst=ask,notify=tell,base_weights=base,notes=research_notes('shotsnip'))
 
 
 def bot_workspace(state):
@@ -188,6 +202,23 @@ def bot_workspace(state):
                         order=order or ['codex','claude','local'])
                 if not text:raise RuntimeError('The analyst returned no report')
                 return text+'\n\nAnalyst provider: '+provider+ ('\nFallback notes: '+'; '.join(notes) if notes else '')
+            def cloud(prompt):
+                """Claude, then Codex: used only when local Qwen and Antigravity Neon High are both unavailable."""
+                notes=[]
+                for provider in ('claude','codex'):
+                    with state.chat_lock:
+                        text,used,skipped=PROVIDERS.answer(prompt,[{'role':'user','content':'Complete the assigned analysis.'}],
+                                                           lambda:'',order=[provider])
+                    notes+=skipped
+                    if used==provider and text.strip():
+                        return text+'\n\nAnalyst provider: '+provider.title()+' (Qwen and Neon High unavailable)'
+                raise RuntimeError('No AI available: Qwen, Neon High, Claude and Codex all failed ('+'; '.join(notes)[:200]+')')
+            def research(prompt):
+                from src import ai_router
+                return ai_router.research(prompt,cloud)
+            def checked(prompt):
+                from src import ai_router
+                return ai_router.checked(prompt,cloud)
             def notify(text, logical_id, offers=None):
                 # Owner updates, with approval buttons such as Fix now, go to the Telegram bot only.
                 return 'telegram '+telegram_control.notify_once(text,logical_id,DATA_ROOT.parent/'bot-workspace/telegram-notify-state.json',offers)
@@ -199,13 +230,14 @@ def bot_workspace(state):
             def growth():
                 # The growth lab (src/growth_lab.py): style split tests, weekly mix moves and safe retries, within limits.
                 from src import growth_lab
-                ask=lambda prompt:analyst(prompt,order=['claude','codex','local'])
+                # Test ideas are research: Neon High first; an unchecked local draft never starts a test.
+                ask=lambda prompt:(lambda text:'' if UNVERIFIED in text else text)(research(prompt))
                 tell=lambda text,key:notify(text,key)
                 try:
                     dnc_growth(growth_lab,ask,tell)
                 finally:
                     shotsnip_growth(growth_lab,ask,tell)
-            BOT_WORKSPACE=Workspace(DATA_ROOT.parent/'bot-workspace',evidence,analyst,notify,repair,growth)
+            BOT_WORKSPACE=Workspace(DATA_ROOT.parent/'bot-workspace',evidence,analyst,notify,repair,growth,research,checked)
             BOT_WORKSPACE.start()
         return BOT_WORKSPACE
 # Only messages that look like a change request go through the (local) action extractor.

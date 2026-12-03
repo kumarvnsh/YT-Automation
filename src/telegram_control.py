@@ -706,7 +706,8 @@ class Controller:
         script = str(CODE / 'scripts' / 'start_dashboard.ps1')
         command = ['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script]
         code, out = self.run(command, timeout=180)
-        if code != 0 and 'unmanaged process' in out and allow_admin:
+        # Either message means the dashboard runs with admin rights: unstick it with the admin helper, then start again.
+        if code != 0 and ('unmanaged process' in out or 'could not be stopped' in out) and allow_admin:
             ok, admin_out = self.admin_request('stop-elevated-dashboard')
             if not ok:
                 return False, 'The dashboard is stuck and the admin helper could not unstick it (' + admin_out[-150:] + ').'

@@ -34,11 +34,53 @@ CHANNELS = ('histold','shotsnip','debugandchill')
 # as they appear; a problem is fixed after two consecutive sightings, so hourly checks mean fixes within hours).
 DEFAULT_ROUTINES = (('debugandchill','debugandchill',86400),('operations','debugandchill',3600))
 INTERVALS = (0,3600,21600,86400)
+# Owner (4 Dec 2026): the content bots research every hour, each hour on a different focused question, and Jarvis
+# reviews every 6 hours. Every job runs on local Qwen and Antigravity's Gemini Neon High first, Claude and Codex only
+# when both are out (src/ai_router.py).
+RESEARCH_BOTS = ('histold','shotsnip','debugandchill','jarvis')
+RESEARCH_MISSIONS = {
+    'histold': (
+        'Topic gap scan: from recent titles and their 72-hour results, name three subjects or story shapes that earned '
+        'above-median results and have not run in the last two weeks; suggest one specific next topic per growth-trial lane.',
+        'Title and hook audit: compare the titles of the ten best and ten weakest recent Shorts; state one concrete '
+        'title pattern to try and one to stop, with the numbers behind it.',
+        'Repetition watch: list any subject, region or story shape that appears three or more times in the last 21 '
+        'titles, with the results those got, and say whether the repetition helped or hurt.',
+        'Platform split: what works on YouTube and on Facebook separately in the last two weeks; one action per platform.',
+        'Posting-time check: compare matched-age results by publish hour with sample sizes; say if any hour is clearly '
+        'weaker, or that the data is still too thin.',
+        'Next-week plan: from everything measured so far, propose the three highest-value story ideas for the next week '
+        'and why each should beat the channel median.'),
+    'shotsnip': (
+        'Clip-source scan: which source creators and search groups (animals, kids, fails) produced the best views at '
+        'matched age in the last two weeks; which to favour and which to drop.',
+        'Title and hook audit: compare titles and on-screen hooks of the best and weakest recent Shorts; one pattern to '
+        'try and one to stop, with the numbers behind it.',
+        'Retention check: average view percentage and duration against views; recommend a clip length range.',
+        'Cross-platform check: compare each clip on YouTube, Facebook and Instagram; which kinds of clips travel and '
+        'which stay on one platform.',
+        'Subscriber drivers: which Shorts gained subscribers in the owner analytics, and what they share.',
+        'Posting rhythm: views by publish hour and spacing between uploads; is any slot or gap clearly better.'),
+    'debugandchill': (
+        'Pillar check: reach, saves and shares by pillar (repo, news, did you know, dev tip, meme) at matched age; '
+        'which pillar to grow and which to shrink.',
+        'Format check: images against reels on reach and saves; which pillars work better as reels.',
+        'Hook audit: compare headlines and first caption lines of the best and weakest recent posts; one pattern to try.',
+        'Save and share drivers: what the most saved and shared posts have in common.',
+        'Posting-time check: reach by posting hour with sample sizes; say if any hour is clearly weaker.',
+        'Follower growth: how follower counts moved against what was posted; which posts brought followers.'),
+}
+# A day's research budget: about three content bots hourly plus Jarvis every 6 hours. Operations is never capped,
+# so problem checks and repairs keep running.
+DAILY_RESEARCH_CAP = 90
+from src.ai_router import UNVERIFIED  # noqa: E402 - one marker for every engine
 
 
 class Workspace:
-    def __init__(self, directory, evidence=None, analyst=None, notify=None, repair=None, growth=None):
+    def __init__(self, directory, evidence=None, analyst=None, notify=None, repair=None, growth=None, research=None, checked=None):
         self.directory=Path(directory)
+        self.research=research  # research bots: Antigravity Gemini Neon High
+        self.checked=checked    # other jobs: local Qwen draft, then a Claude / Codex / Antigravity check
         self.growth=growth  # the growth lab's hourly tick (src/growth_lab.py); runs its own tests within limits
         self.growth_at=0
         self.evidence=evidence
@@ -465,6 +507,14 @@ class Workspace:
                 self.update(task['id'],stage='Telegram alert failed ('+type(exc).__name__+')')
 
     def run_assignment(self, task, prompt):
+        # Owner (4 Dec 2026): every job runs on local Qwen and Antigravity Neon High first, Superbot routines included;
+        # Claude and Codex only when both are out (inside self.research / self.checked).
+        if task['bot'] in RESEARCH_BOTS and self.research:
+            self.update(task['id'],stage='Researching with Antigravity Gemini Neon High')
+            return self.research(prompt)
+        if self.checked:
+            self.update(task['id'],stage='Local Qwen draft, checked by Antigravity Gemini Neon High')
+            return self.checked(prompt)
         if task['engine']=='superbot' and self.runtime().get('ready'):
             try:
                 result=self.run_remote(task,prompt)
@@ -480,13 +530,29 @@ class Workspace:
         if not self.analyst:raise RuntimeError('Dashboard analyst is unavailable')
         return self.analyst(prompt)
 
+    def research_instruction(self, row):
+        """A research bot's routine gets this hour's focused question on top of its standing instruction
+        (the routine's own text, which is kept word for word)."""
+        missions=RESEARCH_MISSIONS.get(row['bot'])
+        entry=next((b for b in BOTS if b['id']==row['bot']),None)
+        standing=(row.get('instruction') or '').strip() or (entry or {}).get('mission','')
+        if not missions or not entry:
+            return standing
+        turn=int(time.time()//3600)%len(missions)
+        return 'Research focus this hour: '+missions[turn]+' Standing instruction: '+standing
+
+    def research_today(self):
+        with self.db() as db:
+            return db.execute("SELECT count(*) FROM tasks WHERE bot!='operations' AND created>?",(time.time()-86400,)).fetchone()[0]
+
     def scheduled(self):
         with self.db() as db:
             due=[dict(r) for r in db.execute('SELECT * FROM routines WHERE interval>0 AND next_at<=?',(time.time(),)).fetchall()]
         for row in due:
             with self.db() as db:
                 pending=db.execute("SELECT 1 FROM tasks WHERE bot=? AND channel=? AND status IN ('queued','running')",(row['bot'],row['channel'])).fetchone()
-            if not pending:self.enqueue(row)
+            capped=row['bot']!='operations' and self.research_today()>=DAILY_RESEARCH_CAP
+            if not pending and not capped:self.enqueue({**row,'instruction':self.research_instruction(row)})
             with self.db() as db:
                 db.execute('UPDATE routines SET next_at=? WHERE bot=? AND channel=?',(time.time()+row['interval'],row['bot'],row['channel']))
 
@@ -505,8 +571,10 @@ class Workspace:
                     if self.task(task['id'])['cancel'] or result is None:self.update(task['id'],status='cancelled',stage='Stopped; no actions applied')
                     else:
                         text,findings=bot_findings.parse(str(result))
-                        self.update(task['id'],status='completed',stage='Report ready; recommendations only',result=text[:30000])
-                        if findings is not None:self.share(task,findings)
+                        held=UNVERIFIED in str(result)  # no checker answered: keep the report, act on nothing in it
+                        self.update(task['id'],status='completed',stage='Report kept unverified; findings held' if held else
+                                    'Report ready; recommendations only',result=text[:30000])
+                        if findings is not None and not held:self.share(task,findings)
                     continue
             except Exception as exc:
                 if task:self.update(task['id'],status='failed',stage='Assignment needs attention',error=str(exc)[:200] if isinstance(exc,RuntimeError) else 'Task failed; inspect the private runtime log')
@@ -534,6 +602,13 @@ class Workspace:
                 for bot,channel,interval in DEFAULT_ROUTINES:
                     mission=next(b['mission'] for b in BOTS if b['id']==bot)
                     db.execute('INSERT OR IGNORE INTO routines VALUES(?,?,?,?,?,?)',(bot,channel,'analyst',mission,interval,time.time()+600))
+                marker=self.directory/'routines-hourly-research.done'
+                if not marker.exists():  # once: content bots research hourly, Jarvis every 6 hours (owner, 4 Dec)
+                    stamp=time.time()
+                    for offset,bot in enumerate(('histold','shotsnip','debugandchill')):
+                        db.execute("UPDATE routines SET interval=3600,next_at=? WHERE bot=? AND interval>3600",(stamp+600+offset*1200,bot))
+                    db.execute("UPDATE routines SET interval=21600,next_at=MIN(next_at,?) WHERE bot='jarvis' AND interval>21600",(stamp+1800,))
+                    marker.write_text('4 Dec 2026: content bots hourly, Jarvis every 6 hours',encoding='utf-8')
                 marker=self.directory/'routines-hourly-operations.done'
                 if not marker.exists():  # once: every channel's Operations monitor checks hourly (owner, 3 Dec)
                     db.execute("UPDATE routines SET interval=3600,next_at=MIN(next_at,?) WHERE bot='operations' AND interval>3600",

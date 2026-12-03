@@ -121,3 +121,54 @@ def test_codex_usage_limit_is_named_and_falls_back(tmp_path):
     w.enqueue({'bot':'operations','channel':'shotsnip','engine':'superbot'})
     assert w.run_assignment(w.claim(),'Evidence')=='Claude report'
     assert calls==[['claude','local']]
+
+
+def test_research_bots_use_the_research_model_and_others_are_checked(tmp_path):
+    w=Workspace(tmp_path,analyst=lambda prompt:'old path',research=lambda prompt:'neon report',checked=lambda prompt:'checked report')
+    research=w.enqueue({'bot':'histold','channel':'histold'})
+    assert w.run_assignment(w.claim(),'Evidence')=='neon report'
+    assert 'Neon High' in w.task(research)['stage']
+    w.update(research,status='completed')
+    ops=w.enqueue({'bot':'operations','channel':'histold'})
+    assert w.run_assignment(w.claim(),'Evidence')=='checked report'
+    assert 'Qwen' in w.task(ops)['stage']
+
+
+def test_unverified_reports_are_kept_but_never_act(tmp_path):
+    from src.bot_workspace import UNVERIFIED
+    shared=[]
+    w=Workspace(tmp_path,checked=lambda prompt:'Report.\n'+UNVERIFIED+' (no checker available). Findings held.')
+    w.share=lambda task,findings:shared.append(findings)
+    identity=w.enqueue({'bot':'operations','channel':'histold'})
+    w.start()
+    deadline=time.monotonic()+3
+    while time.monotonic()<deadline and w.task(identity)['status']!='completed':time.sleep(.02)
+    assert w.task(identity)['status']=='completed'
+    assert 'held' in w.task(identity)['stage'] and shared==[]
+
+
+def test_hourly_research_rotates_focus_and_respects_the_daily_cap(tmp_path):
+    from src import bot_workspace as bw
+    w=Workspace(tmp_path)
+    row={'bot':'histold','channel':'histold','engine':'analyst','instruction':next(b['mission'] for b in bw.BOTS if b['id']=='histold')}
+    seen={w.research_instruction(row) for _ in range(1)}
+    with patch('src.bot_workspace.time.time',return_value=3600*7):first=w.research_instruction(row)
+    with patch('src.bot_workspace.time.time',return_value=3600*8):second=w.research_instruction(row)
+    assert first.startswith('Research focus this hour:') and first!=second and seen
+    owned=w.research_instruction({**row,'instruction':'Owner wrote this'})
+    assert owned.startswith('Research focus this hour:') and owned.endswith('Standing instruction: Owner wrote this')
+    with w.db() as db:
+        db.execute("INSERT INTO routines VALUES('histold','histold','analyst',?,3600,0)",(row['instruction'],))
+    with patch.object(bw,'DAILY_RESEARCH_CAP',0):w.scheduled()
+    assert not w.snapshot('histold')['tasks']
+    with w.db() as db:db.execute("UPDATE routines SET next_at=0")
+    w.scheduled()
+    assert w.snapshot('histold')['tasks'][0]['instruction'].startswith('Research focus this hour:')
+
+
+def test_superbot_routines_also_run_on_qwen_and_neon_first(tmp_path):
+    w=Workspace(tmp_path,research=lambda prompt:'neon report',checked=lambda prompt:'checked report')
+    w.runtime=lambda:{'ready':True}
+    w.run_remote=lambda task,prompt:'codex superbot'
+    w.enqueue({'bot':'shotsnip','channel':'shotsnip','engine':'superbot'})
+    assert w.run_assignment(w.claim(),'Evidence')=='neon report'

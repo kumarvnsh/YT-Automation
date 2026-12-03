@@ -1100,3 +1100,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .growth-quote { color: var(--ink-strong); font-weight: 600; }
 .growth-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; }
 .growth-list em { color: var(--muted); font-style: normal; font-size: 12px; margin-left: 4px; }
+
+/* On duty: scheduled checks or a growth test running */
+.office-count.onduty i, .office-tag.onduty > i { background: #5aa9e6; }
+.office-chip.onduty { color: #cfe6ff; border-color: #5aa9e666; }

@@ -371,3 +371,15 @@ def test_a_tapped_pick_turns_into_its_answer_without_a_new_message(tmp_path, mon
                                  'message': {'chat': {'id': OWNER}, 'message_id': 55}}})
     assert c.telegram.edits == [(55, '🐾 Shotsnip pick · ✅ 2 goes out in the next slot.')]
     assert len(c.telegram.sent) == before
+
+
+@pytest.mark.parametrize('stuck', ['Port 8799 is occupied by an unmanaged process.',
+                                   'Dashboard (PID 48052) is verified but could not be stopped: Access is denied'])
+def test_restart_unsticks_an_admin_rights_dashboard(tmp_path, stuck):
+    c = controller(tmp_path)
+    runs = iter([(1, stuck), (0, 'started')])
+    c.run = lambda command, timeout=0: next(runs)
+    asked = []
+    c.admin_request = lambda name: asked.append(name) or (True, 'Stopped dashboard process(es): 48052')
+    assert c.restart_dashboard() == (True, 'The dashboard is running again.')
+    assert asked == ['stop-elevated-dashboard']
