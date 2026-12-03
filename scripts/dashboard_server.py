@@ -44,7 +44,7 @@ from src.assistant_voice import LocalVoice  # noqa: E402
 from src.ai_providers import Providers  # noqa: E402
 from src.ollama_policy import chat_model, compact_local_prompt, writer_model  # noqa: E402
 from src.bot_workspace import Workspace  # noqa: E402
-from src import metric_gaps, telegram_control  # noqa: E402
+from src import metric_gaps, telegram_control, web_tools  # noqa: E402
 from weekly_review import ensure_server, ollama  # noqa: E402
 
 KEY_FILE = ROOT.parent / 'dashboard_key.txt'
@@ -565,16 +565,23 @@ def chat(state: State, messages: list[dict], address: str | None = None, name: s
     if analyzed:
         return {'reply': prefix.strip() + '\nThe findings are updated in the dashboard. No settings were changed.', 'proposals': []}
     # Style rules go last: small local models follow the most recent instructions most reliably.
-    system = (SYSTEM + '\nNo action cards were produced for this message. Do not claim any action was proposed or performed.\n'
-              + assistant_context(d) + '\n\n' + key_facts(d) + '\n\n' + persona(address, name) + '\n' + STYLE_LIMITS)
+    body = (SYSTEM + '\nNo action cards were produced for this message. Do not claim any action was proposed or performed.\n'
+            + assistant_context(d) + '\n\n' + key_facts(d))
+    tail = '\n\n' + persona(address, name) + '\n' + STYLE_LIMITS
+    system = body + tail
+    searched: list = []
 
     def local_answer() -> str:
+        # Only this answering call gets the read-only web tools; settings changes were already
+        # extracted above from the owner's own message, so web text can never propose an action.
         ensure_server(OLLAMA)
-        return (ollama(OLLAMA, '/api/chat', {
+        return web_tools.chat_with_web(lambda payload: ollama(OLLAMA, '/api/chat', payload, timeout=300), {
             'model': MODEL, 'stream': False, 'think': False,
-            'messages': [{'role': 'system', 'content': system}] + history,
-            'options': {'temperature': 0.3, 'num_ctx': 8192, 'num_predict': 320}}, timeout=300).get('message', {}).get('content') or '')
+            'messages': [{'role': 'system', 'content': body + web_tools.GUIDE + tail}] + history,
+            'options': {'temperature': 0.3, 'num_ctx': 8192, 'num_predict': 320}}, searched)
     text, used, notes = PROVIDERS.answer(system, history, local_answer)
+    if searched:
+        notes = notes + ['Local web: ' + '; '.join(f'{n} {a}' for n, a in searched)[:300]]
     return {'reply': text.strip() or 'Please clarify the change you want; no action was identified.', 'proposals': [],
             'provider': used, 'provider_notes': notes}
 
@@ -1010,9 +1017,10 @@ def make_handler(state: State, key: str, icons: dict):
                         raise ValueError('Shotsnip requests must use the Shotsnip action endpoint')
                     def local_answer(system,history):
                         ensure_server(OLLAMA)
-                        return ollama(OLLAMA,'/api/chat',{'model':MODEL,'stream':False,'think':False,
-                            'messages':[{'role':'system','content':system}]+history,
-                            'options':{'temperature':.3,'num_ctx':8192,'num_predict':450}},timeout=300).get('message',{}).get('content','')
+                        return web_tools.chat_with_web(lambda payload:ollama(OLLAMA,'/api/chat',payload,timeout=300),
+                            {'model':MODEL,'stream':False,'think':False,
+                            'messages':[{'role':'system','content':system+web_tools.GUIDE}]+history,
+                            'options':{'temperature':.3,'num_ctx':8192,'num_predict':450}})
                     with state.chat_lock:
                         result = clipping_dashboard.chat(body.get('messages') or [],PROVIDERS,local_answer)
                     return self.send(200,json.dumps(result),'application/json')
