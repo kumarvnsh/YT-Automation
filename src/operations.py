@@ -191,9 +191,9 @@ def daily_briefing(data, alerts, now, shotsnip_root=None):
     for label, groups in [('Stronger', evidence.get('working') or []), ('Weaker', evidence.get('not_working') or [])]:
         if groups:
             group = groups[0]
-            median_views = group.get('fb_median')
-            measured = f'{median_views:,.0f}' if isinstance(median_views, (int, float)) else 'unavailable'
-            lines.append(f"- {label}: {str(group.get('option', '')).replace('_', ' ').title()} | median FB views {measured} | {group.get('n', 0)} videos")
+            median_lift = group.get('median')
+            measured = f'{median_lift:.2f}×' if isinstance(median_lift, (int, float)) else 'unavailable'
+            lines.append(f"- {label}: {str(group.get('option', '')).replace('_', ' ').title()} | median like lift {measured} | {group.get('n', 0)} videos")
             found = True
     if not found:
         lines.append('Not enough comparable evidence to name a stronger format yet.')

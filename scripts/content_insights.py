@@ -33,9 +33,9 @@ def main():
             pass
     data = json.loads(args.snapshot.read_text(encoding='utf-8')) if args.snapshot else collect(
         now, args.data_root.parent / 'strategist.log', args.data_root)
-    facts = evidence(data['videos'], now, like_rate_only=True)
-    if facts['fb_coverage'] < 10:
-        raise RuntimeError('Need at least ten mature videos with Facebook data.')
+    facts = evidence(data['videos'], now)
+    if facts['coverage'] < 10:
+        raise RuntimeError('Need at least ten mature videos with like data.')
     host = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
     ensure_server(host)
     model = writer_model(host)
@@ -49,7 +49,8 @@ def main():
         'next_test': {'type': 'string', 'enum': ['Compare concrete objects vs broad topics',
             'Compare named-place questions vs general questions', 'Hold the current mix and gather more data']}},
         'required': ['working_ids', 'weak_ids', 'title_hypothesis', 'next_test']}
-    prompt = ('Review Histold history Shorts for its owner. Judge changes by Facebook likes per view. '
+    prompt = ('Review Histold history Shorts for its owner. Judge changes by like lift: likes across YouTube, Facebook '
+              'and Instagram compared with what each platform\'s channel-wide like rate predicts (1.00 = channel average). '
               'Select up to three working and three weak evidence IDs from the supplied lists. Prefer useful patterns '
               'with adequate samples. Exact numbers are already computed. Do not invent numbers, revenue, causes, '
               'viewer locations, new historical facts or titles. Give one short title-pattern hypothesis from the '
@@ -67,7 +68,7 @@ def main():
             raise ValueError('Invalid model selection')
         for value in values:
             group = allowed.get(value)
-            if not group or not group['enough_data'] or direction * (group['fb_vs_baseline_pct'] or 0) <= 0:
+            if not group or not group['enough_data'] or direction * (group['vs_baseline_pct'] or 0) <= 0:
                 raise ValueError('Model cited evidence outside the validated findings')
     result = {'generated': now.isoformat(), 'model': model, 'seconds': round(time.monotonic() - start, 1),
               'evidence': facts, 'interpretation': selected}

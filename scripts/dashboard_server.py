@@ -353,7 +353,7 @@ def assistant_context(d: dict) -> str:
         'data_gaps': {p: list(m) for p, m in (d.get('gaps') or {}).items()},
         'monetization_data': d.get('monetization_api') or ('imported report' if d.get('monetization') else 'no earnings snapshot'),
         'measured_content_patterns': {k: (d.get('content_evidence') or {}).get(k) for k in
-                                      ('fb_baseline_median', 'mature_videos', 'working', 'not_working', 'limitations')},
+                                      ('metric_label', 'baseline_median', 'mature_videos', 'working', 'not_working', 'limitations')},
         'facebook_views_by_region': {region: {'views': sum(x.get('fb') or 0 for x in v if x.get('region') == region),
                                              'videos': sum(1 for x in v if x.get('region') == region)}
                                      for region in d.get('options', {}).get('region', [])},
@@ -394,17 +394,17 @@ def key_facts(d: dict) -> str:
     if week:
         lines.append(f'Best video published in the last 7 days: {name(max(week, key=lambda v: v["fb"]))}.')
     for g in (d.get('content_evidence') or {}).get('groups') or []:
-        pct = g.get('fb_vs_baseline_pct')
+        pct = g.get('vs_baseline_pct')
         if pct is None or not g.get('enough_data'):
             continue
         side = 'ABOVE' if pct > 0 else 'BELOW' if pct < 0 else 'AT'
-        lines.append(f'{g["dimension"]} "{g["option"].replace("_", " ")}": {abs(pct)}% {side} the channel median '
-                     f'({g.get("fb_median")} median FB views over {g.get("fb_n")} videos).')
+        lines.append(f'{g["dimension"]} "{g["option"].replace("_", " ")}": {abs(pct)}% {side} the channel median like lift '
+                     f'(median lift {g.get("median")} over {g.get("measured_n")} videos; 1.00 = channel average).')
     return '\n'.join(lines[:30])
 
 
 STYLE_LIMITS = """HARD LIMITS for this reply: at most 90 words unless the owner explicitly asks for detail. No headings, no emojis, no closing offers like "Let me know". At most one short bullet list.
-Judging performance: compare regions, series and lengths by fb_vs_baseline_pct / median views per video (measured_content_patterns), never by total views, because totals mostly reflect how many videos were posted. Week-over-week claims need dates in DATA; otherwise say what the 28-day data shows."""
+Judging performance: compare regions, series and lengths by vs_baseline_pct / median like lift per video (measured_content_patterns), never by total views, because totals mostly reflect how many videos were posted. Week-over-week claims need dates in DATA; otherwise say what the 28-day data shows."""
 
 
 def persona(address: str | None, name: str | None = None) -> str:
@@ -438,11 +438,11 @@ def analysis_summary(d: dict) -> str:
     report = d.get('ai_insights') or {}
     facts = report.get('evidence') or d.get('content_evidence') or {}
     parts = [f"Fresh local analysis complete: {facts.get('mature_videos', 0)} mature videos reviewed."]
-    for label, key in [('Above the Facebook median', 'working'), ('Below the Facebook median', 'not_working')]:
+    for label, key in [('Above the channel median', 'working'), ('Below the channel median', 'not_working')]:
         groups = facts.get(key) or []
         if groups:
             g = groups[0]
-            parts.append(f"{label}: {g['option'].replace('_', ' ')} — {g['fb_median']:g} median views across {g['fb_n']} videos.")
+            parts.append(f"{label}: {g['option'].replace('_', ' ')} — {g['median']:.2f}× median like lift across {g['measured_n']} videos.")
     if d.get('live_note'):
         parts.append(d['live_note'])
     parts.append('This re-analyzes the latest available exported metrics; it does not request new measurements from the platforms.')
@@ -718,9 +718,9 @@ function miniChart(kind){
   const max=Math.max(1,...Object.values(ser).flat());let s='<svg viewBox="0 0 '+W+' '+(H+14)+'" role="img" aria-label="Views by publish day">';
   for(const [k,c] of [['fb','var(--fb)'],['ig','var(--ig)'],['yt','var(--yt)']])s+='<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+ser[k].map((y,i)=>(i/(n-1)*W).toFixed(1)+','+(H-y/max*(H-4)).toFixed(1)).join(' ')+'"/>';
   return s+'<text x="0" y="'+(H+12)+'">14 days ago</text><text x="'+W+'" y="'+(H+12)+'" text-anchor="end">today</text></svg><div class="legend"><span><i class="sw" style="background:var(--fb)"></i>Facebook</span><span><i class="sw" style="background:var(--ig)"></i>Instagram</span><span><i class="sw" style="background:var(--yt)"></i>YouTube</span></div>'}
- const groups=(E.groups||[]).filter(g=>g.dimension===kind).sort((a,b)=>(b.fb_median??-1)-(a.fb_median??-1)).slice(0,8),max=Math.max(1,...groups.map(g=>g.fb_median||0));
- return groups.map(g=>'<div class="compare-row"><div>'+esc(pretty(g.option))+'<div class="sample">'+g.fb_n+' videos</div></div><div class="track"><div class="fill" style="width:'+((g.fb_median||0)/max*100)+'%;opacity:'+(g.enough_data?1:.35)+'"></div></div><div style="text-align:right"><b>'+fmt(g.fb_median)+'</b></div></div>').join('')||'<p class="empty small">No comparison data yet.</p>'}
-const CHART_TITLE={region:'Median Facebook views by region',series:'Median Facebook views by series',length:'Median Facebook views by length',hours:'Reach score by publish hour (UTC)',trend:'Views by publish day · last 14 days'};
+ const groups=(E.groups||[]).filter(g=>g.dimension===kind).sort((a,b)=>(b.median??-1)-(a.median??-1)).slice(0,8),max=Math.max(.0001,...groups.map(g=>g.median||0));
+ return groups.map(g=>'<div class="compare-row"><div>'+esc(pretty(g.option))+'<div class="sample">'+g.measured_n+' measured</div></div><div class="track"><div class="fill" style="width:'+((g.median||0)/max*100)+'%;opacity:'+(g.enough_data?1:.35)+'"></div></div><div style="text-align:right"><b>'+(g.median==null?'–':g.median.toFixed(2)+'×')+'</b></div></div>').join('')||'<p class="empty small">No comparison data yet.</p>'}
+const CHART_TITLE={region:'Median like lift by region',series:'Median like lift by series',length:'Median like lift by length',hours:'Reach score by publish hour (UTC)',trend:'Views by publish day · last 14 days'};
 function attach(el,a){if(!a)return;let h='';
  if(a.chart)h+='<div class="att"><h5>'+CHART_TITLE[a.chart]+'</h5>'+miniChart(a.chart)+'</div>';
  const vids=(a.videos||[]).map(HUD.findVideo).filter(Boolean);
