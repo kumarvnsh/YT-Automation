@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-03T18:00:37.565533+00:00",
+      "updated": "2026-12-03T19:00:37.163253+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,51 @@
         ]
       },
       "videos": [
+        {
+          "id": "ENJj-IRqzoE",
+          "title": "What Did One Stray Goat Lead Desert Shepherds To?",
+          "description": "In 1947, young Bedouin shepherds searching for a stray goat in the Judean Desert, near the Dead Sea, entered a long-untouched cave and found pottery jars full of ancient scrolls. That first find began a search lasting nearly a decade. It turned up thousands of fragments from eleven caves, including copies of the Hebrew Scriptures almost a thousand years older than any others that survive.\n#DeadSeaScrolls #FoundByAccident #History",
+          "tags": [
+            "1947 discovery",
+            "ancient history",
+            "ancient manuscripts",
+            "archaeology",
+            "bedouin shepherds",
+            "dead sea scrolls",
+            "did you know",
+            "education",
+            "everyday origins",
+            "found by accident",
+            "hebrew scriptures",
+            "historical facts",
+            "history shorts",
+            "judean desert",
+            "qumran",
+            "world history"
+          ],
+          "publishedAt": "2026-12-03T18:03:04Z",
+          "thumbnail": "https://i.ytimg.com/vi/ENJj-IRqzoE/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-17",
+            "end_date": "2026-12-03",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "b6e362MNDyc",
           "title": "What Was Taps Originally Meant to Do?",
@@ -911,7 +956,7 @@
           ],
           "publishedAt": "2026-11-27T11:03:29Z",
           "thumbnail": "https://i.ytimg.com/vi/zNnDAV_c8Fs/mqdefault.jpg",
-          "views": 3,
+          "views": 4,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2213,51 +2258,6 @@
           "shares": 0,
           "analytics_views": 9,
           "engaged_views": 3,
-          "analytics_period": {
-            "start_date": "2026-11-17",
-            "end_date": "2026-12-03",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "Z6w2dgH6oOk",
-          "title": "Edo Japan's Prized Pale Face Powder Hid a Poison",
-          "description": "In Edo-period Japan, pale skin was admired, and women used white face powder every day. Many of these powders contained lead, a toxic metal whose harm built up slowly and was hard to see. #JapaneseHistory #EdoPeriod #HiddenHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "did you know",
-            "edo japan",
-            "edo period",
-            "education",
-            "everyday origins",
-            "forgotten history",
-            "historical facts",
-            "history facts",
-            "history shorts",
-            "japanese beauty history",
-            "japanese history",
-            "lead poisoning",
-            "oshiroi",
-            "secretly deadly",
-            "traditional japan",
-            "white face powder",
-            "world history"
-          ],
-          "publishedAt": "2026-11-17T11:07:01Z",
-          "thumbnail": "https://i.ytimg.com/vi/Z6w2dgH6oOk/mqdefault.jpg",
-          "views": 52,
-          "likes": 0,
-          "comments": 1,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 43.04,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 11.0,
-          "shares": 0,
-          "analytics_views": 52,
-          "engaged_views": 16,
           "analytics_period": {
             "start_date": "2026-11-17",
             "end_date": "2026-12-03",
