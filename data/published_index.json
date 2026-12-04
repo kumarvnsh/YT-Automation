@@ -10225,5 +10225,43 @@
     "production_profile": 2,
     "facebook_id": "2079483662724375",
     "instagram_id": "18111230720372592"
+  },
+  {
+    "video_id": "d2PSuTIj0-I",
+    "run_id": "",
+    "stage_dir_name": "20261204_143008_830604_short",
+    "title": "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?",
+    "published_at": "2026-12-04T11:02:23.750417+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Paper theater",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "found_by_accident",
+    "editorial_slot": 175,
+    "editorial_region": "americas",
+    "editorial_series": "Found by Accident",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Lost cattle led two Colorado ranchers to 150 stone rooms tucked high on a canyon wall.",
+    "duration": 53.8,
+    "production_profile": 2,
+    "facebook_id": "2068796287160046",
+    "instagram_id": "18049531358822387"
   }
 ]
