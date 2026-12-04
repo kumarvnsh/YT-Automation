@@ -10301,5 +10301,43 @@
     "production_profile": 2,
     "facebook_id": "1155446073927426",
     "instagram_id": "18125140723983919"
+  },
+  {
+    "video_id": "ESYnX2HlSsw",
+    "run_id": "",
+    "stage_dir_name": "20261205_023010_818087_short",
+    "title": "Who Built the One Code Japan Never Cracked?",
+    "published_at": "2026-12-04T23:04:26.777793+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Split-screen comparison",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "erased",
+    "editorial_slot": 177,
+    "editorial_region": "americas",
+    "editorial_series": "Erased From History",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Japan never broke their code. Yet the men who spoke it came home to no parades.",
+    "duration": 30.3555,
+    "production_profile": 2,
+    "facebook_id": "1165715685907330",
+    "instagram_id": "18657797284023412"
   }
 ]
