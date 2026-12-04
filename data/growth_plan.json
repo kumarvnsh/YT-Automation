@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T23:00:59.611795+00:00",
+  "updated": "2026-12-04T20:01:12.498714+00:00",
   "status": "holding: last change 2026-11-23, measuring its effect",
   "hours_utc": [
     11,
@@ -48,44 +48,44 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 11,
-      "mean": 0.497,
-      "shrunk": 0.497
+      "n": 10,
+      "mean": 0.502,
+      "shrunk": 0.501
     },
     "07": {
-      "n": 8,
-      "mean": 0.534,
-      "shrunk": 0.525
+      "n": 7,
+      "mean": 0.555,
+      "shrunk": 0.539
     },
     "11": {
       "n": 3,
-      "mean": 0.38,
-      "shrunk": 0.44
+      "mean": 0.377,
+      "shrunk": 0.439
     },
     "12": {
-      "n": 10,
-      "mean": 0.496,
-      "shrunk": 0.497
+      "n": 9,
+      "mean": 0.462,
+      "shrunk": 0.471
     },
     "16": {
-      "n": 7,
-      "mean": 0.468,
-      "shrunk": 0.478
+      "n": 6,
+      "mean": 0.479,
+      "shrunk": 0.486
     },
     "17": {
       "n": 1,
-      "mean": 0.387,
-      "shrunk": 0.472
+      "mean": 0.384,
+      "shrunk": 0.471
     },
     "18": {
-      "n": 10,
-      "mean": 0.47,
-      "shrunk": 0.477
+      "n": 9,
+      "mean": 0.478,
+      "shrunk": 0.483
     },
     "23": {
       "n": 5,
-      "mean": 0.587,
-      "shrunk": 0.554
+      "mean": 0.585,
+      "shrunk": 0.553
     }
   },
   "masked_metrics": [
@@ -93,7 +93,7 @@
       "video_id": "UEqFpOBSXdU",
       "platform": "yt",
       "views": 1,
-      "reason": "yt_pct is recorded as 0.0 with yt_pct_status 'reported' even though yt_analytics is null (only video with null yt_analytics)."
+      "reason": "yt_analytics is null while yt_pct is recorded as 0.0 and yt_pct_status is reported"
     },
     {
       "video_id": "wUYjpa6ICeU",

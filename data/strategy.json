@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T16:01:09.252446+00:00",
+  "updated": "2026-12-04T20:01:12.232128+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 103
+      "measured_videos": 102
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "The Smithsonian Hinged on One Clause About a Nephew's Heir",
         "The Smithsonian Began as a Backup Plan in One Man's Will"
       ],
-      "measured_videos": 105
+      "measured_videos": 104
     }
   },
   "evaluation_metric": "smoothed like lift, all platforms",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 71,
-          "mean_like_rate": 0.003644
+          "measured_videos": 69,
+          "mean_like_rate": 0.003749
         },
         "fb": {
-          "measured_videos": 65,
-          "mean_like_rate": 0.001654
+          "measured_videos": 63,
+          "mean_like_rate": 0.001706
         },
         "ig": {
-          "measured_videos": 73,
-          "mean_like_rate": 0.173705
+          "measured_videos": 71,
+          "mean_like_rate": 0.176586
         }
       },
       "Museum object": {
@@ -140,16 +140,16 @@
       },
       "Illustrated newsreel": {
         "yt": {
-          "measured_videos": 4,
+          "measured_videos": 5,
           "mean_like_rate": 0.0
         },
         "fb": {
-          "measured_videos": 4,
-          "mean_like_rate": 0.000916
+          "measured_videos": 5,
+          "mean_like_rate": 0.000733
         },
         "ig": {
-          "measured_videos": 4,
-          "mean_like_rate": 0.128881
+          "measured_videos": 5,
+          "mean_like_rate": 0.107756
         }
       }
     },
@@ -168,49 +168,49 @@
       }
     }
   },
-  "videos_scored": 113,
+  "videos_scored": 112,
   "weights": {
     "series": {
-      "school_myths": 0.0663,
-      "mistakes": 0.0408,
+      "school_myths": 0.0659,
+      "mistakes": 0.0403,
       "almost": 0.0879,
       "erased": 0.0571,
-      "unsolved": 0.0625,
+      "unsolved": 0.0621,
       "weird_dark": 0.0726,
-      "photo_story": 0.0598,
-      "spy_gadgets": 0.074,
-      "animals": 0.074,
-      "secretly_deadly": 0.0884,
-      "worst_jobs": 0.074,
-      "forgotten_rules": 0.0879,
-      "behind_legend": 0.0798,
-      "found_by_accident": 0.075
+      "photo_story": 0.0595,
+      "spy_gadgets": 0.0741,
+      "animals": 0.0741,
+      "secretly_deadly": 0.0889,
+      "worst_jobs": 0.0741,
+      "forgotten_rules": 0.0878,
+      "behind_legend": 0.0801,
+      "found_by_accident": 0.0755
     },
     "region": {
-      "india": 0.0912,
-      "africa": 0.1481,
-      "japan": 0.1031,
-      "china": 0.1252,
-      "russia": 0.0893,
-      "middle_east": 0.0918,
-      "europe": 0.1388,
-      "americas": 0.1298,
-      "asia_pacific": 0.0827
+      "india": 0.0905,
+      "africa": 0.1454,
+      "japan": 0.1026,
+      "china": 0.1239,
+      "russia": 0.0844,
+      "middle_east": 0.1048,
+      "europe": 0.1377,
+      "americas": 0.1287,
+      "asia_pacific": 0.082
     },
     "duration_variant": {
-      "concise": 0.6203,
-      "story": 0.3797
+      "concise": 0.6109,
+      "story": 0.3891
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.442
+        "mean_score": 0.439
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.185
+        "mean_score": 0.179
       },
       "almost": {
         "n": 3,
@@ -222,7 +222,7 @@
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.354
+        "mean_score": 0.348
       },
       "weird_dark": {
         "n": 2,
@@ -230,7 +230,7 @@
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.208
+        "mean_score": 0.201
       },
       "spy_gadgets": {
         "n": 0,
@@ -242,7 +242,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.757
+        "mean_score": 0.763
       },
       "worst_jobs": {
         "n": 0,
@@ -250,63 +250,63 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.748
+        "mean_score": 0.746
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.553
+        "mean_score": 0.555
       },
       "found_by_accident": {
         "n": 3,
-        "mean_score": 0.509
+        "mean_score": 0.513
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.366
+        "mean_score": 0.365
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.586
+        "mean_score": 0.579
       },
       "japan": {
         "n": 8,
-        "mean_score": 0.416
+        "mean_score": 0.415
       },
       "china": {
         "n": 7,
-        "mean_score": 0.505
+        "mean_score": 0.502
       },
       "russia": {
-        "n": 9,
-        "mean_score": 0.357
+        "n": 8,
+        "mean_score": 0.33
       },
       "middle_east": {
-        "n": 7,
-        "mean_score": 0.36
+        "n": 6,
+        "mean_score": 0.418
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.554
+        "mean_score": 0.552
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.522
+        "mean_score": 0.52
       },
       "asia_pacific": {
         "n": 7,
-        "mean_score": 0.313
+        "mean_score": 0.311
       }
     },
     "duration_variant": {
       "concise": {
         "n": 77,
-        "mean_score": 0.557
+        "mean_score": 0.551
       },
       "story": {
-        "n": 36,
-        "mean_score": 0.378
+        "n": 35,
+        "mean_score": 0.387
       }
     }
   },
@@ -318,10 +318,10 @@
     "Why Does the Rickshaw Carry a Japanese Name?"
   ],
   "losers": [
+    "Why Can't Scholars Read a Script From Four Thousand Years Ago?",
     "Did Russia Need Permission to Build a Fort in California?",
     "Why Did Italy's Army Lose to an African Empire in 1896?",
     "Why Did Some Indian Monuments Descend Instead of Rise?",
-    "How Did Desert Towns Drink Without a Single Pump?",
     "Sichuan's Ancient Water Scheme Manages a River Without Blocking It"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
