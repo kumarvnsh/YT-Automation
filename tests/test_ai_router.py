@@ -88,3 +88,8 @@ def test_operator_uses_claude_code_only_when_qwen_and_neon_are_out(tmp_path):
     with patch.object(tick, 'ask_neon', lambda *a: {'status': 'no_code_fix'}), \
             patch.object(tick, 'ask_claude', lambda *a: pytest.fail('Claude Code must not run')):
         assert tick.ask_fixer('issue', tmp_path, 'histold') == ({'status': 'no_code_fix'}, None)
+
+
+def test_the_checker_sees_the_whole_assignment():
+    long_prompt = 'instructions ' * 3000 + 'EVIDENCE-END'
+    assert 'EVIDENCE-END' in ar.check_prompt(long_prompt, 'draft')

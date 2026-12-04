@@ -134,3 +134,30 @@ class SameStoryReservationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same subject"):
             topics.reserve_topic(LIGHTHOUSE_RUN[1], "short", "evening", "job-2")
         topics.reserve_topic("Early Tin Cans Were Hand-Soldered at a Delaware Cannery", "short", "evening", "job-3")
+
+
+class CooldownTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.tmp = Path(self._tmp.name)
+        patcher = patch("src.topics.base_dir", return_value=self.tmp)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        (self.tmp / "data").mkdir()
+
+    def _used(self, title: str, days_ago: int) -> dict:
+        from datetime import timedelta
+        return {"title": title, "format": "short", "date": (date.today() - timedelta(days=days_ago)).isoformat()}
+
+    def test_same_subject_within_30_days_is_blocked_even_after_many_topics(self) -> None:
+        filler = [self._used(f"Unrelated Story Number {i} About Canals", 2) for i in range(80)]
+        used = [self._used(LIGHTHOUSE_RUN[0], 25)] + filler
+        (self.tmp / "data" / "used_topics.json").write_text(json.dumps(used), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "same subject"):
+            topics.reserve_topic(LIGHTHOUSE_RUN[1], "short", "morning", "job-1")
+
+    def test_a_subject_older_than_30_days_may_return(self) -> None:
+        used = [self._used(LIGHTHOUSE_RUN[0], 40)]
+        (self.tmp / "data" / "used_topics.json").write_text(json.dumps(used), encoding="utf-8")
+        topics.reserve_topic(LIGHTHOUSE_RUN[1], "short", "morning", "job-2")

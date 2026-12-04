@@ -277,3 +277,32 @@ class ArtSwitch(unittest.TestCase):
         self.assertEqual(view.check({'action': 'dnc_settings', 'settings': {'art': False}}), 'art=False')
         with self.assertRaises(ValueError):
             view.check({'action': 'dnc_settings', 'settings': {'art': 'no'}})
+
+
+def test_facebook_reel_stats_come_from_the_video_and_its_post():
+    from src import debugandchill as dnc
+
+    class Reply:
+        def __init__(self, body, ok=True):
+            self.body, self.ok = body, ok
+
+        def json(self):
+            return self.body
+
+    class Session:
+        def __init__(self):
+            self.asked = []
+
+        def get(self, url, params=None, timeout=None):
+            self.asked.append((url.rsplit('/', 1)[-1], params['fields']))
+            if url.endswith('/vid1'):
+                assert 'reactions' not in params['fields']  # a video has no reactions field; asking fails the call
+                return Reply({'post_id': 'p9', 'likes': {'summary': {'total_count': 3}}, 'comments': {'summary': {'total_count': 1}}})
+            return Reply({'reactions': {'summary': {'total_count': 5}}, 'comments': {'summary': {'total_count': 2}},
+                          'shares': {'count': 4}})
+
+    session = Session()
+    stats = dnc._facebook_reel_stats(session, 'https://graph', 'v1', 'page', 'vid1', 'tok')
+    assert stats == {'fb_reactions': 5, 'fb_comments': 2, 'fb_shares': 4}
+    assert session.asked[1][0] == 'page_p9'
+    assert dnc._facebook_reel_stats(type('S', (), {'get': lambda *a, **k: Reply({}, ok=False)})(), 'g', 'v', 'p', 'x', 't') == {}

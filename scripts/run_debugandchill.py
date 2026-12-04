@@ -32,7 +32,7 @@ LOG = HOME / 'control' / 'debugandchill.log'
 
 
 def log(*parts, kind: str = 'info'):
-    line = datetime.now().strftime('%Y-%m-%d %H:%M:%S ') + ' '.join(str(p) for p in parts)
+    line = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M:%S %z ') + ' '.join(str(p) for p in parts)  # explicit offset: +0530 is IST, slots are UTC
     print(line, flush=True)
     try:  # the same line shows in Studio HQ's Live tab
         from src import debugandchill

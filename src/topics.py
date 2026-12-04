@@ -199,6 +199,20 @@ def same_story(left: str, right: str) -> bool:
     return len(shared) >= 3 or (len(shared) >= 2 and len(shared) / max(1, min(len(a), len(b))) >= 0.5)
 
 
+# Owner decision (4 Dec 2026): no historical subject repeats within 30 days on any scheduled upload.
+COOLDOWN_DAYS = 30
+
+
+def _within(value, days: int) -> bool:
+    """True when an ISO date (or datetime) is within the last `days` days. Undated entries count, to stay safe."""
+    if not value:
+        return True
+    try:
+        return (date.today() - date.fromisoformat(str(value)[:10])).days <= days
+    except ValueError:
+        return True
+
+
 def rotation_words(cfg) -> set[str]:
     """Region, country and series words the editorial rotation repeats on purpose."""
     words: set[str] = set()
@@ -243,7 +257,8 @@ def reserve_topic(title: str, fmt: str, slot: str, job_id: str, enforce_unique: 
         recent += [topic_fingerprint(t) for t in recent_titles(60)]
         if any(_fingerprint_is_near(fingerprint, other) for other in recent):
             raise ValueError(f"duplicate topic rejected: {title}")
-        earlier = [item.get("title", "") for item in entries[-60:]] + recent_titles(60)
+        earlier = [item.get("title", "") for item in entries if _within(item.get("date"), COOLDOWN_DAYS)]
+        earlier += [item["title"] for item in _load_used() if item.get("title") and _within(item.get("date"), COOLDOWN_DAYS)]
         twin = next((other for other in earlier if other and same_story(title, other)), None)
         if twin:
             raise ValueError(f"duplicate topic rejected: {title} (same subject as: {twin})")

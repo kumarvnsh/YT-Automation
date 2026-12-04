@@ -1311,6 +1311,34 @@ def publish(cfg: Config, post_id: str) -> dict:
 
 # ---------------------------------------------------------------- analytics
 
+def _facebook_reel_stats(session, graph: str, v: str, page_id: str, video_id: str, page_token: str) -> dict:
+    """Facebook numbers for a reel. A reel is a video: it has likes and comments but no reactions field (asking for
+    one fails the whole request, which is why reels used to have no Facebook numbers at all). Reactions and shares
+    live on the reel's Page post, found through the video's post_id."""
+    out = {}
+    try:
+        r = session.get(f"{graph}/{v}/{video_id}", params={
+            'fields': 'post_id,likes.summary(true).limit(0),comments.summary(true).limit(0)', 'access_token': page_token}, timeout=30)
+        if not r.ok:
+            return out
+        video = r.json()
+        out = {'fb_reactions': ((video.get('likes') or {}).get('summary') or {}).get('total_count'),
+               'fb_comments': ((video.get('comments') or {}).get('summary') or {}).get('total_count'), 'fb_shares': None}
+        if video.get('post_id'):
+            r = session.get(f"{graph}/{v}/{page_id}_{video['post_id']}", params={
+                'fields': 'reactions.summary(true).limit(0),comments.summary(true).limit(0),shares', 'access_token': page_token}, timeout=30)
+            if r.ok:
+                post = r.json()
+                reactions = ((post.get('reactions') or {}).get('summary') or {}).get('total_count')
+                comments = ((post.get('comments') or {}).get('summary') or {}).get('total_count')
+                out.update(fb_reactions=max(x for x in (reactions, out['fb_reactions'], 0) if x is not None),
+                           fb_comments=max(x for x in (comments, out['fb_comments'], 0) if x is not None),
+                           fb_shares=(post.get('shares') or {}).get('count', 0))
+    except Exception:  # noqa: BLE001 - a missing number stays missing, never zero
+        pass
+    return out
+
+
 def sync_analytics(cfg: Config) -> dict:
     """Followers for both accounts and reach, saves and shares for recent posts, for Studio HQ."""
     import requests
@@ -1343,6 +1371,8 @@ def sync_analytics(cfg: Config) -> dict:
                         stats['ig_' + item['name']] = ((item.get('values') or [{}])[0]).get('value', item.get('total_value', {}).get('value'))
             except Exception:  # noqa: BLE001
                 pass
+        if row.get('facebook_id') and page_token and row.get('format') == 'reel':
+            stats.update(_facebook_reel_stats(requests, GRAPH, v, ids['page_id'], row['facebook_id'], page_token))
         if row.get('facebook_id') and page_token and row.get('format') != 'reel':
             try:
                 r = requests.get(f"{GRAPH}/{v}/{row['facebook_id']}", params={

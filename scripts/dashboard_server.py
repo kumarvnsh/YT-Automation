@@ -70,9 +70,15 @@ def debugandchill_evidence():
     queue = load('queue.json', [])
     stats = load('analytics.json', {})
     per_post = stats.get('posts') if isinstance(stats, dict) and isinstance(stats.get('posts'), dict) else {}
+    # The platform IDs are the proof a post (and its Story) really went out; without them the Operations bot kept
+    # reporting delivery as unverifiable even though every published record carries them.
     rows = [{**{k: r.get(k) for k in ('id', 'pillar', 'format', 'status', 'for_slot', 'headline', 'created', 'posted_at', 'error',
+                                      'facebook_id', 'instagram_id', 'facebook_story_id', 'instagram_story_id',
                                       'instagram_story_error', 'facebook_story_error')},
-             'facebook': bool(r.get('facebook_id')), 'instagram': bool(r.get('instagram_id')), 'stats': per_post.get(r.get('id'))}
+             'facebook': bool(r.get('facebook_id')), 'instagram': bool(r.get('instagram_id')),
+             'stories': {'facebook': bool(r.get('facebook_story_id')), 'instagram': bool(r.get('instagram_story_id'))}
+                        if r.get('format') == 'reel' else None,
+             'stats': per_post.get(r.get('id'))}
             for r in (queue if isinstance(queue, list) else [])[-40:] if isinstance(r, dict)]
     try:
         log = (Path(os.environ.get('HISTOLD_HOME', r'D:\histold'))/'control'/'debugandchill.log').read_text(encoding='utf-8', errors='replace').splitlines()[-40:]
@@ -82,6 +88,10 @@ def debugandchill_evidence():
             'on the Debug and Chill Facebook Page and Instagram @debugandchill. Posting is automatic. The growth lab runs '
             'style split tests and weekly pillar-mix moves by itself within fixed limits; see growth_lab.',
             'accounts': {k: stats.get(k) for k in ('at', 'facebook', 'instagram', 'errors')} if isinstance(stats, dict) else {},
+            'time_zones': 'created, posted_at, accounts.at and schedule.at are ISO times in UTC; schedule slots '
+                          '(YYYY-MM-DDTHH) are UTC hours; runner_log_tail lines are local India time (IST, UTC+5:30), newer '
+                          'ones end the timestamp with +0530. accounts.at is when stats last synced (every 3 h), schedule.at '
+                          'when the plan was last written (hourly), so they differ by design.',
             'schedule': load('schedule.json', {}), 'posts': rows, 'runner_log_tail': log, 'growth_lab': _growth_view()}
 
 
