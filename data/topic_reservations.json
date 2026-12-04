@@ -3481,5 +3481,14 @@
     "slot": "morning",
     "date": "2026-11-25",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261204_053127_859700_short",
+    "title": "Do Village Walls Near These Caves Echo Stone Age Art?",
+    "fingerprint": "age_art_caves_do_echo_near_stone_these_village_walls",
+    "format": "short",
+    "slot": "morning",
+    "date": "2026-12-04",
+    "status": "reserved"
   }
 ]

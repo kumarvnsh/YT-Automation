@@ -10187,5 +10187,43 @@
     "production_profile": 2,
     "facebook_id": "4672473516316856",
     "instagram_id": "18123685231981983"
+  },
+  {
+    "video_id": "-afjF_lGaGg",
+    "run_id": "47274160851",
+    "stage_dir_name": "20261204_053127_859700_short",
+    "title": "Do Village Walls Near These Caves Echo Stone Age Art?",
+    "published_at": "2026-12-04T05:42:41.514217+00:00",
+    "channel": "histold",
+    "slot": "morning",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": "run-47274160851",
+    "design": "Archive dossier",
+    "workflow": "publish",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "found_by_accident",
+    "editorial_slot": 174,
+    "editorial_region": "india",
+    "editorial_series": "Found by Accident",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Village walls in central India look like painted Stone Age caves.",
+    "duration": 32.55,
+    "production_profile": 2,
+    "facebook_id": "2079483662724375",
+    "instagram_id": "18111230720372592"
   }
 ]
