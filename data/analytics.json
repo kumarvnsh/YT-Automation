@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-04T05:00:41.538262+00:00",
+      "updated": "2026-12-04T06:00:41.412091+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,55 @@
         ]
       },
       "videos": [
+        {
+          "id": "-afjF_lGaGg",
+          "title": "Do Village Walls Near These Caves Echo Stone Age Art?",
+          "description": "Bhimbetka is a group of painted rock shelters in central India, where up to fifteen layers of paintings have been recorded on some walls. Excavations from 1972 to 1977 traced a continuous run of Stone Age cultures there, and 21 nearby villages still practise wall painting in styles that closely resemble the ancient images. #StoneAge #IndianHistory #RockArt\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "ancient art",
+            "archaeology",
+            "bhimbetka",
+            "cave paintings",
+            "did you know",
+            "did you know history",
+            "education",
+            "everyday origins",
+            "found by accident",
+            "historical facts",
+            "history shorts",
+            "india history",
+            "indian history",
+            "madhya pradesh",
+            "prehistory",
+            "rock art",
+            "stone age",
+            "surprising history",
+            "village art",
+            "world history"
+          ],
+          "publishedAt": "2026-12-04T05:43:14Z",
+          "thumbnail": "https://i.ytimg.com/vi/-afjF_lGaGg/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-17",
+            "end_date": "2026-12-04",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "ENJj-IRqzoE",
           "title": "What Did One Stray Goat Lead Desert Shepherds To?",
@@ -2211,50 +2260,6 @@
           "shares": 0,
           "analytics_views": 7,
           "engaged_views": 2,
-          "analytics_period": {
-            "start_date": "2026-11-17",
-            "end_date": "2026-12-04",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "jCPbacI0r5Q",
-          "title": "How Did Indian Cloth Win Buyers From Japan to West Africa?",
-          "description": "Indian weavers did not sell one design to the world. They studied each market and changed their cloth to suit it, a practice that shaped centuries of global trade. Follow for more surprising world history. #WorldHistory #IndianHistory #TextileHistory",
-          "tags": [
-            "chintz",
-            "cotton history",
-            "did you know",
-            "education",
-            "everyday origins",
-            "global trade",
-            "gujarat history",
-            "historical facts",
-            "history documentary",
-            "history facts",
-            "history shorts",
-            "indian history",
-            "indian textiles",
-            "textile history",
-            "trade history",
-            "world history"
-          ],
-          "publishedAt": "2026-11-17T17:11:29Z",
-          "thumbnail": "https://i.ytimg.com/vi/jCPbacI0r5Q/mqdefault.jpg",
-          "views": 9,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 11.08,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 6.0,
-          "shares": 0,
-          "analytics_views": 9,
-          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-17",
             "end_date": "2026-12-04",
