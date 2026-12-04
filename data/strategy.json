@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T03:00:58.285742+00:00",
+  "updated": "2026-12-04T08:01:07.924994+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 105
+      "measured_videos": 103
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "The Smithsonian Hinged on One Clause About a Nephew's Heir"
       ],
-      "measured_videos": 106
+      "measured_videos": 105
     }
   },
   "evaluation_metric": "smoothed like lift, all platforms",
@@ -28,16 +28,16 @@
     "short": {
       "Unassigned": {
         "yt": {
-          "measured_videos": 74,
-          "mean_like_rate": 0.003496
-        },
-        "ig": {
-          "measured_videos": 76,
-          "mean_like_rate": 0.167178
+          "measured_videos": 72,
+          "mean_like_rate": 0.003593
         },
         "fb": {
-          "measured_videos": 67,
-          "mean_like_rate": 0.001749
+          "measured_videos": 66,
+          "mean_like_rate": 0.001776
+        },
+        "ig": {
+          "measured_videos": 74,
+          "mean_like_rate": 0.17147
         }
       },
       "Museum object": {
@@ -168,69 +168,69 @@
       }
     }
   },
-  "videos_scored": 115,
+  "videos_scored": 113,
   "weights": {
     "series": {
-      "school_myths": 0.067,
-      "mistakes": 0.0418,
-      "almost": 0.089,
-      "erased": 0.0573,
-      "unsolved": 0.0621,
-      "weird_dark": 0.0726,
-      "photo_story": 0.0596,
-      "spy_gadgets": 0.073,
-      "animals": 0.073,
-      "secretly_deadly": 0.0883,
-      "worst_jobs": 0.073,
-      "forgotten_rules": 0.0868,
-      "behind_legend": 0.0804,
-      "found_by_accident": 0.0763
+      "school_myths": 0.0659,
+      "mistakes": 0.0412,
+      "almost": 0.0876,
+      "erased": 0.0575,
+      "unsolved": 0.0624,
+      "weird_dark": 0.0725,
+      "photo_story": 0.0595,
+      "spy_gadgets": 0.0736,
+      "animals": 0.0736,
+      "secretly_deadly": 0.0889,
+      "worst_jobs": 0.0736,
+      "forgotten_rules": 0.0878,
+      "behind_legend": 0.0802,
+      "found_by_accident": 0.0758
     },
     "region": {
-      "india": 0.0948,
-      "africa": 0.1365,
-      "japan": 0.0972,
-      "china": 0.1239,
-      "russia": 0.0922,
-      "middle_east": 0.0957,
-      "europe": 0.1404,
-      "americas": 0.1339,
-      "asia_pacific": 0.0854
+      "india": 0.0923,
+      "africa": 0.1483,
+      "japan": 0.1041,
+      "china": 0.1204,
+      "russia": 0.0901,
+      "middle_east": 0.0926,
+      "europe": 0.1383,
+      "americas": 0.1309,
+      "asia_pacific": 0.0829
     },
     "duration_variant": {
-      "concise": 0.6183,
-      "story": 0.3817
+      "concise": 0.6175,
+      "story": 0.3825
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.455
+        "mean_score": 0.442
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.203
+        "mean_score": 0.192
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.645
+        "mean_score": 0.627
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.335
+        "mean_score": 0.332
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.361
+        "mean_score": 0.358
       },
       "weird_dark": {
         "n": 2,
-        "mean_score": 0.496
+        "mean_score": 0.487
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.222
+        "mean_score": 0.208
       },
       "spy_gadgets": {
         "n": 0,
@@ -242,7 +242,7 @@
       },
       "secretly_deadly": {
         "n": 1,
-        "mean_score": 0.778
+        "mean_score": 0.774
       },
       "worst_jobs": {
         "n": 0,
@@ -250,71 +250,71 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.752
+        "mean_score": 0.757
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.57
+        "mean_score": 0.562
       },
       "found_by_accident": {
         "n": 3,
-        "mean_score": 0.532
+        "mean_score": 0.521
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.38
+        "mean_score": 0.372
       },
       "africa": {
-        "n": 9,
-        "mean_score": 0.542
+        "n": 8,
+        "mean_score": 0.588
       },
       "japan": {
-        "n": 9,
-        "mean_score": 0.391
+        "n": 8,
+        "mean_score": 0.421
       },
       "china": {
         "n": 8,
-        "mean_score": 0.497
+        "mean_score": 0.488
       },
       "russia": {
         "n": 9,
-        "mean_score": 0.369
+        "mean_score": 0.362
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.376
+        "mean_score": 0.365
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.557
+        "mean_score": 0.554
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.534
+        "mean_score": 0.528
       },
       "asia_pacific": {
         "n": 7,
-        "mean_score": 0.325
+        "mean_score": 0.315
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 77,
-        "mean_score": 0.558
+        "n": 76,
+        "mean_score": 0.557
       },
       "story": {
-        "n": 38,
-        "mean_score": 0.382
+        "n": 37,
+        "mean_score": 0.383
       }
     }
   },
   "winners": [
     "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
     "The Stone That Unlocked Egypt, Yet Egypt Can't Have It Back?",
-    "Could an Empire Run Its Records on Knots Alone?",
     "The Smithsonian Hinged on One Clause About a Nephew's Heir",
+    "Could an Empire Run Its Records on Knots Alone?",
     "Why Does the Rickshaw Carry a Japanese Name?"
   ],
   "losers": [
