@@ -10415,5 +10415,43 @@
     "production_profile": 2,
     "facebook_id": "3819124384922586",
     "instagram_id": "18106005746418458"
+  },
+  {
+    "video_id": "Zj0m7SvkGgY",
+    "run_id": "",
+    "stage_dir_name": "20261206_023009_315385_short",
+    "title": "What Really Trapped Bahrain's Pearl Divers?",
+    "published_at": "2026-12-05T23:03:05.913499+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Graphic novel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "weird_dark",
+    "editorial_slot": 180,
+    "editorial_region": "middle_east",
+    "editorial_series": "Weird and Dark History",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Bahrain's pearl divers brought up treasure. Yet many were trapped in debt to their captains.",
+    "duration": 29.991083,
+    "production_profile": 2,
+    "facebook_id": "2351108509023608",
+    "instagram_id": "18027365291930434"
   }
 ]
