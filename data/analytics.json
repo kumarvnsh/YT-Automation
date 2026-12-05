@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-05T18:00:35.741381+00:00",
+      "updated": "2026-12-05T19:00:35.091895+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,51 @@
       },
       "videos": [
         {
+          "id": "mxhLhGeuQk0",
+          "title": "How Old Is Beowulf, Really? Its Only Copy Can't Say",
+          "description": "Only one medieval copy of Beowulf survives. Two scribes wrote it in England around the year 1000, and a fire in 1731 blackened its pages. This video shows what that single book can and cannot tell us about when the poem was first composed, and why the question is still open.\n#history #beowulf #unsolved\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "anglo-saxon england",
+            "beowulf",
+            "british library",
+            "cotton library fire",
+            "did you know",
+            "education",
+            "english literature",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "medieval history",
+            "medieval manuscripts",
+            "nowell codex",
+            "old english",
+            "unsolved history",
+            "world history"
+          ],
+          "publishedAt": "2026-12-05T18:03:55Z",
+          "thumbnail": "https://i.ytimg.com/vi/mxhLhGeuQk0/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-20",
+            "end_date": "2026-12-05",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
+        {
           "id": "Wz73mfX5KN4",
           "title": "How Did an Island Two Miles From China Put Nukes on the Table?",
           "description": "Jinmen, also called Quemoy, is a small island just two miles from the mainland city of Xiamen. In 1954 and 1955 it became the center of a crisis in which Washington weighed options that included nuclear weapons. This History's Almost Moments short explains what eased the crisis before any of those options became necessary.\n#history #china #coldwar\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Chiang Kai-shek: Unknown author, Public domain, via Wikimedia Commons\nPortrait of Dwight D. Eisenhower: White House, Public domain, via Wikimedia Commons\nPortrait of Zhou Enlai: Unknown author, Public domain, via Wikimedia Commons",
@@ -58,14 +103,14 @@
           ],
           "publishedAt": "2026-12-05T11:03:48Z",
           "thumbnail": "https://i.ytimg.com/vi/Wz73mfX5KN4/mqdefault.jpg",
-          "views": 12,
+          "views": 8,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -111,7 +156,7 @@
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -156,7 +201,7 @@
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -196,14 +241,14 @@
           ],
           "publishedAt": "2026-12-04T11:02:52Z",
           "thumbnail": "https://i.ytimg.com/vi/d2PSuTIj0-I/mqdefault.jpg",
-          "views": 10,
+          "views": 11,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -245,14 +290,14 @@
           ],
           "publishedAt": "2026-12-04T05:43:14Z",
           "thumbnail": "https://i.ytimg.com/vi/-afjF_lGaGg/mqdefault.jpg",
-          "views": 8,
+          "views": 7,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -297,7 +342,7 @@
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -337,14 +382,14 @@
           ],
           "publishedAt": "2026-12-03T11:02:59Z",
           "thumbnail": "https://i.ytimg.com/vi/b6e362MNDyc/mqdefault.jpg",
-          "views": 9,
+          "views": 10,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -380,7 +425,7 @@
           ],
           "publishedAt": "2026-12-02T23:03:56Z",
           "thumbnail": "https://i.ytimg.com/vi/0iUM66QWXHg/mqdefault.jpg",
-          "views": 23,
+          "views": 22,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -393,7 +438,7 @@
           "analytics_views": 13,
           "engaged_views": 3,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -436,7 +481,7 @@
           "analytics_views": 4,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -481,7 +526,7 @@
           "analytics_views": 2,
           "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -525,7 +570,7 @@
           "analytics_views": 2,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -570,7 +615,7 @@
           "analytics_views": 24,
           "engaged_views": 4,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -614,7 +659,7 @@
           "analytics_views": 1,
           "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -659,7 +704,7 @@
           "analytics_views": 1,
           "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -701,7 +746,7 @@
           "analytics_views": 9,
           "engaged_views": 2,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -739,7 +784,7 @@
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -792,7 +837,7 @@
           "analytics_views": 14,
           "engaged_views": 3,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -836,7 +881,7 @@
           "analytics_views": 9,
           "engaged_views": 2,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -880,7 +925,7 @@
           "analytics_views": 4,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -926,7 +971,7 @@
           "analytics_views": 6,
           "engaged_views": 3,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -970,7 +1015,7 @@
           "analytics_views": 9,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1015,7 +1060,7 @@
           "analytics_views": 36,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1058,7 +1103,7 @@
           "analytics_views": 17,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1104,7 +1149,7 @@
           "analytics_views": 7,
           "engaged_views": 2,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1149,7 +1194,7 @@
           "analytics_views": 13,
           "engaged_views": 3,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1195,7 +1240,7 @@
           "analytics_views": 3,
           "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1240,7 +1285,7 @@
           "analytics_views": 37,
           "engaged_views": 18,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1284,7 +1329,7 @@
           "analytics_views": 27,
           "engaged_views": 7,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1328,7 +1373,7 @@
           "analytics_views": 11,
           "engaged_views": 5,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1372,7 +1417,7 @@
           "analytics_views": 4,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1417,7 +1462,7 @@
           "analytics_views": 19,
           "engaged_views": 5,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1462,7 +1507,7 @@
           "analytics_views": 3,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1506,7 +1551,7 @@
           "analytics_views": 4,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1544,7 +1589,7 @@
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1596,7 +1641,7 @@
           "analytics_views": 15,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1641,7 +1686,7 @@
           "analytics_views": 1,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1685,7 +1730,7 @@
           "analytics_views": 55,
           "engaged_views": 6,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1729,7 +1774,7 @@
           "analytics_views": 8,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1774,7 +1819,7 @@
           "analytics_views": 41,
           "engaged_views": 7,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1819,7 +1864,7 @@
           "analytics_views": 7,
           "engaged_views": 1,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1863,7 +1908,7 @@
           "analytics_views": 12,
           "engaged_views": 3,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1907,7 +1952,7 @@
           "analytics_views": 15,
           "engaged_views": 6,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1952,7 +1997,7 @@
           "analytics_views": 25,
           "engaged_views": 5,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -1996,7 +2041,7 @@
           "analytics_views": 10,
           "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -2040,7 +2085,7 @@
           "analytics_views": 31,
           "engaged_views": 2,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -2085,7 +2130,7 @@
           "analytics_views": 12,
           "engaged_views": 3,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -2130,7 +2175,7 @@
           "analytics_views": 0,
           "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -2168,7 +2213,7 @@
           "playlists": [],
           "is_unsorted": true,
           "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
@@ -2212,58 +2257,14 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 14.89,
+          "avg_view_pct": 0.0,
           "subs_gained": 0,
-          "average_watch_time_seconds": 7.0,
+          "average_watch_time_seconds": 0.0,
           "shares": 0,
-          "analytics_views": 5,
-          "engaged_views": 1,
+          "analytics_views": 3,
+          "engaged_views": 0,
           "analytics_period": {
-            "start_date": "2026-11-19",
-            "end_date": "2026-12-05",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "ZCiEp4qArkg",
-          "title": "Your Ketchup Bottle Once Held a Fermented Asian Sauce",
-          "description": "Today's tomato ketchup descends from older salty fermented sauces from Asia, which were closer to soy or fish sauce. After the Civil War, canners began making ketchup for home use, and USDA Bulletin 119 by Katherine and Arvill Bitting published preservative-free methods in 1909. #ketchup #foodhistory #everydayobjects\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "canned food history",
-            "condiments",
-            "did you know",
-            "education",
-            "everyday objects",
-            "everyday origins",
-            "fermented sauce",
-            "food history",
-            "historical facts",
-            "history shorts",
-            "ketchup",
-            "ketchup history",
-            "tomato ketchup",
-            "unexpected histories",
-            "usda",
-            "world history"
-          ],
-          "publishedAt": "2026-11-19T11:46:57Z",
-          "thumbnail": "https://i.ytimg.com/vi/ZCiEp4qArkg/mqdefault.jpg",
-          "views": 22,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 34.3,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 14.0,
-          "shares": 0,
-          "analytics_views": 22,
-          "engaged_views": 6,
-          "analytics_period": {
-            "start_date": "2026-11-19",
+            "start_date": "2026-11-20",
             "end_date": "2026-12-05",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
