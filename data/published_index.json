@@ -10377,5 +10377,43 @@
     "production_profile": 2,
     "facebook_id": "1563256569268699",
     "instagram_id": "17934208179426133"
+  },
+  {
+    "video_id": "mxhLhGeuQk0",
+    "run_id": "",
+    "stage_dir_name": "20261205_213013_095377_short",
+    "title": "How Old Is Beowulf, Really? Its Only Copy Can't Say",
+    "published_at": "2026-12-05T18:03:03.370786+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Museum object",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "unsolved",
+    "editorial_slot": 179,
+    "editorial_region": "europe",
+    "editorial_series": "Unsolved",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Only one medieval copy of Beowulf, the Old English monster-slaying epic, survives. It's in London.",
+    "duration": 30.0025,
+    "production_profile": 2,
+    "facebook_id": "3819124384922586",
+    "instagram_id": "18106005746418458"
   }
 ]
