@@ -10,11 +10,33 @@ function load(name) {
   const code = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
-  const mod = new Module(filename, module); mod.filename = filename; mod.paths = module.paths; mod._compile(code, filename);
+  const mod = new Module(filename, module); mod.filename = filename; mod.paths = module.paths;
+  const nativeRequire = mod.require.bind(mod);
+  mod.require = name => name.startsWith('./') && fs.existsSync(path.resolve(path.dirname(filename), name + '.ts')) ? load(name.slice(2)) : nativeRequire(name);
+  mod._compile(code, filename);
   return mod.exports;
 }
 const { cameraTarget, easeCamera, overview, project, unproject, officeMoments } = load('OfficeEffects');
 const { officeRoute, walkable } = load('OfficeNavigation');
+const { createRover, stepRover, commonFootprints } = load('OfficeCommonLayout');
+
+test('the cleaning rover patrols clear indoor lanes, docks, yields, and respects reduced motion', () => {
+  const rover = createRover();
+  let docked = false, traveled = false;
+  for (let i = 0; i < 800; i++) {
+    stepRover(rover, .1, [], false);
+    assert.ok(walkable(rover.pos), 'Rover crossed indoor furniture');
+    assert.ok(rover.pos.y >= 316 && rover.pos.y <= 324);
+    if (rover.pos.x > 900) traveled = true;
+    if (rover.state === 'charging') docked = true;
+  }
+  assert.ok(traveled && docked, 'Rover should clean the full corridor and return to its dock');
+  const paused = createRover(), before = { ...paused.pos };
+  stepRover(paused, 1, [], true); assert.deepEqual(paused.pos, before);
+  stepRover(paused, .1, [{ x: 48, y: 316 }], false);
+  assert.deepEqual(paused.pos, before); assert.equal(paused.state, 'waiting');
+  for (const box of commonFootprints) assert.equal(walkable({ x: box.x + box.w / 2, y: box.y + box.h / 2 }), false);
+});
 
 test('camera follows edge bots without exposing space outside the office, and returns to overview', () => {
   let camera = { ...overview };
@@ -68,7 +90,7 @@ test('all workstations can reach each other, the studio, and every break spot wi
 
 test('shipping atlases have sixteen cells: 32px characters/tiles and 64px room props', () => {
   for (const id of ['jarvis', 'histold', 'shotsnip', 'debugandchill', 'operations', 'tiles',
-    'strategy-props', 'studio-props', 'operations-props', 'histold-props', 'shotsnip-props', 'debugandchill-props']) {
+    'strategy-props', 'studio-props', 'operations-props', 'histold-props', 'shotsnip-props', 'debugandchill-props', 'common-props']) {
     const png = fs.readFileSync(path.resolve(__dirname, '../public/office', id + '.png'));
     assert.equal(png.subarray(1, 4).toString(), 'PNG');
     const size = id.endsWith('-props') ? 256 : 128;

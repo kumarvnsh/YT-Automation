@@ -30,7 +30,8 @@
                         "operations-props",
                         "histold-props",
                         "shotsnip-props",
-                        "debugandchill-props"
+                        "debugandchill-props",
+                        "common-props"
                     ],
     "frameSize":  32,
     "propCellSize":  64

@@ -85,10 +85,12 @@ foreach ($name in @('strategy-props','studio-props','operations-props','histold-
     [OfficeAtlas]::Build((Join-Path $source "$name-source.png"), (Join-Path $destination "$name.png"), $false, 64, $true)
     Write-Output "Built $name.png (256x256, 64px prop cells)"
 }
+[OfficeAtlas]::Build((Join-Path $source 'common-props-source.png'), (Join-Path $destination 'common-props.png'), $true, 64, $false)
+Write-Output 'Built common-props.png (256x256, indoor floors, common-area props and rover views)'
 $manifest = @{
     frameSize = 32; columns = 4; rows = @('down','left','right','up'); frameMilliseconds = 120
     anchor = @(16,31); characters = @('jarvis','histold','shotsnip','debugandchill','operations')
-    propCellSize = 64; propAtlases = @('strategy-props','studio-props','operations-props','histold-props','shotsnip-props','debugandchill-props')
+    propCellSize = 64; propAtlases = @('strategy-props','studio-props','operations-props','histold-props','shotsnip-props','debugandchill-props','common-props')
     palette = @{characters = 16; tiles = 64; props = 64}; source = 'Built-in ImageGen, normalized with build_office_sprites.ps1'
 }
 $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $destination 'manifest.json') -Encoding utf8

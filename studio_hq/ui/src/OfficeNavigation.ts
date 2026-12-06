@@ -1,4 +1,5 @@
 import type { OfficePoint as Point } from './OfficeEffects';
+import { commonFootprints } from './OfficeCommonLayout';
 
 const rooms = [
   { x: 12, y: 58, w: 304, h: 232 }, { x: 328, y: 58, w: 304, h: 232 }, { x: 644, y: 58, w: 304, h: 232 },
@@ -19,6 +20,7 @@ const obstacles = [
 ];
 export function walkable(p: Point) {
   if (p.x < 18 || p.x > 942 || p.y < 100 || p.y > 590) return false;
+  if (commonFootprints.some(({ x, y, w, h }) => p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h)) return false;
   if (p.y >= 288 && p.y <= 340) return true;
   const room = rooms.find(r => p.x >= r.x + 7 && p.x <= r.x + r.w - 7 && p.y >= r.y && p.y <= r.y + r.h);
   if (!room) return false;

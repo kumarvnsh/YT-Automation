@@ -48,7 +48,7 @@ snapshot.phase3.bots.channels.histold.routines = [{ bot: 'operations', engine: '
   const palettes = await page.evaluate(async () => {
     const report = {};
     for (const id of ['jarvis', 'histold', 'shotsnip', 'debugandchill', 'operations',
-      'strategy-props', 'studio-props', 'operations-props', 'histold-props', 'shotsnip-props', 'debugandchill-props']) {
+      'strategy-props', 'studio-props', 'operations-props', 'histold-props', 'shotsnip-props', 'debugandchill-props', 'common-props']) {
       const image = new Image(); image.src = `/office/${id}.png`; await image.decode();
       const canvas = document.createElement('canvas'); canvas.width = canvas.height = image.width;
       const c = canvas.getContext('2d'); c.drawImage(image, 0, 0);
@@ -77,6 +77,12 @@ snapshot.phase3.bots.channels.histold.routines = [{ bot: 'operations', engine: '
     assert.ok(data.occupiedCells.every(n => n > 20), id + ' has an empty cell');
     if (!id.endsWith('-props')) assert.ok(data.frameDifferences.every(n => n > 20), id + ' has missing walk frames');
   }
+  const roverStart = await page.locator('canvas').getAttribute('data-rover-x');
+  await page.waitForFunction(start => document.querySelector('canvas').dataset.roverX !== start, roverStart);
+  assert.ok(await page.locator('canvas').evaluate(canvas => {
+    const c = canvas.getContext('2d'), p = c.getImageData(400 / 960 * canvas.width, 316 / 600 * canvas.height, 1, 1).data;
+    return p[0] > p[2] + 10 && p[3] === 255;
+  }), 'The common corridor should have warm indoor flooring');
   await page.locator('.office-panel').screenshot({ path: output + '/office-upgraded-overview.png' });
   await page.locator('[data-bot="histold"]').click();
   await page.waitForFunction(() => Number(document.querySelector('canvas').dataset.zoom) > 1.63);
@@ -123,6 +129,6 @@ snapshot.phase3.bots.channels.histold.routines = [{ bot: 'operations', engine: '
   assert.equal(still1, still2, 'Reduced motion canvas is still animating');
   await page.waitForFunction(() => document.querySelector('canvas').dataset.zoom === '1.000', null, { timeout: 14000 });
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ result: 'passed', viewports: [375,768,1024,1440], palettes, checks: ['sprite loading and palettes', 'directional stride frames', 'camera follow', 'Escape reset', 'sprite hit detection', 'real Ops alarm', 'real spike celebration', 'poll dedupe', 'alarm clears', 'responsive layouts', '44px targets', 'reduced-motion static canvas', 'timed camera return', 'no browser errors'], screenshots: output }, null, 2));
+  console.log(JSON.stringify({ result: 'passed', viewports: [375,768,1024,1440], palettes, checks: ['sprite loading and palettes', 'directional stride frames', 'indoor corridor floor', 'cleaning rover patrol', 'camera follow', 'Escape reset', 'sprite hit detection', 'real Ops alarm', 'real spike celebration', 'poll dedupe', 'alarm clears', 'responsive layouts', '44px targets', 'reduced-motion static canvas', 'timed camera return', 'no browser errors'], screenshots: output }, null, 2));
   await browser.close(); server.kill();
 })().catch(async error => { console.error(error); await browser?.close(); server?.kill(); process.exitCode = 1; });

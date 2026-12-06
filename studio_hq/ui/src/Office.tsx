@@ -5,6 +5,8 @@ import { GrowthLabs, type GrowthView } from './GrowthLab';
 import { artUrl, drawSprite, loadOfficeArt, pixelText, pixelTextWidth, roomProp, tile, tileFloor, type Direction, type OfficeArt } from './OfficeArt';
 import { cameraTarget, easeCamera, overview, project, unproject, type OfficeMoment } from './OfficeEffects';
 import { officeRoute } from './OfficeNavigation';
+import { drawCommonFloor, commonDrawables, drawCleaningRover } from './OfficeCommon';
+import { createRover, stepRover } from './OfficeCommonLayout';
 import { drawRoomFixtures, drawRoomDesk, drawRoomChair, drawRoomMonitor, channelAtlases } from './OfficeRooms';
 
 /**
@@ -367,10 +369,7 @@ function clock(c: Ctx) {
 
 function drawStatic(c: Ctx, art: OfficeArt | null) {
   rect(c, 0, 0, W, H, '#a9b0ba');
-  // corridor: polished concrete with a runner
-  for (let i = 0; i < W; i += 48) rect(c, i, 290, 47, 50, i % 96 ? '#b7bec7' : '#b1b8c2');
-  rect(c, 0, 306, W, 18, '#3f4658'); rect(c, 0, 306, W, 1, '#596178'); rect(c, 0, 323, W, 1, '#2c3242');
-  for (let i = 8; i < W; i += 32) rect(c, i, 314, 14, 2, '#ffcf35');
+  drawCommonFloor(c, art);
   for (const room of rooms) floor(c, room, art);
   // Vertical wall faces, bevels, baseboards and ambient floor shadows give each room height.
   for (const room of rooms) {
@@ -566,7 +565,7 @@ export function Office({ bots, selected, select, stats = {}, moments = [], focus
     drawStatic(b, art.current);
     let frame = 0, last = performance.now(), lastDraw = 0, lastSpawn = 0;
     const particles: Particle[] = [];
-    const vacuum = { x: 40, dir: 1 };
+    const rover = createRover();
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -643,8 +642,8 @@ export function Office({ bots, selected, select, stats = {}, moments = [], focus
           if (d) particles.push({ x: d.x + d.w - 20, y: d.y - 22, born: t, kind: Math.random() < .5 ? 'heart' : 'like', drift: Math.random() * 2 - 1 });
         }
       }
-      vacuum.x += vacuum.dir * 22 * dt * (still ? 0 : 1);
-      if (vacuum.x > W - 30 || vacuum.x < 30) vacuum.dir *= -1;
+      stepRover(rover, dt, [...agents.current.values()].map(agent => agent.pos), still);
+      el.dataset.roverX = rover.pos.x.toFixed(2); el.dataset.roverY = rover.pos.y.toFixed(2); el.dataset.roverState = rover.state;
 
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.imageSmoothingEnabled = false;
@@ -686,9 +685,6 @@ export function Office({ bots, selected, select, stats = {}, moments = [], focus
       glow(c, 512, 444, air ? 54 : 26, '#fff3d6', air ? .32 : .08);
       if (air && (still || Math.floor(visualTime * 2) % 2)) rect(c, 521, 523, 2, 2, '#ff6276');
       pixelText(c, 'ON AIR', 602, 362, air ? '#fff0dc' : '#6d3f53');
-      // a small robot vacuum keeps the corridor tidy
-      c.fillStyle = '#e8e6ef'; c.beginPath(); c.ellipse(vacuum.x, 332, 8, 4, 0, 0, Math.PI * 2); c.fill();
-      rect(c, vacuum.x - 2, 330, 4, 2, Math.floor(visualTime * 3) % 2 ? '#3ddc97' : '#1b5e20');
       // plants sway
       for (const [px, py, big] of [[24, 284, false], [304, 284, false], [656, 284, false], [936, 284, true], [24, 590, true], [304, 590, false], [344, 590, false], [620, 590, false], [334, 120, false], [626, 280, false]] as const) {
         const channel = px < 320 ? (py > 340 ? 'debugandchill' : 'histold') : px > 640 && py < 340 ? 'shotsnip' : null;
@@ -702,7 +698,8 @@ export function Office({ bots, selected, select, stats = {}, moments = [], focus
 
       // painter's order: things lower on screen are drawn last
       type Item = { y: number; draw: () => void };
-      const items: Item[] = [];
+      const items: Item[] = commonDrawables(c, art.current);
+      items.push({ y: rover.pos.y, draw: () => drawCleaningRover(c, art.current, rover, visualTime) });
       drawRoomFixtures(c, art.current, items);
       list.forEach((bot, index) => {
         const a = agents.current.get(bot.id);
@@ -819,7 +816,7 @@ export function Office({ bots, selected, select, stats = {}, moments = [], focus
 
   return <div className="office-wrap" onKeyDown={event => { if (event.key === 'Escape') setFollowing(null); }}>
     <div className="office-camera-tools">
-      <span>{following ? 'Following ' + (bots.find(bot => bot.id === following)?.name ?? following) : 'Office overview'} · 5 workstations + lounges</span>
+      <span>{following ? 'Following ' + (bots.find(bot => bot.id === following)?.name ?? following) : 'Office overview'} · 5 workstations · shared indoor hall</span>
       <button type="button" className="action" onClick={() => { setFollowing(null); glideTo(W / 2); }} disabled={!following}>Overview <kbd>Esc</kbd></button>
     </div>
     {artStatus && <p className="office-art-status" role="status">{artStatus}</p>}
@@ -841,7 +838,7 @@ export function Office({ bots, selected, select, stats = {}, moments = [], focus
           .find(([, a]) => Math.abs(a.pos.x - p.x) <= 24 && p.y >= a.pos.y - 48 && p.y <= a.pos.y + 5);
         if (hit) select(hit[0]); else setFollowing(null);
       }}
-      aria-label={'Bot office: ' + bots.map(bot => bot.name + ', ' + statusLabel[bot.status].toLowerCase()).join('; ')} />
+      aria-label={'Bot office with a shared indoor hallway and cleaning rover: ' + bots.map(bot => bot.name + ', ' + statusLabel[bot.status].toLowerCase()).join('; ')} />
     <div className="office-layer" ref={layer}>
       {bots.map(bot => <button key={bot.id} data-bot={bot.id} className={'office-tag ' + bot.status + (selected === bot.id ? ' on' : '')}
         style={{ ['--tag' as string]: bot.channel ? channelColor[bot.channel] : '#c9a7ff' }}
