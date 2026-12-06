@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T20:01:05.102354+00:00",
+  "updated": "2026-12-06T00:01:32.494092+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Coal Miners Sent a Caged Canary Underground Before Going Back In"
       ],
-      "measured_videos": 101
+      "measured_videos": 99
     },
     "facebook": {
       "winners": [
@@ -55,10 +55,6 @@
         }
       },
       "Graphic novel": {
-        "yt": {
-          "measured_videos": 6,
-          "mean_like_rate": 0.0
-        },
         "fb": {
           "measured_videos": 6,
           "mean_like_rate": 0.002832
@@ -66,6 +62,10 @@
         "ig": {
           "measured_videos": 6,
           "mean_like_rate": 0.257848
+        },
+        "yt": {
+          "measured_videos": 5,
+          "mean_like_rate": 0.0
         }
       },
       "Moving atlas": {
@@ -78,7 +78,7 @@
           "mean_like_rate": 0.498168
         },
         "yt": {
-          "measured_videos": 5,
+          "measured_videos": 4,
           "mean_like_rate": 0.0
         }
       },
@@ -171,9 +171,9 @@
   "videos_scored": 111,
   "weights": {
     "series": {
-      "school_myths": 0.0682,
+      "school_myths": 0.0684,
       "mistakes": 0.0413,
-      "almost": 0.0917,
+      "almost": 0.0916,
       "erased": 0.0586,
       "unsolved": 0.0637,
       "weird_dark": 0.0611,
@@ -188,10 +188,10 @@
     },
     "region": {
       "india": 0.0908,
-      "africa": 0.1495,
+      "africa": 0.1499,
       "japan": 0.1034,
       "china": 0.1274,
-      "russia": 0.0856,
+      "russia": 0.0854,
       "middle_east": 0.1109,
       "europe": 0.1328,
       "americas": 0.1085,
@@ -206,7 +206,7 @@
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.444
+        "mean_score": 0.446
       },
       "mistakes": {
         "n": 5,
@@ -268,7 +268,7 @@
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.589
+        "mean_score": 0.59
       },
       "japan": {
         "n": 8,
@@ -280,7 +280,7 @@
       },
       "russia": {
         "n": 8,
-        "mean_score": 0.333
+        "mean_score": 0.332
       },
       "middle_east": {
         "n": 7,
@@ -327,6 +327,30 @@
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
     {
+      "video_id": "0xHy2ZVArUg",
+      "platform": "yt",
+      "views": 10,
+      "reason": "0.0% average viewed reported with 10 public views at ~15 days; likely Analytics/public-count mismatch"
+    },
+    {
+      "video_id": "-afjF_lGaGg",
+      "platform": "yt",
+      "views": 9,
+      "reason": "0.0% average viewed reported with 9 public views; likely Analytics/public-count mismatch"
+    },
+    {
+      "video_id": "wVpETSM4egg",
+      "platform": "yt",
+      "views": 5,
+      "reason": "0.0% average viewed reported with 5 public views at ~15 days"
+    },
+    {
+      "video_id": "ENJj-IRqzoE",
+      "platform": "yt",
+      "views": 5,
+      "reason": "0.0% average viewed reported with 5 public views"
+    },
+    {
       "video_id": "UEqFpOBSXdU",
       "platform": "yt",
       "views": 1,
@@ -349,12 +373,6 @@
       "platform": "fb",
       "views": 2,
       "reason": "Two total plays in the Nov 14\u201316 cluster, alongside 139 Instagram views."
-    },
-    {
-      "video_id": "0xHy2ZVArUg",
-      "platform": "yt",
-      "views": 10,
-      "reason": "Viewing percentage reported as exactly 0.0% despite 8 views; looks like a placeholder"
     },
     {
       "video_id": "yd3PWoRjNac",
