@@ -58,6 +58,85 @@ def buttons(c):
     return [d for _, _, rows in c.telegram.sent if rows for row in rows for _, d in row]
 
 
+def strategy_question(c):
+    from src.bot_workspace import Workspace
+    w = Workspace(c.workspace)
+    task = w.enqueue({'channel': 'shotsnip', 'bot': 'shotsnip'})
+    p = {'key': 'posting-slot-anchoring', 'title': 'Pin upload slots?', 'summary': 'Choose the scheduling test.',
+         'success_metric': 'Compare matched-age views.', 'options': [
+             {'id': 'pin-fixed-slots', 'label': 'Pin fixed slots', 'plan': 'Prepare the fixed-slot experiment.'},
+             {'id': 'keep-drift', 'label': 'Keep drifting', 'plan': 'Keep the current cadence.'}]}
+    w.record_decisions(w.task(task), [p])
+    decision = w.decisions('shotsnip')[0]
+    with w.db() as db:
+        db.execute('UPDATE decisions SET updated=? WHERE id=?', (1796556301.6851625, decision['id']))
+    return w, decision['id'], p
+
+
+def test_telegram_question_answer_updates_shared_decision_exactly_once(tmp_path):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    calls = []
+    def post(path, body):
+        calls.append((path, body))
+        return w.decide(body)
+    c.dashboard_post = post
+    c.handle(message('/questions'))
+    assert 'Pin upload slots?' in c.telegram.sent[-1][1]
+    assert [len(row) for row in c.telegram.sent[-1][2]] == [1, 1]
+    first, second = buttons(c)
+    c.handle(press(first))
+    stored = w.decisions('shotsnip')[0]
+    assert stored['id'] == identity and stored['status'] == 'chosen' and stored['selected'] == 'pin-fixed-slots'
+    assert calls[0][1]['version'] == 1796556301.6851625
+    assert 'Answer saved: Pin fixed slots' in c.telegram.edits[-1]
+    assert tc.bot_questions(c.workspace) == []
+    c.handle(press(first))
+    c.handle(press(second))  # An old sibling button cannot overwrite the first answer.
+    assert len(calls) == 1 and len(w.snapshot('shotsnip')['tasks']) == 2
+    assert w.decisions('shotsnip')[0]['selected'] == 'pin-fixed-slots'
+
+
+def test_changed_telegram_question_requires_review_of_latest_options(tmp_path):
+    c = controller(tmp_path)
+    w, _, proposal = strategy_question(c)
+    c.handle(message('/questions'))
+    old = buttons(c)[0]
+    proposal['options'][0]['plan'] = 'A materially changed fixed-slot experiment.'
+    task = w.enqueue({'channel': 'shotsnip', 'bot': 'shotsnip'})
+    w.record_decisions(w.task(task), [proposal])
+    c.dashboard_post = lambda *_: pytest.fail('A stale answer must not reach the workspace')
+    c.handle(press(old))
+    assert 'question changed' in c.telegram.edits[-1]
+    assert w.decisions('shotsnip')[0]['status'] == 'pending'
+
+
+def test_new_question_notifications_are_deduplicated_and_answered_ones_are_omitted(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    sent = []
+    monkeypatch.setattr(tc, 'notify', lambda text, offers, *args: sent.append((text, offers)) or 'sent')
+    c.sync_questions(); c.sync_questions()
+    assert len(sent) == 1 and sent[0][1][0][0] == 'bot_decision'
+    assert sent[0][1][0][1]['version'] == '1796556301.6851625'
+    w.decide({'channel': 'shotsnip', 'id': identity, 'option': 'pin-fixed-slots'})
+    c.sync_questions()
+    assert len(sent) == 1
+
+
+def test_question_answers_are_owner_only_and_channel_scoped(tmp_path):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    c.handle(message('/questions', sender=999))
+    assert not c.telegram.sent
+    c.handle(message('/questions'))
+    c.handle(press(buttons(c)[0], sender=999))
+    assert w.decisions('shotsnip')[0]['status'] == 'pending'
+    ok, text = c.execute('bot_decision', {'channel': 'histold', 'id': identity,
+                        'option': 'pin-fixed-slots', 'version': '1796556301.6851625'})
+    assert not ok and 'no longer available' in text
+
+
 def test_pairing_needs_the_one_time_code(tmp_path):
     c = controller(tmp_path, owner=None, pair_code='424242', pair_expires=time.time() + 600)
     c.handle(message('/pair 000000', sender=5))

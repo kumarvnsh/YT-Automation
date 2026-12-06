@@ -44,6 +44,9 @@ CHANNELS = ('histold', 'shotsnip', 'debugandchill')
 
 # Every action the phone can trigger. Arguments are validated against these patterns.
 ACTIONS = {
+    'bot_decision': {'label': 'Answer a bot question', 'args': {
+        'channel': '^(histold|shotsnip|debugandchill)$', 'id': '^[a-f0-9]{32}$',
+        'option': '^[a-z0-9_-]{1,32}$', 'version': r'^[0-9]{1,16}(\.[0-9]{1,16})?$'}},
     'fix_problem': {'label': 'Fix this problem now', 'args': {'channel': '^(histold|shotsnip|debugandchill)$', 'key': '^[a-z0-9-]{1,60}$'}},
     'fact_post': {'label': 'Approve or skip a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$', 'choice': '^(approve|skip)$'}},
     'fact_post_retry': {'label': 'Retry a fact post', 'args': {'id': '^[0-9]{8}_[0-9]{6}_[0-9a-f]{6}$'}},
@@ -74,6 +77,7 @@ ADMIN_DONE = {
     'restart-tailscale': 'Phone access was reconnected.',
 }
 COMMANDS = [
+    ('questions', 'Bot questions waiting for your answer'),
     ('today', "Today's uploads and fact posts"),
     ('posts', 'Fact posts waiting for your OK'),
     ('stats', 'Views and top videos this week'),
@@ -102,6 +106,7 @@ HELP = ('🏛 <b>Histold Control</b>\n<i>At your service, sir.</i>\n' + RULE + '
         '<b>Every day</b>\n'
         '/today · uploads and fact posts today\n'
         '/posts · fact posts waiting for your OK\n'
+        '/questions · answer bot strategy questions\n'
         '/stats · views and top videos this week\n\n'
         '<b>Health</b>\n'
         '/status · is everything OK?\n'
@@ -316,7 +321,10 @@ def offer_rows(approvals: Approvals, offers) -> list[list[tuple[str, str]]]:
     Dismiss: Skip already says no, and a Dismiss per choice showed two identical buttons."""
     rows, choices = [], []
     for action, args, label in (offers or [])[:5]:
-        if action == 'shotsnip_pick':  # Post 1 / Post 2 / Post 3 / Skip all, on one row
+        if action == 'bot_decision':
+            # Each strategy option is an answer, without an unrelated Dismiss beside it.
+            rows.append([(label, 'a:' + approvals.create(action, args, label, ttl=72 * 3600) + ':y')])
+        elif action == 'shotsnip_pick':  # Post 1 / Post 2 / Post 3 / Skip all, on one row
             choices.append((label, 'a:' + approvals.create(action, args, label, ttl=PICK_TTL) + ':y'))
         elif action == 'fact_post':
             choices.append((label, 'a:' + approvals.create(action, args, label) + ':y'))
@@ -362,6 +370,42 @@ def notify_once(text: str, logical_id: str, state_path: Path, offers=None, confi
         state[logical_id] = status
     path.write_text(json.dumps(state, indent=2), encoding='utf-8')
     return status
+
+
+def bot_questions(workspace: Path = WORKSPACE, *, pending_only: bool = True) -> list[dict]:
+    """Read the same decision records as Studio HQ; this channel never keeps a second answer store."""
+    database = Path(workspace) / 'tasks.sqlite'
+    if not database.is_file():
+        return []
+    with sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=3) as db:
+        db.row_factory = sqlite3.Row
+        where = "WHERE status='pending'" if pending_only else ''
+        rows = db.execute(f'SELECT * FROM decisions {where} ORDER BY updated DESC LIMIT 100').fetchall()
+    questions = []
+    for row in rows:
+        if row['channel'] not in CHANNELS:
+            continue
+        try:
+            proposal = json.loads(row['payload'])
+        except (TypeError, ValueError):
+            continue
+        questions.append({'id': row['id'], 'channel': row['channel'], 'status': row['status'],
+                          'selected': row['selected'], 'version': repr(float(row['updated'])), 'proposal': proposal})
+    return questions
+
+
+def question_card(question: dict) -> tuple[str, list]:
+    p = question['proposal']
+    channel = {'histold': 'Histold', 'shotsnip': 'Shotsnip', 'debugandchill': 'Debug and Chill'}[question['channel']]
+    lines = [channel + ' · A question for you', '', str(p['title'])[:140], str(p.get('summary') or '')[:400]]
+    offers = []
+    for number, option in enumerate(p.get('options', [])[:3], 1):
+        lines += ['', str(number) + '. ' + str(option['label'])[:80], str(option.get('plan') or '')[:600]]
+        offers.append(('bot_decision', {'channel': question['channel'], 'id': question['id'],
+                                       'option': option['id'], 'version': question['version']}, option['label']))
+    lines += ['', 'Tap an answer below. It is saved to the same question in Studio HQ. '
+              'A selection records your direction and queues its follow-up brief.']
+    return '\n'.join(lines), offers
 
 
 def notify_photo(path: Path, caption: str, offers: list[tuple[str, dict, str]] | None = None,
@@ -480,6 +524,7 @@ class Controller:
         if not command.startswith('/'):  # a tap on the menu under the typing box
             command = KEYS.get(text.split(' ', 1)[-1].strip().lower(), command)
         handler = {'/start': self.help, '/help': self.help, '/status': self.status, '/problems': self.problems,
+                   '/questions': self.questions,
                    '/today': self.today, '/stats': self.stats, '/posts': self.posts, '/more': self.more,
                    '/review': self.review_menu, '/operator': self.operator_menu, '/dashboard': self.dashboard_menu,
                    '/admin': self.admin_menu}.get(command, self.help)
@@ -509,6 +554,25 @@ class Controller:
 
     def more(self):
         self.send(MORE)
+
+    def questions(self):
+        questions = bot_questions(self.workspace)
+        if not questions:
+            return self.send('No bot questions are waiting for your answer.')
+        for question in questions[:10]:
+            text, offers = question_card(question)
+            self.telegram.send(int(self.config['owner_id']), text, offer_rows(self.approvals, offers))
+
+    def sync_questions(self):
+        """Push each new/revised pending question once, also after a bot-process restart."""
+        if not self.config.get('owner_id'):
+            return
+        for question in bot_questions(self.workspace)[:10]:
+            text, offers = question_card(question)
+            notify_once(text, 'decision:' + question['id'] + ':' + question['version'],
+                        self.approvals.path.parent / 'telegram-questions.json', offers=offers,
+                        config_path=self.config_path, control=self.approvals.path.parent,
+                        session=getattr(self.telegram, 'session', requests))
 
     def today(self):
         from src import telegram_views
@@ -625,6 +689,12 @@ class Controller:
         except Exception as exc:
             ok, result = False, 'Something went wrong: ' + str(exc)[:300]
         self.approvals.finish(approval['id'], 'done' if ok else 'failed', result)
+        if approval['action'] == 'bot_decision':
+            try:
+                self.telegram.edit(message['chat']['id'], message['message_id'], result)
+                return
+            except Exception:
+                pass
         if approval['action'] == 'shotsnip_pick' and self._answer_in_place(message, ok, result):
             return  # the pick message itself now says what happened; no extra bubble
         self.send(('✅ <b>Done.</b> ' if ok else '❌ <b>That did not work.</b> ') + escape(result))
@@ -648,6 +718,23 @@ class Controller:
     # ------------------------------------------------------------ actions
     def execute(self, action: str, args: dict) -> tuple[bool, str]:
         validate(action, args)
+        if action == 'bot_decision':
+            question = next((q for q in bot_questions(self.workspace, pending_only=False)
+                             if q['id'] == args['id'] and q['channel'] == args['channel']), None)
+            if not question:
+                return False, 'This question is no longer available. Send /questions to see current questions.'
+            if question['status'] != 'pending':
+                selected = next((o['label'] for o in question['proposal'].get('options', [])
+                                 if o['id'] == question['selected']), question['status'])
+                return True, 'This question was already answered: ' + selected
+            if question['version'] != args['version']:
+                return False, 'This question changed. Send /questions to review its current options.'
+            option = next((o for o in question['proposal'].get('options', []) if o['id'] == args['option']), None)
+            if not option:
+                return False, 'That answer is no longer available. Send /questions for current options.'
+            reply = self.dashboard_post('/api/bots/action', {'action': 'choose_decision', 'channel': args['channel'],
+                                       'id': args['id'], 'option': args['option'], 'version': float(args['version'])})
+            return True, 'Answer saved: ' + option['label'] + '\n' + str(reply.get('message') or 'Saved in Studio HQ.')
         if action == 'fix_problem':
             item = bot_findings.approve(self.workspace, args['channel'], args['key'])
             ok, out = self.start_operator()

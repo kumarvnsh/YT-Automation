@@ -503,4 +503,18 @@ class BotWorkspaceTests(unittest.TestCase):
             histold = view['channels']['histold']
             self.assertEqual(histold['tasks'][0]['report'], 'Report body')
             self.assertEqual(histold['decisions'][0]['options'][0]['label'], 'Yes')
+            self.assertEqual(histold['decisions'][0]['version'], '3.0')
             self.assertEqual({bot['id'] for bot in histold['bots']}, {'jarvis', 'histold', 'operations'})
+
+    def test_decision_revision_survives_json_transport_without_losing_precision(self):
+        from studio_hq import bots
+        original = 1796556301.6851625
+        # The live Rust JSON parser rounded this numeric value down by one ULP.
+        self.assertNotEqual(original, 1796556301.6851623)
+        body = self.body(bot_action='choose_decision', channel='shotsnip', id='a' * 32,
+                         option='pin-fixed-slots', version=repr(original))
+        transported = json.loads(json.dumps(body))
+        self.assertEqual(bots.check(transported)['version'], original)
+        for value in ('NaN', 'inf', '1e500', '-1', 'x', [], True, float('nan'), float('inf')):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                bots.check({**body, 'version': value})

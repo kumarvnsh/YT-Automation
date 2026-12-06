@@ -9,6 +9,7 @@ import ast
 from contextlib import closing
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import re
 import sqlite3
@@ -69,7 +70,9 @@ def snapshot(config):
                 except ValueError:
                     continue
                 decisions.append({'id': row['id'], 'bot': row['bot'], 'status': row['status'], 'selected': row['selected'],
-                                  'version': row['updated'], 'updated': stamp(row['updated']),
+                                  # Keep the revision opaque through the Rust/JSON/browser hops.
+                                  # A numeric epoch can lose one ULP and reject an unchanged proposal.
+                                  'version': repr(float(row['updated'])), 'updated': stamp(row['updated']),
                                   'title': str(proposal.get('title', ''))[:200], 'summary': str(proposal.get('summary', ''))[:600],
                                   'evidence': str(proposal.get('evidence', ''))[:1500],
                                   'success_metric': str(proposal.get('success_metric', ''))[:300],
@@ -138,8 +141,16 @@ def check(body):
         if not isinstance(body.get('option'), str) or not body['option']:
             raise ValueError('Choose one of the listed options.')
         payload['option'] = body['option']
-    if action in ('choose_decision', 'dismiss_decision') and isinstance(body.get('version'), (int, float)):
-        payload['version'] = body['version']
+    if action in ('choose_decision', 'dismiss_decision') and body.get('version') is not None:
+        version = body['version']
+        if isinstance(version, str):
+            if not re.fullmatch(r'[0-9]{1,16}(?:\.[0-9]{1,16})?', version):
+                raise ValueError('Invalid decision version. Refresh the question.')
+            version = float(version)
+        if type(version) not in (int, float) or not math.isfinite(version) or version < 0:
+            raise ValueError('Invalid decision version. Refresh the question.')
+        # The Python-owned workspace still receives its exact original numeric revision.
+        payload['version'] = version
     if action == 'growth':
         if channel not in ('debugandchill', 'shotsnip') or body.get('growth_action') not in GROWTH_ACTIONS:
             raise ValueError('Choose pause, resume, veto or stop for the Debug and Chill or Shotsnip growth lab.')
