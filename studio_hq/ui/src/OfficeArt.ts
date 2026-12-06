@@ -2,7 +2,7 @@
 export type Direction = 'down' | 'left' | 'right' | 'up';
 export type OfficeArt = Record<string, HTMLImageElement>;
 export const spriteIds = ['jarvis', 'histold', 'shotsnip', 'debugandchill', 'operations'] as const;
-export const roomAtlasIds = ['strategy-props', 'studio-props', 'operations-props', 'histold-props', 'shotsnip-props', 'debugandchill-props'] as const;
+export const roomAtlasIds = ['strategy-props', 'studio-props', 'operations-props', 'histold-props', 'shotsnip-props', 'debugandchill-props', 'common-props'] as const;
 export const artUrl = (id: string) => new URL(`office/${id}.png`, document.baseURI).href;
 
 export async function loadOfficeArt(): Promise<OfficeArt> {
