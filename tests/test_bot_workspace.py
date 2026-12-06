@@ -18,6 +18,32 @@ def test_channel_scope_persistence_and_notes(tmp_path):
     with pytest.raises(ValueError):w.control({'id':identity,'channel':'histold','action':'cancel'})
 
 
+def test_large_snapshot_preserves_recent_checkpoints_and_trailing_platforms(tmp_path):
+    evidence = {
+        'channel': 'shotsnip',
+        'age_performance': {'videos': [
+            {'id': str(i), 'title': 'A clip 🐸' * 30,
+             'checkpoints': {'24': {'views': i}, '72': {'views': i + 1}}}
+            for i in range(200)]},
+        'facebook_analytics': {'status': 'connected', 'window_views': 15131},
+        'instagram_analytics': {'status': 'connected'},
+        'uploads': [{'video_id': 'newest', 'facebook': {'status': 'uploaded'}}],
+        'pipeline': {'phase': 'watching'},
+    }
+    assert len(json.dumps(evidence)) > 45000
+    w = Workspace(tmp_path, evidence=lambda channel: evidence)
+    identity = w.enqueue({'bot': 'operations', 'channel': 'shotsnip', 'instruction': 'Verify reporting'})
+    prompt = w.prompt(w.task(identity))
+    raw = prompt.split('\nEVIDENCE SNAPSHOT: ', 1)[1]
+    actual, end = json.JSONDecoder().raw_decode(raw)
+    assert actual == evidence
+    assert raw[end:].startswith('\nASSIGNMENT: Verify reporting')
+    assert actual['age_performance']['videos'][-1]['checkpoints']['72']['views'] == 200
+    with w.db() as db:
+        saved = json.loads(db.execute('SELECT evidence FROM tasks WHERE id=?', (identity,)).fetchone()[0])
+    assert saved['data'] == evidence
+
+
 def test_disconnected_superbot_does_not_block_native_jobs(tmp_path):
     w=Workspace(tmp_path)
     remote=w.enqueue({'bot':'jarvis','channel':'histold','engine':'superbot'})

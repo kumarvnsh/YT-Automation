@@ -45,3 +45,37 @@ def test_local_prompt_retains_role_and_assignment_and_discloses_abbreviation():
     assert result.startswith('ROLE: analyst') and result.endswith('ASSIGNMENT: compare creators')
     assert 'evidence abbreviated' in result
     assert compact_local_prompt('short')=='short'
+
+
+def test_local_snapshot_is_valid_json_with_all_platforms_and_explicit_coverage():
+    evidence = {
+        'age_performance': {'videos': [
+            {'id': str(i), 'checkpoints': {'24': {'views': i}, '72': {'views': i + 2}}}
+            for i in range(1000)]},
+        'facebook_analytics': {'status': 'connected', 'window_views': 15131},
+        'instagram_analytics': {'status': 'connected'},
+        'pipeline': {'phase': 'watching'},
+        'uploads': [{'video_id': 'newest', 'facebook': {'status': 'uploaded'}}],
+    }
+    original = json.dumps(evidence)
+    prompt = 'ROLE: operations\nEVIDENCE SNAPSHOT: '+original+'\nASSIGNMENT: check platforms'
+    compact = compact_local_prompt(prompt)
+    assert len(compact) <= 18000 and compact.startswith('ROLE: operations')
+    raw = compact.split('\nEVIDENCE SNAPSHOT: ', 1)[1]
+    sampled, end = json.JSONDecoder().raw_decode(raw)
+    assert raw[end:] == '\nASSIGNMENT: check platforms'
+    assert sampled['_snapshot_coverage']['mode'] == 'sampled_for_local_context'
+    assert 'not source JSON truncation' in sampled['_snapshot_coverage']['note']
+    assert set(sampled['data']) == set(evidence)
+    assert sampled['data']['facebook_analytics'] == evidence['facebook_analytics']
+    rows = sampled['data']['age_performance']['videos']
+    assert rows[0] == evidence['age_performance']['videos'][0]
+    assert rows[-1] == evidence['age_performance']['videos'][-1]
+    assert json.dumps(evidence) == original
+
+
+def test_local_snapshot_fails_instead_of_cutting_when_sections_cannot_fit():
+    import pytest
+    prompt = 'role' * 5000 + '\nEVIDENCE SNAPSHOT: {"views":1}\nASSIGNMENT: check'
+    with pytest.raises(ValueError, match='cannot fit'):
+        compact_local_prompt(prompt)

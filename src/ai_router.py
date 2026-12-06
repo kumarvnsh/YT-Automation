@@ -19,9 +19,6 @@ import urllib.request
 NEON = 'gemini-4-neon-high'
 OLLAMA = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
 UNVERIFIED = 'VERIFICATION: unverified'
-# The checker must see the whole assignment: instructions and earlier results come before the evidence, so a
-# 30,000-character cut hid the end of the evidence (4 Dec 2026). Neon High reads far longer prompts.
-CHECK_CHARS = 150000
 
 
 class Unavailable(RuntimeError):
@@ -61,13 +58,13 @@ def qwen(prompt: str, predict: int = 1400, timeout: int = 420, ctx: int = 8192) 
 
 
 def check_prompt(prompt: str, draft: str) -> str:
-    """The checker sees the same assignment and evidence as the drafter (trimmed), plus the draft."""
+    """The checker sees the complete assignment and evidence, plus the draft."""
     return ('You check a report drafted by a small local model. Below are the original ASSIGNMENT WITH EVIDENCE and the '
             'DRAFT. Check every number, name and claim in the draft against the evidence. Remove anything the evidence '
             'does not support, correct wrong numbers, add any clearly missed finding, and keep the same sections. If the '
             'assignment asks for a structured findings or decisions block, return it corrected in exactly that format. '
             'Start with one line: VERDICT: approved, corrected or rejected. Then give the final report only.\n\n'
-            '=== ASSIGNMENT WITH EVIDENCE ===\n' + prompt[:CHECK_CHARS] + '\n\n=== DRAFT ===\n' + str(draft)[:9000])
+            '=== ASSIGNMENT WITH EVIDENCE ===\n' + prompt + '\n\n=== DRAFT ===\n' + str(draft)[:9000])
 
 
 def research(prompt: str, fallback) -> str:
