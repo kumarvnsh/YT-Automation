@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-06T05:00:40.769951+00:00",
+      "updated": "2026-12-06T06:00:34.062955+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,52 @@
       },
       "videos": [
         {
+          "id": "TSREXDUTdV4",
+          "title": "Why Did the Government Pay a Deserter Named Franklin Thompson?",
+          "description": "In 1861 a volunteer joined the Second Michigan Infantry as Franklin Thompson, served as a nurse and mail carrier, and then deserted in 1863. Twenty-three years later, the government paid that soldier a pension. This is the documented story of Sarah Edmonds, and why her desertion was not the end of her record.\n#civilwar #womeninhistory #historyfacts\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Sarah Emma Edmonds: Unknown author, Public domain, via Wikimedia Commons",
+          "tags": [
+            "american history",
+            "civil war",
+            "civil war nurse",
+            "did you know",
+            "education",
+            "everyday origins",
+            "forgotten history",
+            "franklin thompson",
+            "historical facts",
+            "history shorts",
+            "military pension",
+            "sarah emma edmonds",
+            "second michigan infantry",
+            "union army",
+            "women soldiers",
+            "womens history",
+            "world history"
+          ],
+          "publishedAt": "2026-12-06T05:01:21Z",
+          "thumbnail": "https://i.ytimg.com/vi/TSREXDUTdV4/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-20",
+            "end_date": "2026-12-06",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
+        {
           "id": "Zj0m7SvkGgY",
           "title": "What Really Trapped Bahrain's Pearl Divers?",
           "description": "Bahrain's pearl divers brought up some of the world's finest pearls, yet many owed money to their own boat captains. British archive files hold the divers' balance sheets, a record that called their situation debt slavery, and the reforms of the 1920s that brought account books and rules on debt interest. The boat captains who held those debts signed an Arabic petition against the changes in 1925.\n#history #bahrain #weirdhistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
@@ -59,7 +105,7 @@
           ],
           "publishedAt": "2026-12-05T23:03:46Z",
           "thumbnail": "https://i.ytimg.com/vi/Zj0m7SvkGgY/mqdefault.jpg",
-          "views": 2,
+          "views": 4,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -240,7 +286,7 @@
           ],
           "publishedAt": "2026-12-04T18:04:05Z",
           "thumbnail": "https://i.ytimg.com/vi/NtQY3K8AFc4/mqdefault.jpg",
-          "views": 7,
+          "views": 8,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2224,51 +2270,6 @@
           },
           "analytics_status": "reported",
           "unavailable_metrics": {}
-        },
-        {
-          "id": "xUjS9nrz7tY",
-          "title": "Bubble Wrap Kept One Framed Photo Afloat in a New Orleans Flood",
-          "description": "Weeks after Hurricane Katrina in 2005, water filled photographer Herman Leonard's New Orleans studio. Some framed prints there had been bubble-wrapped for shipping, and the wrap helped keep them from sinking, though water still damaged the edges. This is one documented studio case, not proof of how bubble wrap performs in floods generally.\n#BubbleWrap #HurricaneKatrina #NewOrleansHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "2005 flood",
-            "bubble wrap",
-            "did you know",
-            "education",
-            "everyday objects",
-            "everyday origins",
-            "flood history",
-            "herman leonard",
-            "historical facts",
-            "history shorts",
-            "hurricane katrina",
-            "miles davis",
-            "new orleans",
-            "packing materials",
-            "unexpected histories",
-            "world history"
-          ],
-          "publishedAt": "2026-11-20T11:09:42Z",
-          "thumbnail": "https://i.ytimg.com/vi/xUjS9nrz7tY/mqdefault.jpg",
-          "views": 0,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "analytics_period": {
-            "start_date": "2026-11-20",
-            "end_date": "2026-12-06",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "no_row",
-          "unavailable_metrics": {
-            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
-          }
         }
       ]
     }
