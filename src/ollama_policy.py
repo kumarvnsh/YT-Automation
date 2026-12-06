@@ -62,6 +62,14 @@ def writer_model(host,cfg=None):
 
 def compact_local_prompt(text,limit=18000):
     if len(text)<=limit:return text
+    marker='\nEVIDENCE SNAPSHOT: '
+    if marker in text:
+        from .evidence_prompt import snapshot_json
+        prefix, raw = text.split(marker, 1)
+        evidence, end = json.JSONDecoder().raw_decode(raw)
+        suffix = raw[end:]
+        budget = limit-len(prefix)-len(marker)-len(suffix)
+        return prefix+marker+snapshot_json(evidence, budget)+suffix
     # Keep the role/constraints and the final assignment. Explicitly disclose
     # that the middle evidence was abbreviated rather than imply a full review.
     return text[:3000]+'\n[Local evidence abbreviated to fit memory limits; do not infer missing numbers.]\n'+text[-(limit-3100):]
