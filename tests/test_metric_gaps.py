@@ -79,7 +79,7 @@ class Settled(unittest.TestCase):
             self.assertEqual(bot_findings.problems(folder, folder/'operator', 'histold'), [])
             self.assertEqual(bot_findings.persistent_failures(folder, 'histold', NOW + timedelta(hours=1)), [])
             self.assertEqual(bot_findings.settled(folder, 'histold', NOW)[0]['repeats'], 1)
-            self.assertIn('Settled as not a problem', bot_findings.known_keys(folder, 'histold', folder/'operator'))
+            self.assertIn('Settled as not a problem', bot_findings.known_keys(folder, 'histold', folder/'operator', now=NOW))
 
     def test_settling_expires(self):
         with tempfile.TemporaryDirectory() as raw:
