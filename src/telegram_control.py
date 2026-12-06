@@ -12,6 +12,7 @@ Security model (enforced here, not trusted to anyone's message):
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import secrets
@@ -20,7 +21,7 @@ import subprocess
 import time
 import uuid
 from html import escape
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -159,8 +160,12 @@ class Telegram:
         self.session = session
 
     def call(self, method: str, http_timeout: float = 75, **params):
-        with ipv4_only():
-            response = self.session.post(self.base + method, json=params, timeout=http_timeout)
+        try:
+            with ipv4_only():
+                response = self.session.post(self.base + method, json=params, timeout=http_timeout)
+        except requests.RequestException as exc:
+            # requests exceptions include the URL, which embeds the private bot token.
+            raise RuntimeError(f'Telegram {method} request failed ({type(exc).__name__})') from None
         try:
             data = response.json()
         except ValueError:
@@ -233,7 +238,8 @@ class Telegram:
         return result['result']
 
     def edit(self, chat_id: int, message_id: int, text: str):
-        return self.call('editMessageText', chat_id=chat_id, message_id=message_id, text=text[:TEXT_LIMIT])
+        return self.call('editMessageText', chat_id=chat_id, message_id=message_id, text=text[:TEXT_LIMIT],
+                         reply_markup={'inline_keyboard': []})
 
     def clear_buttons(self, chat_id: int, message_id: int):
         """Works on text and photo messages alike (editing a photo's text needs a different call)."""
@@ -267,6 +273,9 @@ class Approvals:
         db.row_factory = sqlite3.Row
         db.execute('CREATE TABLE IF NOT EXISTS approvals(id TEXT PRIMARY KEY, action TEXT, args TEXT, summary TEXT, '
                    'created REAL, expires REAL, status TEXT, decided REAL, result TEXT)')
+        db.execute('CREATE TABLE IF NOT EXISTS question_messages(chat_id INTEGER, message_id INTEGER, '
+                   'decision_id TEXT, channel TEXT, version TEXT, synced TEXT NOT NULL DEFAULT \'\', '
+                   'PRIMARY KEY(chat_id,message_id))')
         try:
             with db:
                 yield db
@@ -299,6 +308,24 @@ class Approvals:
     def finish(self, identity: str, status: str, result: str) -> None:
         with self.db() as db:
             db.execute('UPDATE approvals SET status=?, result=? WHERE id=?', (status, result[:2000], identity))
+
+    def remember_question(self, chat_id: int, message: dict, offers) -> None:
+        question = next((args for action, args, _ in (offers or []) if action == 'bot_decision'), None)
+        if not question or not isinstance(message, dict) or type(message.get('message_id')) is not int:
+            return
+        with self.db() as db:
+            db.execute('INSERT OR IGNORE INTO question_messages(chat_id,message_id,decision_id,channel,version) '
+                       'VALUES(?,?,?,?,?)', (chat_id, message['message_id'], question['id'],
+                                            question['channel'], question['version']))
+
+    def question_messages(self, chat_id: int) -> list[dict]:
+        with self.db() as db:
+            return [dict(row) for row in db.execute('SELECT * FROM question_messages WHERE chat_id=?', (chat_id,))]
+
+    def question_synced(self, chat_id: int, message_id: int, state: str) -> None:
+        with self.db() as db:
+            db.execute('UPDATE question_messages SET synced=? WHERE chat_id=? AND message_id=?',
+                       (state, chat_id, message_id))
 
 
 def validate(action: str, args: dict) -> None:
@@ -344,7 +371,9 @@ def notify(text: str, offers: list[tuple[str, dict, str]] | None = None, config_
     try:
         approvals = Approvals(control)
         rows = offer_rows(approvals, offers)
-        Telegram(config['token'], session).send(int(config['owner_id']), text, rows or None, html=html)
+        chat = int(config['owner_id'])
+        message = Telegram(config['token'], session).send(chat, text, rows or None, html=html)
+        approvals.remember_question(chat, message, offers)
         return 'sent'
     except Exception as exc:  # an update must never break the caller
         return 'failed: ' + type(exc).__name__
@@ -377,10 +406,11 @@ def bot_questions(workspace: Path = WORKSPACE, *, pending_only: bool = True) -> 
     database = Path(workspace) / 'tasks.sqlite'
     if not database.is_file():
         return []
-    with sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=3) as db:
+    with closing(sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=3)) as db:
         db.row_factory = sqlite3.Row
         where = "WHERE status='pending'" if pending_only else ''
-        rows = db.execute(f'SELECT * FROM decisions {where} ORDER BY updated DESC LIMIT 100').fetchall()
+        limit = 'LIMIT 100' if pending_only else ''
+        rows = db.execute(f'SELECT * FROM decisions {where} ORDER BY updated DESC {limit}').fetchall()
     questions = []
     for row in rows:
         if row['channel'] not in CHANNELS:
@@ -406,6 +436,14 @@ def question_card(question: dict) -> tuple[str, list]:
     lines += ['', 'Tap an answer below. It is saved to the same question in Studio HQ. '
               'A selection records your direction and queues its follow-up brief.']
     return '\n'.join(lines), offers
+
+
+def question_result(question: dict) -> str:
+    proposal = question['proposal']
+    selected = next((o['label'] for o in proposal.get('options', [])
+                     if o['id'] == question['selected']), question['selected'] or '')
+    result = 'Answer saved: ' + selected if question['status'] == 'chosen' else 'Question dismissed; no change applied.'
+    return str(proposal['title'])[:200] + '\n\n' + result + '\nSaved in Studio HQ.'
 
 
 def notify_photo(path: Path, caption: str, offers: list[tuple[str, dict, str]] | None = None,
@@ -561,17 +599,62 @@ class Controller:
             return self.send('No bot questions are waiting for your answer.')
         for question in questions[:10]:
             text, offers = question_card(question)
-            self.telegram.send(int(self.config['owner_id']), text, offer_rows(self.approvals, offers))
+            chat = int(self.config['owner_id'])
+            message = self.telegram.send(chat, text, offer_rows(self.approvals, offers))
+            self.approvals.remember_question(chat, message, offers)
 
     def sync_questions(self):
         """Push each new/revised pending question once, also after a bot-process restart."""
         if not self.config.get('owner_id'):
             return
+        self.sync_question_answers()
         for question in bot_questions(self.workspace)[:10]:
             text, offers = question_card(question)
             notify_once(text, 'decision:' + question['id'] + ':' + question['version'],
                         self.approvals.path.parent / 'telegram-questions.json', offers=offers,
                         config_path=self.config_path, control=self.approvals.path.parent,
+                        session=getattr(self.telegram, 'session', requests))
+
+    def sync_question_answers(self):
+        """Edit every tracked copy, including /questions copies, after an HQ answer or revision."""
+        chat = int(self.config['owner_id'])
+        questions = {(q['channel'], q['id']): q for q in bot_questions(self.workspace, pending_only=False)}
+        messages = self.approvals.question_messages(chat)
+        for message in messages:
+            question = questions.get((message['channel'], message['decision_id']))
+            if not question:
+                continue
+            if question['status'] == 'pending' and question['version'] == message['version']:
+                continue
+            state = ':'.join((question['version'], question['status'], question['selected'] or ''))
+            if message['synced'] == state:
+                continue
+            text = (question_result(question) if question['status'] != 'pending' else
+                    str(question['proposal']['title'])[:200] + '\n\nThis question has changed. '
+                    'Send /questions to see its current options.')
+            try:
+                self.telegram.edit(chat, message['message_id'], text)
+            except Exception as exc:
+                if 'message is not modified' not in str(exc).lower():
+                    logging.getLogger(__name__).warning('Question message sync failed (%s)', type(exc).__name__)
+                    continue  # Leave unacknowledged so the next poll retries this edit.
+            self.approvals.question_synced(chat, message['message_id'], state)
+
+        # Before message tracking existed, only notification IDs were stored. Telegram
+        # cannot retrieve those sent message IDs; send one answer confirmation instead.
+        state_path = self.approvals.path.parent / 'telegram-questions.json'
+        try:
+            sent = json.loads(state_path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            sent = {}
+        tracked = {(m['channel'], m['decision_id']) for m in messages}
+        for key, question in questions.items():
+            if key in tracked or question['status'] == 'pending':
+                continue
+            if not any(k.startswith('decision:' + question['id'] + ':') for k in sent):
+                continue
+            notify_once(question_result(question), 'decision-resolved:' + question['id'] + ':' + question['version'],
+                        state_path, config_path=self.config_path, control=self.approvals.path.parent,
                         session=getattr(self.telegram, 'session', requests))
 
     def today(self):
@@ -681,6 +764,9 @@ class Controller:
             if match and note != 'Unknown button':
                 self.send(escape(note) + '.')
             return
+        if approval['action'] == 'bot_decision' and (message.get('chat') or {}).get('id') == int(self.config['owner_id']):
+            self.approvals.remember_question(int(self.config['owner_id']), message,
+                                            [('bot_decision', approval['args'], approval['summary'])])
         self._settle(message)
         if match.group(2) == 'n':
             return self.send('👌 Dismissed.')

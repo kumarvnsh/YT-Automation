@@ -19,6 +19,7 @@ class FakeTelegram:
     def send(self, chat_id, text, buttons=None, html=False, keyboard=None, reply_to=None):
         self.sent.append((chat_id, text, buttons))
         self.reply_to = reply_to
+        return {'message_id': len(self.sent), 'chat': {'id': chat_id}}
 
     def send_photo(self, chat_id, path, caption, buttons=None, html=False):
         self.photos.append((path, caption, buttons))
@@ -114,14 +115,96 @@ def test_changed_telegram_question_requires_review_of_latest_options(tmp_path):
 def test_new_question_notifications_are_deduplicated_and_answered_ones_are_omitted(tmp_path, monkeypatch):
     c = controller(tmp_path)
     w, identity, _ = strategy_question(c)
-    sent = []
-    monkeypatch.setattr(tc, 'notify', lambda text, offers, *args: sent.append((text, offers)) or 'sent')
+    monkeypatch.setattr(tc, 'Telegram', lambda *args: c.telegram)
     c.sync_questions(); c.sync_questions()
-    assert len(sent) == 1 and sent[0][1][0][0] == 'bot_decision'
-    assert sent[0][1][0][1]['version'] == '1796556301.6851625'
+    assert len(c.telegram.sent) == 1
+    assert c.approvals.question_messages(OWNER)[0]['version'] == '1796556301.6851625'
     w.decide({'channel': 'shotsnip', 'id': identity, 'option': 'pin-fixed-slots'})
     c.sync_questions()
-    assert len(sent) == 1
+    assert len(c.telegram.sent) == 1 and 'Answer saved: Pin fixed slots' in c.telegram.edits[-1]
+
+
+def test_hq_answer_updates_all_telegram_copies_after_restart(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    monkeypatch.setattr(tc, 'Telegram', lambda *args: c.telegram)
+    c.sync_questions()  # automatic notification
+    c.questions()  # a second copy requested from Telegram
+    assert len(c.approvals.question_messages(OWNER)) == 2
+    w.decide({'channel': 'shotsnip', 'id': identity, 'option': 'keep-drift'})  # HQ's owner API
+    restarted = tc.Controller(c.telegram, c.config, config_path=c.config_path,
+                              control=c.approvals.path.parent, workspace=c.workspace)
+    restarted.sync_questions()
+    assert len(c.telegram.edits) == 2
+    assert all('Pin upload slots?' in text and 'Answer saved: Keep drifting' in text for text in c.telegram.edits)
+    restarted.sync_questions()
+    assert len(c.telegram.edits) == 2 and len(c.telegram.sent) == 2
+    assert len(w.snapshot('shotsnip')['tasks']) == 2  # Sync never re-executes the decision.
+
+
+def test_telegram_edits_explicitly_remove_answer_buttons():
+    telegram = tc.Telegram(TOKEN)
+    calls = []
+    telegram.call = lambda *args, **kwargs: calls.append((args, kwargs))
+    telegram.edit(OWNER, 42, 'Answer saved')
+    assert calls[0][0] == ('editMessageText',)
+    assert calls[0][1]['reply_markup'] == {'inline_keyboard': []}
+
+
+def test_telegram_network_errors_do_not_disclose_the_bot_token():
+    class Offline:
+        def post(self, url, **kwargs):
+            raise tc.requests.ConnectTimeout('Could not connect to ' + url)
+    with pytest.raises(RuntimeError) as error:
+        tc.Telegram(TOKEN, Offline()).edit(OWNER, 42, 'Saved')
+    assert str(error.value) == 'Telegram editMessageText request failed (ConnectTimeout)'
+    assert TOKEN not in str(error.value)
+
+
+def test_question_edit_retries_failure_and_only_updates_paired_owner(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    c.questions()
+    question = tc.bot_questions(c.workspace)[0]
+    _, offers = tc.question_card(question)
+    c.approvals.remember_question(999, {'message_id': 98}, offers)
+    w.decide({'channel': 'shotsnip', 'id': identity, 'action': 'dismiss_decision'})
+    monkeypatch.setattr(c.telegram, 'edit', lambda *args: (_ for _ in ()).throw(RuntimeError('offline')))
+    c.sync_questions()
+    assert c.approvals.question_messages(OWNER)[0]['synced'] == ''
+    edits = []
+    monkeypatch.setattr(c.telegram, 'edit', lambda chat, mid, text: edits.append((chat, mid, text)))
+    c.sync_questions(); c.sync_questions()
+    assert len(edits) == 1 and edits[0][:2] == (OWNER, 1) and 'dismissed' in edits[0][2]
+    assert c.approvals.question_messages(999)[0]['synced'] == ''
+
+
+def test_revised_question_disables_old_telegram_card_and_sends_new_one(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, proposal = strategy_question(c)
+    monkeypatch.setattr(tc, 'Telegram', lambda *args: c.telegram)
+    c.sync_questions()
+    proposal['options'][0]['plan'] = 'A new experiment plan.'
+    w.record_decisions(w.task(w.enqueue({'channel': 'shotsnip', 'bot': 'shotsnip'})), [proposal])
+    c.sync_questions(); c.sync_questions()
+    assert len(c.telegram.edits) == 1 and 'question has changed' in c.telegram.edits[0]
+    assert len(c.telegram.sent) == 2
+    w.decide({'channel': 'shotsnip', 'id': identity, 'option': 'pin-fixed-slots'})
+    c.sync_questions()
+    assert len(c.telegram.edits) == 3  # Both copies now show the final answer.
+
+
+def test_legacy_question_gets_one_saved_answer_confirmation(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    state_path = c.approvals.path.parent / 'telegram-questions.json'
+    state_path.parent.mkdir(parents=True)
+    state_path.write_text(json.dumps({'decision:' + identity + ':1796556301.6851625': 'sent'}))
+    w.decide({'channel': 'shotsnip', 'id': identity, 'option': 'pin-fixed-slots'})
+    monkeypatch.setattr(tc, 'Telegram', lambda *args: c.telegram)
+    c.sync_questions(); c.sync_questions()
+    assert len(c.telegram.sent) == 1 and c.telegram.sent[0][2] is None
+    assert 'Answer saved: Pin fixed slots' in c.telegram.sent[0][1]
 
 
 def test_question_answers_are_owner_only_and_channel_scoped(tmp_path):
