@@ -1015,9 +1015,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .office-count i { width: 10px; height: 10px; border-radius: 3px; background: #607d8b; }
 .office-count.working i, .office-count.producing i { background: #3ddc97; } .office-count.uploading i { background: #ff5c8a; } .office-count.approval i { background: #ffb300; }
 .office-count.alert i { background: #ff7043; } .office-count.error i { background: #ff5252; } .office-count.queued i { background: #4fc3f7; }
-.office-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 16px; align-items: start; }
+.office-below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .office-panel { padding: 10px; background: linear-gradient(160deg, #1b2030, #151a26); overflow: hidden; }
-.office-stage { position: relative; width: 100%; aspect-ratio: 960 / 600; border-radius: 10px; overflow: hidden; container-type: inline-size; }
+.office-stage { position: relative; width: 100%; aspect-ratio: 960 / 600; border-radius: 10px; overflow: hidden; container-type: inline-size;
+  max-width: max(760px, calc((100vh - 140px) * 1.6)); margin: 0 auto; }
 .office-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .office-layer { position: absolute; inset: 0; pointer-events: none; }
 .office-tag { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; display: inline-flex; align-items: center; gap: 5px;
@@ -1054,6 +1055,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .office-events li { display: grid; grid-template-columns: auto 1fr; gap: 8px; font-size: 12px; color: var(--ink-2); }
 .office-events time, .office-feed time { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .office-manage { justify-self: start; text-decoration: none; }
+.office-energy { display: grid; grid-template-columns: auto minmax(80px, 160px) 1fr; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.office-energy b { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.office-energy b i { display: block; height: 100%; border-radius: 4px; background: #3ddc97; }
+.office-energy b.mid i { background: #ffb300; } .office-energy b.low i { background: #ff5252; }
+.office-energy small { color: var(--muted); font-size: 12px; }
 .office-feed ul { padding: 0 20px 18px; max-height: 360px; overflow: auto; }
 .office-feed li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
 .office-feed small { color: var(--muted); font-size: 11px; }
@@ -1065,7 +1071,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .office-card strong { display: block; font-size: 14px; }
 .office-card small { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .office-card .status { grid-column: 2; justify-self: start; }
-@media (max-width: 1100px) { .office-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) { .office-below { grid-template-columns: minmax(0, 1fr); } }
 /* Phones: the office keeps a readable size and swipes sideways, with room shortcuts. */
 .office-rooms, .office-hint { display: none; }
 @media (max-width: 760px) {
@@ -1078,7 +1084,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .office-rooms button:active { background: var(--hover); }
   .office-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
     scroll-padding: 0 8px; padding: 0 8px; }
-  .office-stage { width: 780px; border-radius: 10px; }
+  .office-stage { width: 780px; max-width: none; border-radius: 10px; }
   .office-tag { font-size: 10px; min-height: 22px; padding: 3px 8px 3px 6px; }
   .office-chip { font-size: 9px; max-width: 26%; }
   .office-hint { display: block; margin: 6px 12px 0; color: var(--muted); font-size: 11px; text-align: center; }
