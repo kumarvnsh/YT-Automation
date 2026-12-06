@@ -199,9 +199,11 @@ def bot_workspace(state):
                                                              'requested_privacy','facebook','instagram')} for u in s.get('uploads',[])[-12:]],
                             'target_creators':[{'name':t['name'],'enabled':t.get('enabled')} for t in d.get('targets',[])]}
                 d=state.get()
-                videos,gaps=metric_gaps.annotate([{k:v.get(k) for k in ('yt_id','title','at','fb','fb_plays','fb_initial_plays','fb_replays','fb_views_metric','fb_insight_status','fb_watch_seconds','ig','yt','region','series','length','yt_pct','yt_analytics')} for v in d.get('videos',[])[:50]],
+                videos,gaps=metric_gaps.annotate([{k:v.get(k) for k in ('yt_id','title','at','fb','fb_plays','fb_initial_plays','fb_replays','fb_views_metric','fb_insight_status','fb_watch_seconds','ig','yt','region','series','length','format','scheduled','yt_pct','yt_analytics')} for v in d.get('videos',[])[:50]],
                                                  datetime.now(timezone.utc))
                 return {'channel':channel,'built':d.get('built'),'hours':d.get('hours'),
+                        # Without the format and the weekly slot the bot reported the Sunday long-form video as a stray upload (6 Dec 2026).
+                        'schedule':{'shorts_hours_utc':d.get('hours'),'weekly_longform':d.get('weekly_longform'),'rule':metric_gaps.LONGFORM_RULE},
                         'freshness':d.get('freshness'),'content_evidence':d.get('content_evidence'),'growth_trial':d.get('growth_trial'),
                         'youtube_viewing_percentage':gaps,'videos':videos}
             def analyst(prompt, *, order=None):

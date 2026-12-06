@@ -478,10 +478,12 @@ class Workspace:
                 if isinstance(videos,list):
                     now=datetime.now(timezone.utc)
                     findings,normal=metric_gaps.screen(findings,videos,now)
+                    findings,weekly=metric_gaps.screen_longform(findings,videos)
+                    normal+=weekly
                     for item in normal:
                         bot_findings.settle(self.directory,'histold',item['key'],item['reason'],'data check',item['title'],now)
                     if normal:
-                        self.update(task['id'],stage='Ignored '+str(len(normal))+' report(s) of normal YouTube reporting delays')
+                        self.update(task['id'],stage='Ignored '+str(len(normal))+' report(s) of expected behaviour (YouTube reporting delays or the weekly long-form video)')
             except Exception as exc:  # the check is a filter; a failure leaves the report as it was
                 self.update(task['id'],stage='Reporting-delay check skipped ('+type(exc).__name__+')')
         try:
