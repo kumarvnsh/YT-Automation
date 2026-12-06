@@ -100,3 +100,30 @@ class TelegramButton(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WeeklyLongform(unittest.TestCase):
+    LONG = {'yt_id': 'TSREXDUTdV4', 'title': 'Weekly', 'at': '2026-12-06T05:00:41+00:00', 'format': 'long', 'fb': None, 'ig': None}
+    SHORT = {'yt_id': 'OU9bZGs1KHQ', 'title': 'Short', 'at': '2026-12-06T02:47:55+00:00', 'format': 'short', 'fb': None, 'ig': None}
+    STRAY = {'key': 'weekly-off-schedule-unlinked-upload', 'title': 'Recurring Sunday 05:00 UTC off-schedule upload',
+             'plain': 'A stray upload lacks Facebook and Instagram tracking.',
+             'evidence': 'TSREXDUTdV4 (2026-12-06T05:00:41Z) outside the [11,18,23] UTC schedule, null fb/ig'}
+
+    def test_report_only_about_the_long_form_video_is_settled(self):
+        suspects = [{'video_id': 'TSREXDUTdV4', 'platform': 'ig', 'reason': 'no reach'},
+                    {'video_id': 'OU9bZGs1KHQ', 'platform': 'fb', 'reason': 'no plays'}]
+        kept, settled = metric_gaps.screen_longform(findings(self.STRAY, suspects=suspects), [self.LONG, self.SHORT])
+        self.assertEqual(kept['active_failures'], [])
+        self.assertEqual(settled[0]['key'], self.STRAY['key'])
+        self.assertEqual([s['video_id'] for s in kept['suspect_metrics']], ['OU9bZGs1KHQ'])
+
+    def test_report_naming_a_short_too_is_kept(self):
+        both = {**self.STRAY, 'evidence': 'TSREXDUTdV4 and OU9bZGs1KHQ have null fb/ig'}
+        kept, settled = metric_gaps.screen_longform(findings(both), [self.LONG, self.SHORT])
+        self.assertEqual([f['key'] for f in kept['active_failures']], [self.STRAY['key']])
+        self.assertEqual(settled, [])
+
+    def test_report_naming_no_video_or_no_long_form_is_kept(self):
+        vague = {**self.STRAY, 'evidence': 'an upload at 05:00 has no tracking'}
+        self.assertEqual(metric_gaps.screen_longform(findings(vague), [self.LONG])[1], [])
+        self.assertEqual(metric_gaps.screen_longform(findings(self.STRAY), [{**self.LONG, 'format': 'short'}])[1], [])

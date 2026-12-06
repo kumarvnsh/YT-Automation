@@ -210,7 +210,7 @@ def collect(now: datetime, log: Path, root: Path | None = None, exports: dict | 
         'health': log_health(log, now),
         'strategy': read_json(root / 'data/strategy.json', {}),
         'plan': read_json(root / 'data/growth_plan.json', {}) or {},
-        'hours': hours, 'hours_source': hours_source,
+        'hours': hours, 'hours_source': hours_source, 'weekly_longform': cfg.get('growth.weekly_longform'),
         'allowed_hours': s['allowed_hours_utc'], 'posts_per_day': s['posts_per_day'],
         'hour_stats': {str(h): v for h, v in hour_stats(index, best, now).items()},
         'review': {'name': reviews[-1].stem, 'html': md_to_html(reviews[-1].read_text(encoding='utf-8'))} if reviews else None,

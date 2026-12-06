@@ -78,3 +78,42 @@ def screen(findings: dict, videos: list[dict], now: datetime) -> tuple[dict, lis
                 if not (s.get('platform') == 'yt' and about_percentages(s.get('reason'))
                         and statuses.get(s.get('video_id'), 'missing') != 'missing')]
     return {**findings, 'active_failures': kept, 'suspect_metrics': suspects}, settled
+
+
+# Histold's weekly long-form video (config growth.weekly_longform) is horizontal: it is never
+# cross-posted as a Facebook or Instagram Reel, it publishes outside the Shorts hours, and the
+# Shorts-only editorial fields (region, series, length) stay blank. On 6 Dec 2026 the Operations
+# monitor reported that weekly video as a "recurring off-schedule upload lacking FB/IG tracking",
+# because its evidence did not say which videos were long-form.
+LONGFORM_RULE = ("Videos with format 'long' are the weekly Histold long-form video, published at "
+                 "schedule.weekly_longform (UTC hour, weekday counted Monday=0 in IST). They are horizontal, so they are "
+                 "never posted to Facebook or Instagram, and region, series and length are Shorts-only fields. A long-form "
+                 "video at that slot with no fb/ig numbers and blank region/series/length is expected, not a failure.")
+VIDEO_ID = re.compile(r'(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{11}(?![A-Za-z0-9_-])')
+
+
+def _long_ids(videos: list[dict]) -> set[str]:
+    return {str(v['yt_id']) for v in videos if v.get('yt_id') and v.get('format') == 'long'}
+
+
+def screen_longform(findings: dict, videos: list[dict]) -> tuple[dict, list[dict]]:
+    """Drop reports that are only about weekly long-form videos missing Shorts-only data.
+    A report naming any Short too is kept, so a real Shorts fault is never hidden."""
+    long_ids = _long_ids(videos)
+    if not long_ids:
+        return findings, []
+    known = {str(v['yt_id']) for v in videos if v.get('yt_id')}
+    kept, settled = [], []
+    for item in findings.get('active_failures') or []:
+        text = ' '.join(str(item.get(k) or '') for k in ('key', 'title', 'plain', 'evidence'))
+        named = {m for m in VIDEO_ID.findall(text) if m in known}
+        if named and named <= long_ids:
+            settled.append({'key': item['key'], 'title': item.get('title', ''),
+                            'reason': 'Expected: ' + ', '.join(sorted(named)) + ' is the weekly long-form video. '
+                                      'Long-form is horizontal, so it is not posted to Facebook or Instagram and has no '
+                                      'Shorts region, series or length.'})
+        else:
+            kept.append(item)
+    suspects = [s for s in findings.get('suspect_metrics') or []
+                if not (s.get('platform') in ('fb', 'ig') and s.get('video_id') in long_ids)]
+    return {**findings, 'active_failures': kept, 'suspect_metrics': suspects}, settled
