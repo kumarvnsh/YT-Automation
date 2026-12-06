@@ -298,7 +298,7 @@ def summarize_channel(report):
     typical_feed = median([s for s in feed_shares if s is not None]) if any(s is not None for s in feed_shares) else None
     opening = [watch_at(v.get('retention') or [], 0.2) for v in videos]
     typical_opening = median([o for o in opening if o is not None]) if any(o is not None for o in opening) else None
-    attention, details = [], {}
+    attention, breakouts, details = [], [], {}
     for video in videos:
         totals = video.get('totals') or {}
         daily = filled[video['id']]
@@ -324,6 +324,9 @@ def summarize_channel(report):
         if mine is None or len(others) < 5 or median(others) < MIN_TYPICAL_VIEWS:
             continue
         typical = median(others)
+        if mine >= 100 and mine >= 2 * typical:
+            breakouts.append({'id': video['id'], 'title': details[video['id']]['title'], 'published': video.get('published'),
+                              'day': day, 'views': mine, 'typical': typical, 'ratio': round(mine / typical, 3), 'reasons': []})
         if mine >= 0.5 * typical:
             continue
         reasons = []
@@ -346,6 +349,7 @@ def summarize_channel(report):
         attention.append({'id': video['id'], 'title': details[video['id']]['title'], 'published': video.get('published'),
                           'day': day, 'views': mine, 'typical': typical, 'ratio': round(mine / typical, 3), 'reasons': reasons})
     attention.sort(key=lambda row: row['ratio'])
+    breakouts.sort(key=lambda row: row['ratio'], reverse=True)
     traffic = shares(report.get('traffic') or [])
     return {
         'status': 'connected', 'checked_at': report.get('checked_at'), 'window_end': report.get('window_end'),
@@ -354,7 +358,7 @@ def summarize_channel(report):
                      'views': number(row.get('views')), 'share': round(traffic.get(row.get('insightTrafficSourceType'), 0), 4)}
                     for row in (report.get('traffic') or [])[:10] if isinstance(row, dict)],
         'typical_retention': curve, 'typical_view_percentage': typical_pct, 'compare_day': COMPARE_DAY,
-        'attention': attention[:8], 'videos': details, 'video_count': len(details),
+        'attention': attention[:8], 'breakouts': breakouts[:8], 'videos': details, 'video_count': len(details),
         'data_end': str(data_end) if data_end else None,
         'retention_count': sum(bool(v.get('retention')) for v in videos),
     }

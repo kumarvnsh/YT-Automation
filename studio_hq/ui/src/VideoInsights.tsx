@@ -12,7 +12,7 @@ export type Attention = { id: string; title: string; published: string | null; d
 export type ChannelVideoInsights = {
   status: 'connected' | 'error' | 'pending'; error?: string | null; checked_at?: string | null; data_end?: string | null;
   traffic_start?: string | null; traffic?: TrafficRow[]; typical_retention?: [number, number][]; typical_view_percentage?: number | null;
-  compare_day?: number; attention?: Attention[]; videos?: Record<string, VideoDetail>; video_count?: number; retention_count?: number;
+  compare_day?: number; attention?: Attention[]; breakouts?: Attention[]; videos?: Record<string, VideoDetail>; video_count?: number; retention_count?: number;
 };
 
 type Time = (value: string | null) => string;

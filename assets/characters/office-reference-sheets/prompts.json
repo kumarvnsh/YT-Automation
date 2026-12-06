@@ -1,0 +1,25 @@
+{
+  "mode": "built-in image_gen",
+  "characters": [
+    {
+      "name": "jarvis",
+      "prompt": "Use case: stylized-concept\nAsset type: pixel art character reference sheet for a cozy office game\nPixel art character reference sheet for a top-down cozy office game, 3/4 view like Stardew Valley. Single character shown front, back, left side and right side, standing, full body, chunky readable proportions (big head, small body), 1px dark outline, flat shading with one shadow tone, limited 16 colour palette, plain white background, no text, no logo.\nComposition: exactly four equally sized views of the SAME character, evenly spaced in one horizontal row in the order front, back, left-facing side, right-facing side. Same outfit and identity in every view. Full bodies and accessories visible, feet aligned; generous white margin. Crisp square pixel clusters, no antialiasing, no gradients, no labels, no watermark.\nCalm strategist boss, dark side-parted hair, round glasses, purple blazer over a white shirt with a lavender tie, dark trousers, small headset with a pink mic."
+    },
+    {
+      "name": "histold-analyst",
+      "prompt": "Use case: stylized-concept\nAsset type: pixel art character reference sheet for a cozy office game\nPixel art character reference sheet for a top-down cozy office game, 3/4 view like Stardew Valley. Single character shown front, back, left side and right side, standing, full body, chunky readable proportions (big head, small body), 1px dark outline, flat shading with one shadow tone, limited 16 colour palette, plain white background, no text, no logo.\nComposition: exactly four equally sized views of the SAME character, evenly spaced in one horizontal row in the order front, back, left-facing side, right-facing side. Same outfit and identity in every view. Full bodies and accessories visible, feet aligned; generous white margin. Crisp square pixel clusters, no antialiasing, no gradients, no labels, no watermark.\nHistory nerd, curly black hair, glasses, brown cardigan over a cream shirt, navy trousers, holding an old book."
+    },
+    {
+      "name": "shotsnip-analyst",
+      "prompt": "Use case: stylized-concept\nAsset type: pixel art character reference sheet for a cozy office game\nPixel art character reference sheet for a top-down cozy office game, 3/4 view like Stardew Valley. Single character shown front, back, left side and right side, standing, full body, chunky readable proportions (big head, small body), 1px dark outline, flat shading with one shadow tone, limited 16 colour palette, plain white background, no text, no logo.\nComposition: exactly four equally sized views of the SAME character, evenly spaced in one horizontal row in the order front, back, left-facing side, right-facing side. Same outfit and identity in every view. Full bodies and accessories visible, feet aligned; generous white margin. Crisp square pixel clusters, no antialiasing, no gradients, no labels, no watermark.\nEnergetic video clipper, short brown hair, red baseball cap, bright yellow hoodie, dark jeans, white sneakers."
+    },
+    {
+      "name": "debug-and-chill-producer",
+      "prompt": "Use case: stylized-concept\nAsset type: pixel art character reference sheet for a cozy office game\nPixel art character reference sheet for a top-down cozy office game, 3/4 view like Stardew Valley. Single character shown front, back, left side and right side, standing, full body, chunky readable proportions (big head, small body), 1px dark outline, flat shading with one shadow tone, limited 16 colour palette, plain white background, no text, no logo.\nComposition: exactly four equally sized views of the SAME character, evenly spaced in one horizontal row in the order front, back, left-facing side, right-facing side. Same outfit and identity in every view. Full bodies and accessories visible, feet aligned; generous white margin. Crisp square pixel clusters, no antialiasing, no gradients, no labels, no watermark.\nChill developer, orange hair in a bun, pink headphones, teal hoodie, dark joggers, pink sneakers."
+    },
+    {
+      "name": "operations-monitor",
+      "prompt": "Use case: stylized-concept\nAsset type: pixel art character reference sheet for a cozy office game\nPixel art character reference sheet for a top-down cozy office game, 3/4 view like Stardew Valley. Single character shown front, back, left side and right side, standing, full body, chunky readable proportions (big head, small body), 1px dark outline, flat shading with one shadow tone, limited 16 colour palette, plain white background, no text, no logo.\nComposition: exactly four equally sized views of the SAME character, evenly spaced in one horizontal row in the order front, back, left-facing side, right-facing side. Same outfit and identity in every view. Full bodies and accessories visible, feet aligned; generous white margin. Crisp square pixel clusters, no antialiasing, no gradients, no labels, no watermark.\nOps engineer, buzz cut, orange hi-vis vest with yellow stripes over a dark shirt, grey cargo pants, headset."
+    }
+  ]
+}

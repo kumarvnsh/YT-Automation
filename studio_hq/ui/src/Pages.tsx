@@ -12,6 +12,7 @@ import { DncControls, DncLive, DncPosts, DncStats, dncCalendarEvents } from './D
 import { ShotsnipPicks } from './ShotsnipPicks';
 import { BotsPage } from './Bots';
 import { OfficePage, officeActivity, officeStats } from './Office';
+import { officeMoments } from './OfficeEffects';
 import { ClipsPage } from './Media';
 import { AiSettingsPanel, AskShotsnip, CommentaryControl, HistoldStrategyControls, WatchWorker } from './Owner';
 import { AgentPanel, LiveOperations, LiveTimers, OriginalTools, Targets, type ShotsnipWorkspace } from './Workspaces';
@@ -267,7 +268,7 @@ export function SystemPage({ snapshot, time, send, busy, sub }: PageProps) {
 export function BotsSection({ snapshot, time, send, busy, sub }: PageProps) {
   const bots = snapshot.phase3?.bots;
   if (!bots) return <Waiting what="bot workspace" />;
-  if (sub === 'office') return <OfficePage data={bots} time={time} busy={busy} send={send} activity={officeActivity(snapshot)} stats={officeStats(snapshot)} />;
+  if (sub === 'office') return <OfficePage data={bots} time={time} busy={busy} send={send} activity={officeActivity(snapshot)} stats={officeStats(snapshot)} moments={officeMoments(snapshot.video_insights)} />;
   const channel = sub === 'shotsnip' || sub === 'debugandchill' ? sub : 'histold';
   return <BotsPage data={bots} channel={channel} busy={busy} send={send} time={time} recent={latest(snapshot.commands, 'bot_action')} />;
 }

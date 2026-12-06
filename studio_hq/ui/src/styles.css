@@ -1010,6 +1010,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .scope-debugandchill { --chart-top: #9ff0e3; --chart-bottom: #1aa595; --chart-selected: #d5fbf4; }
 
 /* Bot office */
+.office-camera-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 4px 12px; color: #c8d0e2; font-size: 13px; }
+.office-camera-tools .action { min-height: 44px; flex: none; gap: 10px; }
+.office-camera-tools kbd { border: 1px solid #5d6880; border-radius: 4px; padding: 2px 4px; font-size: 10px; }
+.office-camera-tools .action:disabled { opacity: .5; cursor: default; }
+.office-camera-tools button:focus-visible { outline: 3px solid #c9a7ff; outline-offset: 2px; }
+.office-art-status { padding: 6px 12px; font-size: 13px; color: #e4d8fa; }
+.office-moments:empty { display: none; }
+.office-moments p { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.office-alarm-note { color: #ffd4d9; background: #48232f; border: 1px solid #a24a60; }
+.office-celebration-note { color: #fff0bc; background: #3e3520; border: 1px solid #9c823c; }
+.office-sprite-face { display: block; width: 40px; height: 40px; flex: none; image-rendering: pixelated;
+  background-size: 160px 160px; background-position: 0 0; background-repeat: no-repeat; }
 .office-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .office-count { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .office-count i { width: 10px; height: 10px; border-radius: 3px; background: #607d8b; }
@@ -1019,10 +1031,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .office-panel { padding: 10px; background: linear-gradient(160deg, #1b2030, #151a26); overflow: hidden; }
 .office-stage { position: relative; width: 100%; aspect-ratio: 960 / 600; border-radius: 10px; overflow: hidden; container-type: inline-size;
   max-width: max(760px, calc((100vh - 140px) * 1.6)); margin: 0 auto; }
-.office-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.office-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: pointer; }
 .office-layer { position: absolute; inset: 0; pointer-events: none; }
 .office-tag { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 8px 3px 6px; min-height: 22px; border: 1px solid color-mix(in srgb, var(--tag) 70%, transparent); border-radius: 999px;
+  padding: 3px 8px 3px 6px; min-height: 44px; border: 1px solid color-mix(in srgb, var(--tag) 70%, transparent); border-radius: 10px;
   background: #121826e8; color: #f4f6fb; backdrop-filter: blur(2px);
   font: 700 clamp(9px, 1.2cqi, 12px)/1.1 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: .01em; white-space: nowrap;
   box-shadow: 0 2px 6px #0007; }
@@ -1078,18 +1090,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .office-panel { padding: 8px 0 6px; border-radius: 14px; scroll-margin-top: 84px; }
   .office-rooms { display: flex; gap: 6px; overflow-x: auto; padding: 0 8px 8px; scrollbar-width: none; }
   .office-rooms::-webkit-scrollbar { display: none; }
-  .office-rooms button { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 4px 11px;
+  .office-rooms button { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 4px 11px;
     border: 1px solid #ffffff1f; border-radius: 999px; background: #121826; color: var(--ink-2); font-size: 12px; font-weight: 600; }
   .office-rooms button i { width: 8px; height: 8px; border-radius: 50%; background: var(--tag); }
   .office-rooms button:active { background: var(--hover); }
   .office-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
     scroll-padding: 0 8px; padding: 0 8px; }
   .office-stage { width: 780px; max-width: none; border-radius: 10px; }
-  .office-tag { font-size: 10px; min-height: 22px; padding: 3px 8px 3px 6px; }
+  .office-tag { font-size: 10px; min-height: 44px; padding: 3px 8px 3px 6px; }
+  .office-camera-tools { padding: 4px 10px 10px; font-size: 12px; }
   .office-chip { font-size: 9px; max-width: 26%; }
   .office-hint { display: block; margin: 6px 12px 0; color: var(--muted); font-size: 11px; text-align: center; }
 }
-@media (prefers-reduced-motion: reduce) { .office-think i { animation: none; opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .office-think b, .office-tag.uploading > i { animation: none; opacity: .8; } }
 
 /* Debug and Chill on the Plan calendar */
 :root { --dnc: #4fd8c4; --dnc-text: #a7f3e8; --dnc-soft: #123530; }

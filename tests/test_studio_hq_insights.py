@@ -79,6 +79,27 @@ class Summary(unittest.TestCase):
     def test_error_report_is_summarised_without_data(self):
         self.assertEqual(vi.summarize_channel({'status': 'error', 'error': 'Expired'}), {'status': 'error', 'error': 'Expired'})
 
+    def test_breakout_is_reported_separately_from_slow_starters_at_the_same_age(self):
+        fast = video('fast', '2026-11-03', [100, 50, 50])
+        result = vi.summarize_channel(self.report(fast))
+        self.assertEqual(result['attention'], [])
+        self.assertEqual([row['id'] for row in result['breakouts']], ['fast'])
+        row = result['breakouts'][0]
+        self.assertEqual(row['day'], 3)
+        self.assertEqual(row['views'], 200)
+        self.assertEqual(row['typical'], 90)  # First three days of peers, not their lifetime views.
+        self.assertAlmostEqual(row['ratio'], 2.222)
+
+    def test_breakouts_need_enough_peers_and_meaningful_views(self):
+        fast = video('fast', '2026-11-01', [80, 60, 40, 20, 10])
+        report = self.report(fast)
+        self.assertEqual(len(vi.summarize_channel(report)['breakouts']), 1)
+        report['videos'] = report['videos'][:4] + [fast]
+        self.assertEqual(vi.summarize_channel(report)['breakouts'], [])
+        tiny = {'status': 'connected', 'videos': [video(f'v{i}', '2026-11-01', [3, 2, 1, 1]) for i in range(6)]
+                + [video('fast', '2026-11-01', [10, 10, 10, 10])]}
+        self.assertEqual(vi.summarize_channel(tiny)['breakouts'], [])
+
 
 class Refresh(unittest.TestCase):
     def config(self, folder):
