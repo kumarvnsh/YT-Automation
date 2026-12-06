@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T00:01:32.494092+00:00",
+  "updated": "2026-12-06T04:01:22.504921+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -335,7 +335,7 @@
     {
       "video_id": "-afjF_lGaGg",
       "platform": "yt",
-      "views": 9,
+      "views": 10,
       "reason": "0.0% average viewed reported with 9 public views; likely Analytics/public-count mismatch"
     },
     {
