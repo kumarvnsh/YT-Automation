@@ -459,11 +459,36 @@ function drawStatic(c: Ctx) {
   rect(c, 340, 520, 46, 36, '#2a2433'); rect(c, 344, 524, 38, 28, '#3a3446'); // studio couch
 }
 
-type Particle = { x: number; y: number; born: number; kind: 'heart' | 'like' | 'play'; drift: number };
+type Particle = { x: number; y: number; born: number; kind: 'heart' | 'like' | 'play' | 'spark'; drift: number; color?: string };
+
+/** How dark the office gets, from the IST hour: lights on in the evening, full night after 19:30, sunrise from 05:00. */
+function darkness(hourIst: number) {
+  if (hourIst >= 7 && hourIst < 17) return 0;
+  if (hourIst >= 17 && hourIst < 19.5) return (hourIst - 17) / 2.5 * .42;
+  if (hourIst >= 5 && hourIst < 7) return (7 - hourIst) / 2 * .42;
+  return .42;
+}
+
+type Emote = 'ask' | 'alert' | 'done' | 'go';
+/** A small pixel speech bubble beside a bot's head. */
+function bubble(c: Ctx, x: number, y: number, kind: Emote, t: number, pop: number) {
+  const s = Math.min(1, pop * 4); // quick pop-in
+  if (s <= 0) return;
+  const bx = Math.round(x), by = Math.round(y + Math.sin(t * 3) * 1.2 + (1 - s) * 4);
+  c.globalAlpha = s;
+  rect(c, bx - 1, by - 1, 16, 14, OUTLINE); rect(c, bx, by, 14, 12, '#fffdf5');
+  rect(c, bx + 1, by + 12, 4, 2, OUTLINE); rect(c, bx + 2, by + 12, 2, 1, '#fffdf5'); // tail
+  if (kind === 'alert') { rect(c, bx + 6, by + 2, 2, 5, '#ff5252'); rect(c, bx + 6, by + 8, 2, 2, '#ff5252'); }
+  if (kind === 'ask') { rect(c, bx + 5, by + 2, 4, 1, '#e09400'); rect(c, bx + 8, by + 3, 1, 2, '#e09400'); rect(c, bx + 6, by + 5, 2, 2, '#e09400'); rect(c, bx + 6, by + 8, 2, 2, '#e09400'); }
+  if (kind === 'done') { rect(c, bx + 3, by + 6, 2, 2, '#22a86a'); rect(c, bx + 5, by + 7, 2, 2, '#22a86a'); rect(c, bx + 7, by + 5, 2, 2, '#22a86a'); rect(c, bx + 9, by + 3, 2, 2, '#22a86a'); }
+  if (kind === 'go') { rect(c, bx + 6, by + 2, 2, 8, '#7c8cff'); rect(c, bx + 3, by + 5, 8, 2, '#7c8cff'); rect(c, bx + 4, by + 3, 2, 2, '#b3bcff'); rect(c, bx + 8, by + 7, 2, 2, '#b3bcff'); }
+  c.globalAlpha = 1;
+}
 
 /* ---------- movement ---------- */
 
-type Agent = { pos: Point; path: Point[]; seated: boolean; walk: number; restUntil: number; spot: number | null; phone: boolean; blinkAt: number };
+type Agent = { pos: Point; path: Point[]; seated: boolean; walk: number; restUntil: number; spot: number | null; phone: boolean; blinkAt: number;
+  status: Status; doneId: string | null; emote: { kind: Emote; at: number; until: number } | null; burst: number };
 
 function roomOf(p: Point) { return rooms.find(r => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h)?.id ?? 'corridor'; }
 
@@ -505,10 +530,18 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
       const home = homes[bot.id] ?? spareDesks[index % spareDesks.length];
       const target = bot.status === 'uploading' ? STUDIO_SPOT : deskStatus(bot.status) ? seat(home) : null;
       let agent = agents.current.get(bot.id);
+      if (agent) {
+        // Reactions to what just changed: a tick and confetti for a finished report, a spark when work starts.
+        const now = performance.now() / 1000;
+        const doneId = bot.lastDone?.id ?? null;
+        if (doneId && doneId !== agent.doneId) { agent.emote = { kind: 'done', at: now, until: now + 4 }; agent.burst = now; }
+        else if (['working', 'producing'].includes(bot.status) && !['working', 'producing'].includes(agent.status)) agent.emote = { kind: 'go', at: now, until: now + 3 };
+        agent.doneId = doneId; agent.status = bot.status;
+      }
       if (!agent) {
         const spot = target ? null : index % spots.length;
         agent = { pos: target ? { ...target } : { ...spots[spot!] }, path: [], seated: deskStatus(bot.status), walk: 0, restUntil: 0,
-          spot, phone: index % 2 === 0, blinkAt: Math.random() * 4 };
+          spot, phone: index % 2 === 0, blinkAt: Math.random() * 4, status: bot.status, doneId: bot.lastDone?.id ?? null, emote: null, burst: 0 };
         if (spot !== null) taken.add(spot);
         agents.current.set(bot.id, agent);
         return;
@@ -669,6 +702,40 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
       });
       items.sort((p, q) => p.y - q.y).forEach(item => item.draw());
 
+      // evening and night: the office dims with IST time and screens, lamps and neon carry the light
+      const ist = new Date(Date.now() + 330 * 60000);
+      const dark = darkness(ist.getUTCHours() + ist.getUTCMinutes() / 60);
+      if (dark > 0) {
+        rect(c, 0, 56, W, H - 56, `rgba(10,14,38,${dark.toFixed(3)})`);
+        c.save(); c.globalCompositeOperation = 'lighter';
+        const k = dark / .42;
+        for (const [lx, ly, r, col] of [[172, 180, 120, '#ffd9a0'], [804, 180, 120, '#ffd9a0'], [172, 470, 120, '#ffd9a0'], [790, 520, 110, '#ffb070'],
+          [482, 90, 80, '#4fd8c4'], [800, 362, 60, '#3ddc97']] as const) glow(c, lx, ly, r, col, .12 * k);
+        list.forEach(bot => {
+          const d = homes[bot.id], a = agents.current.get(bot.id);
+          if (d && a?.seated && bot.status !== 'idle') glow(c, d.x + d.w - 19, d.y - 6, 40, screenColor[bot.status], .3 * k);
+        });
+        if (uploading.length) glow(c, 512, 446, 80, '#fff3d6', .35 * k);
+        c.restore();
+      }
+
+      // speech bubbles: a question while a decision waits, a warning for problems, short pops for news
+      list.forEach(bot => {
+        const a = agents.current.get(bot.id);
+        if (!a) return;
+        const top = a.pos.y - (a.seated ? 32 : 37);
+        let kind: Emote | null = null, pop = 1;
+        if (a.emote && t < a.emote.until) { kind = a.emote.kind; pop = t - a.emote.at; if (a.emote.until - t < .25) pop = (a.emote.until - t); }
+        else if (bot.status === 'approval') kind = 'ask';
+        else if (bot.status === 'alert' || bot.status === 'error') kind = 'alert';
+        if (kind) bubble(c, a.pos.x + 10, top - 6, kind, t + a.pos.x, still ? 1 : pop);
+        if (a.burst && !still) {
+          for (let i = 0; i < 10; i++) particles.push({ x: a.pos.x, y: top, born: t, kind: 'spark', drift: (i - 4.5) / 2.2,
+            color: ['#ffcf35', '#3ddc97', '#ff5c8a', '#7fb0ff'][i % 4] });
+          a.burst = 0;
+        }
+      });
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i], age = t - pt.born;
         if (age > 2.2) { particles.splice(i, 1); continue; }
@@ -676,6 +743,7 @@ export function Office({ bots, selected, select }: { bots: OfficeBot[]; selected
         const px = pt.x + Math.sin(age * 3) * 3 + pt.drift * age * 6, py = pt.y - age * 26;
         if (pt.kind === 'heart') heart(c, px, py, '#ff5c8a');
         else if (pt.kind === 'like') { rect(c, px, py + 3, 3, 5, '#3987e5'); rect(c, px + 3, py + 2, 5, 6, '#3987e5'); rect(c, px + 4, py - 1, 2, 3, '#3987e5'); }
+        else if (pt.kind === 'spark') { const sx = pt.x + pt.drift * age * 22, sy = pt.y - 18 * age + 30 * age * age; rect(c, sx, sy, 3, 3, pt.color ?? '#ffcf35'); }
         else { rect(c, px, py, 10, 7, '#d9463f'); rect(c, px + 4, py + 2, 1, 3, '#fff'); rect(c, px + 5, py + 3, 1, 1, '#fff'); }
         c.globalAlpha = 1;
       }
@@ -789,9 +857,8 @@ export function OfficePage({ data, time, busy, send, activity = {} }: { data: Bo
       {counts.map(([s, n]) => <span key={s} className={'office-count ' + s}><i aria-hidden="true" />{n} {statusLabel[s].toLowerCase()}</span>)}
       <span className="insights-updated">Tap a name to see what that bot is doing.</span>
     </div>
-    <div className="office-split">
-      <section className="panel office-panel"><Office bots={bots} selected={selected} select={setPicked} /></section>
-      <div className="page-stack">
+    <section className="panel office-panel"><Office bots={bots} selected={selected} select={setPicked} /></section>
+    <div className="office-below">
         {bot && <Detail bot={bot} time={time} />}
         <section className="panel office-feed">
           <div className="panel-head"><div><h2>Office feed</h2><p>Latest steps from every bot, newest first.</p></div></div>
@@ -800,7 +867,6 @@ export function OfficePage({ data, time, busy, send, activity = {} }: { data: Bo
             <span><b style={{ color: channelColor[row.channel] }}>{name(row.bot)}</b> <small>{channelName[row.channel]}</small><br />{row.note}</span>
           </li>)}</ul> : <p className="empty">Nothing yet.</p>}
         </section>
-      </div>
     </div>
     {labs.length > 0 && <GrowthLabs labs={labs} time={time} busy={busy} send={send} />}
     <section className="office-roster" aria-label="Bots">
