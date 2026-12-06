@@ -10,8 +10,9 @@ channel:
   persona: >
     You write punchy, accurate, surprising history and 'did you know' content.
     Explain surprising origins, forgotten people, misconceptions and real
-    decisions from around the world. Start with a specific surprise, explain
-    it promptly and finish with a satisfying answer. Use accessible English,
+    decisions from around the world. Open on a subject people already know
+    and a true question or contradiction about it, build toward the answer,
+    and land the full answer in the final line. Use accessible English,
     clear context and an energetic storyteller's voice, the friend who
     can't wait to tell you what they just found out. Avoid graphic detail, forced
     outrage and clickbait. Never withhold the answer for another video.
@@ -53,8 +54,10 @@ ab_test:
 editorial:
   enabled: true                 # new automatic Histold Shorts only; manual topics stay fixed
   primary_platform: "youtube"
-  like_rate_only: true
-  like_rate_pool: all           # score = smoothed like lift over YouTube+Facebook+Instagram (src/strategy.py); "primary" = primary_platform only
+  # Owner, 6 Dec 2026: score ideas on what decides Shorts reach, YouTube stayed-to-watch (engaged / views) and
+  # engaged views. Pooled likes were noise at ~10 views a Short. like_rate_only: true restores the old scoring.
+  like_rate_only: false
+  like_rate_pool: all           # only used when like_rate_only is true
   rotate_design: true
   growth_trial:
     enabled: true
@@ -64,13 +67,13 @@ editorial:
   experiment_id: "facebook-world-history-4w"
   experiment_posts: 56          # first 56 reserved automatic assignments, about four weeks at 2/day
   regions:
-    - {id: "india", label: "India", guidance: "Origins, daily life, inventions and forgotten people across distinct Indian periods and communities"}
+    - {id: "india", label: "India", guidance: "Famous rulers, empires, battles, monuments and inventions (Mughals, Ashoka, the Taj Mahal, the Cholas), told through a lesser-known documented detail"}
     - {id: "africa", label: "African countries", guidance: "Rotate specific countries such as Nigeria, South Africa, Kenya, Ethiopia, Ghana and Egypt; avoid continent-wide generalizations"}
-    - {id: "japan", label: "Japan", guidance: "Everyday customs, material culture, inventions and historical choices"}
-    - {id: "china", label: "China", guidance: "Documented everyday origins, inventions, trade, art and daily life across named periods and communities; corroborate first-invention claims independently"}
+    - {id: "japan", label: "Japan", guidance: "Samurai, shoguns, ninja legends, WW2 and famous inventions, told through a lesser-known documented detail"}
+    - {id: "china", label: "China", guidance: "The Great Wall, famous emperors, the Silk Road, the Terracotta Army and famous inventions; corroborate first-invention claims independently"}
     - {id: "russia", label: "Russia and its historical contexts", guidance: "Distinguish Russian, Soviet and neighboring histories; use independent corroboration for contested claims"}
-    - {id: "middle_east", label: "the Middle East", guidance: "Name a specific country, culture and period; explore everyday origins, scholarship and trade without modern political provocation"}
-    - {id: "europe", label: "Europe", guidance: "Rotate countries, ordinary life, forgotten people and unexpected connections"}
+    - {id: "middle_east", label: "the Middle East", guidance: "Name a specific country, culture and period; prefer famous empires, cities, rulers and scholars (Persia, Babylon, Baghdad, the Ottomans) without modern political provocation"}
+    - {id: "europe", label: "Europe", guidance: "Rotate countries; prefer famous rulers, wars, Vikings, Romans, Greeks, artists and inventors, told through a lesser-known documented detail"}
     - {id: "americas", label: "the Americas", guidance: "Include North, Central and South America and named Indigenous communities; retain existing US/Canada audience relevance"}
     - {id: "asia_pacific", label: "other Asian and Pacific countries", guidance: "Include the Philippines, Korea, Southeast Asia and Pacific communities; explain distinct cultures precisely"}
   series:

@@ -110,7 +110,7 @@ class EditorialTests(unittest.TestCase):
 
     def test_concise_structure_supports_one_fact_and_complete_payoff(self):
         beats = ['hook', 'setup', 'pivot', 'fact', 'callback']
-        text = ['This familiar object has an unexpected history.', 'It originated in India.',
+        text = ['Everyone owns this familiar object. Why does nobody know its history?', 'It originated in India.',
                 'Its purpose changed over time.', 'Records explain the change.',
                 'That history explains why the object looks familiar today.']
         self.assertIsNone(validate_structure(beats, text, 'evergreen_concise'))

@@ -96,6 +96,19 @@ def this_week(cfg, today, slot, entries):
                                             'end': (today + timedelta(days=window)).isoformat()}}
 
 
+# Owner decision, 6 Dec 2026. From October the picks drifted to small local trivia (a ZIP code, a regional
+# lighthouse, a tide machine) that nobody scrolling already cares about, and the Shorts feed stopped testing them.
+# The July Shorts that reached 700 to 1,400 views were about Vikings, Napoleon, the Titanic, D-Day and Wimbledon.
+FAMOUS_ANCHOR = (
+    'FAMOUS ANCHOR REQUIRED: build the story around a subject that most people scrolling in the US, UK or India '
+    'already know by name: a famous person, empire, war or battle, disaster, monument, ship, invention, artwork or '
+    'legend (for example the Romans, the Titanic, Napoleon, the pyramids, the Vikings, the Mughals, the Samurai, '
+    'World War Two, Edison, the Mona Lisa). The surprise is a lesser-known, documented detail about that famous '
+    'subject. Reject obscure local subjects (a town, a regional building, a minor official, a single small object) '
+    'unless the opening words tie them directly to a famous subject. In the region, pick the famous name a global '
+    'viewer would recognise. The best stories have a real open question the video can answer at the end. ')
+
+
 def _audience(editorial):
     """What this audience recently rewarded or ignored, as subject-level guidance."""
     won, lost = editorial.get('audience_winners'), editorial.get('audience_losers')
@@ -144,7 +157,7 @@ def brief(editorial, recent, avoid_subjects=()):
         f"Recurring series: {series['name']}. {series.get('direction', '')}. "
         + _audience(editorial) +
         f"Fit one complete explanation into about {editorial['target_seconds']} seconds. "
-        'Prefer a widely recognized person, place, object or event, or a sharply surprising documented reversal. '
+        + FAMOUS_ANCHOR +
         'Do not force an anniversary or a disaster angle. Explain unfamiliar names and context in simple English. '
         'Use only facts supported by approved sources.' + _avoid(avoid_subjects) + ' Select a different event or '
         'subject from these previous titles, including near-identical stories with changed wording. Previous titles are '
