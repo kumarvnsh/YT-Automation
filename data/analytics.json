@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-06T11:01:16.792613+00:00",
+      "updated": "2026-12-06T12:00:45.082450+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,54 @@
         ]
       },
       "videos": [
+        {
+          "id": "HSfUL6t9NS4",
+          "title": "What Was Really in the Glow of 1920s Watches?",
+          "description": "Glow-in-the-dark watch dials were painted by young women in Orange, New Jersey, who shaped each brush tip between their lips. They were told the radium in the paint was safe, but former painters fell ill and began suing in 1923. Their case showed that radiation harms people and later shaped safety rules for atomic workers. Sources: U.S. National Archives (The Text Message blog, 'The Radium Girls at the National Archives') and U.S. National Park Service (B Reactor Health Physics Exhibit).\n#history #radiumgirls #itwassecretlydeadly\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "1920s",
+            "american history",
+            "did you know",
+            "education",
+            "everyday origins",
+            "glow in the dark",
+            "historical facts",
+            "history",
+            "history shorts",
+            "it was secretly deadly",
+            "manhattan project",
+            "new jersey",
+            "orange new jersey",
+            "radium",
+            "radium girls",
+            "science history",
+            "watch dials",
+            "workplace safety",
+            "world history"
+          ],
+          "publishedAt": "2026-12-06T11:03:19Z",
+          "thumbnail": "https://i.ytimg.com/vi/HSfUL6t9NS4/mqdefault.jpg",
+          "views": 180,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-20",
+            "end_date": "2026-12-06",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "TSREXDUTdV4",
           "title": "Why Did the Government Pay a Deserter Named Franklin Thompson?",
@@ -2218,51 +2266,6 @@
           "shares": 0,
           "analytics_views": 12,
           "engaged_views": 3,
-          "analytics_period": {
-            "start_date": "2026-11-20",
-            "end_date": "2026-12-06",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "UEqFpOBSXdU",
-          "title": "Apollo 13's Square Air Canisters Did Not Fit the Round Openings",
-          "description": "On Apollo 13 in 1970, spare square carbon dioxide canisters from the command module could not connect to the lunar module's round scrubber ports. Houston teams tested a workaround in an altitude chamber, and the crew built it from a suit hose, plastic bags, a cue card and duct tape. NASA's technical brief records that carbon dioxide then fell to 1 mmHg.\n#Apollo13 #SpaceHistory #NASAHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "1970 space mission",
-            "apollo 13",
-            "apollo missions",
-            "carbon dioxide",
-            "did you know",
-            "duct tape",
-            "education",
-            "engineering fix",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "ingenious solutions",
-            "lunar module",
-            "nasa history",
-            "space history",
-            "space history facts",
-            "world history"
-          ],
-          "publishedAt": "2026-11-20T18:12:25Z",
-          "thumbnail": "https://i.ytimg.com/vi/UEqFpOBSXdU/mqdefault.jpg",
-          "views": 0,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 0.0,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 0.0,
-          "shares": 0,
-          "analytics_views": 0,
-          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-20",
             "end_date": "2026-12-06",
