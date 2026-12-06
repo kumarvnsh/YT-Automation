@@ -1,0 +1,37 @@
+﻿{
+    "source":  "Built-in ImageGen, normalized with build_office_sprites.ps1",
+    "palette":  {
+                    "props":  64,
+                    "characters":  16,
+                    "tiles":  64
+                },
+    "anchor":  [
+                   16,
+                   31
+               ],
+    "columns":  4,
+    "frameMilliseconds":  120,
+    "characters":  [
+                       "jarvis",
+                       "histold",
+                       "shotsnip",
+                       "debugandchill",
+                       "operations"
+                   ],
+    "rows":  [
+                 "down",
+                 "left",
+                 "right",
+                 "up"
+             ],
+    "propAtlases":  [
+                        "strategy-props",
+                        "studio-props",
+                        "operations-props",
+                        "histold-props",
+                        "shotsnip-props",
+                        "debugandchill-props"
+                    ],
+    "frameSize":  32,
+    "propCellSize":  64
+}

@@ -2,12 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BotChannel, BotWorkspace } from './Bots';
 import type { Send } from './Controls';
 import { GrowthLabs, type GrowthView } from './GrowthLab';
+import { artUrl, drawSprite, loadOfficeArt, pixelText, pixelTextWidth, roomProp, tile, tileFloor, type Direction, type OfficeArt } from './OfficeArt';
+import { cameraTarget, easeCamera, overview, project, unproject, type OfficeMoment } from './OfficeEffects';
+import { officeRoute } from './OfficeNavigation';
+import { drawRoomFixtures, drawRoomDesk, drawRoomChair, drawRoomMonitor, channelAtlases } from './OfficeRooms';
 
 /**
  * The bot office: a small pixel-art social media agency. Each channel has a pod, Jarvis runs the strategy room,
  * Operations watches the NOC screens, and the content studio lights up ON AIR while a channel is uploading.
  * Bots with work sit at their desk (monitor = state); idle bots take a break in the café.
- * Drawn procedurally on one canvas; names and status chips are HTML on top so they stay sharp and clickable.
+ * 32px sprite and tile atlases on one canvas; names and status chips stay accessible HTML.
  */
 
 type Time = (value: string | null) => string;
@@ -16,7 +20,7 @@ type Task = BotChannel['tasks'][number];
 type Status = 'uploading' | 'working' | 'producing' | 'approval' | 'alert' | 'error' | 'queued' | 'onduty' | 'idle';
 type Point = { x: number; y: number };
 
-const W = 960, H = 600, CORRIDOR = 314;
+const W = 960, H = 600;
 const channelName: Record<ChannelId, string> = { histold: 'Histold', shotsnip: 'Shotsnip', debugandchill: 'Debug and Chill' };
 const channelColor: Record<ChannelId, string> = { histold: '#7fb0ff', shotsnip: '#ffcf35', debugandchill: '#4fd8c4' };
 const statusLabel: Record<Status, string> = { uploading: 'Uploading', working: 'Working', producing: 'Making a post', approval: 'Needs your decision',
@@ -48,11 +52,6 @@ const homes: Record<string, Desk> = {
   debugandchill: { x: 40, y: 410, w: 84, accent: channelColor.debugandchill },
   operations: { x: 672, y: 404, w: 84, accent: '#ff9f5a' },
 };
-const spareDesks: Desk[] = [
-  { x: 190, y: 128, w: 84, accent: channelColor.histold }, { x: 40, y: 216, w: 84, accent: channelColor.histold }, { x: 190, y: 216, w: 84, accent: channelColor.histold },
-  { x: 822, y: 128, w: 84, accent: channelColor.shotsnip }, { x: 672, y: 216, w: 84, accent: channelColor.shotsnip }, { x: 822, y: 216, w: 84, accent: channelColor.shotsnip },
-  { x: 190, y: 410, w: 84, accent: channelColor.debugandchill }, { x: 40, y: 500, w: 84, accent: channelColor.debugandchill }, { x: 190, y: 500, w: 84, accent: channelColor.debugandchill },
-];
 const seat = (desk: Desk): Point => ({ x: desk.x + (desk.boss ? 30 : 26), y: desk.y + 4 });
 const STUDIO_SPOT: Point = { x: 512, y: 486 };
 
@@ -61,17 +60,6 @@ const spots: Point[] = [
   { x: 706, y: 584 }, { x: 300, y: 320 }, { x: 852, y: 552 }, { x: 600, y: 324 }, { x: 760, y: 584 },
   { x: 902, y: 586 }, { x: 150, y: 320 }, { x: 930, y: 518 }, { x: 812, y: 588 }, { x: 420, y: 326 },
 ];
-
-type Look = { skin: string; hair: string; hairStyle: 'short' | 'side' | 'curly' | 'bun' | 'buzz'; top: string; topStyle: 'blazer' | 'hoodie' | 'tee' | 'vest' | 'cardigan';
-  inner: string; pants: string; shoes: string; hat?: 'cap' | 'beanie'; hatColor?: string; glasses?: boolean; headphones?: string; headset?: boolean };
-const looks: Record<string, Look> = {
-  jarvis: { skin: '#f1c9a0', hair: '#2b1d16', hairStyle: 'side', top: '#3b2f63', topStyle: 'blazer', inner: '#f5f1ff', pants: '#1f2230', shoes: '#111', glasses: true, headset: true },
-  histold: { skin: '#d9a273', hair: '#1d1d22', hairStyle: 'curly', top: '#8a5a3c', topStyle: 'cardigan', inner: '#e9dfcf', pants: '#2e3a4f', shoes: '#3a2a1f', glasses: true },
-  shotsnip: { skin: '#b7794a', hair: '#3a261a', hairStyle: 'short', top: '#f0b400', topStyle: 'hoodie', inner: '#fff3c4', pants: '#23262f', shoes: '#f2f2f2', hat: 'cap', hatColor: '#e53935' },
-  debugandchill: { skin: '#f6d2b5', hair: '#ff7a45', hairStyle: 'bun', top: '#1aa595', topStyle: 'hoodie', inner: '#c8fff5', pants: '#202634', shoes: '#ff5c8a', headphones: '#ff5c8a' },
-  operations: { skin: '#8a5a36', hair: '#101010', hairStyle: 'buzz', top: '#ef6c00', topStyle: 'vest', inner: '#2b3140', pants: '#3a4352', shoes: '#111', headset: true },
-};
-const fallbackLook: Look = { skin: '#f1c27d', hair: '#424242', hairStyle: 'short', top: '#78909c', topStyle: 'tee', inner: '#ddd', pants: '#37474f', shoes: '#111' };
 
 export type OfficeBot = { id: string; name: string; role: string; mission: string; status: Status; channel: ChannelId | null;
   chip: string; task: (Task & { channel: ChannelId }) | null; lastDone: (Task & { channel: ChannelId }) | null;
@@ -206,7 +194,10 @@ const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFracti
 
 type Ctx = CanvasRenderingContext2D;
 const rect = (c: Ctx, x: number, y: number, w: number, h: number, color: string) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), w, h); };
-const shadow = (c: Ctx, x: number, y: number, w: number, h = 3) => rect(c, x, y, w, h, 'rgba(20,16,30,.18)');
+const shadow = (c: Ctx, x: number, y: number, w: number, h = 3) => {
+  c.save(); c.shadowColor = '#17132355'; c.shadowBlur = 8; c.shadowOffsetY = 2;
+  rect(c, x, y, w, h, '#17132330'); c.restore();
+};
 
 function glow(c: Ctx, x: number, y: number, r: number, color: string, alpha = .35) {
   const g = c.createRadialGradient(x, y, 0, x, y, r);
@@ -216,10 +207,10 @@ function glow(c: Ctx, x: number, y: number, r: number, color: string, alpha = .3
 
 function neon(c: Ctx, text: string, x: number, y: number, color: string, size = 13, flicker = 1) {
   c.save();
-  c.font = `bold ${size}px "Cascadia Mono", Consolas, monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.shadowColor = color; c.shadowBlur = 10 * flicker; c.fillStyle = color; c.globalAlpha = .55 + .45 * flicker;
-  c.fillText(text, x, y);
-  c.shadowBlur = 0; c.globalAlpha = 1; c.fillStyle = '#ffffff'; c.globalAlpha = .55 * flicker; c.fillText(text, x, y);
+  const scale = size >= 12 ? 2 : 1;
+  c.shadowColor = color; c.shadowBlur = 6 * flicker; c.globalAlpha = .55 + .45 * flicker;
+  pixelText(c, text, x, y, color, scale);
+  c.shadowBlur = 0; c.globalAlpha = 1; pixelText(c, text, x, y, color, scale);
   c.restore();
 }
 
@@ -228,17 +219,10 @@ function heart(c: Ctx, x: number, y: number, color: string) {
   c.fillStyle = color; for (const [a, b] of px) c.fillRect(Math.round(x) + a * 2, Math.round(y) + b * 2, 2, 2);
 }
 
-function plant(c: Ctx, x: number, y: number, t: number, big = false) {
-  const s = big ? 1.4 : 1;
-  rect(c, x - 7 * s, y - 9 * s, 14 * s, 11 * s, '#e7ded1'); rect(c, x - 7 * s, y - 9 * s, 14 * s, 2, '#fff');
-  rect(c, x - 7 * s, y + 1 * s, 14 * s, 1, 'rgba(0,0,0,.15)');
-  const sway = Math.sin(t * 1.3 + x) * 1.2;
-  const leaves: [number, number, number, string][] = [[-9, -19, 8, '#2f9e5b'], [1, -27, 9, '#3cb371'], [6, -18, 8, '#2f9e5b'], [-4, -23, 7, '#57c98a'], [-2, -15, 6, '#278a4e']];
-  for (const [dx, dy, size, col] of leaves) rect(c, x + dx * s + sway * (dy < -20 ? 1 : .5), y + dy * s, size * s, size * s * .8, col);
-}
 
-function floor(c: Ctx, room: Room) {
+function floor(c: Ctx, room: Room, art: OfficeArt | null) {
   const { x, y, w, h } = room;
+  if (tileFloor(c, art, { oak: 0, carpet: 1, studio: 2, cafe: 3 }[room.floor], x, y, w, h)) return;
   if (room.floor === 'oak') {
     for (let row = 0; row < h; row += 12) {
       const offset = (row / 12) % 2 ? 36 : 0;
@@ -259,7 +243,9 @@ function floor(c: Ctx, room: Room) {
 }
 
 function glassWall(c: Ctx, x: number, y: number, w: number, h: number, color: string) {
+  shadow(c, x + 3, y + 4, w, h);
   rect(c, x, y, w, h, 'rgba(190,225,255,.35)');
+  if (h > w) { rect(c, x + w, y, 3, h, '#14253640'); rect(c, x + 1, y + 8, 1, Math.max(0, h - 16), '#d4f6ff'); }
   if (w > h) { rect(c, x, y, w, 1, 'rgba(255,255,255,.8)'); rect(c, x, y + h - 2, w, 2, color); }
   else { rect(c, x, y, 1, h, 'rgba(255,255,255,.8)'); rect(c, x + w - 2, y, 2, h, color); }
 }
@@ -310,15 +296,16 @@ function chair(c: Ctx, p: Point, accent: string) {
 }
 
 /** The live stats screen on a channel room wall. */
-function statScreen(c: Ctx, x: number, y: number, color: string, stat: { posts: number | null; views: number | null; viewsLabel: string } | undefined, t: number) {
-  rect(c, x - 2, y - 2, 96, 32, '#0f1117'); rect(c, x, y, 92, 28, '#101826');
+function statScreen(c: Ctx, art: OfficeArt | null, channel: ChannelId, x: number, y: number, color: string, stat: { posts: number | null; views: number | null; viewsLabel: string } | undefined, t: number) {
+  roomProp(c, art, channelAtlases[channel], 2, x - 6, y - 5, 106, 38, 'stretch');
+  rect(c, x, y, 92, 28, '#101826');
   rect(c, x, y, 92, 1, color);
-  c.save(); c.font = 'bold 8px "Cascadia Mono", Consolas, monospace'; c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.save();
   const val = (n: number | null) => n === null ? '--' : compact.format(n);
-  c.fillStyle = color; c.fillText(val(stat?.posts ?? null), x + 5, y + 9);
-  c.fillStyle = '#9aa6bf'; c.fillText('posts 24h', x + 38, y + 9);
-  c.fillStyle = '#fff'; c.fillText(val(stat?.views ?? null), x + 5, y + 20);
-  c.fillStyle = '#9aa6bf'; c.fillText(stat?.viewsLabel ?? 'views', x + 38, y + 20);
+  pixelText(c, val(stat?.posts ?? null), x + 5, y + 9, color, 1, 'left');
+  pixelText(c, 'POSTS 24H', x + 38, y + 9, '#c8d0e2', 1, 'left');
+  pixelText(c, val(stat?.views ?? null), x + 5, y + 20, '#fff', 1, 'left');
+  pixelText(c, stat?.viewsLabel ?? 'VIEWS', x + 38, y + 20, '#c8d0e2', 1, 'left');
   c.restore();
   if (Math.floor(t * 1.2) % 2) rect(c, x + 87, y + 3, 2, 2, '#ff3b3b'); // live dot
 }
@@ -335,79 +322,6 @@ function battery(c: Ctx, x: number, y: number, energy: number | null) {
 /* ---------- characters ---------- */
 
 const OUTLINE = '#1a1622';
-
-function part(c: Ctx, x: number, y: number, w: number, h: number, color: string) {
-  rect(c, x - 1, y - 1, w + 2, h + 2, OUTLINE); rect(c, x, y, w, h, color);
-}
-
-function shade(hex: string, amount: number) {
-  const n = parseInt(hex.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
-  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v + amount)));
-  return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
-}
-
-type Pose = { seated: boolean; walk: number; type: number; blink: boolean; bob: number; selected: boolean; phone: boolean; cheer: boolean };
-
-function person(c: Ctx, p: Point, look: Look, pose: Pose) {
-  const x = Math.round(p.x), y = Math.round(p.y);
-  if (!pose.seated) {
-    c.fillStyle = 'rgba(20,16,30,.25)'; c.beginPath(); c.ellipse(x, y + 1, 10, 3, 0, 0, Math.PI * 2); c.fill();
-    const step = Math.sin(pose.walk) * 2.5;
-    const lift = (v: number) => Math.max(0, v);
-    part(c, x - 6, y - 11 + lift(step), 5, 10 - lift(step), look.pants);
-    part(c, x + 1, y - 11 + lift(-step), 5, 10 - lift(-step), look.pants);
-    rect(c, x - 7, y - 2, 6, 2, look.shoes); rect(c, x + 1, y - 2, 6, 2, look.shoes);
-  }
-  const top = y - (pose.seated ? 32 : 37) + pose.bob;
-  // arms behind the torso outline
-  const swing = pose.seated ? (pose.type ? (Math.sin(pose.type) > 0 ? 1 : 0) : 0) : Math.round(Math.sin(pose.walk) * 2);
-  const armY = top + 15;
-  part(c, x - 11, armY + swing, 3, 10, look.top); part(c, x + 8, armY - swing, 3, 10, look.top);
-  rect(c, x - 11, armY + 10 + swing, 3, 2, look.skin);
-  if (pose.cheer) { part(c, x + 8, armY - 9, 3, 9, look.top); rect(c, x + 8, armY - 11, 3, 2, look.skin); }
-  else rect(c, x + 8, armY + 10 - swing, 3, 2, look.skin);
-  // torso
-  part(c, x - 8, top + 13, 16, 13, look.top);
-  rect(c, x + 4, top + 14, 4, 12, shade(look.top, -22));
-  rect(c, x - 8, top + 13, 16, 1, shade(look.top, 30));
-  if (look.topStyle === 'blazer') { rect(c, x - 2, top + 13, 4, 8, look.inner); rect(c, x - 1, top + 15, 2, 5, '#c9a7ff'); }
-  if (look.topStyle === 'cardigan') { rect(c, x - 2, top + 13, 4, 13, look.inner); rect(c, x - 3, top + 17, 1, 1, '#fff'); rect(c, x - 3, top + 21, 1, 1, '#fff'); }
-  if (look.topStyle === 'hoodie') { rect(c, x - 6, top + 13, 12, 2, shade(look.top, -30)); rect(c, x - 2, top + 15, 1, 4, look.inner); rect(c, x + 1, top + 15, 1, 4, look.inner);
-    rect(c, x - 5, top + 21, 10, 4, shade(look.top, -12)); }
-  if (look.topStyle === 'vest') { rect(c, x - 8, top + 18, 16, 2, '#f4f46a'); rect(c, x - 8, top + 22, 16, 2, '#f4f46a'); rect(c, x - 1, top + 13, 2, 13, look.inner); }
-  if (look.topStyle === 'tee') rect(c, x - 3, top + 13, 6, 2, look.inner);
-  // phone in hand on a break
-  if (pose.phone) { rect(c, x - 13, armY + 7, 4, 6, '#14161d'); rect(c, x - 12, armY + 8, 2, 4, '#7fd0ff'); }
-  // neck and head
-  rect(c, x - 2, top + 11, 4, 3, shade(look.skin, -18));
-  part(c, x - 7, top, 14, 12, look.skin);
-  rect(c, x + 4, top + 1, 3, 11, shade(look.skin, -14));
-  rect(c, x - 5, top + 8, 2, 1, 'rgba(255,120,120,.45)');
-  rect(c, x + 3, top + 8, 2, 1, 'rgba(255,120,120,.45)');
-  // eyes
-  if (pose.blink) { rect(c, x - 4, top + 6, 3, 1, OUTLINE); rect(c, x + 1, top + 6, 3, 1, OUTLINE); }
-  else { rect(c, x - 4, top + 5, 2, 3, OUTLINE); rect(c, x + 2, top + 5, 2, 3, OUTLINE); rect(c, x - 4, top + 5, 1, 1, '#fff'); rect(c, x + 2, top + 5, 1, 1, '#fff'); }
-  rect(c, x - 1, top + 9, 3, 1, pose.cheer ? OUTLINE : '#9c4a3c');
-  if (pose.cheer) rect(c, x - 1, top + 10, 3, 1, '#d36');
-  if (look.glasses) { rect(c, x - 5, top + 4, 4, 1, OUTLINE); rect(c, x + 1, top + 4, 4, 1, OUTLINE); rect(c, x - 1, top + 5, 2, 1, OUTLINE);
-    rect(c, x - 5, top + 4, 1, 4, OUTLINE); rect(c, x + 4, top + 4, 1, 4, OUTLINE); }
-  // hair
-  const hair = look.hair, dark = shade(look.hair, -25);
-  if (look.hairStyle === 'side') { rect(c, x - 8, top - 2, 16, 5, hair); rect(c, x - 8, top + 3, 3, 4, hair); rect(c, x + 2, top - 3, 6, 2, hair); rect(c, x - 2, top + 1, 6, 1, dark); }
-  if (look.hairStyle === 'curly') { for (let i = 0; i < 8; i++) rect(c, x - 8 + i * 2, top - 3 + (i % 2), 3, 4, i % 2 ? hair : dark); rect(c, x - 8, top + 1, 3, 6, hair); rect(c, x + 5, top + 1, 3, 6, hair); }
-  if (look.hairStyle === 'short') { rect(c, x - 8, top - 2, 16, 4, hair); rect(c, x - 8, top + 2, 2, 3, hair); rect(c, x + 6, top + 2, 2, 3, hair); }
-  if (look.hairStyle === 'bun') { rect(c, x - 8, top - 2, 16, 5, hair); rect(c, x - 3, top - 7, 6, 5, hair); rect(c, x - 2, top - 6, 2, 1, shade(hair, 30));
-    rect(c, x - 8, top + 3, 3, 8, hair); rect(c, x + 5, top + 3, 3, 8, hair); }
-  if (look.hairStyle === 'buzz') { rect(c, x - 7, top - 1, 14, 3, hair); rect(c, x - 7, top + 2, 1, 3, hair); rect(c, x + 6, top + 2, 1, 3, hair); }
-  if (look.hat === 'cap') { rect(c, x - 8, top - 3, 16, 5, look.hatColor ?? '#e53935'); rect(c, x - 8, top + 1, 20, 2, shade(look.hatColor ?? '#e53935', -30)); rect(c, x - 1, top - 3, 2, 1, '#fff'); }
-  if (look.headphones) { rect(c, x - 9, top - 4, 18, 2, OUTLINE); rect(c, x - 10, top + 3, 4, 6, look.headphones); rect(c, x + 6, top + 3, 4, 6, look.headphones); }
-  if (look.headset) { rect(c, x - 9, top + 2, 2, 6, OUTLINE); rect(c, x - 8, top + 8, 5, 1, OUTLINE); rect(c, x - 4, top + 8, 2, 2, '#ff5c8a'); }
-  if (pose.selected) {
-    c.strokeStyle = '#ffffff'; c.lineWidth = 1; c.setLineDash([3, 2]);
-    c.strokeRect(x - 13.5, top - 9.5, 27, pose.seated ? 40 : 48);
-    c.setLineDash([]);
-  }
-}
 
 /* ---------- the room ---------- */
 
@@ -451,13 +365,26 @@ function clock(c: Ctx) {
   c.lineWidth = 1; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.sin(m) * 9, cy - Math.cos(m) * 9); c.stroke();
 }
 
-function drawStatic(c: Ctx) {
+function drawStatic(c: Ctx, art: OfficeArt | null) {
   rect(c, 0, 0, W, H, '#a9b0ba');
   // corridor: polished concrete with a runner
   for (let i = 0; i < W; i += 48) rect(c, i, 290, 47, 50, i % 96 ? '#b7bec7' : '#b1b8c2');
   rect(c, 0, 306, W, 18, '#3f4658'); rect(c, 0, 306, W, 1, '#596178'); rect(c, 0, 323, W, 1, '#2c3242');
   for (let i = 8; i < W; i += 32) rect(c, i, 314, 14, 2, '#ffcf35');
-  for (const room of rooms) floor(c, room);
+  for (const room of rooms) floor(c, room, art);
+  // Vertical wall faces, bevels, baseboards and ambient floor shadows give each room height.
+  for (const room of rooms) {
+    const wallTile = room.id === 'command' ? 5 : room.id === 'debugandchill' ? 6 : room.id === 'ops' ? 7 : 4;
+    const segments = room.top ? [[room.x, room.w]] : [[room.x, room.w / 2 - 36], [room.x + room.w / 2 + 36, room.w / 2 - 36]];
+    for (const [x, w] of segments) {
+      c.save(); c.beginPath(); c.rect(x, room.y, w, 36); c.clip();
+      rect(c, x, room.y, w, 36, '#60586d');
+      for (let px = x; px < x + w; px += 32) tile(c, art, wallTile, px, room.y, 32, 36);
+      c.restore();
+      rect(c, x, room.y, w, 3, '#ebe1d5'); rect(c, x, room.y + 33, w, 3, '#302b40');
+      shadow(c, x + 2, room.y + 36, w, 5);
+    }
+  }
   // pod rugs
   for (const [x, y, col] of [[30, 110, '#7fb0ff'], [662, 110, '#ffcf35'], [30, 392, '#4fd8c4']] as const) {
     c.globalAlpha = .16; rect(c, x, y, 264, 160, col); c.globalAlpha = 1;
@@ -471,55 +398,12 @@ function drawStatic(c: Ctx) {
       glassWall(c, room.x - 4, room.y, gap - room.x + 4, 5, room.color); glassWall(c, gap + 72, room.y, room.x + room.w + 4 - gap - 72, 5, room.color);
       glassWall(c, room.x - 4, room.y, 5, room.h, room.color); glassWall(c, room.x + room.w - 1, room.y, 5, room.h, room.color);
       // floor sign
-      c.font = 'bold 11px "Cascadia Mono", Consolas, monospace'; c.textBaseline = 'middle';
-      const w = c.measureText(room.label).width + 18;
+      const w = pixelTextWidth(room.label) + 18;
       rect(c, room.x + 12, room.y + 14, w, 18, '#1b1f2a'); rect(c, room.x + 12, room.y + 14, 3, 18, room.color);
-      c.textAlign = 'left'; c.fillStyle = room.color; c.fillText(room.label, room.x + 21, room.y + 23);
+      pixelText(c, room.label, room.x + 21, room.y + 23, room.color, 1, 'left');
     }
   }
-  // channel posters on the pod walls
-  const poster = (x: number, y: number, bg: string, fg: string, kind: 'play' | 'book' | 'code') => {
-    rect(c, x - 1, y - 1, 30, 22, '#11151c'); rect(c, x, y, 28, 20, bg);
-    if (kind === 'play') { rect(c, x + 9, y + 5, 10, 10, fg); rect(c, x + 12, y + 7, 2, 6, bg); rect(c, x + 14, y + 8, 2, 4, bg); }
-    if (kind === 'book') { rect(c, x + 6, y + 5, 7, 10, fg); rect(c, x + 15, y + 5, 7, 10, fg); rect(c, x + 13, y + 5, 2, 10, bg); }
-    if (kind === 'code') { rect(c, x + 5, y + 9, 3, 2, fg); rect(c, x + 8, y + 7, 2, 2, fg); rect(c, x + 8, y + 11, 2, 2, fg); rect(c, x + 18, y + 7, 2, 2, fg); rect(c, x + 18, y + 11, 2, 2, fg); rect(c, x + 20, y + 9, 3, 2, fg); }
-  };
-  poster(250, 66, '#1d2d4d', '#7fb0ff', 'book'); poster(882, 66, '#3a2f0a', '#ffcf35', 'play'); poster(250, 352, '#0f3530', '#4fd8c4', 'code');
-  // spare pod desks
-  for (const d of spareDesks) { chair(c, seat(d), d.accent); deskShape(c, d); monitor(c, d, 'idle', 0); deskProps(c, d, 0, false); }
-  // strategy room: sticky-note wall, glass meeting table
-  rect(c, 340, 66, 40, 60, '#f5f1e8'); rect(c, 340, 66, 40, 2, '#c9a7ff');
-  const notes = ['#ffd54f', '#ff8fb1', '#7fd0ff', '#a5e887'];
-  for (let i = 0; i < 12; i++) rect(c, 343 + (i % 3) * 12, 71 + Math.floor(i / 3) * 13, 9, 9, notes[(i * 7) % 4]);
-  for (let i = 0; i < 4; i++) { rect(c, 404 + i * 42, 214, 16, 10, '#1f2230'); rect(c, 404 + i * 42, 262, 16, 10, '#1f2230'); }
-  shadow(c, 392, 252, 180, 5);
-  rect(c, 388, 224, 184, 30, 'rgba(200,235,255,.55)'); rect(c, 388, 224, 184, 1, '#fff'); rect(c, 388, 253, 184, 2, 'rgba(120,160,200,.6)');
-  rect(c, 412, 232, 20, 12, '#fffdf5'); rect(c, 468, 230, 28, 16, '#1b1f2a'); rect(c, 470, 232, 24, 12, '#7c8cff'); rect(c, 528, 233, 16, 11, '#fffdf5');
-  // ops: racks
-  for (const x of [880, 914]) { shadow(c, x + 2, 432, 28); rect(c, x, 352, 28, 78, '#1c2029'); for (let i = 0; i < 7; i++) rect(c, x + 3, 357 + i * 10, 22, 7, '#2b313e'); }
-  // café: coffee bar, fridge, beanbags, arcade
-  shadow(c, 664, 556, 130, 5);
-  rect(c, 660, 528, 136, 26, '#5a3d2b'); rect(c, 660, 528, 136, 4, '#8a6247'); rect(c, 660, 528, 136, 1, '#c79a76');
-  rect(c, 672, 512, 22, 18, '#c0c6cf'); rect(c, 674, 514, 18, 6, '#8a929e'); rect(c, 680, 522, 6, 6, '#3a2a1f');
-  for (let i = 0; i < 3; i++) rect(c, 708 + i * 10, 520, 7, 9, ['#ff5c8a', '#4fd8c4', '#ffcf35'][i]);
-  rect(c, 752, 516, 30, 12, '#2b2f3a'); rect(c, 754, 518, 26, 8, '#ff9f5a');
-  for (const [x, y, col] of [[840, 536, '#ff5c8a'], [890, 570, '#7c8cff'], [800, 574, '#ffcf35']] as const) {
-    shadow(c, x - 12, y + 9, 26, 4);
-    c.fillStyle = col; c.beginPath(); c.ellipse(x, y, 14, 9, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.ellipse(x - 4, y - 3, 6, 3, 0, 0, Math.PI * 2); c.fill();
-  }
-  rect(c, 918, 470, 26, 40, '#3b2f63'); rect(c, 921, 474, 20, 14, '#11151c'); rect(c, 922, 492, 18, 6, '#2a2240'); rect(c, 925, 494, 3, 3, '#ff5c8a'); rect(c, 933, 494, 3, 3, '#4fd8c4');
-  // content studio: backdrop, softboxes, stool, edit bay
-  const bd = c.createLinearGradient(452, 352, 572, 420); bd.addColorStop(0, '#ff5c8a'); bd.addColorStop(1, '#7c4dff');
-  c.fillStyle = bd; c.fillRect(452, 352, 120, 76);
-  rect(c, 452, 428, 120, 12, 'rgba(255,255,255,.12)');
-  heart(c, 462, 362, 'rgba(255,255,255,.35)'); heart(c, 552, 400, 'rgba(255,255,255,.25)');
-  for (const x of [404, 606]) { rect(c, x + 6, 420, 2, 60, '#3a3446'); rect(c, x - 2, 404, 18, 18, '#f5f1e8'); rect(c, x, 406, 14, 14, '#fffdf5'); rect(c, x + 2, 480, 10, 2, '#3a3446'); }
-  rect(c, 504, 488, 16, 4, '#3a3446'); rect(c, 510, 492, 4, 12, '#3a3446'); // stool
-  rect(c, 510, 528, 4, 34, '#2b2633'); rect(c, 502, 560, 20, 2, '#2b2633'); rect(c, 504, 516, 16, 12, '#14161d'); rect(c, 508, 519, 8, 6, '#3a3f4f'); // camera
-  rect(c, 540, 540, 70, 22, '#3a3448'); rect(c, 540, 540, 70, 1, '#5a5468'); rect(c, 548, 524, 40, 16, '#0f1117'); // edit bay
-  for (let i = 0; i < 16; i++) rect(c, 551 + i * 2, 532 - (i * 5) % 7, 1, 2 + (i * 5) % 7, '#ff5c8a');
-  rect(c, 340, 520, 46, 36, '#2a2433'); rect(c, 344, 524, 38, 28, '#3a3446'); // studio couch
+  drawRoomFixtures(c, art);
 }
 
 type Particle = { x: number; y: number; born: number; kind: 'heart' | 'like' | 'play' | 'spark'; drift: number; color?: string };
@@ -551,23 +435,13 @@ function bubble(c: Ctx, x: number, y: number, kind: Emote, t: number, pop: numbe
 
 /* ---------- movement ---------- */
 
-type Agent = { pos: Point; path: Point[]; seated: boolean; walk: number; restUntil: number; spot: number | null; phone: boolean; blinkAt: number;
+type Agent = { pos: Point; path: Point[]; seated: boolean; walk: number; direction: Direction; restUntil: number; spot: number | null; phone: boolean; blinkAt: number;
   status: Status; doneId: string | null; emote: { kind: Emote; at: number; until: number } | null; burst: number;
   taskId: string | null; visit: { bot: string; phase: 'go' | 'hand' | 'back'; until: number } | null };
 /** Where Jarvis stands to hand a bot its new assignment: just beside the desk. */
 const beside = (d: Desk): Point => ({ x: d.x + d.w + 16, y: d.y + 26 });
 
-function roomOf(p: Point) { return rooms.find(r => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h)?.id ?? 'corridor'; }
-
-function route(from: Point, to: Point): Point[] {
-  if (roomOf(from) === roomOf(to) && roomOf(to) !== 'corridor') return [to];
-  const exitY = (p: Point) => roomOf(p) === 'corridor' ? p.y : CORRIDOR;
-  const out: Point[] = [];
-  if (roomOf(from) !== 'corridor') out.push({ x: from.x, y: exitY(from) });
-  out.push({ x: to.x, y: exitY(to) });
-  out.push(to);
-  return out;
-}
+const route = officeRoute;
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const same = (a?: Point, b?: Point) => !!a && !!b && a.x === b.x && a.y === b.y;
@@ -575,7 +449,41 @@ const deskStatus = (s: Status) => s !== 'idle' && s !== 'uploading';
 
 /* ---------- component ---------- */
 
-export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot[]; selected: string | null; select: (id: string) => void; stats?: OfficeStats }) {
+export function Office({ bots, selected, select, stats = {}, moments = [], focusRequest = null }: {
+  bots: OfficeBot[]; selected: string | null; select: (id: string) => void; stats?: OfficeStats; moments?: OfficeMoment[];
+  focusRequest?: { id: string; version: number } | null;
+}) {
+  const art = useRef<OfficeArt | null>(null);
+  const [artStatus, setArtStatus] = useState('Loading office art…');
+  const [artVersion, setArtVersion] = useState(0);
+  const [following, setFollowing] = useState<string | null>(null);
+  const [celebration, setCelebration] = useState<OfficeMoment | null>(null);
+  const camera = useRef({ ...overview });
+  const seenMoments = useRef(new Set<string>());
+  const celebrationUntil = useRef(0);
+  const celebrationBurst = useRef(false);
+  const alarms = bots.reduce((n, bot) => n + bot.problems + (bot.status === 'error' ? 1 : 0), 0);
+  useEffect(() => {
+    let canceled = false;
+    loadOfficeArt().then(images => {
+      if (canceled) return;
+      art.current = images; setArtStatus(''); setArtVersion(value => value + 1);
+    }).catch(() => { if (!canceled) setArtStatus('Office art could not load. Reload to try again.'); });
+    return () => { canceled = true; };
+  }, []);
+  useEffect(() => {
+    // Remember across navigation and refreshes in this tab; never replay a spike on every poll.
+    try { for (const id of JSON.parse(sessionStorage.getItem('office-seen-spikes') ?? '[]')) seenMoments.current.add(String(id)); } catch { /* Storage can be disabled. */ }
+    const fresh = moments.find(moment => !seenMoments.current.has(moment.id));
+    for (const moment of moments) seenMoments.current.add(moment.id);
+    try { sessionStorage.setItem('office-seen-spikes', JSON.stringify([...seenMoments.current].slice(-200))); } catch { /* In-memory dedupe remains. */ }
+    if (fresh) { setCelebration(fresh); celebrationUntil.current = performance.now() + 8000; celebrationBurst.current = true; }
+  }, [moments]);
+  useEffect(() => {
+    if (!celebration) return;
+    const timer = window.setTimeout(() => setCelebration(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [celebration]);
   const handoffs = useRef<string[]>([]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const layer = useRef<HTMLDivElement>(null);
@@ -587,15 +495,15 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
     box.scrollTo({ left: x / W * box.scrollWidth - box.clientWidth / 2, behavior: smooth && !reduced() ? 'smooth' : 'auto' });
   };
   const agents = useRef(new Map<string, Agent>());
-  const live = useRef({ bots, selected, stats });
-  live.current = { bots, selected, stats };
+  const live = useRef({ bots, selected, stats, following, alarms });
+  live.current = { bots, selected, stats, following, alarms };
 
   // Desk when there is work, the studio while uploading, the café on a break.
   useEffect(() => {
     const still = reduced();
     const taken = new Set([...agents.current.values()].map(a => a.spot).filter((s): s is number => s !== null));
     bots.forEach((bot, index) => {
-      const home = homes[bot.id] ?? spareDesks[index % spareDesks.length];
+      const home = homes[bot.id] ?? homes.histold;
       const target = bot.status === 'uploading' ? STUDIO_SPOT : deskStatus(bot.status) ? seat(home) : null;
       let agent = agents.current.get(bot.id);
       if (agent) {
@@ -614,7 +522,7 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
       }
       if (!agent) {
         const spot = target ? null : index % spots.length;
-        agent = { pos: target ? { ...target } : { ...spots[spot!] }, path: [], seated: deskStatus(bot.status), walk: 0, restUntil: 0,
+        agent = { pos: target ? { ...target } : { ...spots[spot!] }, path: [], seated: deskStatus(bot.status), walk: 0, direction: 'down', restUntil: 0,
           spot, phone: index % 2 === 0, blinkAt: Math.random() * 4, status: bot.status, doneId: bot.lastDone?.id ?? null, emote: null, burst: 0,
           taskId: bot.task?.id ?? null, visit: null };
         if (spot !== null) taken.add(spot);
@@ -637,18 +545,14 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
     });
   }, [bots]);
 
-  const opened = useRef(false);
   useEffect(() => {
-    // The first time, wait for layout and jump; later, glide to the bot that was tapped.
-    const first = !opened.current;
-    opened.current = true;
-    const id = window.setTimeout(() => {
-      const agent = selected ? agents.current.get(selected) : undefined;
-      if (agent) glideTo((agent.path.at(-1) ?? agent.pos).x, !first);
-    }, first ? 200 : 0);
-    return () => window.clearTimeout(id);
+    if (!focusRequest) return;
+    setFollowing(focusRequest.id);
+    glideTo(W / 2);
+    const timer = window.setTimeout(() => setFollowing(null), 12000);
+    return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected]);
+  }, [focusRequest?.id, focusRequest?.version]);
 
   useEffect(() => {
     const el = canvas.current!;
@@ -659,9 +563,8 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
     base.width = W * scale; base.height = H * scale;
     const b = base.getContext('2d')!;
     b.scale(scale, scale); b.imageSmoothingEnabled = false;
-    drawStatic(b);
+    drawStatic(b, art.current);
     let frame = 0, last = performance.now(), lastDraw = 0, lastSpawn = 0;
-    const still = reduced();
     const particles: Particle[] = [];
     const vacuum = { x: 40, dir: 1 };
 
@@ -670,7 +573,9 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
       if (now - lastDraw < 33) return; // about 30 fps is plenty for pixel art
       const dt = Math.min(.1, (now - last) / 1000); last = now; lastDraw = now;
       const t = now / 1000;
-      const { bots: list, selected: sel, stats: wallStats } = live.current;
+      const still = reduced();
+      const { bots: list, selected: sel, stats: wallStats, following: follow, alarms: alarmCount } = live.current;
+      if (still) particles.length = 0;
       const uploading = list.filter(bot => bot.status === 'uploading');
 
       // Jarvis' handoff walk: to the desk, a few seconds with the brief, then back
@@ -700,11 +605,16 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
       list.forEach((bot, index) => {
         const a = agents.current.get(bot.id);
         if (!a) return;
-        const home = homes[bot.id] ?? spareDesks[index % spareDesks.length];
+        const home = homes[bot.id] ?? homes.histold;
+        if (still && a.path.length) {
+          a.pos = { ...a.path.at(-1)! }; a.path = [];
+          a.seated = deskStatus(bot.status) && same(a.pos, seat(home));
+        }
         if (a.path.length) {
           const target = a.path[0];
           const dx = target.x - a.pos.x, dy = target.y - a.pos.y, dist = Math.hypot(dx, dy), speed = 72 * dt;
-          a.walk += dt * 12;
+          a.direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+          a.walk += dt / .12;
           if (dist <= speed) {
             a.pos = { ...target }; a.path.shift();
             if (!a.path.length) {
@@ -738,72 +648,99 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
 
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.imageSmoothingEnabled = false;
-      c.drawImage(base, 0, 0);
-      c.setTransform(scale, 0, 0, scale, 0, 0);
-      wall(c, t);
+      c.clearRect(0, 0, el.width, el.height);
+      const target = cameraTarget(follow ? agents.current.get(follow)?.pos : undefined);
+      camera.current = easeCamera(camera.current, target, dt, still);
+      const cam = camera.current;
+      el.dataset.zoom = cam.zoom.toFixed(3); el.dataset.following = follow ?? '';
+      el.dataset.alarm = String(alarmCount > 0); el.dataset.celebrating = String(now < celebrationUntil.current);
+      c.setTransform(scale * cam.zoom, 0, 0, scale * cam.zoom, scale * (W / 2 - cam.x * cam.zoom), scale * (H / 2 - cam.y * cam.zoom));
+      c.drawImage(base, 0, 0, W, H);
+      // Freeze all decorative motion when the system requests reduced motion.
+      const visualTime = still ? 0 : t;
+      wall(c, visualTime);
       clock(c);
       // strategy wall screen with a live chart
-      rect(c, 396, 62, 172, 58, '#0f1117'); rect(c, 398, 64, 168, 54, '#151a2b');
-      for (let i = 0; i < 3; i++) { rect(c, 402 + i * 26, 68, 22, 10, '#1f2640'); rect(c, 404 + i * 26, 71, 6 + Math.round(8 * (.5 + .5 * Math.sin(t * .8 + i))), 4, ['#d9463f', '#3987e5', '#24a88a'][i]); }
+      roomProp(c, art.current, 'strategy-props', 2, 396, 62, 172, 62, 'stretch');
+      rect(c, 410, 74, 144, 35, '#111a28');
+      for (let i = 0; i < 3; i++) { rect(c, 414 + i * 26, 76, 22, 10, '#1f2640'); rect(c, 416 + i * 26, 79, 6 + Math.round(8 * (.5 + .5 * Math.sin(visualTime * .8 + i))), 4, ['#d9463f', '#3987e5', '#24a88a'][i]); }
       c.strokeStyle = '#4fd8c4'; c.lineWidth = 1.5; c.beginPath();
-      for (let i = 0; i <= 60; i++) { const px = 402 + i * 2.6, py = 108 - (i * .35 + 8 * Math.sin(i * .3 + t * .9) * .5 + 4 * Math.sin(i * .9 + t)); i ? c.lineTo(px, py) : c.moveTo(px, py); }
+      for (let i = 0; i <= 60; i++) { const px = 414 + i * 2.2, py = 108 - (i * .35 + 8 * Math.sin(i * .3 + visualTime * .9) * .5 + 4 * Math.sin(i * .9 + visualTime)); i ? c.lineTo(px, py) : c.moveTo(px, py); }
       c.stroke();
       const pending = list.reduce((n, bot) => n + bot.decisions, 0);
-      if (pending) { rect(c, 540, 68, 22, 13, '#ffb300'); c.fillStyle = '#1d1206'; c.font = 'bold 9px Consolas, monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(pending + '!', 551, 75); }
-      // ops: NOC screens and rack lights
-      for (let i = 0; i < 2; i++) {
-        rect(c, 772 + i * 52, 350, 46, 28, '#0f1117'); rect(c, 774 + i * 52, 352, 42, 24, '#101826');
-        for (let k = 0; k < 5; k++) rect(c, 777 + i * 52 + k * 8, 370 - ((k * 13 + Math.floor(t * 2) + i * 5) % 14), 5, 2 + ((k * 13 + Math.floor(t * 2) + i * 5) % 14), k % 3 ? '#3ddc97' : '#ffb300');
+      if (pending) { rect(c, 540, 68, 22, 13, '#ffb300'); pixelText(c, pending + '!', 551, 75, '#1d1206'); }
+      // Live NOC indicators sit inside the new three-monitor wall asset.
+      for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) {
+        const height = 3 + (k * 5 + Math.floor(visualTime * 2) + i * 3) % 9;
+        rect(c, 781 + i * 30 + k * 5, 371 - height, 3, height, live.current.alarms ? '#ff6276' : k % 3 ? '#3ddc97' : '#ffb300');
       }
-      for (const x of [880, 914]) for (let i = 0; i < 7; i++) rect(c, x + 21, 359 + i * 10, 2, 2, (Math.floor(t * 2 + x + i * 3) % 4) ? '#69f0ae' : '#1b5e20');
-      // café: espresso steam, arcade screen
-      for (let i = 0; i < 3; i++) { const k = (t * .6 + i / 3) % 1; c.globalAlpha = .55 * (1 - k); rect(c, 680 + Math.sin(t * 2 + i) * 2, 508 - k * 16, 2, 3, '#fff'); c.globalAlpha = 1; }
-      rect(c, 921, 474, 20, 14, ['#ff5c8a', '#4fd8c4', '#ffcf35', '#7c8cff'][Math.floor(t * 1.5) % 4]); rect(c, 925 + Math.floor(t * 4) % 12, 480, 3, 3, '#fff');
-      neon(c, 'CAFÉ', 728, 500, '#ff9f5a', 11, .9);
-      // studio: ring light, phone on tripod, ON AIR
+      for (const x of [878, 914]) for (let i = 0; i < 6; i++) rect(c, x + 20, 369 + i * 9, 2, 2,
+        live.current.alarms ? '#ff6276' : (Math.floor(visualTime * 2 + x + i * 3) % 4) ? '#69f0ae' : '#1b5e20');
+      // Real pixel equipment carries the studio; small live overlays mark recording and café steam.
+      for (let i = 0; i < 3; i++) {
+        const k = (visualTime * .6 + i / 3) % 1;
+        c.globalAlpha = .45 * (1 - k); rect(c, 696 + Math.sin(visualTime * 2 + i) * 2, 501 - k * 14, 1, 3, '#fff'); c.globalAlpha = 1;
+      }
+      neon(c, 'CAFÉ', 724, 478, '#ffba80', 11, .9);
       const air = uploading.length > 0;
-      glow(c, 512, 446, air ? 60 : 30, '#fff3d6', air ? .55 : .2);
-      c.strokeStyle = air ? '#fffdf0' : '#a9a3b8'; c.lineWidth = 4; c.beginPath(); c.arc(512, 446, 17, 0, Math.PI * 2); c.stroke();
-      rect(c, 511, 463, 2, 18, '#3a3446');
-      rect(c, 454, 470, 2, 40, '#3a3446'); rect(c, 447, 458, 16, 12, '#14161d'); rect(c, 449, 460, 12, 8, air ? '#7fd0ff' : '#2a2f3d');
-      if (air && Math.floor(t * 2) % 2) { c.fillStyle = '#ff3b3b'; c.beginPath(); c.arc(460, 461, 2, 0, Math.PI * 2); c.fill(); }
-      rect(c, 578, 352, 48, 18, air ? '#3a0c12' : '#1b1f2a');
-      if (air) neon(c, 'ON AIR', 602, 361, '#ff3b3b', 10, .85 + .15 * Math.sin(t * 8)); else { c.fillStyle = '#4a4458'; c.font = 'bold 10px Consolas, monospace'; c.textAlign = 'center'; c.fillText('ON AIR', 602, 362); }
+      glow(c, 512, 444, air ? 54 : 26, '#fff3d6', air ? .32 : .08);
+      if (air && (still || Math.floor(visualTime * 2) % 2)) rect(c, 521, 523, 2, 2, '#ff6276');
+      pixelText(c, 'ON AIR', 602, 362, air ? '#fff0dc' : '#6d3f53');
       // a small robot vacuum keeps the corridor tidy
       c.fillStyle = '#e8e6ef'; c.beginPath(); c.ellipse(vacuum.x, 332, 8, 4, 0, 0, Math.PI * 2); c.fill();
-      rect(c, vacuum.x - 2, 330, 4, 2, Math.floor(t * 3) % 2 ? '#3ddc97' : '#1b5e20');
+      rect(c, vacuum.x - 2, 330, 4, 2, Math.floor(visualTime * 3) % 2 ? '#3ddc97' : '#1b5e20');
       // plants sway
-      for (const [px, py, big] of [[24, 284, false], [304, 284, false], [656, 284, false], [936, 284, true], [24, 590, true], [304, 590, false], [344, 590, false], [620, 590, false], [334, 120, false], [626, 280, false]] as const) plant(c, px, py, t, big);
-      statScreen(c, 120, 66, channelColor.histold, wallStats.histold, t);
-      statScreen(c, 752, 66, channelColor.shotsnip, wallStats.shotsnip, t);
-      statScreen(c, 150, 350, channelColor.debugandchill, wallStats.debugandchill, t);
+      for (const [px, py, big] of [[24, 284, false], [304, 284, false], [656, 284, false], [936, 284, true], [24, 590, true], [304, 590, false], [344, 590, false], [620, 590, false], [334, 120, false], [626, 280, false]] as const) {
+        const channel = px < 320 ? (py > 340 ? 'debugandchill' : 'histold') : px > 640 && py < 340 ? 'shotsnip' : null;
+        const atlas = channel ? channelAtlases[channel] : px > 640 ? 'operations-props' : 'strategy-props';
+        const index = channel ? 8 : px > 640 ? 14 : 11;
+        roomProp(c, art.current, atlas, index, px - (big ? 12 : 9), py - (big ? 38 : 28), big ? 24 : 18, big ? 38 : 28);
+      }
+      statScreen(c, art.current, 'histold', 120, 66, channelColor.histold, wallStats.histold, visualTime);
+      statScreen(c, art.current, 'shotsnip', 752, 66, channelColor.shotsnip, wallStats.shotsnip, visualTime);
+      statScreen(c, art.current, 'debugandchill', 150, 350, channelColor.debugandchill, wallStats.debugandchill, visualTime);
 
       // painter's order: things lower on screen are drawn last
       type Item = { y: number; draw: () => void };
       const items: Item[] = [];
+      drawRoomFixtures(c, art.current, items);
       list.forEach((bot, index) => {
         const a = agents.current.get(bot.id);
-        const home = homes[bot.id] ?? spareDesks[index % spareDesks.length];
-        const look = looks[bot.id] ?? fallbackLook;
+        const home = homes[bot.id] ?? homes.histold;
         const isSel = sel === bot.id;
-        const blink = !!a && t > a.blinkAt;
         if (homes[bot.id]) items.push({ y: home.y + 1, draw: () => {
-          chair(c, seat(home), home.accent);
-          if (a?.seated) person(c, a.pos, look, { seated: true, walk: 0, type: bot.status === 'working' || bot.status === 'producing' ? (still ? 0 : t * 14) : 0,
-            blink, bob: 0, selected: isSel, phone: false, cheer: false });
-          deskShape(c, home);
-          monitor(c, home, a?.seated ? bot.status : 'idle', t);
-          deskProps(c, home, t, !!a?.seated);
+          if (!drawRoomChair(c, art.current, bot.id, seat(home))) chair(c, seat(home), home.accent);
+          if (a?.seated) drawSprite(c, art.current, bot.id, a.pos.x, a.pos.y, 'down', 0, true, isSel);
+          if (!drawRoomDesk(c, art.current, bot.id, home)) deskShape(c, home);
+          const status = a?.seated ? bot.status : 'idle';
+          if (!drawRoomMonitor(c, art.current, bot.id, home, status, visualTime, screenColor[status])) monitor(c, home, status, visualTime);
+          deskProps(c, home, visualTime, !!a?.seated);
           battery(c, home.x + home.w - 15, home.y + 12, bot.energy);
         } });
         if (a && !a.seated) {
-          const atStudio = same(a.pos, STUDIO_SPOT) && !a.path.length;
-          items.push({ y: a.pos.y, draw: () => person(c, a.pos, look, { seated: false, walk: a.path.length ? a.walk : 0, type: 0, blink,
-            bob: a.path.length || still ? 0 : Math.round(Math.sin(t * 2 + index) * .6), selected: isSel,
-            phone: !a.path.length && !atStudio && a.phone, cheer: atStudio && Math.floor(t) % 4 === 0 }) });
+          items.push({ y: a.pos.y, draw: () => drawSprite(c, art.current, bot.id, a.pos.x, a.pos.y, a.direction, a.path.length && !still ? Math.floor(a.walk) : 0, false, isSel) });
         }
       });
       items.sort((p, q) => p.y - q.y).forEach(item => item.draw());
+
+      // Real operations problems light every room; a slow pulse avoids a strobing alarm.
+      if (alarmCount) {
+        const strength = still ? .1 : .08 + .04 * (.5 + .5 * Math.sin(t * 2));
+        rect(c, 0, 56, W, H - 56, `rgba(230,48,65,${strength})`);
+        for (const room of rooms) {
+          const x = room.x + room.w - 18;
+          glow(c, x, room.y + 12, 64, '#ff465c', still ? .3 : .22 + strength);
+          rect(c, x - 4, room.y + 8, 8, 6, '#ff465c'); rect(c, x - 2, room.y + 7, 4, 2, '#ffe1d9');
+        }
+      }
+      if (celebrationBurst.current) {
+        celebrationBurst.current = false;
+        if (!still) for (let i = 0; i < 100; i++) particles.push({ x: 20 + i * 9.2, y: 74 + (i % 7) * 8, born: t, kind: 'spark',
+          drift: ((i * 7) % 19 - 9) / 4, color: ['#ffcf35', '#3ddc97', '#ff5c8a', '#c9a7ff'][i % 4] });
+      }
+      if (now < celebrationUntil.current) for (const room of rooms) {
+        rect(c, room.x + 8, room.y + 2, room.w - 16, 2, '#ffe6a0');
+      }
 
       // evening and night: the office dims with IST time and screens, lamps and neon carry the light
       const ist = new Date(Date.now() + 330 * 60000);
@@ -831,7 +768,7 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
         if (a.emote && t < a.emote.until) { kind = a.emote.kind; pop = t - a.emote.at; if (a.emote.until - t < .25) pop = (a.emote.until - t); }
         else if (bot.status === 'approval') kind = 'ask';
         else if (bot.status === 'alert' || bot.status === 'error') kind = 'alert';
-        if (kind) bubble(c, a.pos.x + 10, top - 6, kind, t + a.pos.x, still ? 1 : pop);
+        if (kind) bubble(c, a.pos.x + 10, top - 6, kind, visualTime + a.pos.x, still ? 1 : pop);
         if (a.burst && !still) {
           for (let i = 0; i < 10; i++) particles.push({ x: a.pos.x, y: top, born: t, kind: 'spark', drift: (i - 4.5) / 2.2,
             color: ['#ffcf35', '#3ddc97', '#ff5c8a', '#7fb0ff'][i % 4] });
@@ -861,27 +798,49 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
         const headY = a.pos.y - (a.seated ? 40 : 46) - (bot.id === 'debugandchill' ? 4 : 0);
         const width = host.clientWidth || 1;
         // a tag near the edge slides inward so it is never cut off
-        const inside = (el: HTMLElement) => { const half = el.offsetWidth / 2 / width * 100 + .5; return Math.min(100 - half, Math.max(half, a.pos.x / W * 100)) + '%'; };
-        tag.style.left = inside(tag); tag.style.top = (headY / H * 100) + '%';
+        const screen = project({ x: a.pos.x, y: headY }, cam);
+        const visible = screen.x >= 0 && screen.x <= W && screen.y >= 0 && screen.y <= H;
+        tag.style.visibility = visible ? 'visible' : 'hidden';
+        tag.style.pointerEvents = visible ? 'auto' : 'none';
+        tag.tabIndex = visible ? 0 : -1;
+        const inside = (el: HTMLElement) => { const half = el.offsetWidth / 2 / width * 100 + .5; return Math.min(100 - half, Math.max(half, screen.x / W * 100)) + '%'; };
+        tag.style.left = inside(tag); tag.style.top = Math.max(tag.offsetHeight / (host.clientHeight || 1) * 100, screen.y / H * 100) + '%';
         if (chip) {
           const d = homes[bot.id];
           chip.style.left = inside(chip);
-          chip.style.top = ((a.seated && d ? d.y + (d.boss ? 42 : 36) : a.pos.y + 5) / H * 100) + '%';
+          chip.style.visibility = visible ? 'visible' : 'hidden';
+          chip.style.top = (project({ x: a.pos.x, y: a.seated && d ? d.y + (d.boss ? 42 : 36) : a.pos.y + 5 }, cam).y / H * 100) + '%';
         }
       });
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [artVersion]);
 
-  return <div className="office-wrap">
+  return <div className="office-wrap" onKeyDown={event => { if (event.key === 'Escape') setFollowing(null); }}>
+    <div className="office-camera-tools">
+      <span>{following ? 'Following ' + (bots.find(bot => bot.id === following)?.name ?? following) : 'Office overview'} · 5 workstations + lounges</span>
+      <button type="button" className="action" onClick={() => { setFollowing(null); glideTo(W / 2); }} disabled={!following}>Overview <kbd>Esc</kbd></button>
+    </div>
+    {artStatus && <p className="office-art-status" role="status">{artStatus}</p>}
+    <div className="office-moments" role="status" aria-live="polite">
+      {alarms > 0 && <p className="office-alarm-note">Operations needs attention · {alarms} open {alarms === 1 ? 'issue' : 'issues'}</p>}
+      {celebration && <p className="office-celebration-note">Breakout in {channelName[celebration.channel]} · {celebration.title} · {celebration.ratio.toFixed(1)}× typical views at the same age</p>}
+    </div>
     <div className="office-rooms" role="group" aria-label="Jump to a room">
-      {rooms.map(room => <button key={room.id} onClick={() => glideTo(room.x + room.w / 2)} style={{ ['--tag' as string]: room.color }}>
+      {rooms.map(room => <button key={room.id} onClick={() => { setFollowing(null); glideTo(room.x + room.w / 2); }} style={{ ['--tag' as string]: room.color }}>
         <i aria-hidden="true" />{roomShort[room.id] ?? room.label}</button>)}
     </div>
     <div className="office-scroll" ref={scroller}>
     <div className="office-stage">
     <canvas ref={canvas} className="office-canvas" role="img"
+      onClick={event => {
+        const box = event.currentTarget.getBoundingClientRect();
+        const p = unproject({ x: (event.clientX - box.left) / box.width * W, y: (event.clientY - box.top) / box.height * H }, camera.current);
+        const hit = [...agents.current.entries()].sort((a, b) => b[1].pos.y - a[1].pos.y)
+          .find(([, a]) => Math.abs(a.pos.x - p.x) <= 24 && p.y >= a.pos.y - 48 && p.y <= a.pos.y + 5);
+        if (hit) select(hit[0]); else setFollowing(null);
+      }}
       aria-label={'Bot office: ' + bots.map(bot => bot.name + ', ' + statusLabel[bot.status].toLowerCase()).join('; ')} />
     <div className="office-layer" ref={layer}>
       {bots.map(bot => <button key={bot.id} data-bot={bot.id} className={'office-tag ' + bot.status + (selected === bot.id ? ' on' : '')}
@@ -896,15 +855,14 @@ export function Office({ bots, selected, select, stats = {} }: { bots: OfficeBot
     </div>
     </div>
     </div>
-    <p className="office-hint" aria-hidden="true">Swipe to look around · tap a name for details</p>
+    <p className="office-hint" aria-hidden="true">Swipe to explore · tap a bot to follow · Overview to return</p>
   </div>;
 }
 
 /* ---------- page ---------- */
 
 function Face({ id }: { id: string }) {
-  const look = looks[id] ?? fallbackLook;
-  return <span className="office-face" style={{ background: look.top, borderColor: look.hair }} aria-hidden="true"><i style={{ background: look.skin }} /></span>;
+  return <span className="office-sprite-face" style={{ backgroundImage: `url("${artUrl(id)}")` }} aria-hidden="true" />;
 }
 
 function Detail({ bot, time }: { bot: OfficeBot; time: Time }) {
@@ -941,12 +899,14 @@ function Detail({ bot, time }: { bot: OfficeBot; time: Time }) {
   </section>;
 }
 
-export function OfficePage({ data, time, busy, send, activity = {}, stats = {} }: { data: BotWorkspace; time: Time; busy: boolean; send?: Send;
-  activity?: Activity; stats?: OfficeStats }) {
+export function OfficePage({ data, time, busy, send, activity = {}, stats = {}, moments = [] }: { data: BotWorkspace; time: Time; busy: boolean; send?: Send;
+  activity?: Activity; stats?: OfficeStats; moments?: OfficeMoment[] }) {
   const activityKey = JSON.stringify(activity);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const bots = useMemo(() => officeBots(data, activity), [data, activityKey]);
   const [picked, setPicked] = useState<string | null>(null);
+  const [focusRequest, setFocusRequest] = useState<{ id: string; version: number } | null>(null);
+  const pickBot = (id: string) => { setPicked(id); setFocusRequest(value => ({ id, version: (value?.version ?? 0) + 1 })); };
   const selected = picked && bots.some(bot => bot.id === picked) ? picked
     : (bots.find(bot => bot.status === 'uploading') ?? bots.find(bot => bot.status === 'working') ?? bots.find(bot => bot.status !== 'idle') ?? bots[0])?.id ?? null;
   const bot = bots.find(row => row.id === selected);
@@ -964,7 +924,7 @@ export function OfficePage({ data, time, busy, send, activity = {}, stats = {} }
       {counts.map(([s, n]) => <span key={s} className={'office-count ' + s}><i aria-hidden="true" />{n} {statusLabel[s].toLowerCase()}</span>)}
       <span className="insights-updated">Tap a name to see what that bot is doing.</span>
     </div>
-    <section className="panel office-panel"><Office bots={bots} selected={selected} select={setPicked} stats={stats} /></section>
+    <section className="panel office-panel"><Office bots={bots} selected={selected} select={pickBot} stats={stats} moments={moments} focusRequest={focusRequest} /></section>
     <div className="office-below">
         {bot && <Detail bot={bot} time={time} />}
         <section className="panel office-feed">
@@ -978,7 +938,7 @@ export function OfficePage({ data, time, busy, send, activity = {}, stats = {} }
     {labs.length > 0 && <GrowthLabs labs={labs} time={time} busy={busy} send={send} />}
     <section className="office-roster" aria-label="Bots">
       {bots.map(row => <button key={row.id} className={'office-card' + (row.id === selected ? ' on' : '')} onClick={() => {
-        setPicked(row.id);
+        pickBot(row.id);
         if (window.matchMedia('(max-width: 760px)').matches) document.querySelector('.office-panel')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
       }}>
         <Face id={row.id} />
