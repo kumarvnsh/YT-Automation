@@ -15,6 +15,7 @@ import requests
 from datetime import datetime, timezone
 
 from src import bot_findings, bot_decisions, metric_gaps
+from src.evidence_prompt import snapshot_json
 
 BOTS = [
     {'id':'jarvis','name':'Jarvis','role':'Coordinator','scope':'both',
@@ -408,7 +409,7 @@ class Workspace:
                 'Do not run commands, inspect other files, publish, send messages, change accounts, or modify code. '
                 'Return recommendations only; report inability to perform requested actions honestly.\n'
                 'OWNER NOTES: '+(note[0] if note else '')+'\nPREVIOUS RESULTS: '+json.dumps([r[0][:3000] for r in previous])+
-                '\nEVIDENCE SNAPSHOT: '+json.dumps(evidence,default=str)[:45000]+'\nASSIGNMENT: '+task['instruction']+bot_findings.PROMPT+bot_decisions.PROMPT+
+                '\nEVIDENCE SNAPSHOT: '+snapshot_json(evidence)+'\nASSIGNMENT: '+task['instruction']+bot_findings.PROMPT+bot_decisions.PROMPT+
                 '\nOPEN OWNER DECISIONS (reuse their keys, do not duplicate): '+json.dumps([{'key':d['decision_key'],'title':d['proposal']['title']} for d in self.decisions(task['channel']) if d['status']=='pending'])[:4000]+
                 '\nOWNER STRATEGY CHOICES: '+json.dumps(self.owner_choices(task['channel']))[:6000]+
                 bot_findings.known_keys(self.directory,task['channel'],self.directory.parent/'operator'))

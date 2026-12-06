@@ -1217,6 +1217,10 @@ def main() -> int:
     from dispatch import repo_slug
     global PROVIDERS
     PROVIDERS = Providers(args.key_file.parent / 'ai_settings.json', sandbox=args.key_file.parent)
+    if os.environ.get('HISTOLD_STUDIO_MCP', '1') != '0':
+        # Claude and Codex may pull more live detail through the read-only Studio HQ MCP server (src/studio_mcp.py).
+        from src.studio_mcp import launch_spec
+        PROVIDERS.studio_mcp = launch_spec(sys.executable, DATA_ROOT, args.key_file.parent)
     state = State(control.GitHub(gh_exe(), repo_slug()))
     threading.Thread(target=state.loop, daemon=True).start()
     icons = {'/icon-192.png': png_icon(192), '/icon-512.png': png_icon(512)}

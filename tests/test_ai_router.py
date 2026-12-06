@@ -91,5 +91,6 @@ def test_operator_uses_claude_code_only_when_qwen_and_neon_are_out(tmp_path):
 
 
 def test_the_checker_sees_the_whole_assignment():
-    long_prompt = 'instructions ' * 3000 + 'EVIDENCE-END'
+    long_prompt = 'instructions ' * 15000 + 'EVIDENCE-END\nASSIGNMENT: verify all platforms'
     assert 'EVIDENCE-END' in ar.check_prompt(long_prompt, 'draft')
+    assert long_prompt in ar.check_prompt(long_prompt, 'draft')
