@@ -75,6 +75,18 @@ def scorable(video: dict, platform: str) -> bool:
     return any(video.get(m) is not None for m in metrics)
 
 
+def score_as_configured(cfg, videos: list[dict]) -> list[dict]:
+    """Keep the rows the configured editorial metric can judge, score them, and return them (dashboard, weekly review)."""
+    platform = scoring_platform(cfg)
+    rate_only = cfg.get('editorial.like_rate_only', False)
+    if rate_only:
+        videos = [v for v in videos if scorable(v, platform)]
+    elif platform == 'youtube':
+        videos = [v for v in videos if v.get('yt_stay') is not None]
+    score(videos, platform, like_rate_only=rate_only)
+    return videos
+
+
 def peaks(root: Path, since: str) -> dict:
     """Highest-view snapshot per video from every committed analytics export since `since`.
 
@@ -139,6 +151,7 @@ def rows(index: list[dict], best: dict, now: datetime) -> list[dict]:
             'yt_views':math.log1p(yt['views']) if yt.get('views') is not None else None,
             'yt_engaged':math.log1p(yt['engaged_views']) if yt.get('engaged_views') is not None else None,
             'yt_engaged_count':yt.get('engaged_views'),
+            'yt_stay': stay_rate(yt),
             'fb_plays':math.log1p(fb['plays']) if fb.get('plays') is not None else None,
             'yt_like_rate': like_rate(yt),
             'ig_like_rate': like_rate(ig),
@@ -152,11 +165,25 @@ def rows(index: list[dict], best: dict, now: datetime) -> list[dict]:
 
 
 METRIC_WEIGHTS = {'yt_pct': 2, 'fb_views': 2, 'yt_like_rate': 1, 'ig_like_rate': 1, 'log_views': 1}
+# Owner, 6 Dec 2026: Shorts reach is decided by whether feed viewers stay or swipe. YouTube has counted a Shorts view
+# from the first frame since 27 Aug 2026 while engaged views still need real watching, so engaged / views is the
+# stayed-to-watch rate the API can give us. Likes are left out: at ~10 views a Short they are almost all zero.
+YOUTUBE_WEIGHTS = {'yt_stay': 3, 'yt_engaged': 2, 'yt_pct': 1}
+STAY_PRIOR_RATE = 0.25   # roughly the channel's recent engaged / views
+STAY_PRIOR_VIEWS = 5     # a Short with 2 views cannot top the ranking on luck
+
+
+def stay_rate(row: dict) -> float | None:
+    """Smoothed engaged views per view, None before YouTube reports engaged views."""
+    views, engaged = row.get('views'), row.get('engaged_views')
+    if views is None or engaged is None:
+        return None
+    return (engaged + STAY_PRIOR_RATE * STAY_PRIOR_VIEWS) / (views + STAY_PRIOR_VIEWS)
 
 
 def score(videos: list[dict], platform='combined', *, like_rate_only=False) -> None:
     """Add 'score' in [0, 1]: weighted mean percentile rank of each video's available metrics."""
-    metric_weights={'yt_pct':2,'yt_engaged':2,'yt_views':1,'yt_like_rate':1} if platform=='youtube' else (
+    metric_weights=YOUTUBE_WEIGHTS if platform=='youtube' else (
         {'fb_plays':1} if platform=='facebook' else METRIC_WEIGHTS)
     if like_rate_only and platform == 'pooled':
         add_like_lift(videos)
@@ -206,6 +233,8 @@ def build(cfg, index: list[dict], best: dict, now: datetime | None = None) -> di
                                 'measured_videos': len(separate)}
     if rate_only:
         videos = [video for video in videos if scorable(video, platform)]
+    elif platform == 'youtube':
+        videos = [video for video in videos if video.get('yt_stay') is not None]
     score(videos, platform, like_rate_only=rate_only)
     options = {'series': [s['id'] for s in cfg.get('editorial.series') or []],
                'region': [r['id'] for r in cfg.get('editorial.regions') or []],
@@ -221,7 +250,9 @@ def build(cfg, index: list[dict], best: dict, now: datetime | None = None) -> di
     return {
         'updated': now.isoformat(),
         'primary_platform':cfg.get('editorial.primary_platform','combined'),'platforms':platform_results,
-        'evaluation_metric': ('smoothed like lift, all platforms' if platform == 'pooled' else 'likes / views') if rate_only else 'legacy',
+        'evaluation_metric': (('smoothed like lift, all platforms' if platform == 'pooled' else 'likes / views') if rate_only
+                              else 'YouTube stayed-to-watch (engaged / views) and engaged views' if platform == 'youtube'
+                              else 'legacy'),
         'design_like_rates': format_like_rates(index, best, now) if rate_only else {},
         'videos_scored': len(videos),
         'weights': {dim: weights(videos, dim, opts) for dim, opts in options.items() if opts},

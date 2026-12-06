@@ -154,6 +154,36 @@ has to be in the words):
   stage directions. Drama comes from the telling, never from bending facts.
 """
 
+# Histold Shorts lost the Shorts feed after mid October 2026, when hooks started giving the whole answer in the
+# first line ("Lighthouse flames once wasted nearly all their light.") and viewers swiped away. The July Shorts that
+# reached 700 to 1,400 views named something famous and left a real question open. Owner chose this fix on 6 Dec 2026.
+OPEN_LOOP_HOOK = (
+    'OPEN LOOP HOOK: the hook (first segment, 6-18 words) names a subject most viewers already know within its first '
+    'few words and opens a true, specific question, contradiction or stake that the viewer cannot answer yet. '
+    'The hook must NOT contain the answer or the explanation. Shape examples: '
+    '"Napoleon was not short. So why does everyone think he was?", '
+    '"The Titanic got six iceberg warnings. Nobody acted on the last one.", '
+    '"Vikings never wore horned helmets. The real culprit was an opera." '
+    'Setup and facts move toward the answer without giving it away; the full answer arrives in the callback, '
+    'the final segment. The gap must be real: a genuine question or contradiction found in the sources, never '
+    'invented suspense, and the answer must come in this same video. ')
+
+# Words that mark a gap the hook leaves open. A hook without any of these and without a "?" is almost always the
+# answer stated flat, which is exactly what stopped working.
+_GAP_WORDS = {'but', 'yet', 'never', 'nobody', 'only', 'still', 'why', 'how', 'what', 'who', 'until', 'instead',
+              'almost', 'refused', 'without', 'wrong', 'except', 'despite', 'secret', 'nothing', 'no', 'not',
+              "wasn't", "didn't", "couldn't", "won't", "can't"}
+
+
+def hook_gap_error(hook: str) -> str | None:
+    """None when the hook leaves a question open, else why it reads as the answer stated flat."""
+    words = re.findall(r"[a-z']+", hook.lower().replace('’', "'"))
+    if '?' in hook or _GAP_WORDS & set(words):
+        return None
+    return ('hook states the answer flat; it must name the subject and open a question, contradiction or stake '
+            'that only the callback answers (a "?", or a turn such as but, yet, never, nobody, only, why)')
+
+
 _LEGACY_HOOK = """- The FIRST segment is the hook and MUST be 8-15 words. It must NOT open with a
   dry date/setup ("In 1915, Alice Ball was a chemist who..."). Instead lead with
   the consequence, twist, or stakes, e.g. "She cured leprosy. Then a man stole
@@ -269,13 +299,12 @@ def _build_prompt(cfg: Config, fmt: str, topic_override: str | None = None) -> s
         structure_block = (
             'EVERGREEN WORLD HISTORY: Use ' + ('exactly 5 segments: hook, setup, pivot, fact, callback.' if concise else
             'exactly 7 segments: hook, setup, pivot, fact, fact, fact, callback.')
-            + ('\nOpen on the specific surprise in the first second. ' if design else
-               '\nState the specific surprise in the first 2–3 spoken seconds, roughly the first 5-8 words. ') +
+            + '\n' + OPEN_LOOP_HOOK +
             'Never open with a date or a generic "Did you know?" introduction. '
-            'Explain the everyday origin, misconception or decision clearly, using only cited production facts. '
-            'Do not manufacture a disaster, a dramatic twist, or an unresolved mystery. '
-            'Deliver the explanation promptly; the callback must give a complete satisfying payoff and reuse the hook subject. '
-            'No withheld answer, forced Part 2, generic motivational ending or comment bait. '
+            'Explain the origin, misconception or decision clearly, using only cited production facts. '
+            'Do not invent a disaster, a dramatic twist or a mystery the sources do not support. '
+            'The callback must give the complete, satisfying answer and reuse the hook subject. '
+            'No forced Part 2, generic motivational ending or comment bait. '
             'Keep place names and cultural context understandable to a global English-speaking audience. '
             f'Allocate about {words // (5 if concise else 7)} words per segment, within the total word budget.')
     else:
@@ -310,13 +339,12 @@ def _build_prompt(cfg: Config, fmt: str, topic_override: str | None = None) -> s
         structure_block += prompt_block(editorial.get('creative_guidance') or [])
     if design:
         structure_block += (
-            '\nOpen with the documented reversal or consequence. Put the decisive words at '
-            'the start of the first spoken clause so the twist begins in the first second. '
+            '\nOpen on the famous subject and the open question in the first second, not on the answer. '
             'Skip greetings, introductory questions and spoken title cards. '
             'Choose a recognizable subject or a sharply surprising sourced twist. '
             'Use concrete verbs, subject-specific detail and varied cadence. '
             'Avoid stock phrases like "but here is the twist" and "changed history forever". '
-            'Make the first visual keywords depict the twist itself. '
+            'Make the first visual keywords depict the hook subject itself. '
             f"Narration approach for this episode: {design['narration']}. "
             'Write a readable standalone description paragraph before any links or hashtags.'
         )
@@ -539,6 +567,10 @@ def validate_structure(beats: list[str], narrations: list[str], profile: str | N
             return "consequence hook must not open with a date"
         if not 5 <= len(hook.split()) <= 24:
             return "consequence hook must be 5-24 words with the consequence in its opening clause"
+        if profile in ('evergreen_concise', 'evergreen_story'):
+            gap = hook_gap_error(hook)
+            if gap:
+                return gap
         if not _content_words(hook) & _content_words(callback):
             return "payoff must resolve the hook using its concrete subject"
         if len(callback.split()) < 6:

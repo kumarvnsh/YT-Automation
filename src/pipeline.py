@@ -287,6 +287,17 @@ def _effective_mode(cfg: Config, fmt: str, st: dict | None = None) -> str:
                             "stopmotion", "claude_motion", "cinematic_2d", "three_motion") else "broll"
 
 
+def _repeat_judge(cfg: Config):
+    """A cheap model call that decides whether two stories are the same, or None without an Anthropic key."""
+    if not env("ANTHROPIC_API_KEY"):
+        return None
+    from .script_generator import _call_anthropic
+    model = cfg.get("research.repeat_judge_model") or cfg.get("script.anthropic_model")
+    judge_cfg = Config(copy.deepcopy(cfg.raw))
+    judge_cfg.raw.setdefault("script", {})["anthropic_effort"] = None   # a yes/no needs no thinking budget
+    return lambda prompt: _call_anthropic(judge_cfg, prompt, model=model)
+
+
 def _step_script(cfg: Config, stage: Path, st: dict) -> None:
     from .script_generator import generate_script
 
@@ -310,6 +321,12 @@ def _step_script(cfg: Config, stage: Path, st: dict) -> None:
         not overrides.get("topic")
         and topics.monthly_prediction_direction(cfg, slot=st.get("slot")) is not None
     )
+
+    if st.get("editorial") and st["fmt"] == "short" and not is_countdown and not overrides.get("topic"):
+        hook = script.segments[0].narration if script.segments else ""
+        twin = topics.story_twin(script.title, hook, judge=_repeat_judge(cfg))
+        if twin:
+            raise ValueError(f"duplicate topic rejected: {script.title} (same story as {twin['date']}: {twin['title']})")
 
     st["topic_reservation"] = topics.reserve_topic(
         script.title,
@@ -346,7 +363,10 @@ def _step_research(cfg: Config, stage: Path, st: dict) -> None:
     if st.get('editorial') and not st.get('overrides', {}).get('topic'):
         from .editorial import brief
         recent = topics.recent_titles()
-        topic = brief(st['editorial'], recent, topics.overused_subjects(recent, protected=topics.rotation_words(cfg)))
+        # The avoid list covers 60 days of stories with their opening lines, so the researcher sees what each one
+        # was really about rather than only a reworded title.
+        stories = topics.story_lines(topics.recent_stories())[:150] or recent
+        topic = brief(st['editorial'], stories, topics.overused_subjects(recent, protected=topics.rotation_words(cfg)))
         leads = cfg.get('research.regional_source_leads', {}).get(st['editorial_region'], [])
         if st.get('growth_trial'):
             leads=cfg.get('research.growth_source_leads') or leads

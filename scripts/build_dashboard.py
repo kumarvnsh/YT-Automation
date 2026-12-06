@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.config import load_config  # noqa: E402
 from src.growth import active_hours, dedupe, hour_stats, settings  # noqa: E402
-from src.strategy import WINDOW_DAYS, peaks, rows, scorable, score, scoring_platform  # noqa: E402
+from src.strategy import WINDOW_DAYS, peaks, rows, score_as_configured, scoring_platform  # noqa: E402
 from src.insights import evidence  # noqa: E402
 from src.facebook_monetization import summarize_api  # noqa: E402
 
@@ -138,9 +138,7 @@ def collect(now: datetime, log: Path, root: Path | None = None, exports: dict | 
             prior = best[platform].get(str(record['id']), {})
             if platform=='fb' or (record.get('views') or 0) >= (prior.get('views') or 0):
                 best[platform][str(record['id'])] = record
-    platform = scoring_platform(cfg)
-    scored = [video for video in rows(index, best, now) if scorable(video, platform)]
-    score(scored, platform, like_rate_only=True)
+    scored = score_as_configured(cfg, rows(index, best, now))
     scores = {v['title']: round(v['score'], 3) for v in scored}
 
     nicknames = read_json(root / NICKNAMES, {}) or {}
