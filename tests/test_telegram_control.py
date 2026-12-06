@@ -151,6 +151,16 @@ def test_telegram_edits_explicitly_remove_answer_buttons():
     assert calls[0][1]['reply_markup'] == {'inline_keyboard': []}
 
 
+def test_telegram_network_errors_do_not_disclose_the_bot_token():
+    class Offline:
+        def post(self, url, **kwargs):
+            raise tc.requests.ConnectTimeout('Could not connect to ' + url)
+    with pytest.raises(RuntimeError) as error:
+        tc.Telegram(TOKEN, Offline()).edit(OWNER, 42, 'Saved')
+    assert str(error.value) == 'Telegram editMessageText request failed (ConnectTimeout)'
+    assert TOKEN not in str(error.value)
+
+
 def test_question_edit_retries_failure_and_only_updates_paired_owner(tmp_path, monkeypatch):
     c = controller(tmp_path)
     w, identity, _ = strategy_question(c)

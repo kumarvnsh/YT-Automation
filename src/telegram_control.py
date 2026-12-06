@@ -160,8 +160,12 @@ class Telegram:
         self.session = session
 
     def call(self, method: str, http_timeout: float = 75, **params):
-        with ipv4_only():
-            response = self.session.post(self.base + method, json=params, timeout=http_timeout)
+        try:
+            with ipv4_only():
+                response = self.session.post(self.base + method, json=params, timeout=http_timeout)
+        except requests.RequestException as exc:
+            # requests exceptions include the URL, which embeds the private bot token.
+            raise RuntimeError(f'Telegram {method} request failed ({type(exc).__name__})') from None
         try:
             data = response.json()
         except ValueError:
