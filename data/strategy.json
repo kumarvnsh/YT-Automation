@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T19:01:55.115894+00:00",
+  "updated": "2026-12-06T23:02:25.701577+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
       ],
-      "measured_videos": 102
+      "measured_videos": 97
     },
     "facebook": {
       "winners": [
@@ -20,74 +20,74 @@
         "Who Was Bouncing Rubber Balls Long Before Europeans Arrived?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It"
       ],
-      "measured_videos": 105
+      "measured_videos": 106
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 76,
+  "videos_scored": 74,
   "weights": {
     "series": {
-      "school_myths": 0.0745,
-      "mistakes": 0.0748,
-      "almost": 0.0635,
-      "erased": 0.0755,
-      "unsolved": 0.0874,
-      "weird_dark": 0.0631,
-      "photo_story": 0.0667,
-      "spy_gadgets": 0.0727,
-      "animals": 0.0727,
-      "secretly_deadly": 0.081,
-      "worst_jobs": 0.0727,
-      "forgotten_rules": 0.0562,
-      "behind_legend": 0.0632,
-      "found_by_accident": 0.0762
+      "school_myths": 0.0746,
+      "mistakes": 0.0738,
+      "almost": 0.0626,
+      "erased": 0.0757,
+      "unsolved": 0.0875,
+      "weird_dark": 0.0628,
+      "photo_story": 0.0673,
+      "spy_gadgets": 0.0748,
+      "animals": 0.0748,
+      "secretly_deadly": 0.0683,
+      "worst_jobs": 0.0748,
+      "forgotten_rules": 0.0563,
+      "behind_legend": 0.062,
+      "found_by_accident": 0.0851
     },
     "region": {
-      "india": 0.0874,
-      "africa": 0.1312,
-      "japan": 0.1346,
-      "china": 0.0824,
-      "russia": 0.0812,
-      "middle_east": 0.1122,
-      "europe": 0.1352,
-      "americas": 0.1282,
-      "asia_pacific": 0.1076
+      "india": 0.0869,
+      "africa": 0.1347,
+      "japan": 0.1385,
+      "china": 0.0818,
+      "russia": 0.0804,
+      "middle_east": 0.1129,
+      "europe": 0.1205,
+      "americas": 0.135,
+      "asia_pacific": 0.1091
     },
     "duration_variant": {
-      "concise": 0.5075,
-      "story": 0.4925
+      "concise": 0.5259,
+      "story": 0.4741
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.513
+        "mean_score": 0.499
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.516
+        "mean_score": 0.492
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.406
+        "mean_score": 0.378
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.534
+        "mean_score": 0.511
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.668
+        "mean_score": 0.641
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.402
+        "mean_score": 0.381
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.379
+        "mean_score": 0.354
       },
       "spy_gadgets": {
         "n": 0,
@@ -98,8 +98,8 @@
         "mean_score": null
       },
       "secretly_deadly": {
-        "n": 1,
-        "mean_score": 0.657
+        "n": 2,
+        "mean_score": 0.422
       },
       "worst_jobs": {
         "n": 0,
@@ -107,63 +107,63 @@
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.28
+        "mean_score": 0.26
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.403
+        "mean_score": 0.372
       },
       "found_by_accident": {
-        "n": 2,
-        "mean_score": 0.542
+        "n": 3,
+        "mean_score": 0.592
       }
     },
     "region": {
       "india": {
         "n": 7,
-        "mean_score": 0.411
+        "mean_score": 0.39
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.642
+        "mean_score": 0.631
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.672
+        "mean_score": 0.663
       },
       "china": {
         "n": 4,
-        "mean_score": 0.354
+        "mean_score": 0.33
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.345
+        "mean_score": 0.319
       },
       "middle_east": {
         "n": 3,
-        "mean_score": 0.557
+        "mean_score": 0.532
       },
       "europe": {
-        "n": 4,
-        "mean_score": 0.676
+        "n": 5,
+        "mean_score": 0.564
       },
       "americas": {
-        "n": 6,
+        "n": 7,
         "mean_score": 0.619
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.522
+        "mean_score": 0.506
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 56,
-        "mean_score": 0.503
+        "n": 52,
+        "mean_score": 0.512
       },
       "story": {
-        "n": 20,
-        "mean_score": 0.491
+        "n": 22,
+        "mean_score": 0.471
       }
     }
   },
@@ -175,10 +175,10 @@
     "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
   ],
   "losers": [
+    "Coal Miners Sent a Caged Canary Underground Before Going Back In",
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
     "Why Did British Lawmakers Try to Ban a Flowery Indian Cotton?",
     "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
-    "Washington's Answer to Smallpox Was a Planned Dose of Smallpox",
     "Edison Marketed His Phonograph for Office Dictation, Not Music"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
@@ -187,25 +187,55 @@
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
       "views": 10,
-      "reason": "Mature 14-day video has 10 public YouTube views yet yt_analytics is 'reported' with exactly 0.0% average percentage viewed."
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 10 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
     },
     {
       "video_id": "-afjF_lGaGg",
       "platform": "yt",
       "views": 10,
-      "reason": "0.0% average viewed reported with 9 public views; likely Analytics/public-count mismatch"
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 10 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
+    },
+    {
+      "video_id": "ENJj-IRqzoE",
+      "platform": "yt",
+      "views": 5,
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 5 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
+    },
+    {
+      "video_id": "pfVd4BQUrAM",
+      "platform": "yt",
+      "views": 2,
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 2 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
+    },
+    {
+      "video_id": "lvrEqGYCv_E",
+      "platform": "yt",
+      "views": 2,
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 2 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
+    },
+    {
+      "video_id": "U1riGM13MvQ",
+      "platform": "yt",
+      "views": 1,
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 1 lifetime YouTube view, suggesting zero-filled unavailable watch-time data."
+    },
+    {
+      "video_id": "zNnDAV_c8Fs",
+      "platform": "yt",
+      "views": 5,
+      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 4 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
+    },
+    {
+      "video_id": "ZuRmfRCxKK8",
+      "platform": "yt",
+      "views": 1,
+      "reason": "yt_pct is null with yt_pct_status='missing' and yt_analytics=null despite yt=1 lifetime view and >6 days age"
     },
     {
       "video_id": "wVpETSM4egg",
       "platform": "yt",
       "views": 5,
       "reason": "0.0% average viewed reported with 5 public views at ~15 days"
-    },
-    {
-      "video_id": "ENJj-IRqzoE",
-      "platform": "yt",
-      "views": 5,
-      "reason": "0.0% average viewed reported with 5 public views"
     },
     {
       "video_id": "UEqFpOBSXdU",
@@ -260,12 +290,6 @@
       "platform": "fb",
       "views": 3,
       "reason": "FB 3 plays vs IG 107 and YT 40 during Nov 13-16 low-FB window"
-    },
-    {
-      "video_id": "lCQJdMRx814",
-      "platform": "fb",
-      "views": 0,
-      "reason": "0 Facebook plays and 0 watch seconds despite 124 Instagram views; possible posting or linking fault"
     }
   ]
 }
