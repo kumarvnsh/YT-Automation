@@ -227,7 +227,7 @@ def problems(directory, operator_dir, channel: str) -> list[dict]:
     return [{**item, 'fix': fix_status(operator_dir, channel, item)} for item in (state.get('active_failures') or {}).values()]
 
 
-def known_keys(directory, channel: str, operator_dir=None) -> str:
+def known_keys(directory, channel: str, operator_dir=None, now: datetime | None = None) -> str:
     """Prompt suffix listing open failure keys and repair progress, so the bot keeps keys
     stable and can say whether a deployed fix actually worked."""
     items = [p['key'] + ' (' + p.get('title', '')[:80] + '; Operator: ' + p['fix']['label'] +
@@ -235,7 +235,7 @@ def known_keys(directory, channel: str, operator_dir=None) -> str:
              for p in problems(directory, operator_dir or Path(directory).parent / 'operator', channel)]
     text = (' Currently open failure keys, reuse them if the same problem is still active, and drop them if the '
             'evidence shows it is resolved (say so in the report): ' + '; '.join(items) + '.') if items else ''
-    quiet = [s['key'] + ' (' + s['title'][:80] + ': ' + s['reason'][:160] + ')' for s in settled(directory, channel)]
+    quiet = [s['key'] + ' (' + s['title'][:80] + ': ' + s['reason'][:160] + ')' for s in settled(directory, channel, now)]
     if quiet:
         text += (' Settled as not a problem; do not report these again unless the evidence shows a genuinely new fault: '
                  + '; '.join(quiet) + '.')
