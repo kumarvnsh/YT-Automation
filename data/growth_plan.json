@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T16:01:17.569188+00:00",
+  "updated": "2026-12-06T15:02:42.185357+00:00",
   "status": "holding: last change 2026-11-23, measuring its effect",
   "hours_utc": [
     11,
@@ -48,47 +48,71 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 9,
-      "mean": 0.483,
-      "shrunk": 0.487
+      "n": 8,
+      "mean": 0.373,
+      "shrunk": 0.408
     },
     "07": {
-      "n": 6,
-      "mean": 0.532,
-      "shrunk": 0.522
+      "n": 5,
+      "mean": 0.754,
+      "shrunk": 0.659
     },
     "11": {
       "n": 3,
-      "mean": 0.388,
-      "shrunk": 0.444
+      "mean": 0.456,
+      "shrunk": 0.478
     },
     "12": {
-      "n": 8,
-      "mean": 0.478,
-      "shrunk": 0.484
+      "n": 7,
+      "mean": 0.461,
+      "shrunk": 0.472
     },
     "16": {
-      "n": 6,
-      "mean": 0.485,
-      "shrunk": 0.49
+      "n": 5,
+      "mean": 0.359,
+      "shrunk": 0.412
     },
     "17": {
       "n": 1,
-      "mean": 0.393,
-      "shrunk": 0.473
+      "mean": 0.267,
+      "shrunk": 0.442
     },
     "18": {
       "n": 9,
-      "mean": 0.493,
-      "shrunk": 0.495
+      "mean": 0.58,
+      "shrunk": 0.56
     },
     "23": {
       "n": 5,
-      "mean": 0.594,
-      "shrunk": 0.559
+      "mean": 0.574,
+      "shrunk": 0.546
     }
   },
   "masked_metrics": [
+    {
+      "video_id": "0xHy2ZVArUg",
+      "platform": "yt",
+      "views": 10,
+      "reason": "Mature 14-day video has 10 public YouTube views yet yt_analytics is 'reported' with exactly 0.0% average percentage viewed."
+    },
+    {
+      "video_id": "-afjF_lGaGg",
+      "platform": "yt",
+      "views": 10,
+      "reason": "0.0% average viewed reported with 9 public views; likely Analytics/public-count mismatch"
+    },
+    {
+      "video_id": "wVpETSM4egg",
+      "platform": "yt",
+      "views": 5,
+      "reason": "0.0% average viewed reported with 5 public views at ~15 days"
+    },
+    {
+      "video_id": "ENJj-IRqzoE",
+      "platform": "yt",
+      "views": 5,
+      "reason": "0.0% average viewed reported with 5 public views"
+    },
     {
       "video_id": "UEqFpOBSXdU",
       "platform": "yt",
@@ -112,12 +136,6 @@
       "platform": "fb",
       "views": 2,
       "reason": "Two total plays in the Nov 14\u201316 cluster, alongside 139 Instagram views."
-    },
-    {
-      "video_id": "0xHy2ZVArUg",
-      "platform": "yt",
-      "views": 10,
-      "reason": "Viewing percentage reported as exactly 0.0% despite 8 views; looks like a placeholder"
     },
     {
       "video_id": "yd3PWoRjNac",
@@ -154,12 +172,6 @@
       "platform": "fb",
       "views": 0,
       "reason": "0 Facebook plays and 0 watch seconds despite 124 Instagram views; possible posting or linking fault"
-    },
-    {
-      "video_id": "_LG3VzPRgp0",
-      "platform": "yt",
-      "views": 1,
-      "reason": "The viewing percentage is still unavailable more than five days after publication, consistent with the ongoing reporting gap."
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
