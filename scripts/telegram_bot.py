@@ -107,6 +107,10 @@ def main() -> int:
                     controller.handle(update)
                 except Exception as exc:
                     log('update failed', type(exc).__name__, str(exc)[:300])
+            try:
+                controller.sync_questions()
+            except Exception as exc:
+                log('question sync failed', type(exc).__name__, str(exc)[:200])
             backoff = 5
         except Exception as exc:
             log('poll failed', type(exc).__name__, str(exc)[:300])

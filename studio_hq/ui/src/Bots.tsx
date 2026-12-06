@@ -6,7 +6,7 @@ import { GrowthLab, type GrowthView } from './GrowthLab';
 type Time = (value: string | null) => string;
 type Task = { id: string; bot: string; engine: string; status: string; stage: string; instruction: string; created: string | null;
   updated: string | null; error: string | null; has_report: boolean; report: string; events: { at: string | null; note: string }[] };
-type Decision = { id: string; bot: string; status: string; selected: string | null; version: number; updated: string | null; title: string;
+type Decision = { id: string; bot: string; status: string; selected: string | null; version: string | number; updated: string | null; title: string;
   summary: string; evidence: string; success_metric: string; options: { id: string; label: string; plan: string }[] };
 type Problem = { key: string; title: string; plain: string; evidence: string; last_seen: string | null; fix: { state: string; label: string } };
 export type BotChannel = { bots: { id: string; name: string; role: string; mission: string }[]; tasks: Task[]; notes: Record<string, string>;
