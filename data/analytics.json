@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-06T17:00:32.808538+00:00",
+      "updated": "2026-12-06T18:00:35.265387+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -914,7 +914,7 @@
           ],
           "publishedAt": "2026-11-30T11:03:51Z",
           "thumbnail": "https://i.ytimg.com/vi/ZuRmfRCxKK8/mqdefault.jpg",
-          "views": 0,
+          "views": 1,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -927,12 +927,12 @@
           },
           "analytics_status": "no_row",
           "unavailable_metrics": {
-            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+            "avg_view_pct": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "subs_gained": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "average_watch_time_seconds": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "shares": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "analytics_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "engaged_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count)."
           }
         },
         {
