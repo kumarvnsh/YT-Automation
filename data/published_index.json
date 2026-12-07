@@ -10564,5 +10564,43 @@
     "production_profile": 2,
     "facebook_id": "1120179237503300",
     "instagram_id": "18122252443814617"
+  },
+  {
+    "video_id": "lxonr7LBJ38",
+    "run_id": "",
+    "stage_dir_name": "20261208_023009_853204_short",
+    "title": "What Was Hiding Inside Tipu Sultan's Wooden Tiger?",
+    "published_at": "2026-12-07T23:03:07.580862+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Annotated blueprint",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "photo_story",
+    "editorial_slot": 184,
+    "editorial_region": "india",
+    "editorial_series": "The Story Behind This Photo",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Tipu Sultan's wooden tiger pins down a European soldier. So why does it have a hinged flap?",
+    "duration": 30.35275,
+    "production_profile": 2,
+    "facebook_id": "2829955744068896",
+    "instagram_id": "17958636033035623"
   }
 ]
