@@ -6,6 +6,37 @@ IST = timezone(timedelta(hours=5, minutes=30))
 EUROPE = set('AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH TR UA GB VA'.split())
 
 
+def publishing_status(data, home, now=None):
+    """Read-only scheduling evidence; an unlocked historical run is not a live worker."""
+    from pathlib import Path
+    home = Path(home)
+    now = now or datetime.now(timezone.utc)
+    utc = now.astimezone(timezone.utc)
+    hours = sorted({h for h in data.get('hours') or [] if type(h) is int and 0 <= h < 24})
+    candidates = [utc.replace(hour=h, minute=0, second=0, microsecond=0) for h in hours]
+    upcoming = min((at if at > utc else at + timedelta(days=1) for at in candidates), default=None)
+
+    def read(path, keys):
+        try:
+            value = json.loads(path.read_text(encoding='utf-8-sig'))
+            return {key: value.get(key) for key in keys} if isinstance(value, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    lock = home / 'control/local-publish.lock'
+    return {
+        'checked_at': utc.isoformat(), 'shorts_hours_utc': hours,
+        'next_short_slot_utc': upcoming.isoformat() if upcoming else None,
+        'next_short_slot_ist': upcoming.astimezone(IST).isoformat() if upcoming else None,
+        'local_lock_present': lock.exists(),
+        'last_local_run': read(home / 'control/local-publish-status.json', ('format', 'slot', 'started', 'kind')),
+        'dispatcher': read(home / 'dispatch_state.json', ('last_run', 'publish', 'ahead')),
+        'rule': 'Judge future Shorts slots using shorts_hours_utc, not an older schedule or previous upload hour. '
+                'last_local_run is historical when local_lock_present is false. Clearing a stalled run is a repair, '
+                'but publishing resumption stays unconfirmed until an actual subsequent upload is recorded.',
+    }
+
+
 def audience_summary(report):
     """Do not mix viewers, Page likes and Instagram followers into one audience rate."""
     output = {}

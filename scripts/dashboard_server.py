@@ -46,6 +46,7 @@ from src.ollama_policy import chat_model, compact_local_prompt, writer_model  # 
 from src.bot_workspace import Workspace  # noqa: E402
 from src.ai_router import UNVERIFIED  # noqa: E402
 from src import metric_gaps, telegram_control, web_tools  # noqa: E402
+from src.operations import publishing_status  # noqa: E402
 from weekly_review import ensure_server, ollama  # noqa: E402
 
 KEY_FILE = ROOT.parent / 'dashboard_key.txt'
@@ -204,6 +205,7 @@ def bot_workspace(state):
                 return {'channel':channel,'built':d.get('built'),'hours':d.get('hours'),
                         # Without the format and the weekly slot the bot reported the Sunday long-form video as a stray upload (6 Dec 2026).
                         'schedule':{'shorts_hours_utc':d.get('hours'),'weekly_longform':d.get('weekly_longform'),'rule':metric_gaps.LONGFORM_RULE},
+                        'publishing':publishing_status(d, DATA_ROOT.parent),
                         'freshness':d.get('freshness'),'content_evidence':d.get('content_evidence'),'growth_trial':d.get('growth_trial'),
                         'youtube_viewing_percentage':gaps,'videos':videos}
             def analyst(prompt, *, order=None):

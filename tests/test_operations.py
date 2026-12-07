@@ -8,9 +8,31 @@ from unittest.mock import patch
 from src.operations import health_alerts, snapshot, observed_change, audience_summary, weekly_review, daily_briefing, alert_message
 from src import telegram_control
 from src.operations import shotsnip_lines
+from src.operations import publishing_status
 
 
 class OperationsTests(unittest.TestCase):
+    def test_recovery_evidence_uses_current_schedule_and_does_not_call_old_run_active(self):
+        now = datetime(2026, 12, 7, 18, 50, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'control').mkdir()
+            (root / 'control/local-publish-status.json').write_text(json.dumps({
+                'slot': '2026-12-06T23', 'kind': 'publish (made ahead)', 'secret': 'exclude'}))
+            result = publishing_status({'hours': [3, 11, 23]}, root, now)
+        self.assertEqual(result['next_short_slot_ist'], '2026-12-08T04:30:00+05:30')
+        self.assertFalse(result['local_lock_present'])
+        self.assertEqual(result['last_local_run']['slot'], '2026-12-06T23')
+        self.assertNotIn('secret', result['last_local_run'])
+        self.assertIn('historical', result['rule'])
+
+    def test_recovery_evidence_handles_missing_files_and_bad_hours(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = publishing_status({'hours': [None, True, 24, '23']}, tmp)
+        self.assertIsNone(result['next_short_slot_utc'])
+        self.assertEqual(result['last_local_run'], {})
+        self.assertEqual(result['dispatcher'], {})
+
     def test_country_basis_remains_separate_from_editorial_region(self):
         result = audience_summary({'platforms': {'YouTube': {'basis': 'views', 'countries': {'US': 10, 'GB': 5, 'IN': 15}},
                                                  'Facebook': {'basis': 'Page likes', 'countries': {'IN': 100}}}})

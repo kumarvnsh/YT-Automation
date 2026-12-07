@@ -31,6 +31,21 @@ def test_parse_without_or_with_broken_block():
     assert bf.parse('body\n' + bf.MARKER + ' {not json') == ('body', None)
 
 
+def test_manual_recovery_progress_supersedes_old_no_fix_without_marking_problem_fixed(tmp_path):
+    item = {'key': 'missed-slot'}
+    identity = bf.issue_id('histold', item['key'])
+    entries = [
+        {'kind': 'fix_attempt', 'issue': identity, 'status': 'no_code_fix', 'owner_action': 'Investigate'},
+        {'kind': 'recovery_update', 'issue': identity, 'status': 'recovery_pending',
+         'summary': 'Stalled worker cleared; next Short due at 04:30 IST'},
+    ]
+    (tmp_path / 'ledger.json').write_text(json.dumps({'entries': entries}))
+    result = bf.fix_status(tmp_path, 'histold', item)
+    assert result['state'] == 'recovery_pending'
+    assert 'Waiting' in result['label'] and 'Fixed' not in result['label']
+    assert '04:30 IST' in result['detail']
+
+
 def test_record_tracks_streaks_and_resolution(tmp_path):
     fail = {'active_failures': [{'key': 'lock', 'title': 'Lock', 'evidence': ''}], 'suspect_metrics': []}
     assert [f['key'] for f in bf.record(tmp_path, 'shotsnip', 'operations', 't1', fail, NOW)] == ['lock']

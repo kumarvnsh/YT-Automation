@@ -188,6 +188,7 @@ def issue_id(channel: str, key: str) -> str:
 
 
 FIX_LABELS = {
+    'recovery_pending': 'Repair applied. Waiting for the next scheduled upload to confirm recovery',
     'deployed': 'Fixed. Keeping an eye on it to make sure it stays fixed',
     'verified': 'Fixed, and it has stayed fixed',
     'reverted': 'The fix did not work, so it was undone. Trying again',
@@ -208,7 +209,7 @@ def fix_status(operator_dir, channel: str, item: dict) -> dict:
     mine = [e for e in entries if isinstance(e, dict) and e.get('issue') == issue_id(channel, item['key'])]
     if any(e.get('kind') == 'escalation' for e in mine[-3:]):
         return {'state': 'escalated', 'label': 'Could not be fixed automatically after several tries. It needs you'}
-    attempt = next((e for e in reversed(mine) if e.get('kind') == 'fix_attempt'), None)
+    attempt = next((e for e in reversed(mine) if e.get('kind') in ('fix_attempt', 'recovery_update')), None)
     if attempt:
         state = attempt.get('status') or 'unknown'
         detail = attempt.get('owner_action') if state == 'no_code_fix' else attempt.get('summary')
