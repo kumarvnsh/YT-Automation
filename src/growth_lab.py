@@ -26,6 +26,8 @@ changes (running ones keep measuring).
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from collections import Counter
+from math import gcd
 import json
 import os
 from pathlib import Path
@@ -174,6 +176,49 @@ def prompt_note(channel: str, growth: dict | None, folder: Path | None = None) -
 def rotation(channel: str, stream: str, folder: Path | None = None) -> list | None:
     rows = load(channel, folder)['mix'].get(f'{stream}_rotation')
     return rows if isinstance(rows, list) and rows else None
+
+
+def spread_reels(rows: list, slots_per_day: int) -> list:
+    """Keep a cyclic mix spaced out and let each pillar visit every daily hour.
+
+    A six-entry rotation on a three-slot clock pins each entry to one hour.
+    Add the least represented pillar until the clocks are coprime, then arrange
+    the deck without matching neighbours (including the wrap to the next deck).
+    """
+    deck = [list(row) for row in rows]
+    if len({row[0] for row in deck}) <= 1:
+        return deck  # an explicitly single-pillar stream has no alternative to rotate
+    if max(Counter(row[0] for row in deck).values()) > MIX_MAX_SHARE:
+        raise ValueError('Reel mix exceeds the pillar limit')
+    while gcd(len(deck), max(1, slots_per_day)) != 1:
+        counts = Counter(row[0] for row in deck)
+        eligible = [row for row in deck if counts[row[0]] < MIX_MAX_SHARE]
+        if not eligible:
+            raise ValueError('Reel mix cannot rotate across hours within the pillar limit')
+        pick = min(eligible, key=lambda row: counts[row[0]])
+        deck.append(list(pick))
+    counts = Counter(row[0] for row in deck)
+    if max(counts.values()) > len(deck) // 2:
+        raise ValueError('Reel mix cannot avoid consecutive pillars')
+    formats = {row[0]: row[1] for row in deck}
+
+    def arrange(order):
+        if len(order) == len(deck):
+            return order if len(order) == 1 or order[-1] != order[0] else None
+        for pillar in sorted(counts, key=lambda key: -counts[key]):
+            if not counts[pillar] or (order and order[-1] == pillar):
+                continue
+            counts[pillar] -= 1
+            result = arrange(order + [pillar])
+            counts[pillar] += 1
+            if result:
+                return result
+        return None
+
+    order = arrange([])
+    if not order:
+        raise ValueError('Reel mix cannot avoid consecutive pillars')
+    return [[pillar, formats[pillar]] for pillar in order]
 
 
 def weights(channel: str, folder: Path | None = None) -> dict | None:

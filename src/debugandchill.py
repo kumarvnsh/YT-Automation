@@ -224,13 +224,20 @@ def hours(cfg: Config, when: datetime | None = None) -> list[int]:
     return [h for h, _ in day_slots(cfg, when)]
 
 
-def rotation(cfg: Config, stream: str) -> list:
+def rotation(cfg: Config, stream: str, when: datetime | None = None) -> list:
     # The growth lab's rotation wins once it has moved a slot; it is validated below like any other.
     rows = growth_lab.rotation('debugandchill', stream) or settings(cfg).get(f'{stream}_rotation') \
         or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
     ok = [r for r in rows if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] in PILLARS and r[1] in FORMATS
           and (r[1] == 'reel') == (stream == 'reel') and (r[0] != 'meme' or r[1] == 'image')]
-    return ok or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
+    rows = ok or (DEFAULT_IMAGE_ROTATION if stream == 'image' else DEFAULT_REEL_ROTATION)
+    if stream == 'reel':
+        daily = sum(kind == 'reel' for _, kind in day_slots(cfg, when or datetime.now(timezone.utc)))
+        try:
+            return growth_lab.spread_reels(rows, daily)
+        except ValueError:
+            return growth_lab.spread_reels(DEFAULT_REEL_ROTATION, daily)
+    return rows
 
 
 def stream_of(cfg: Config, slot: str) -> str | None:
@@ -244,7 +251,8 @@ def plan_for(cfg: Config, slot: str) -> tuple[str, str]:
     stream = stream_of(cfg, slot) or 'image'
     today = [h for h, kind in day_slots(cfg, when) if kind == stream]
     position = (when.date() - EPOCH.date()).days * max(len(today), 1) + (today.index(when.hour) if when.hour in today else 0)
-    pillar, fmt = rotation(cfg, stream)[position % len(rotation(cfg, stream))]
+    deck = rotation(cfg, stream, when)
+    pillar, fmt = deck[position % len(deck)]
     return pillar, fmt
 
 

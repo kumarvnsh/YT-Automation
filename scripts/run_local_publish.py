@@ -174,19 +174,56 @@ def git_sync():
 def stream(cmd, env, timeout, path: Path) -> subprocess.CompletedProcess:
     """Run one pipeline step, writing its output to the run log as it happens so Studio HQ can
     show the step in progress (for example how many scenes are rendered)."""
-    lines, started = [], time.time()
+    lines = []
+    expired = threading.Event()
     with path.open('a', encoding='utf-8') as handle:
         process = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                                   encoding='utf-8', errors='replace', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        for line in process.stdout:
-            lines.append(line)
-            handle.write(line)
-            handle.flush()
-            if time.time() - started > timeout:
-                process.kill()
-                break
-        process.wait()
-    return subprocess.CompletedProcess(cmd, process.returncode, stdout=''.join(lines), stderr='')
+                                   encoding='utf-8', errors='replace', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+                                   start_new_session=os.name != 'nt')
+
+        def stop():
+            if process.poll() is not None:
+                return
+            expired.set()
+            # Children inherit stdout. Killing only Python leaves Chromium/ffmpeg holding
+            # the pipe open, so the reader still never reaches EOF.
+            try:
+                if os.name == 'nt':
+                    subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30,
+                                   creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                else:
+                    import signal
+                    os.killpg(process.pid, signal.SIGKILL)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+            finally:
+                if process.poll() is None:
+                    process.kill()
+
+        watchdog = threading.Timer(timeout, stop)
+        watchdog.daemon = True
+        watchdog.start()
+        try:
+            for line in process.stdout:
+                lines.append(line)
+                handle.write(line)
+                handle.flush()
+            process.wait()
+        finally:
+            watchdog.cancel()
+            watchdog.join()
+            process.stdout.close()
+        if expired.is_set():
+            message = '\nSTATUS: TIMEOUT pipeline step exceeded its time budget\n'
+            steps = re.findall(r'(?:→|->) step: ([a-z_]+)', ''.join(lines))
+            if not steps or steps[-1] == 'upload':
+                # The platform may have accepted an upload before the connection hung.
+                # Route this through the existing no-retry path, never cloud fallback.
+                message += "  !! step 'upload' failed: unconfirmed: timed out; verify platform delivery before retrying\n"
+            lines.append(message)
+            handle.write(message)
+    return subprocess.CompletedProcess(cmd, 124 if expired.is_set() else process.returncode, stdout=''.join(lines), stderr='')
 
 
 def offline_upload(out: str) -> bool:
@@ -285,6 +322,8 @@ def step_loop(args, env, cmd=None) -> tuple[str, str]:
         result = stream(cmd, env, max(60, int(end - time.time())), LOG_DIR / f'{args.stamp}.log')
         out = (result.stdout or '') + (result.stderr or '')
         last = out
+        if result.returncode == 124:
+            return 'TIMEOUT', out
         if 'STATUS: DONE' in out:
             return 'DONE', out
         if result.returncode or 'STATUS: ERROR' in out:

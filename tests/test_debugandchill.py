@@ -18,6 +18,7 @@ class Queue(unittest.TestCase):
         root = Path(self.folder.name)
         self.patches = [mock.patch.object(dnc, 'POSTS', root), mock.patch.object(dnc, 'QUEUE', root / 'queue.json'),
                         mock.patch.object(dnc, 'IDS', root / 'ids.json'), mock.patch.object(dnc, 'ANALYTICS', root / 'a.json'),
+                        mock.patch.object(dnc.growth_lab, 'FOLDER', root / 'growth'),
                         mock.patch.object(dnc, 'CONTROL', root / 'missing-control.json')]
         for p in self.patches:
             p.start()
@@ -38,6 +39,26 @@ class Queue(unittest.TestCase):
         self.assertFalse(set(images) & set(reels))
         self.assertEqual(dnc.plan_for(CFG, '2026-12-20T02')[1], 'reel')
         self.assertNotEqual(dnc.plan_for(CFG, '2026-12-20T01')[1], 'reel')
+
+    def test_learned_reel_mix_has_no_repeat_and_visits_every_hour(self):
+        from datetime import timedelta
+        learned = [['repo', 'reel'], ['tip', 'reel'], ['dyk', 'reel'],
+                   ['news', 'reel'], ['repo', 'reel'], ['repo', 'reel']]
+        for interval in (4, 8):
+            cfg = Config({'debugandchill': {'reel_every_hours': interval}})
+            start = datetime(2026, 12, 20, tzinfo=timezone.utc)
+            sequence, by_hour = [], {}
+            with mock.patch.object(dnc.growth_lab, 'rotation', return_value=learned):
+                for offset in range(14):
+                    day = start + timedelta(days=offset)
+                    for hour, stream in dnc.day_slots(cfg, day):
+                        if stream == 'reel':
+                            pillar, fmt = dnc.plan_for(cfg, day.replace(hour=hour).strftime('%Y-%m-%dT%H'))
+                            self.assertEqual(fmt, 'reel')
+                            sequence.append(pillar)
+                            by_hour.setdefault(hour, set()).add(pillar)
+            self.assertTrue(all(a != b for a, b in zip(sequence, sequence[1:])))
+            self.assertTrue(all(pillars == {'repo', 'tip', 'dyk', 'news'} for pillars in by_hour.values()))
 
     def test_ramp_then_owner_settings_win(self):
         cfg = Config({'debugandchill': {'ramp': {'until': '2026-12-14', 'image_every_hours': 6, 'reel_every_hours': 8}}})
@@ -192,6 +213,7 @@ class Memes(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.root = Path(self.folder.name)
         self.patches = [mock.patch.object(dnc, 'POSTS', self.root), mock.patch.object(dnc, 'QUEUE', self.root / 'queue.json'),
+                        mock.patch.object(dnc.growth_lab, 'FOLDER', self.root / 'growth'),
                         mock.patch.object(dnc, 'CONTROL', self.root / 'missing-control.json')]
         for p in self.patches:
             p.start()

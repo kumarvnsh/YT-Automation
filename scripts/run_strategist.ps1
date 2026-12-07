@@ -52,9 +52,15 @@ function Finish([int]$Code, [string]$Msg) {
 Set-Location $Repo
 Write-Log '== strategist run start'
 
-if ((Invoke-Logged git @('fetch', '-q', 'origin')) -ne 0) { Finish 1 'fetch failed' }
-if ((Invoke-Logged git @('reset', '-q', '--hard', 'origin/master')) -ne 0) { Finish 1 'reset failed' }
 $Failed = @()
+if ((Invoke-Logged git @('fetch', '-q', 'origin')) -eq 0) {
+    if ((Invoke-Logged git @('reset', '-q', '--hard', 'origin/master')) -ne 0) { Finish 1 'reset failed' }
+} else {
+    # A source refresh is optional for local posts that are already approved and rendered.
+    # Keep the last successful checkout and reach the dispatch window even when GitHub is unavailable.
+    Write-Log 'Source refresh failed; dispatching from the last successful checkout.'
+    $Failed += 'source refresh'
+}
 
 # 1. Dispatch first: it is the time-critical step (publish only in the hour's first 20 min).
 if ((Invoke-Logged $Py @('scripts\dispatch.py')) -ne 0) { $Failed += 'dispatch' }

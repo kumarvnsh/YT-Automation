@@ -2,6 +2,7 @@ import json
 import os
 import time
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,6 +55,45 @@ class Dispatch(unittest.TestCase):
 
 
 class Runner(unittest.TestCase):
+    def test_silent_step_times_out_and_stops_its_children(self):
+        with tempfile.TemporaryDirectory() as raw:
+            marker = Path(raw) / 'orphan.txt'
+            child = f"import time; from pathlib import Path; time.sleep(3); Path({str(marker)!r}).write_text('orphan')"
+            command = [sys.executable, '-c',
+                       f"import subprocess,sys,time; subprocess.Popen([sys.executable, '-c', {child!r}]); "
+                       "print('render started', flush=True); time.sleep(60)"]
+            started = time.monotonic()
+            result = runner.stream(command, dict(os.environ), 1, Path(raw) / 'run.log')
+            self.assertLess(time.monotonic() - started, 10)
+            self.assertEqual(result.returncode, 124)
+            self.assertIn('STATUS: TIMEOUT', result.stdout)
+            time.sleep(3)
+            self.assertFalse(marker.exists())
+
+    def test_stream_preserves_output_and_exit_status(self):
+        with tempfile.TemporaryDirectory() as raw:
+            path = Path(raw) / 'run.log'
+            result = runner.stream([sys.executable, '-c', "print('finished'); raise SystemExit(7)"],
+                                   dict(os.environ), 10, path)
+            self.assertEqual(result.returncode, 7)
+            self.assertEqual(result.stdout, 'finished\n')
+            self.assertEqual(path.read_text(), 'finished\n')
+
+    def test_an_upload_timeout_cannot_start_a_replacement_publish(self):
+        with tempfile.TemporaryDirectory() as raw:
+            result = runner.stream([sys.executable, '-c',
+                                    "import time; print('  → step: upload', flush=True); time.sleep(60)"],
+                                   {**os.environ, 'PYTHONUTF8': '1'}, 1, Path(raw) / 'run.log')
+        with mock.patch.object(runner, 'run') as run, mock.patch.object(runner, 'drop_carry'):
+            self.assertEqual(runner.finish(self.args(), 'TIMEOUT', result.stdout, 'reserved', {}), 1)
+            run.assert_not_called()
+        self.assertIn('unconfirmed', result.stdout)
+
+    def test_timeout_is_not_reported_as_a_success_or_retried(self):
+        with mock.patch.object(runner, 'stream', return_value=proc('STATUS: DONE\nSTATUS: TIMEOUT', 124)) as stream:
+            self.assertEqual(runner.step_loop(self.args(), {})[0], 'TIMEOUT')
+            stream.assert_called_once()
+
     def args(self, **extra):
         return SimpleNamespace(format='short', slot='2026-11-22T11', dry_run=False, no_upload=False,
                                no_fallback=False, stamp='T', **extra)
