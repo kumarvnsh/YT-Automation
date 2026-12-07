@@ -124,6 +124,8 @@ Each run writes everything it produces (research packet, script, voiceover, stor
 
 The Telegram bot is the owner's control desk. It answers only to its paired owner and offers `/today` for the day's uploads and fact posts, `/stats` for views and top videos, `/status` and `/problems` for health checks with one tap fixes, `/posts` for fact cards waiting for approval, and a few maintenance commands for the laptop. Studio HQ is the private web dashboard (React front end, Rust hub, Python data layer) with analytics, live production state, previews, controls and an assistant backed by a local model. It is reached privately over Tailscale and is never exposed publicly.
 
+Debug and Chill runs routine strategy autonomously (owner instruction, 7 December 2026). Its research bot chooses a supported next experiment, and the existing Growth Lab runs supported style and pillar-mix tests without owner questions. With insufficient evidence it keeps the current setup and gathers more data. Reports and decision history remain available; Histold and Shotsnip keep their existing decision policies.
+
 ## Tech stack
 
 | Area | Tools |

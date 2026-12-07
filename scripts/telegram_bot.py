@@ -22,7 +22,8 @@ CODE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(CODE))
 from src import telegram_control as tc  # noqa: E402
 
-WATCHED = ['scripts/telegram_bot.py', 'src/telegram_control.py', 'src/telegram_views.py', 'src/bot_findings.py']
+WATCHED = ['scripts/telegram_bot.py', 'src/telegram_control.py', 'src/telegram_views.py', 'src/bot_findings.py',
+           'src/bot_decisions.py']
 LOG = tc.CONTROL / 'telegram-bot.log'
 OFFSET = tc.CONTROL / 'telegram-offset.json'
 

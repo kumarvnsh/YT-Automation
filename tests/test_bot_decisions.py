@@ -139,3 +139,56 @@ def test_existing_report_proposal_becomes_immediate_options_without_model_work(t
     assert len(w.snapshot('histold')['tasks'])==1
     assert w.report_action_options({'channel':'histold','id':t['id']})['decision_id']==result['decision_id']
     with pytest.raises(ValueError):w.report_action_options({'channel':'shotsnip','id':t['id']})
+
+
+def test_debug_autonomy_does_not_queue_questions_even_from_stale_model_output(tmp_path):
+    w=Workspace(tmp_path)
+    task=source(w,'debugandchill','debugandchill')
+    findings=bot_findings.validate({'decisions':[proposal()]})
+    w.share(task,findings)
+    assert w.decisions('debugandchill')==[]
+    assert len(w.snapshot('debugandchill')['tasks'])==1
+    assert any('Autonomous strategy suggestions' in e['note'] for e in w.report('debugandchill',task['id'])['events'])
+    # Other channels retain their existing manual choice path.
+    for channel in ('histold','shotsnip'):
+        assert decision(w,channel)['status']=='pending'
+
+
+def test_autonomy_retires_only_debug_pending_questions_and_preserves_history(tmp_path):
+    w=Workspace(tmp_path);task=source(w,'debugandchill','debugandchill')
+    with w.db() as db:
+        db.execute('INSERT INTO decisions(id,channel,bot,source_task,decision_key,payload,status,created,updated) '
+                   'VALUES(?,?,?,?,?,?,?,?,?)',('legacy','debugandchill','debugandchill',task['id'],
+                   'legacy-choice',json.dumps(proposal()),'pending',1,1))
+    other=decision(w,'histold')
+    w.retire_autonomous_questions();w.retire_autonomous_questions()
+    assert w.decisions('debugandchill')[0]['status']=='dismissed'
+    assert w.decisions('histold')[0]['id']==other['id']
+    assert w.decisions('histold')[0]['status']=='pending'
+    assert w.task(task['id'])['result']=='A useful report with evidence.'
+    assert len([e for e in w.report('debugandchill',task['id'])['events'] if 'enabled autonomous' in e['note']])==1
+
+
+def test_debug_report_review_chooses_itself_instead_of_creating_an_owner_brief(tmp_path):
+    w=Workspace(tmp_path);task=source(w,'debugandchill','debugandchill')
+    result=w.report_action_options({'channel':'debugandchill','id':task['id']})
+    assert result['mode']=='review' and 'decision_id' not in result
+    review=w.task(result['id'])
+    assert review['status']=='queued' and review['channel']=='debugandchill'
+    prompt=w.prompt(review)
+    assert 'Choose the next routine step yourself' in prompt
+    assert 'Return "decisions": []' in prompt
+    assert 'The existing Growth Lab reads these reports' in prompt
+    assert 'Include an optional "decisions" array' not in prompt
+    assert not w.decisions('debugandchill')
+
+
+def test_reopening_debug_history_requests_autonomous_review_without_owner_wait(tmp_path):
+    w=Workspace(tmp_path);task=source(w,'debugandchill','debugandchill')
+    with w.db() as db:
+        db.execute('INSERT INTO decisions(id,channel,bot,source_task,decision_key,payload,status,created,updated) '
+                   'VALUES(?,?,?,?,?,?,?,?,?)',('legacy','debugandchill','debugandchill',task['id'],
+                   'legacy-choice',json.dumps(proposal()),'chosen',1,1))
+    result=w.decide({'channel':'debugandchill','id':'legacy','action':'reopen_decision'})
+    assert w.task(result['id'])['status']=='queued'
+    assert w.decisions('debugandchill')[0]['status']=='chosen'

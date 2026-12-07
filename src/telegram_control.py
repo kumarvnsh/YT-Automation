@@ -27,7 +27,7 @@ from pathlib import Path
 
 import requests
 
-from src import bot_findings
+from src import bot_findings, bot_decisions
 
 HOME = Path(os.environ.get('HISTOLD_HOME', r'D:\histold'))
 CODE = Path(__file__).resolve().parent.parent
@@ -414,6 +414,8 @@ def bot_questions(workspace: Path = WORKSPACE, *, pending_only: bool = True) -> 
     questions = []
     for row in rows:
         if row['channel'] not in CHANNELS:
+            continue
+        if pending_only and bot_decisions.autonomous(row['channel']):
             continue
         try:
             proposal = json.loads(row['payload'])

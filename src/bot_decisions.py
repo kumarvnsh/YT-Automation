@@ -2,6 +2,29 @@
 import re
 
 
+def autonomous(channel):
+    # Owner, 7 Dec 2026: Debug and Chill runs without strategy questions.
+    return channel == 'debugandchill'
+
+
+AUTONOMOUS_PROMPT=(
+    ' Debug and Chill has standing owner authorization to run autonomously. '
+    'Do not ask the owner questions, offer choices, request approval, or prepare another approval brief. '
+    'Choose the best supported routine content/style experiment yourself and explain the choice, evidence, '
+    'measurement and fallback in the report. Respect saved owner preferences and ongoing test windows; '
+    'do not turn their implementation details into further decisions. When evidence is insufficient, '
+    'keep the current setup and collect more evidence automatically. '
+    'The existing Growth Lab reads these reports and executes supported style tests and bounded pillar-mix '
+    'changes; the publishing scheduler and Operator handle publishing and repairs. '
+    'Do not claim that this report applied changes. For changes outside those existing capabilities, '
+    'record a limitation and continue with the current working setup without blocking publication. '
+    'Do not expand spending, account access, or other channels. Return "decisions": [] in FINDINGS_JSON.')
+
+
+def prompt(channel):
+    return AUTONOMOUS_PROMPT if autonomous(channel) else PROMPT
+
+
 def clean(value, limit):
     return ' '.join(re.sub(r'[\x00-\x1f\x7f]', ' ', str(value or '')).split())[:limit]
 

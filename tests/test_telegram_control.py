@@ -74,6 +74,18 @@ def strategy_question(c):
     return w, decision['id'], p
 
 
+def test_debug_legacy_questions_are_not_sent_while_other_channels_still_ask(tmp_path):
+    c=controller(tmp_path);w,identity,p=strategy_question(c)
+    with w.db() as db:
+        db.execute('INSERT INTO decisions(id,channel,bot,source_task,decision_key,payload,status,created,updated) '
+                   'VALUES(?,?,?,?,?,?,?,?,?)',('debug-legacy','debugandchill','debugandchill','old-task',
+                   'legacy-debug-choice',json.dumps(p),'pending',1,1))
+    assert [q['id'] for q in tc.bot_questions(c.workspace)]==[identity]
+    assert any(q['id']=='debug-legacy' for q in tc.bot_questions(c.workspace,pending_only=False))
+    c.questions()
+    assert len(c.telegram.sent)==1 and 'Shotsnip' in c.telegram.sent[0][1]
+
+
 def test_telegram_question_answer_updates_shared_decision_exactly_once(tmp_path):
     c = controller(tmp_path)
     w, identity, _ = strategy_question(c)

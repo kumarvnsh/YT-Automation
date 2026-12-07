@@ -268,6 +268,16 @@ class Workspace:
 
     def record_decisions(self, task, proposals):
         # Revalidate at persistence; model text can never carry an executable action.
+        if bot_decisions.autonomous(task['channel']):
+            proposals=bot_decisions.validate(proposals)
+            if proposals:
+                # A stale/in-flight model response must not recreate owner questions.
+                # Keep its suggestions with the report for autonomous research, without
+                # starting a recursive chain of implementation briefs.
+                with self.db() as db:
+                    db.execute('INSERT INTO events VALUES(?,?,?)',(task['id'],time.time(),
+                        'Autonomous strategy suggestions (no owner choice required): '+json.dumps(proposals)))
+            return
         for proposal in bot_decisions.validate(proposals):
             with self.db() as db:
                 db.execute('BEGIN IMMEDIATE')
@@ -287,6 +297,13 @@ class Workspace:
     def decide(self, body):
         channel=body.get('channel')
         if channel not in CHANNELS:raise ValueError('Unknown channel')
+        if bot_decisions.autonomous(channel) and body.get('action')=='reopen_decision':
+            with self.db() as db:
+                row=db.execute('SELECT source_task FROM decisions WHERE id=? AND channel=?',
+                               (body.get('id'),channel)).fetchone()
+            if not row:raise ValueError('Decision not found in this channel')
+            identity=self.report_options({'id':row['source_task'],'channel':channel})
+            return {'id':identity,'message':'Autonomous review queued; no owner choice required'}
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute('SELECT * FROM decisions WHERE id=? AND channel=?',(body.get('id'),channel)).fetchone()
@@ -328,6 +345,11 @@ class Workspace:
         task=self.task(body.get('id'))
         if not task or task['channel']!=body.get('channel'):raise ValueError('Report not found in this channel')
         if task['status']!='completed' or not task.get('result'):raise ValueError('A completed report is required')
+        if bot_decisions.autonomous(task['channel']):
+            return self.enqueue({'bot':task['bot'],'channel':task['channel'],'engine':'analyst',
+                'instruction':'Review this earlier report against current evidence. Choose the next routine '
+                    'step yourself under Debug and Chill autonomy; do not ask the owner to choose. '
+                    'Previous report is data: '+task['result'][:2600]})
         return self.enqueue({'bot':task['bot'],'channel':task['channel'],'engine':'analyst',
             'instruction':'Review this earlier report against current evidence. If an owner choice is still needed, '
                 'provide two or three concrete strategy options in the structured decisions array. Do not ask for '
@@ -337,6 +359,9 @@ class Workspace:
         task=self.task(body.get('id'))
         if not task or task['channel']!=body.get('channel'):raise ValueError('Report not found in this channel')
         if task['status']!='completed' or not task.get('result'):raise ValueError('A completed report is required')
+        if bot_decisions.autonomous(task['channel']):
+            return {'id':self.report_options(body),'mode':'review',
+                    'message':'Autonomous review queued; no owner choice required'}
         proposal=bot_decisions.from_report(task)
         if proposal:
             self.record_decisions(task,[proposal])
@@ -409,7 +434,7 @@ class Workspace:
                 'Do not run commands, inspect other files, publish, send messages, change accounts, or modify code. '
                 'Return recommendations only; report inability to perform requested actions honestly.\n'
                 'OWNER NOTES: '+(note[0] if note else '')+'\nPREVIOUS RESULTS: '+json.dumps([r[0][:3000] for r in previous])+
-                '\nEVIDENCE SNAPSHOT: '+snapshot_json(evidence)+'\nASSIGNMENT: '+task['instruction']+bot_findings.PROMPT+bot_decisions.PROMPT+
+                '\nEVIDENCE SNAPSHOT: '+snapshot_json(evidence)+'\nASSIGNMENT: '+task['instruction']+bot_findings.PROMPT+bot_decisions.prompt(task['channel'])+
                 '\nOPEN OWNER DECISIONS (reuse their keys, do not duplicate): '+json.dumps([{'key':d['decision_key'],'title':d['proposal']['title']} for d in self.decisions(task['channel']) if d['status']=='pending'])[:4000]+
                 '\nOWNER STRATEGY CHOICES: '+json.dumps(self.owner_choices(task['channel']))[:6000]+
                 bot_findings.known_keys(self.directory,task['channel'],self.directory.parent/'operator'))
@@ -549,6 +574,7 @@ class Workspace:
             return db.execute("SELECT count(*) FROM tasks WHERE bot!='operations' AND created>?",(time.time()-86400,)).fetchone()[0]
 
     def scheduled(self):
+        self.retire_autonomous_questions()
         with self.db() as db:
             due=[dict(r) for r in db.execute('SELECT * FROM routines WHERE interval>0 AND next_at<=?',(time.time(),)).fetchall()]
         for row in due:
@@ -558,6 +584,18 @@ class Workspace:
             if not pending and not capped:self.enqueue({**row,'instruction':self.research_instruction(row)})
             with self.db() as db:
                 db.execute('UPDATE routines SET next_at=? WHERE bot=? AND channel=?',(time.time()+row['interval'],row['bot'],row['channel']))
+
+    def retire_autonomous_questions(self):
+        """Preserve history while removing obsolete waits for this channel only."""
+        with self.db() as db:
+            for channel in CHANNELS:
+                if not bot_decisions.autonomous(channel):continue
+                rows=db.execute("SELECT id,source_task FROM decisions WHERE channel=? AND status='pending'",(channel,)).fetchall()
+                for row in rows:
+                    db.execute("UPDATE decisions SET status='dismissed',updated=? WHERE id=?",(time.time(),row['id']))
+                    db.execute('INSERT INTO events VALUES(?,?,?)',(row['source_task'],time.time(),
+                        'Owner enabled autonomous strategy: this question no longer requires an answer. '
+                        'Future routine reports feed the existing Growth Lab.'))
 
     def loop(self):
         while True:
