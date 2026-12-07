@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T16:01:09.250127+00:00",
+  "updated": "2026-12-07T20:02:04.191421+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
       ],
-      "measured_videos": 95
+      "measured_videos": 94
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Who Was Bouncing Rubber Balls Long Before Europeans Arrived?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It"
       ],
-      "measured_videos": 105
+      "measured_videos": 104
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -29,34 +29,34 @@
   "weights": {
     "series": {
       "school_myths": 0.0752,
-      "mistakes": 0.0745,
-      "almost": 0.0634,
+      "mistakes": 0.0746,
+      "almost": 0.0636,
       "erased": 0.0677,
       "unsolved": 0.0886,
       "weird_dark": 0.0634,
-      "photo_story": 0.0678,
+      "photo_story": 0.0679,
       "spy_gadgets": 0.0751,
       "animals": 0.0751,
-      "secretly_deadly": 0.069,
+      "secretly_deadly": 0.0686,
       "worst_jobs": 0.0751,
       "forgotten_rules": 0.0569,
-      "behind_legend": 0.0624,
+      "behind_legend": 0.0625,
       "found_by_accident": 0.0858
     },
     "region": {
       "india": 0.0878,
       "africa": 0.1355,
-      "japan": 0.1397,
+      "japan": 0.1398,
       "china": 0.0827,
-      "russia": 0.0812,
+      "russia": 0.0814,
       "middle_east": 0.1141,
-      "europe": 0.1218,
+      "europe": 0.1214,
       "americas": 0.1264,
-      "asia_pacific": 0.1108
+      "asia_pacific": 0.1109
     },
     "duration_variant": {
-      "concise": 0.5224,
-      "story": 0.4776
+      "concise": 0.5229,
+      "story": 0.4771
     }
   },
   "stats": {
@@ -71,7 +71,7 @@
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.385
+        "mean_score": 0.386
       },
       "erased": {
         "n": 3,
@@ -99,7 +99,7 @@
       },
       "secretly_deadly": {
         "n": 2,
-        "mean_score": 0.427
+        "mean_score": 0.421
       },
       "worst_jobs": {
         "n": 0,
@@ -137,7 +137,7 @@
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.323
+        "mean_score": 0.324
       },
       "middle_east": {
         "n": 3,
@@ -145,7 +145,7 @@
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.567
+        "mean_score": 0.565
       },
       "americas": {
         "n": 8,
@@ -159,7 +159,7 @@
     "duration_variant": {
       "concise": {
         "n": 53,
-        "mean_score": 0.51
+        "mean_score": 0.511
       },
       "story": {
         "n": 22,
