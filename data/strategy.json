@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T23:02:25.701577+00:00",
+  "updated": "2026-12-07T03:01:26.718906+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -20,74 +20,74 @@
         "Who Was Bouncing Rubber Balls Long Before Europeans Arrived?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It"
       ],
-      "measured_videos": 106
+      "measured_videos": 107
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 74,
+  "videos_scored": 75,
   "weights": {
     "series": {
-      "school_myths": 0.0746,
-      "mistakes": 0.0738,
-      "almost": 0.0626,
-      "erased": 0.0757,
-      "unsolved": 0.0875,
-      "weird_dark": 0.0628,
-      "photo_story": 0.0673,
-      "spy_gadgets": 0.0748,
-      "animals": 0.0748,
-      "secretly_deadly": 0.0683,
-      "worst_jobs": 0.0748,
-      "forgotten_rules": 0.0563,
-      "behind_legend": 0.062,
-      "found_by_accident": 0.0851
+      "school_myths": 0.0752,
+      "mistakes": 0.0745,
+      "almost": 0.0634,
+      "erased": 0.0677,
+      "unsolved": 0.0886,
+      "weird_dark": 0.0634,
+      "photo_story": 0.0678,
+      "spy_gadgets": 0.0751,
+      "animals": 0.0751,
+      "secretly_deadly": 0.069,
+      "worst_jobs": 0.0751,
+      "forgotten_rules": 0.0569,
+      "behind_legend": 0.0624,
+      "found_by_accident": 0.0858
     },
     "region": {
-      "india": 0.0869,
-      "africa": 0.1347,
-      "japan": 0.1385,
-      "china": 0.0818,
-      "russia": 0.0804,
-      "middle_east": 0.1129,
-      "europe": 0.1205,
-      "americas": 0.135,
-      "asia_pacific": 0.1091
+      "india": 0.0878,
+      "africa": 0.1355,
+      "japan": 0.1397,
+      "china": 0.0827,
+      "russia": 0.0812,
+      "middle_east": 0.1141,
+      "europe": 0.1218,
+      "americas": 0.1264,
+      "asia_pacific": 0.1108
     },
     "duration_variant": {
-      "concise": 0.5259,
-      "story": 0.4741
+      "concise": 0.5224,
+      "story": 0.4776
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.499
+        "mean_score": 0.501
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.492
+        "mean_score": 0.496
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.378
+        "mean_score": 0.385
       },
       "erased": {
-        "n": 2,
-        "mean_score": 0.511
+        "n": 3,
+        "mean_score": 0.428
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.641
+        "mean_score": 0.649
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.381
+        "mean_score": 0.384
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.354
+        "mean_score": 0.36
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,7 +99,7 @@
       },
       "secretly_deadly": {
         "n": 2,
-        "mean_score": 0.422
+        "mean_score": 0.427
       },
       "worst_jobs": {
         "n": 0,
@@ -107,63 +107,63 @@
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.26
+        "mean_score": 0.266
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.372
+        "mean_score": 0.374
       },
       "found_by_accident": {
         "n": 3,
-        "mean_score": 0.592
+        "mean_score": 0.595
       }
     },
     "region": {
       "india": {
         "n": 7,
-        "mean_score": 0.39
+        "mean_score": 0.393
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.631
+        "mean_score": 0.632
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.663
+        "mean_score": 0.665
       },
       "china": {
         "n": 4,
-        "mean_score": 0.33
+        "mean_score": 0.334
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.319
+        "mean_score": 0.323
       },
       "middle_east": {
         "n": 3,
-        "mean_score": 0.532
+        "mean_score": 0.536
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.564
+        "mean_score": 0.567
       },
       "americas": {
-        "n": 7,
-        "mean_score": 0.619
+        "n": 8,
+        "mean_score": 0.577
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.506
+        "mean_score": 0.513
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 52,
-        "mean_score": 0.512
+        "n": 53,
+        "mean_score": 0.51
       },
       "story": {
         "n": 22,
-        "mean_score": 0.471
+        "mean_score": 0.475
       }
     }
   },
@@ -175,7 +175,7 @@
     "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
   ],
   "losers": [
-    "Coal Miners Sent a Caged Canary Underground Before Going Back In",
+    "Before Nigeria's Presidency, What Was Nnamdi Azikiwe Really Doing?",
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
     "Why Did British Lawmakers Try to Ban a Flowery Indian Cotton?",
     "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
