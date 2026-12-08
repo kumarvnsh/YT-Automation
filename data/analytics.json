@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-08T03:00:39.838693+00:00",
+      "updated": "2026-12-08T04:00:30.795714+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,51 @@
         ]
       },
       "videos": [
+        {
+          "id": "l06MK_YF3K0",
+          "title": "What Was Really Hiding in Ancient Egypt's Famous Eyeliner?",
+          "description": "Ancient Egypt's black eyeliner, kohl, was long seen as good for the eyes, and the same tradition lasted for centuries afterwards. One of its key ingredients was a shiny grey mineral called galena. In 2005, Canadian health officials tested modern kohl products and found out what that ingredient really was.\n#ancientegypt #history #itwassecretlydeadly",
+          "tags": [
+            "ancient egypt",
+            "cosmetics history",
+            "did you know",
+            "education",
+            "egyptian eyeliner",
+            "everyday origins",
+            "galena",
+            "health canada",
+            "historical facts",
+            "history",
+            "history shorts",
+            "it was secretly deadly",
+            "kohl",
+            "lead",
+            "makeup history",
+            "world history"
+          ],
+          "publishedAt": "2026-12-08T03:03:55Z",
+          "thumbnail": "https://i.ytimg.com/vi/l06MK_YF3K0/mqdefault.jpg",
+          "views": 4,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-21",
+            "end_date": "2026-12-08",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "lxonr7LBJ38",
           "title": "What Was Hiding Inside Tipu Sultan's Wooden Tiger?",
@@ -2219,50 +2264,6 @@
           "shares": 0,
           "analytics_views": 25,
           "engaged_views": 5,
-          "analytics_period": {
-            "start_date": "2026-11-21",
-            "end_date": "2026-12-08",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "0xHy2ZVArUg",
-          "title": "Yellowstone Chose to Fight Every Fire in 1988",
-          "description": "In July 1988, Yellowstone National Park managers decided to suppress all fires during a record drought. The firefight had little effect on the fires, which September rain and snow finally stopped. The episode also raised public understanding of fire's role in wild landscapes.\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "decisions with consequences",
-            "did you know",
-            "did you know history",
-            "education",
-            "everyday origins",
-            "forest fire management",
-            "historical facts",
-            "history shorts",
-            "national park history",
-            "nps history",
-            "us national parks",
-            "wildfire history",
-            "world history",
-            "wyoming history",
-            "yellowstone",
-            "yellowstone 1988"
-          ],
-          "publishedAt": "2026-11-21T18:10:38Z",
-          "thumbnail": "https://i.ytimg.com/vi/0xHy2ZVArUg/mqdefault.jpg",
-          "views": 10,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 0.0,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 0.0,
-          "shares": 0,
-          "analytics_views": 10,
-          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-21",
             "end_date": "2026-12-08",
