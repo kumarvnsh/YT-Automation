@@ -184,12 +184,24 @@ def next_image_at(cfg=None, now: float | None = None) -> float:
     return min(times) + 60
 
 
+def job_name(purpose: str, web: bool) -> str:
+    """The name local_ai settings use for a job. A 'research' call without the web only rewrites text it was
+    given (a repo post from its README, a post reworded to its sources), so it is the 'write' job."""
+    return 'write' if purpose == 'research' and not web else purpose
+
+
 def order_for(cfg, purpose: str, web: bool) -> list[str]:
     order = list(cfg.get('local_ai.order', DEFAULT_ORDER) if cfg is not None else DEFAULT_ORDER)
     qwen_for = set(cfg.get('local_ai.qwen_for', DEFAULT_QWEN_FOR) if cfg is not None else DEFAULT_QWEN_FOR)
+    local_first = set(cfg.get('local_ai.local_first', ()) if cfg is not None else ())
+    job = job_name(purpose, web)
     # Antigravity's plain call has no web search, so it never researches.
-    return [p for p in order if p in ('claude', 'codex') or (p == 'antigravity' and not web)
-            or (p == 'qwen' and not web and purpose in qwen_for)]
+    chain = [p for p in order if p in ('claude', 'codex') or (p == 'antigravity' and not web)
+             or (p == 'qwen' and not web and (purpose in qwen_for or job in qwen_for or job in local_first))]
+    if 'qwen' in chain and job in local_first:
+        # Owner, 8 Dec: local model first for routine jobs so the plans stay free; the plans are the backup.
+        chain = ['qwen'] + [p for p in chain if p != 'qwen']
+    return chain
 
 
 def _emit(provider: str, purpose: str, model: str | None, started: float, status_text: str, usage=None, error=None):
@@ -340,9 +352,12 @@ def image(cfg, prompt: str, out_path: Path, references: list[Path] = (), timeout
     raise PlanUnavailable('No image provider could draw: ' + '; '.join(notes or ['none configured']))
 
 
-def _qwen(cfg, prompt: str, json_reply: bool, timeout: int, system: str = '') -> tuple[str, dict, str | None]:
+def _qwen(cfg, prompt: str, json_reply: bool, timeout: int, system: str = '', job: str = '') -> tuple[str, dict, str | None]:
     import requests
     model = cfg.get('local_ai.qwen_model', 'qwen3:8b') if cfg is not None else 'qwen3:8b'
+    per_job = cfg.get('local_ai.qwen_model_for', {}) if cfg is not None else {}
+    if isinstance(per_job, dict) and per_job.get(job):
+        model = per_job[job]
     body = {'model': model, 'stream': False, 'think': False, 'messages': ([{'role': 'system', 'content': system}] if system else []) + [{'role': 'user', 'content': prompt}],
             'options': {'temperature': 0.4, 'num_ctx': int(cfg.get('local_ai.qwen_context', 16384) if cfg is not None else 16384)}}
     if json_reply:
@@ -378,7 +393,8 @@ def complete(cfg, purpose: str, prompt: str, *, system: str = '', web: bool = Fa
             elif provider == 'antigravity':
                 text, usage, model = _antigravity(cfg, full, timeout)
             else:
-                text, usage, model = _qwen(cfg, prompt, json_reply, timeout, system=system.strip())
+                text, usage, model = _qwen(cfg, prompt, json_reply, timeout, system=system.strip(),
+                                           job=job_name(purpose, web))
         except LimitError as exc:
             with _LOCK:
                 state = _load()

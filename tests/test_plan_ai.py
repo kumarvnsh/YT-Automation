@@ -123,6 +123,30 @@ class PlanAI(unittest.TestCase):
         with mock.patch.object(plan_ai, '_qwen', return_value=('BIG | CLAIM!', {}, 'qwen3:8b')):
             self.assertEqual(plan_ai.complete(CFG, 'thumbnail', 'P', json_reply=False), ('BIG | CLAIM!', 'qwen'))
 
+    def test_local_first_jobs_try_qwen_before_the_plans(self):
+        cfg = Config({'local_ai': {'order': ['claude', 'codex', 'antigravity', 'qwen'], 'qwen_for': ['assess'],
+                                   'local_first': ['thumbnail', 'write']}})
+        self.assertEqual(plan_ai.order_for(cfg, 'thumbnail', False), ['qwen', 'claude', 'codex', 'antigravity'])
+        # a research call without the web only rewrites what it was handed: that is the 'write' job
+        self.assertEqual(plan_ai.order_for(cfg, 'research', False), ['qwen', 'claude', 'codex', 'antigravity'])
+        # research with the web, scripts and fact checks stay on the plans
+        self.assertEqual(plan_ai.order_for(cfg, 'research', True), ['claude', 'codex'])
+        self.assertEqual(plan_ai.order_for(cfg, 'script', False), ['claude', 'codex', 'antigravity'])
+        self.assertEqual(plan_ai.order_for(cfg, 'assess', False), ['claude', 'codex', 'antigravity', 'qwen'])
+
+    def test_local_first_falls_back_to_the_plans_and_uses_the_job_model(self):
+        cfg = Config({'local_ai': {'order': ['claude', 'qwen'], 'local_first': ['write'],
+                                   'qwen_model_for': {'write': 'qwen3.5:9b'}}})
+        seen = {}
+
+        def post(url, json=None, timeout=None):
+            seen['model'] = json['model']
+            raise ConnectionError('ollama is down')
+        reply = json.dumps({'result': '{"from": "claude"}', 'is_error': False})
+        with mock.patch('requests.post', post), mock.patch.object(plan_ai, '_run', return_value=done(reply)):
+            self.assertEqual(plan_ai.complete(cfg, 'research', 'P'), ('{"from": "claude"}', 'claude'))
+        self.assertEqual(seen['model'], 'qwen3.5:9b')
+
 
 class Routing(unittest.TestCase):
     def test_script_uses_only_plans_when_enabled_and_api_otherwise(self):
