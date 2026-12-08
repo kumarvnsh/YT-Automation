@@ -10640,5 +10640,43 @@
     "production_profile": 2,
     "facebook_id": "1909425510778075",
     "instagram_id": "18153041905483516"
+  },
+  {
+    "video_id": "tFJlpM__wr8",
+    "run_id": "",
+    "stage_dir_name": "20261208_143014_439121_short",
+    "title": "Why Won't the Library of Congress Call Gutenberg's Bible the First?",
+    "published_at": "2026-12-08T11:03:11.483092+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Illustrated newsreel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "edge",
+    "category": "school_myths",
+    "editorial_slot": 186,
+    "editorial_region": "asia_pacific",
+    "editorial_series": "Myths You Learned in School",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Gutenberg's Bible gets called the first printed book. So why won't the Library of Congress agree?",
+    "duration": 56.136,
+    "production_profile": 2,
+    "facebook_id": "29339185389077070",
+    "instagram_id": "17994557805076671"
   }
 ]
