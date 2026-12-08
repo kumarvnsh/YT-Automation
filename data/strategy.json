@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T07:01:35.840026+00:00",
+  "updated": "2026-12-08T11:03:47.813929+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -29,34 +29,34 @@
   "weights": {
     "series": {
       "school_myths": 0.0743,
-      "mistakes": 0.0733,
-      "almost": 0.0713,
-      "erased": 0.0684,
-      "unsolved": 0.0876,
-      "weird_dark": 0.0588,
+      "mistakes": 0.0734,
+      "almost": 0.0712,
+      "erased": 0.0682,
+      "unsolved": 0.0875,
+      "weird_dark": 0.0592,
       "photo_story": 0.0666,
       "spy_gadgets": 0.0744,
       "animals": 0.0744,
-      "secretly_deadly": 0.0669,
+      "secretly_deadly": 0.0668,
       "worst_jobs": 0.0744,
       "forgotten_rules": 0.0636,
-      "behind_legend": 0.0613,
-      "found_by_accident": 0.0847
+      "behind_legend": 0.0615,
+      "found_by_accident": 0.0846
     },
     "region": {
-      "india": 0.0865,
-      "africa": 0.1349,
-      "japan": 0.1379,
-      "china": 0.093,
+      "india": 0.0864,
+      "africa": 0.1347,
+      "japan": 0.1377,
+      "china": 0.0929,
       "russia": 0.0801,
-      "middle_east": 0.1036,
-      "europe": 0.1197,
-      "americas": 0.1357,
-      "asia_pacific": 0.1088
+      "middle_east": 0.1038,
+      "europe": 0.1199,
+      "americas": 0.1353,
+      "asia_pacific": 0.109
     },
     "duration_variant": {
-      "concise": 0.5115,
-      "story": 0.4885
+      "concise": 0.5107,
+      "story": 0.4893
     }
   },
   "stats": {
@@ -67,7 +67,7 @@
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.492
+        "mean_score": 0.493
       },
       "almost": {
         "n": 4,
@@ -75,7 +75,7 @@
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.449
+        "mean_score": 0.447
       },
       "unsolved": {
         "n": 2,
@@ -83,7 +83,7 @@
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.36
+        "mean_score": 0.364
       },
       "photo_story": {
         "n": 1,
@@ -111,7 +111,7 @@
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.368
+        "mean_score": 0.371
       },
       "found_by_accident": {
         "n": 3,
@@ -137,29 +137,29 @@
       },
       "russia": {
         "n": 5,
-        "mean_score": 0.333
+        "mean_score": 0.334
       },
       "middle_east": {
         "n": 4,
-        "mean_score": 0.474
+        "mean_score": 0.476
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.561
+        "mean_score": 0.563
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.618
+        "mean_score": 0.617
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.505
+        "mean_score": 0.507
       }
     },
     "duration_variant": {
       "concise": {
         "n": 54,
-        "mean_score": 0.506
+        "mean_score": 0.505
       },
       "story": {
         "n": 24,
@@ -278,12 +278,6 @@
       "platform": "fb",
       "views": 2,
       "reason": "FB 2 plays with 32s avg watch vs IG 137; implausible FB count"
-    },
-    {
-      "video_id": "-cPiNs-0pLA",
-      "platform": "fb",
-      "views": 3,
-      "reason": "FB 3 plays with 23s watch time while IG 129"
     }
   ]
 }
