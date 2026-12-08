@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T15:02:45.922547+00:00",
+  "updated": "2026-12-08T19:03:36.356017+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,17 +10,17 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
       ],
-      "measured_videos": 92
+      "measured_videos": 91
     },
     "facebook": {
       "winners": [
         "Who Mailed Letters Wrapped in Clay 4,000 Years Ago?",
         "The Automobile Has No Single, Simple Inventor Story",
         "Bubble Wrap Kept One Framed Photo Afloat in a New Orleans Flood",
-        "Who Was Bouncing Rubber Balls Long Before Europeans Arrived?",
-        "Sichuan's Ancient Water Scheme Manages a River Without Blocking It"
+        "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
+        "Your Garden Wheelbarrow's Surprising Ancestor: Where Did It Start?"
       ],
-      "measured_videos": 103
+      "measured_videos": 102
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
