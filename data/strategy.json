@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T11:03:47.813929+00:00",
+  "updated": "2026-12-08T15:02:45.922547+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -8,9 +8,9 @@
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
         "Why Does the Rickshaw Carry a Japanese Name?",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-        "The Smithsonian Began as a Backup Plan in One Man's Will"
+        "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
       ],
-      "measured_videos": 93
+      "measured_videos": 92
     },
     "facebook": {
       "winners": [
@@ -28,42 +28,42 @@
   "videos_scored": 78,
   "weights": {
     "series": {
-      "school_myths": 0.0743,
-      "mistakes": 0.0734,
-      "almost": 0.0712,
-      "erased": 0.0682,
-      "unsolved": 0.0875,
+      "school_myths": 0.0745,
+      "mistakes": 0.0733,
+      "almost": 0.0714,
+      "erased": 0.0681,
+      "unsolved": 0.0878,
       "weird_dark": 0.0592,
-      "photo_story": 0.0666,
-      "spy_gadgets": 0.0744,
-      "animals": 0.0744,
+      "photo_story": 0.0665,
+      "spy_gadgets": 0.0743,
+      "animals": 0.0743,
       "secretly_deadly": 0.0668,
-      "worst_jobs": 0.0744,
-      "forgotten_rules": 0.0636,
+      "worst_jobs": 0.0743,
+      "forgotten_rules": 0.0635,
       "behind_legend": 0.0615,
-      "found_by_accident": 0.0846
+      "found_by_accident": 0.0845
     },
     "region": {
-      "india": 0.0864,
-      "africa": 0.1347,
-      "japan": 0.1377,
-      "china": 0.0929,
-      "russia": 0.0801,
-      "middle_east": 0.1038,
-      "europe": 0.1199,
+      "india": 0.0865,
+      "africa": 0.135,
+      "japan": 0.1375,
+      "china": 0.093,
+      "russia": 0.08,
+      "middle_east": 0.1036,
+      "europe": 0.1197,
       "americas": 0.1353,
-      "asia_pacific": 0.109
+      "asia_pacific": 0.1093
     },
     "duration_variant": {
-      "concise": 0.5107,
-      "story": 0.4893
+      "concise": 0.5104,
+      "story": 0.4896
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.5
+        "mean_score": 0.501
       },
       "mistakes": {
         "n": 5,
@@ -71,7 +71,7 @@
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.474
+        "mean_score": 0.475
       },
       "erased": {
         "n": 4,
@@ -79,11 +79,11 @@
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.647
+        "mean_score": 0.651
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.364
+        "mean_score": 0.365
       },
       "photo_story": {
         "n": 1,
@@ -121,11 +121,11 @@
     "region": {
       "india": {
         "n": 7,
-        "mean_score": 0.389
+        "mean_score": 0.39
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.633
+        "mean_score": 0.635
       },
       "japan": {
         "n": 4,
@@ -133,7 +133,7 @@
       },
       "china": {
         "n": 5,
-        "mean_score": 0.415
+        "mean_score": 0.417
       },
       "russia": {
         "n": 5,
@@ -149,11 +149,11 @@
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.617
+        "mean_score": 0.618
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.507
+        "mean_score": 0.51
       }
     },
     "duration_variant": {
@@ -163,7 +163,7 @@
       },
       "story": {
         "n": 24,
-        "mean_score": 0.488
+        "mean_score": 0.489
       }
     }
   },
@@ -172,7 +172,7 @@
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Why Does the Rickshaw Carry a Japanese Name?",
     "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-    "The Smithsonian Began as a Backup Plan in One Man's Will"
+    "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
   ],
   "losers": [
     "Before Nigeria's Presidency, What Was Nnamdi Azikiwe Really Doing?",
@@ -272,12 +272,6 @@
       "platform": "yt",
       "views": 7,
       "reason": "Viewing percentage reported as exactly 0.0% despite 7 views; looks like a placeholder"
-    },
-    {
-      "video_id": "g4aOe5vcitA",
-      "platform": "fb",
-      "views": 2,
-      "reason": "FB 2 plays with 32s avg watch vs IG 137; implausible FB count"
     }
   ]
 }
