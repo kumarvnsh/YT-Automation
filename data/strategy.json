@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-08T19:03:36.356017+00:00",
+  "updated": "2026-12-08T23:01:58.623018+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
-        "Why Did Italy's Army Lose to an African Empire in 1896?",
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
+        "Why Did Italy's Army Lose to an African Empire in 1896?",
         "Why Does the Rickshaw Carry a Japanese Name?",
-        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-        "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
+        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
+        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
       "measured_videos": 91
     },
@@ -25,69 +25,69 @@
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 78,
+  "videos_scored": 80,
   "weights": {
     "series": {
-      "school_myths": 0.0745,
-      "mistakes": 0.0733,
+      "school_myths": 0.0704,
+      "mistakes": 0.0735,
       "almost": 0.0714,
-      "erased": 0.0681,
-      "unsolved": 0.0878,
-      "weird_dark": 0.0592,
-      "photo_story": 0.0665,
-      "spy_gadgets": 0.0743,
-      "animals": 0.0743,
-      "secretly_deadly": 0.0668,
-      "worst_jobs": 0.0743,
-      "forgotten_rules": 0.0635,
-      "behind_legend": 0.0615,
-      "found_by_accident": 0.0845
+      "erased": 0.0688,
+      "unsolved": 0.0871,
+      "weird_dark": 0.0598,
+      "photo_story": 0.0669,
+      "spy_gadgets": 0.0742,
+      "animals": 0.0742,
+      "secretly_deadly": 0.065,
+      "worst_jobs": 0.0742,
+      "forgotten_rules": 0.0638,
+      "behind_legend": 0.0618,
+      "found_by_accident": 0.0886
     },
     "region": {
-      "india": 0.0865,
-      "africa": 0.135,
+      "india": 0.0847,
+      "africa": 0.1351,
       "japan": 0.1375,
-      "china": 0.093,
-      "russia": 0.08,
-      "middle_east": 0.1036,
-      "europe": 0.1197,
-      "americas": 0.1353,
-      "asia_pacific": 0.1093
+      "china": 0.0937,
+      "russia": 0.0811,
+      "middle_east": 0.1048,
+      "europe": 0.1202,
+      "americas": 0.1334,
+      "asia_pacific": 0.1096
     },
     "duration_variant": {
-      "concise": 0.5104,
-      "story": 0.4896
+      "concise": 0.5113,
+      "story": 0.4887
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 6,
-        "mean_score": 0.501
+        "n": 7,
+        "mean_score": 0.474
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.493
+        "mean_score": 0.495
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.475
+        "mean_score": 0.477
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.447
+        "mean_score": 0.454
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.651
+        "mean_score": 0.644
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.365
+        "mean_score": 0.371
       },
       "photo_story": {
         "n": 1,
-        "mean_score": 0.347
+        "mean_score": 0.356
       },
       "spy_gadgets": {
         "n": 0,
@@ -98,8 +98,8 @@
         "mean_score": null
       },
       "secretly_deadly": {
-        "n": 2,
-        "mean_score": 0.408
+        "n": 3,
+        "mean_score": 0.409
       },
       "worst_jobs": {
         "n": 0,
@@ -107,72 +107,72 @@
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.365
+        "mean_score": 0.37
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.371
+        "mean_score": 0.375
       },
       "found_by_accident": {
         "n": 3,
-        "mean_score": 0.593
+        "mean_score": 0.628
       }
     },
     "region": {
       "india": {
-        "n": 7,
-        "mean_score": 0.39
+        "n": 8,
+        "mean_score": 0.382
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.635
+        "mean_score": 0.633
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.661
+        "mean_score": 0.658
       },
       "china": {
         "n": 5,
-        "mean_score": 0.417
+        "mean_score": 0.419
       },
       "russia": {
         "n": 5,
-        "mean_score": 0.334
+        "mean_score": 0.339
       },
       "middle_east": {
         "n": 4,
-        "mean_score": 0.476
+        "mean_score": 0.481
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.563
+        "mean_score": 0.562
       },
       "americas": {
-        "n": 8,
-        "mean_score": 0.618
+        "n": 9,
+        "mean_score": 0.605
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.51
+        "mean_score": 0.509
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 54,
-        "mean_score": 0.505
+        "n": 55,
+        "mean_score": 0.506
       },
       "story": {
-        "n": 24,
-        "mean_score": 0.489
+        "n": 25,
+        "mean_score": 0.488
       }
     }
   },
   "winners": [
-    "Why Did Italy's Army Lose to an African Empire in 1896?",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
+    "Why Did Italy's Army Lose to an African Empire in 1896?",
     "Why Does the Rickshaw Carry a Japanese Name?",
-    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-    "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
+    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
+    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
   ],
   "losers": [
     "Before Nigeria's Presidency, What Was Nnamdi Azikiwe Really Doing?",
