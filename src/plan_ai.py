@@ -354,7 +354,7 @@ def image(cfg, prompt: str, out_path: Path, references: list[Path] = (), timeout
 
 def _qwen(cfg, prompt: str, json_reply: bool, timeout: int, system: str = '', job: str = '') -> tuple[str, dict, str | None]:
     import requests
-    model = cfg.get('local_ai.qwen_model', 'qwen3:8b') if cfg is not None else 'qwen3:8b'
+    model = cfg.get('local_ai.qwen_model', 'qwen3.5:9b') if cfg is not None else 'qwen3.5:9b'
     per_job = cfg.get('local_ai.qwen_model_for', {}) if cfg is not None else {}
     if isinstance(per_job, dict) and per_job.get(job):
         model = per_job[job]

@@ -107,7 +107,7 @@ def plans(config, now: float) -> dict:
         import urllib.request
         with urllib.request.urlopen('http://127.0.0.1:11434/api/tags', timeout=1) as response:
             models = [m.get('name') for m in json.loads(response.read().decode()).get('models', [])]
-        out['qwen'] = {'ready': any(str(m).startswith('qwen3:8b') for m in models), 'running': True}
+        out['qwen'] = {'ready': any(str(m).startswith('qwen3.5:9b') for m in models), 'running': True}
     except Exception:  # noqa: BLE001 - Ollama off is a normal state
         out['qwen'] = {'ready': False, 'running': False}
     return out

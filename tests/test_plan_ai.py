@@ -134,6 +134,24 @@ class PlanAI(unittest.TestCase):
         self.assertEqual(plan_ai.order_for(cfg, 'script', False), ['claude', 'codex', 'antigravity'])
         self.assertEqual(plan_ai.order_for(cfg, 'assess', False), ['claude', 'codex', 'antigravity', 'qwen'])
 
+    def test_memes_go_to_gemma_first_without_the_web(self):
+        cfg = Config({'local_ai': {'order': ['claude', 'qwen'], 'local_first': ['meme'],
+                                   'qwen_model_for': {'meme': 'gemma4:12b-it-qat'}}})
+        seen = {}
+
+        class Reply:
+            status_code = 200
+            def raise_for_status(self): pass
+            def json(self): return {'message': {'content': '{"setup": "a", "punchline": "b"}'}}
+
+        def post(url, json=None, timeout=None):
+            seen.update(json)
+            return Reply()
+        with mock.patch('requests.post', post), mock.patch.object(plan_ai, '_run') as run:
+            self.assertEqual(plan_ai.complete(cfg, 'meme', 'P')[1], 'qwen')
+            run.assert_not_called()
+        self.assertEqual((seen['model'], seen['think']), ('gemma4:12b-it-qat', False))
+
     def test_local_first_falls_back_to_the_plans_and_uses_the_job_model(self):
         cfg = Config({'local_ai': {'order': ['claude', 'qwen'], 'local_first': ['write'],
                                    'qwen_model_for': {'write': 'qwen3.5:9b'}}})
