@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-09T11:00:37.736804+00:00",
+      "updated": "2026-12-09T11:56:07.333124+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,51 @@
       },
       "videos": [
         {
+          "id": "wQ1luOfj_-0",
+          "title": "Why Did America Turn on Britain and France at Suez?",
+          "description": "In 1956, Egypt took over the Suez Canal Company, and Britain and France secretly planned an invasion with Israel. Their closest ally, the United States, then forced them to stop. This short explains why Washington opposed its own friends, and what it cost Britain's prime minister.\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Anthony Eden: Walter Stoneman, Public domain, via Wikimedia Commons\nPortrait of Dwight D. Eisenhower: White House, Public domain, via Wikimedia Commons",
+          "tags": [
+            "1956",
+            "anthony eden",
+            "british history",
+            "cold war",
+            "did you know",
+            "education",
+            "egypt history",
+            "eisenhower",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "mistakes that changed history",
+            "nasser",
+            "suez canal",
+            "suez crisis",
+            "world history"
+          ],
+          "publishedAt": "2026-12-09T11:03:52Z",
+          "thumbnail": "https://i.ytimg.com/vi/wQ1luOfj_-0/mqdefault.jpg",
+          "views": 4,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-22",
+            "end_date": "2026-12-09",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "mUw91g_eUm8",
           "title": "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
           "description": "In 1998, fishermen diving for sea cucumbers off Belitung, an Indonesian island in the Java Sea, found an ancient shipwreck by chance. It turned out to be an Arab dhow carrying about 70,000 Chinese ceramic pieces. The Smithsonian called it the first physical proof of a sea trade route between West Asia and China, which is why it said Sinbad the Sailor might have existed.\n#history #shipwreck #foundbyaccident\n\nIllustrations: game-icons.net (CC BY 3.0)",
@@ -60,7 +105,7 @@
           ],
           "publishedAt": "2026-12-09T03:04:26Z",
           "thumbnail": "https://i.ytimg.com/vi/mUw91g_eUm8/mqdefault.jpg",
-          "views": 64,
+          "views": 83,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -737,7 +782,7 @@
           ],
           "publishedAt": "2026-12-03T18:03:04Z",
           "thumbnail": "https://i.ytimg.com/vi/ENJj-IRqzoE/mqdefault.jpg",
-          "views": 7,
+          "views": 8,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2217,51 +2262,6 @@
           "shares": 0,
           "analytics_views": 41,
           "engaged_views": 7,
-          "analytics_period": {
-            "start_date": "2026-11-22",
-            "end_date": "2026-12-09",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "yd3PWoRjNac",
-          "title": "Yellowstone's Wolf Planners Expected a Third of Wolves to Add Nothing",
-          "description": "In 1994, U.S. officials approved returning gray wolves to Yellowstone after a formal environmental impact statement. The planners expected about a third of released wolves to add nothing to population growth, but the 1995 founders reproduced more, died less, and roamed less than assumed, so planned Canadian transplants were judged unnecessary by 1997. #YellowstoneWolves #WildlifeHistory #EnvironmentalHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "canada wolves",
-            "conservation",
-            "decisions with consequences",
-            "did you know",
-            "education",
-            "environmental history",
-            "everyday origins",
-            "gray wolves",
-            "historical facts",
-            "history shorts",
-            "national park history",
-            "nature history",
-            "us history",
-            "wildlife management",
-            "wolf reintroduction",
-            "world history",
-            "yellowstone"
-          ],
-          "publishedAt": "2026-11-22T18:31:51Z",
-          "thumbnail": "https://i.ytimg.com/vi/yd3PWoRjNac/mqdefault.jpg",
-          "views": 7,
-          "likes": 1,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 38.54,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 15.0,
-          "shares": 0,
-          "analytics_views": 7,
-          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
