@@ -482,14 +482,14 @@ local_ai:
   antigravity_models: [claude-sonnet-5-5-high, gemini-4-neon-high]   # tried in order, each on its own Antigravity quota
   image_order: [antigravity, codex]        # fact-post art and painted scenes: Gemini first, Codex as backup
   antigravity_image_model: gemini-3.8-flash-high
-  qwen_for: [assess, thumbnail, title, write, meme, news]   # Qwen never researches (no web) or writes scene code
+  qwen_for: [assess, thumbnail, title, write, meme]   # Qwen never researches (no web) or writes scene code
   # Owner, 8 Dec: these go to the local model FIRST, with the plans as backup, to keep the plans free.
   # write = rewriting text it is handed (repo posts from a README, a post reworded to its sources); a fact
   # check (assess) still runs on the plans afterwards. Research, scripts, scenes and fact checks stay on the plans.
-  local_first: [thumbnail, title, write, meme, news]
+  local_first: [thumbnail, title, write, meme]
   # Owner, 9 Dec: these may search the web on the local model (DuckDuckGo + page reading, src/web_tools.py).
-  # news is a trial: one local try, and a post that fails the source or fact check goes to the plans.
-  local_web: [meme, news]
+  # 9 Dec test: qwen3.5 news posts failed the source check 2 of 2 (no word-for-word quotes), so news stays on the plans.
+  local_web: [meme]
   # Owner, 9 Dec: only two local models, qwen3.5:9b for everything and Gemma 4 12B for jokes (it won the
   # 9 Dec meme test but invents facts, so it never writes anything factual).
   qwen_model: "qwen3.5:9b"
