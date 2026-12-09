@@ -67,6 +67,15 @@ def check_prompt(prompt: str, draft: str) -> str:
             '=== ASSIGNMENT WITH EVIDENCE ===\n' + prompt + '\n\n=== DRAFT ===\n' + str(draft)[:9000])
 
 
+def _cloud(fallback, prompt: str, notes: list) -> str:
+    """Claude, then Codex. If they fail too, the error names why Qwen and Neon High were skipped,
+    so Studio HQ shows the real cause instead of only the cloud plan limits."""
+    try:
+        return fallback(prompt)
+    except Exception as exc:  # noqa: BLE001 - re-raised with the local engines' reasons
+        raise RuntimeError(f'{exc} [local: ' + '; '.join(str(n)[:160] for n in notes) + ']') from exc
+
+
 def research(prompt: str, fallback) -> str:
     """Neon High; Qwen alone (held) if Neon is out; `fallback(prompt)` (Claude, then Codex) if both are out."""
     notes = []
@@ -79,7 +88,7 @@ def research(prompt: str, fallback) -> str:
                 '\n\nAnalyst provider: local Qwen (unchecked)')
     except Unavailable as exc:
         notes.append(str(exc))
-    return fallback(prompt) + '\nRouting note: Qwen and Neon High both unavailable (' + '; '.join(notes)[:300] + ')'
+    return _cloud(fallback, prompt, notes) + '\nRouting note: Qwen and Neon High both unavailable (' + '; '.join(notes)[:300] + ')'
 
 
 def checked(prompt: str, fallback) -> str:
@@ -91,7 +100,8 @@ def checked(prompt: str, fallback) -> str:
         try:
             return neon(prompt) + f'\n\nAnalyst provider: Antigravity {NEON} (local Qwen unavailable)'
         except Unavailable as other:
-            return fallback(prompt) + f'\nRouting note: Qwen and Neon High both unavailable ({exc}; {other})'[:400]
+            return (_cloud(fallback, prompt, [exc, other])
+                    + f'\nRouting note: Qwen and Neon High both unavailable ({exc}; {other})'[:400])
     try:
         return neon(check_prompt(prompt, draft)) + f'\n\nAnalyst provider: local Qwen draft, checked by Antigravity {NEON}'
     except Unavailable as exc:

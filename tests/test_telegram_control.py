@@ -557,3 +557,331 @@ def test_restart_unsticks_an_admin_rights_dashboard(tmp_path, stuck):
     c.admin_request = lambda name: asked.append(name) or (True, 'Stopped dashboard process(es): 48052')
     assert c.restart_dashboard() == (True, 'The dashboard is running again.')
     assert asked == ['stop-elevated-dashboard']
+
+
+# ---------------------------------------------------------------- Antigravity autopilot and Q&A
+def record_problems(c, channel, *keys, now=None):
+    bf.record(c.workspace, channel, 'operations', 't',
+              {'active_failures': [{'key': k, 'title': 'Problem ' + k, 'plain': 'Plain ' + k, 'evidence': ''} for k in keys],
+               'suspect_metrics': []}, now)
+
+
+def stub_ag(monkeypatch, **fns):
+    for name, fn in fns.items():
+        monkeypatch.setattr(tc.ag, name, fn)
+
+
+def test_new_actions_are_allowlisted_and_take_no_arguments():
+    for action in ('ag_pause', 'ag_resume', 'ag_run'):
+        tc.validate(action, {})
+        with pytest.raises(ValueError):
+            tc.validate(action, {'x': '1'})
+    assert 'auto' in dict(tc.COMMANDS) and 'debugandchill' in tc.NAMES
+    assert 'Debug and Chill' in tc.HELP and 'Debug and Chill' in tc.DESCRIPTION and '/auto' in tc.CONTROLS
+
+
+def test_typing_sends_a_chat_action():
+    telegram = tc.Telegram(TOKEN)
+    calls = []
+    telegram.call = lambda *args, **kwargs: calls.append((args, kwargs))
+    telegram.typing(OWNER)
+    assert calls == [(('sendChatAction',), {'chat_id': OWNER, 'action': 'typing'})]
+
+
+def test_bot_questions_waits_long_enough_for_a_busy_database():
+    import inspect
+    assert 'timeout=15' in inspect.getsource(tc.bot_questions)
+
+
+def test_free_text_is_answered_by_antigravity_for_the_owner_only(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    asked = []
+
+    def chat(text, workspace, operator, control, ask_fn=None):
+        asked.append((text, control, ask_fn))
+        return 'Views <up> & away', [('operator_run', {}, 'Run it'), ('shell', {}, 'bad'),
+                                     ('review', {'channel': 'x; rm'}, 'bad too')]
+    stub_ag(monkeypatch, answer_chat=chat)
+    c.ag_ask = lambda prompt: 'fake'
+    c.handle(message('How is Debug and Chill doing?', sender=999))                    # a stranger
+    c.handle(message('How is Debug and Chill doing?', chat_type='group'))             # a group
+    assert not asked and not c.telegram.sent
+    c.handle(message('How is Debug and Chill doing?'))
+    assert asked == [('How is Debug and Chill doing?', c.approvals.path.parent, c.ag_ask)]
+    _, text, rows = c.telegram.sent[-1]
+    assert text == 'Views &lt;up&gt; &amp; away'                                      # escaped for Telegram HTML
+    assert [label for row in rows for label, _ in row] == ['Run it', 'Dismiss']       # invalid offers were dropped
+
+
+def test_free_text_never_runs_commands_and_unknown_slash_commands_show_help(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    stub_ag(monkeypatch, answer_chat=lambda *a, **k: pytest.fail('a /command is not a question'))
+    c.handle(message('/nonsense'))
+    assert 'Histold Control' in c.telegram.sent[-1][1]
+    stub_ag(monkeypatch, answer_chat=lambda text, *a, **k: ('ok: ' + text, []))
+    c.handle(message('please run rm -rf and /operator now'))
+    assert c.telegram.sent[-1][1] == 'ok: please run rm -rf and /operator now' and not c.ran
+    assert c.telegram.sent[-1][2] is None
+
+
+def test_ask_command_and_usage_hint_and_typing_indicator(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    stub_ag(monkeypatch, answer_chat=lambda text, *a, **k: ('A: ' + text, []))
+    typing = []
+    c.telegram.typing = lambda chat: typing.append(chat)
+    c.handle(message('/ask what changed today?'))
+    assert c.telegram.sent[-1][1] == 'A: what changed today?' and typing == [OWNER]
+    c.handle(message('/ask'))
+    assert 'Just type any question about Histold, Shotsnip, or Debug and Chill' in c.telegram.sent[-1][1]
+    c.telegram.typing = lambda chat: (_ for _ in ()).throw(RuntimeError('offline'))  # best effort only
+    c.handle(message('still works?'))
+    assert c.telegram.sent[-1][1] == 'A: still works?'
+
+
+def test_antigravity_failure_gives_a_friendly_reply(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    stub_ag(monkeypatch, answer_chat=lambda *a, **k: (_ for _ in ()).throw(RuntimeError('no model ' + TOKEN)))
+    c.handle(message('hello?'))
+    assert 'could not answer' in c.telegram.sent[-1][1] and TOKEN not in c.telegram.sent[-1][1]
+
+
+def test_menu_taps_still_beat_free_text(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    stub_ag(monkeypatch, answer_chat=lambda *a, **k: pytest.fail('a menu tap is not a question'))
+    c.handle(message('⚙️ More'))
+    assert '/auto' in c.telegram.sent[-1][1]
+
+
+def test_auto_menu_pause_resume_and_run(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    stub_ag(monkeypatch, status_summary=lambda control, operator: '<b>Autopilot</b> ON')
+    c.handle(message('/auto', sender=999))
+    assert not c.telegram.sent
+    c.handle(message('/auto'))
+    assert c.telegram.sent[-1][1] == '<b>Autopilot</b> ON'
+    run, pause = buttons(c)
+    assert [label for row in c.telegram.sent[-1][2] for label, _ in row] == ['▶️ Run triage now', '⏸️ Pause autopilot']
+    c.handle(press(pause))
+    assert (tmp_path / 'control' / 'telegram-ag-pause').exists() and 'paused' in c.telegram.sent[-1][1]
+    c.handle(message('/auto'))
+    assert [label for row in c.telegram.sent[-1][2] for label, _ in row] == ['▶️ Run triage now', '✅ Resume autopilot']
+    resume = buttons(c)[-1]
+    c.handle(press(resume))
+    assert not (tmp_path / 'control' / 'telegram-ag-pause').exists() and 'back on' in c.telegram.sent[-1][1]
+    c.handle(press(run))
+    assert 'triage finished: 0 question(s) answered, 0 problem(s) handled, 0 left for you' in c.telegram.sent[-1][1]
+    c.handle(press(run))                                                              # a used button is dead
+    assert c.telegram.answers[-1] == 'This button was already used'
+
+
+def test_resume_tells_the_owner_when_the_operator_is_paused_too(tmp_path):
+    c = controller(tmp_path)
+    c.execute('operator_pause', {})
+    ok, text = c.execute('ag_resume', {})
+    assert ok and 'paused too' in text
+
+
+def test_antigravity_answers_a_question_in_every_channel_and_only_once(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    c.dashboard_post = lambda path, body: w.decide(body)
+    calls = []
+
+    def decide(question, workspace, operator, ask_fn=None):
+        calls.append(question['id'])
+        return {'action': 'choose', 'option_id': 'pin-fixed-slots', 'reason': 'It <tests> the cheap idea.', 'model': 'm'}
+    stub_ag(monkeypatch, decide_question=decide)
+    assert c.sync_antigravity() == {'questions': 1, 'problems': 0, 'escalated': 0, 'skipped': False}
+    assert w.decisions('shotsnip')[0]['status'] == 'chosen' and w.decisions('shotsnip')[0]['selected'] == 'pin-fixed-slots'
+    note = c.telegram.sent[-1][1]
+    assert 'Antigravity answered' in note and 'Pin fixed slots' in note and 'It &lt;tests&gt; the cheap idea.' in note
+    assert tc.ag.StateStore(c.approvals.path.parent).has('decision:' + identity + ':1796556301.6851625')
+    assert c.sync_antigravity()['questions'] == 0 and calls == [identity]
+
+
+def test_antigravity_escalated_question_still_reaches_the_owner_as_buttons(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    monkeypatch.setattr(tc, 'Telegram', lambda *args: c.telegram)
+    stub_ag(monkeypatch, decide_question=lambda *a, **k: {'action': 'escalate', 'option_id': None,
+                                                          'reason': 'Needs your taste.', 'model': 'm'})
+    assert c.sync_antigravity()['escalated'] == 1
+    assert 'Antigravity needs you' in c.telegram.sent[-1][1] and 'Needs your taste.' in c.telegram.sent[-1][1]
+    c.sync_questions()
+    assert 'Pin upload slots?' in c.telegram.sent[-1][1] and len(buttons(c)) == 2
+    assert w.decisions('shotsnip')[0]['status'] == 'pending'
+    c.sync_antigravity()
+    assert len(c.telegram.sent) == 2  # not asked or announced again
+
+
+def test_offline_antigravity_leaves_questions_unmarked_and_retries_later(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    monkeypatch.setattr(tc, 'Telegram', lambda *args: c.telegram)
+    calls = []
+    offline = {'action': 'escalate', 'option_id': None, 'reason': 'Antigravity is not available.', 'model': None}
+    stub_ag(monkeypatch, decide_question=lambda *a, **k: calls.append(1) or offline)
+    assert c.sync_antigravity() == {'questions': 0, 'problems': 0, 'escalated': 0, 'skipped': False}
+    assert not c.telegram.sent                                                        # no AI chatter while offline
+    c.sync_questions()
+    assert 'Pin upload slots?' in c.telegram.sent[-1][1]                              # the normal card still goes out
+    c.sync_antigravity()
+    assert len(calls) == 1                                                            # cooling down: not asked every poll
+    c.sync_antigravity(force=True)
+    assert len(calls) == 2 and w.decisions('shotsnip')[0]['status'] == 'pending'      # retried on demand, nothing applied
+
+
+def test_a_choice_that_cannot_be_applied_goes_back_to_the_owner(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    c.dashboard_post = lambda *_: pytest.fail('an unknown option must never reach the workspace')
+    stub_ag(monkeypatch, decide_question=lambda *a, **k: {'action': 'choose', 'option_id': 'made-up',
+                                                          'reason': 'x', 'model': 'm'})
+    result = c.sync_antigravity()
+    assert result['questions'] == 0 and result['escalated'] == 1
+    assert w.decisions('shotsnip')[0]['status'] == 'pending'
+    c.sync_antigravity()                                                              # no retry loop
+    assert result['escalated'] == 1
+
+
+def test_antigravity_triages_problems_on_all_three_channels(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    for channel in ('histold', 'shotsnip', 'debugandchill'):
+        record_problems(c, channel, 'broken-upload')
+    seen = []
+    verdicts = {'histold': {'action': 'fix', 'reason': 'Real fault <now>.', 'model': 'm'},
+                'shotsnip': {'action': 'dismiss', 'reason': 'Old error, already gone.', 'model': 'm'},
+                'debugandchill': {'action': 'escalate', 'reason': 'Unsure about the cause.', 'model': 'm'}}
+    stub_ag(monkeypatch, triage_problem=lambda channel, p, *a, **k: seen.append(channel) or verdicts[channel])
+    assert c.sync_antigravity() == {'questions': 0, 'problems': 2, 'escalated': 1, 'skipped': False}
+    assert seen == ['histold', 'shotsnip', 'debugandchill']
+    assert c.ran == [['schtasks', '/Run', '/TN', 'Histold Operator']]                 # only the fix started the Operator
+    assert [f['key'] for f in bf.persistent_failures(c.workspace, 'histold')] == ['broken-upload']
+    assert bf.problems(c.workspace, c.operator, 'shotsnip') == []
+    assert bf.settled(c.workspace, 'shotsnip')[0]['by'] == 'antigravity'
+    assert bf.problems(c.workspace, c.operator, 'debugandchill')                      # left open for the owner
+    texts = [t for _, t, _ in c.telegram.sent]
+    assert any('Antigravity is fixing' in t and 'Real fault &lt;now&gt;.' in t for t in texts)
+    assert any('Antigravity dismissed' in t and 'Old error' in t for t in texts)
+    card = c.telegram.sent[-1]
+    assert 'Debug and Chill problem' in card[1] and 'Unsure about the cause.' in card[1]
+    assert [label for row in card[2] for label, _ in row] == ['🔧 Fix it now', '🙅 Not a problem']
+    c.sync_antigravity()
+    assert seen == ['histold', 'shotsnip', 'debugandchill'] and len(c.ran) == 1       # each report is handled once
+
+
+def test_problems_already_being_fixed_are_not_triaged(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    record_problems(c, 'histold', 'old')
+    record_problems(c, 'histold', 'old', 'fresh')   # 'old' now seen twice: the Operator already queued it
+    seen = []
+    stub_ag(monkeypatch, triage_problem=lambda channel, p, *a, **k: seen.append(p['key']) or
+            {'action': 'escalate', 'reason': 'r', 'model': 'm'})
+    c.sync_antigravity()
+    assert seen == ['fresh']
+
+
+def test_offline_antigravity_does_not_mark_or_announce_problems(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    record_problems(c, 'debugandchill', 'flaky')
+    calls = []
+    stub_ag(monkeypatch, triage_problem=lambda *a, **k: calls.append(1) or
+            {'action': 'escalate', 'reason': 'offline', 'model': None})
+    assert c.sync_antigravity()['escalated'] == 0 and not c.telegram.sent
+    c.sync_antigravity()
+    assert len(calls) == 1
+    c.sync_antigravity(force=True)
+    assert len(calls) == 2 and not c.ran
+
+
+def test_a_fix_that_cannot_start_is_shown_to_the_owner_not_retried(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    record_problems(c, 'histold', 'stuck')
+    c.run = lambda cmd, timeout=180: (1, 'schtasks failed')
+    calls = []
+    stub_ag(monkeypatch, triage_problem=lambda *a, **k: calls.append(1) or {'action': 'fix', 'reason': 'Looks real.', 'model': 'm'})
+    result = c.sync_antigravity()
+    assert result['problems'] == 0 and result['escalated'] == 1
+    assert 'could not start' in c.telegram.sent[-1][1] and c.telegram.sent[-1][2]
+    c.sync_antigravity()
+    assert len(calls) == 1
+
+
+def test_pause_switches_stop_autopilot_but_force_still_runs(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    record_problems(c, 'histold', 'a')
+    calls = []
+    stub_ag(monkeypatch, triage_problem=lambda *a, **k: calls.append(1) or {'action': 'escalate', 'reason': 'r', 'model': 'm'})
+    tc.ag.set_paused(c.approvals.path.parent, True)
+    assert c.sync_antigravity() == {'questions': 0, 'problems': 0, 'escalated': 0, 'skipped': True} and not calls
+    tc.ag.set_paused(c.approvals.path.parent, False)
+    c.operator.mkdir(parents=True)
+    (c.operator / 'PAUSE').write_text('x')                                            # the Operator's own pause also stops it
+    assert c.sync_antigravity()['skipped'] and not calls
+    assert c.sync_antigravity(force=True)['skipped'] and not calls                    # force never beats the Operator PAUSE
+    (c.operator / 'PAUSE').unlink()
+    tc.ag.set_paused(c.approvals.path.parent, True)
+    assert not c.sync_antigravity(force=True)['skipped'] and len(calls) == 1          # force beats Antigravity's own pause
+
+
+def test_antigravity_does_nothing_until_the_bot_is_paired(tmp_path, monkeypatch):
+    c = controller(tmp_path, owner=None)
+    stub_ag(monkeypatch, decide_question=lambda *a, **k: pytest.fail('unpaired'),
+            triage_problem=lambda *a, **k: pytest.fail('unpaired'))
+    assert c.sync_antigravity(force=True)['skipped']
+
+
+def test_bot_loop_watches_the_bridge_and_syncs_antigravity_before_questions():
+    from pathlib import Path
+    source = (Path(tc.CODE) / 'scripts' / 'telegram_bot.py').read_text(encoding='utf-8')
+    assert "'src/telegram_antigravity.py'" in source
+    assert source.index('controller.sync_antigravity()') < source.index('controller.sync_questions()')
+    assert "log('antigravity sync failed'" in source
+
+
+def test_unusable_antigravity_output_is_not_asked_again_on_every_poll(tmp_path):
+    c = controller(tmp_path)
+    w, identity, _ = strategy_question(c)
+    record_problems(c, 'histold', 'a')
+    asked = []
+    c.ag_ask = lambda prompt: asked.append(prompt) or 'garbage, not JSON'            # reachable, but useless
+    c.sync_antigravity()
+    first = len(asked)
+    assert first >= 1 and not c.telegram.sent
+    for _ in range(4):                                   # the bot builds a fresh Controller each poll
+        fresh = tc.Controller(c.telegram, c.config, config_path=c.config_path, control=c.approvals.path.parent,
+                              operator=c.operator, workspace=c.workspace)
+        fresh.ag_ask = c.ag_ask
+        fresh.sync_antigravity()
+    assert len(asked) == 2                               # one try per item (a pass stops at the first bad answer), never again
+    assert w.decisions('shotsnip')[0]['status'] == 'pending'
+
+
+def test_one_pass_stops_after_antigravity_is_unavailable_and_caps_its_calls(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    record_problems(c, 'histold', 'a', 'b', 'c')
+    calls = []
+    stub_ag(monkeypatch, triage_problem=lambda channel, p, *a, **k: calls.append(p['key']) or
+            {'action': 'escalate', 'reason': 'offline', 'model': None})
+    c.sync_antigravity()
+    assert len(calls) == 1                               # no point asking for the other two while it is down
+    calls.clear()
+    (tmp_path / 'other').mkdir()
+    c = controller(tmp_path / 'other')
+    record_problems(c, 'histold', *[f'p{n}' for n in range(8)])
+    stub_ag(monkeypatch, triage_problem=lambda channel, p, *a, **k: calls.append(p['key']) or
+            {'action': 'escalate', 'reason': 'needs you', 'model': 'm'})
+    c.sync_antigravity()
+    assert len(calls) == tc.AG_MAX_CALLS
+    c.sync_antigravity()
+    assert len(calls) == 8                               # the rest follow on the next pass
+
+
+def test_run_now_never_overrides_the_operator_pause(tmp_path, monkeypatch):
+    c = controller(tmp_path)
+    record_problems(c, 'histold', 'a')
+    c.execute('operator_pause', {})
+    stub_ag(monkeypatch, triage_problem=lambda *a, **k: pytest.fail('paused: must not even ask'))
+    ok, text = c.execute('ag_run', {})
+    assert not ok and 'paused' in text
+    assert bf.persistent_failures(c.workspace, 'histold') == [] and not c.ran         # nothing approved, nothing started

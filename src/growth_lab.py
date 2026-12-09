@@ -68,6 +68,10 @@ PROFILES = {
         'goal': 'more Instagram reach, saves and shares',
         'style': 'hook wording, headline shape, tone, specificity, the first line of the caption, how the takeaway '
                  'is framed',
+        # Owner, 7 Dec 2026 (stratified-style-promotion-rule, mixed-style-test-window): judge style tests on Reels
+        # only, at matched age 72h, with at least 8 published Reels per arm; tests run 30 mixed posts. Images are
+        # still made in both arms and logged, they just do not decide promotion.
+        'style_format': 'reel', 'style_min_per_arm': 8, 'style_mature_hours': 72, 'style_posts': 30,
     },
     'shotsnip': {
         'name': 'Shotsnip', 'metric': 'views', 'metric_label': 'YouTube views', 'mix': 'weights',
@@ -228,14 +232,14 @@ def weights(channel: str, folder: Path | None = None) -> dict | None:
 
 # ---------------------------------------------------------------- measuring
 
-def scored(rows: list[dict], stats: dict, now=None, metric: str = 'ig_reach') -> list[dict]:
+def scored(rows: list[dict], stats: dict, now=None, metric: str = 'ig_reach', mature_hours: float = MATURE_HOURS) -> list[dict]:
     """Mature posted rows with a measured metric, scored 0..1 by rank among posts of the same format."""
     now = _now(now)
     mature = []
     for row in rows:
         at = _date(row.get('posted_at'))
         value = (stats.get(row.get('id')) or {}).get(metric)
-        if at and isinstance(value, (int, float)) and not isinstance(value, bool) and now - at >= timedelta(hours=MATURE_HOURS):
+        if at and isinstance(value, (int, float)) and not isinstance(value, bool) and now - at >= timedelta(hours=mature_hours):
             mature.append({**row, 'reach': float(value), 'at': at})
     for fmt in {row.get('format') for row in mature}:
         group = sorted(row['reach'] for row in mature if row.get('format') == fmt)
@@ -251,9 +255,13 @@ def _mean(values):
     return sum(values) / len(values) if values else None
 
 
-def judge_style(test: dict, mature: list[dict], now=None) -> tuple[str, dict]:
+def judge_style(test: dict, mature: list[dict], now=None, min_per_arm: int = MIN_PER_ARM,
+                fmt: str | None = None) -> tuple[str, dict]:
+    """`fmt` limits the judged posts to one format (Debug and Chill: Reels); `min_per_arm` measured posts
+    per arm are needed before a winner is promoted."""
     arms = {arm: [row['score'] for row in mature if (row.get('growth') or {}).get('test') == test['id']
-                  and row['growth'].get('arm') == arm] for arm in ('variant', 'control')}
+                  and row['growth'].get('arm') == arm and (fmt is None or row.get('format') == fmt)]
+            for arm in ('variant', 'control')}
     v, c = arms['variant'], arms['control']
     stats = {'variant_posts': len(v), 'control_posts': len(c), 'variant_score': _mean(v), 'control_score': _mean(c)}
     lift = None if not v or not c else round(_mean(v) - _mean(c), 3)
@@ -261,7 +269,7 @@ def judge_style(test: dict, mature: list[dict], now=None) -> tuple[str, dict]:
     started = _date(test.get('started')) or _now(now)
     if len(v) >= MIN_EARLY and len(c) >= MIN_EARLY and lift is not None and lift <= -EARLY_DROP:
         return 'drop', stats
-    if len(v) >= MIN_PER_ARM and len(c) >= MIN_PER_ARM:
+    if len(v) >= min_per_arm and len(c) >= min_per_arm:
         return ('promote' if lift >= PROMOTE else 'drop'), stats
     if _now(now) - started > timedelta(days=TEST_DAYS):
         return 'inconclusive', stats
@@ -400,6 +408,7 @@ def tick(channel: str, rows: list[dict], stats: dict, *, analyst=None, notify=No
                 pass
 
     mature = scored(rows, stats, now, metric)
+    style_mature = scored(rows, stats, now, metric, profile.get('style_mature_hours', MATURE_HOURS))
     style = state['style']
 
     # 1. judge style tests that are measuring or full
@@ -408,7 +417,8 @@ def tick(channel: str, rows: list[dict], stats: dict, *, analyst=None, notify=No
         style['measuring'] = (style.get('measuring') or []) + [active]
         style['active'] = None
     for test in list(style.get('measuring') or []) + ([style['active']] if style.get('active') else []):
-        decision, result = judge_style(test, mature, now)
+        decision, result = judge_style(test, style_mature, now, profile.get('style_min_per_arm', MIN_PER_ARM),
+                                       profile.get('style_format'))
         if decision == 'wait':
             continue
         if style.get('active') and style['active']['id'] == test['id']:
@@ -499,7 +509,7 @@ def tick(channel: str, rows: list[dict], stats: dict, *, analyst=None, notify=No
             log(state, 'Next style test not started: ' + '; '.join(problems), now)
         else:
             started = creative.start_test(style, idea['instruction'], idea.get('hypothesis', ''), 0, now)
-            started['active'] = {**started['active'], 'id': 'gs-' + now.strftime('%Y%m%d-%H%M'), 'posts': POSTS_PER_TEST}
+            started['active'] = {**started['active'], 'id': 'gs-' + now.strftime('%Y%m%d-%H%M'), 'posts': profile.get('style_posts', POSTS_PER_TEST)}
             state['style'] = started
             state['propose_after'] = None
             say(f'New style test on alternate posts: “{idea["instruction"]}”. Why: {idea.get("hypothesis", "")[:200]}',

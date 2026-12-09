@@ -40,7 +40,7 @@ class GrowthLabTest(unittest.TestCase):
         sent = []
         self.tick([], {}, analyst=lambda prompt: idea, notify=lambda text, key: sent.append(key))
         test = self.state()['style']['active']
-        self.assertEqual(test['posts'], lab.POSTS_PER_TEST)
+        self.assertEqual(test['posts'], 30)  # owner, 7 Dec: Debug and Chill style tests run 30 posts
         self.assertEqual(len(sent), 1)
         rows = []
         for i in range(4):
@@ -69,9 +69,9 @@ class GrowthLabTest(unittest.TestCase):
     def test_winner_is_promoted_into_every_prompt(self):
         self._running()
         rows, stats = [], {}
-        for i in range(12):
+        for i in range(16):
             arm = 'variant' if i % 2 == 0 else 'control'
-            rows.append(post(i, growth={'test': 'gs-1', 'arm': arm}))
+            rows.append(post(i, fmt='reel', growth={'test': 'gs-1', 'arm': arm}))
             stats[f'p{i}'] = {'ig_reach': 500 + i if arm == 'variant' else 10 + i}
         done = self.tick(rows, stats)
         state = self.state()
@@ -84,12 +84,28 @@ class GrowthLabTest(unittest.TestCase):
         rows, stats = [], {}
         for i in range(8):
             arm = 'variant' if i % 2 == 0 else 'control'
-            rows.append(post(i, growth={'test': 'gs-1', 'arm': arm}))
+            rows.append(post(i, fmt='reel', growth={'test': 'gs-1', 'arm': arm}))
             stats[f'p{i}'] = {'ig_reach': 5 if arm == 'variant' else 300 + i}
         self.tick(rows, stats)
         state = self.state()
         self.assertEqual(state['style']['learned'], [])
         self.assertEqual(state['style']['history'][-1]['decision'], 'drop')
+
+    def test_five_per_arm_or_images_alone_never_promote(self):
+        # 7 Dec 2026: a rule was promoted on 5 vs 5 mixed posts; the owner's rule is 8 Reels per arm at 72h.
+        self._running()
+        rows, stats = [], {}
+        for i in range(30):
+            arm = 'variant' if i % 2 == 0 else 'control'
+            fmt = 'reel' if i < 10 else 'image'
+            rows.append(post(i, fmt=fmt, growth={'test': 'gs-1', 'arm': arm}))
+            stats[f'p{i}'] = {'ig_reach': 500 + i if arm == 'variant' else 10 + i}
+        self.tick(rows, stats)
+        self.assertEqual(self.state()['style']['learned'], [])
+        rows = [post(i, fmt='reel', days=2.5, growth={'test': 'gs-1', 'arm': 'variant' if i % 2 == 0 else 'control'})
+                for i in range(16)]
+        self.tick(rows, {f'p{i}': {'ig_reach': 500 if i % 2 == 0 else 10} for i in range(16)})
+        self.assertEqual(self.state()['style']['learned'], [], 'posts younger than 72h must not decide')
 
     def test_young_posts_are_not_judged(self):
         self._running()

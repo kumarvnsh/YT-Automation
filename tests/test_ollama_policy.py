@@ -79,3 +79,25 @@ def test_local_snapshot_fails_instead_of_cutting_when_sections_cannot_fit():
     prompt = 'role' * 5000 + '\nEVIDENCE SNAPSHOT: {"views":1}\nASSIGNMENT: check'
     with pytest.raises(ValueError, match='cannot fit'):
         compact_local_prompt(prompt)
+
+
+def test_local_prompt_shortens_old_reports_and_choices_so_evidence_fits():
+    # 8 Dec 2026: two earlier reports and the owner's choices left the evidence too little room,
+    # so every local run failed with "cannot fit" once Neon High's quota ran out.
+    evidence = {'videos': [{'id': str(i), 'title': 't' * 40, 'views': i, 'checkpoints': {'1': i, '6': i, '24': i}}
+                           for i in range(400)],
+                'schedule': {'hours': list(range(24))}, 'publishing': {'last': 'ok', 'note': 'x' * 300}}
+    prompt = ('ROLE: ops\nOWNER NOTES: keep it short\nPREVIOUS RESULTS: ' + json.dumps(['r' * 3000, 's' * 3000])
+              + '\nEVIDENCE SNAPSHOT: ' + json.dumps(evidence)
+              + '\nASSIGNMENT: check FINDINGS_JSON: {"active_failures":[]}'
+              + '\nOWNER STRATEGY CHOICES: ' + json.dumps([{'key': 'k' + str(i), 'q': 'q' * 500} for i in range(12)])[:6000]
+              + '\nOPEN PROBLEMS: Currently open failure keys: late-upload (Operator: watching).')
+    compact = compact_local_prompt(prompt)
+    assert len(compact) <= 18000
+    assert compact.startswith('ROLE: ops\nOWNER NOTES: keep it short\nPREVIOUS RESULTS: ["rrr')
+    assert 'PREVIOUS RESULTS: ["' + 'r' * 500 in compact and compact.count('[abbreviated for local memory limits]') >= 1
+    assert compact.endswith('\nOPEN PROBLEMS: Currently open failure keys: late-upload (Operator: watching).')
+    assert 'ASSIGNMENT: check FINDINGS_JSON: {"active_failures":[]}' in compact
+    raw = compact.split('\nEVIDENCE SNAPSHOT: ', 1)[1]
+    sampled, _ = json.JSONDecoder().raw_decode(raw)
+    assert set(sampled['data']) == set(evidence)
