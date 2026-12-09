@@ -134,6 +134,24 @@ class PlanAI(unittest.TestCase):
         self.assertEqual(plan_ai.order_for(cfg, 'script', False), ['claude', 'codex', 'antigravity'])
         self.assertEqual(plan_ai.order_for(cfg, 'assess', False), ['claude', 'codex', 'antigravity', 'qwen'])
 
+    def test_local_web_jobs_search_on_the_local_model_and_retries_skip_it(self):
+        cfg = Config({'local_ai': {'order': ['claude', 'codex', 'antigravity', 'qwen'], 'local_first': ['news'],
+                                   'local_web': ['news']}})
+        self.assertEqual(plan_ai.order_for(cfg, 'news', True), ['qwen', 'claude', 'codex'])
+        self.assertEqual(plan_ai.order_for(cfg, 'research', True), ['claude', 'codex'])  # Histold research stays
+        calls = []
+
+        def chat(call, payload, used=None):
+            calls.append(payload)
+            return '{"headline": "local"}'
+        reply = json.dumps({'result': '{"headline": "claude"}', 'is_error': False})
+        with mock.patch('src.web_tools.chat_with_web', chat), mock.patch.object(plan_ai, '_run', return_value=done(reply)):
+            self.assertEqual(plan_ai.complete(cfg, 'news', 'P', web=True), ('{"headline": "local"}', 'qwen'))
+            self.assertEqual(plan_ai.complete(cfg, 'news', 'P', web=True, skip_local=True)[1], 'claude')
+        self.assertEqual(len(calls), 1)
+        self.assertNotIn('format', calls[0])  # JSON mode would block the tool calls
+        self.assertIn('web_search', calls[0]['messages'][0]['content'])
+
     def test_memes_go_to_gemma_first_without_the_web(self):
         cfg = Config({'local_ai': {'order': ['claude', 'qwen'], 'local_first': ['meme'],
                                    'qwen_model_for': {'meme': 'gemma4:12b-it-qat'}}})

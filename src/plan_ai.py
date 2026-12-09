@@ -34,7 +34,7 @@ WINDOW_5H, WINDOW_WEEK = 5 * 3600, 7 * 86400
 DEFAULT_ORDER = ('claude', 'codex', 'qwen')
 DEFAULT_QWEN_FOR = ('assess', 'thumbnail', 'title')
 DEFAULT_CAPS = {'per_5h': 60, 'per_week': 600}
-TIMEOUTS = {'research': 1200, 'scenes': 1800, 'scene_repair': 900}
+TIMEOUTS = {'research': 1200, 'news': 1200, 'meme': 900, 'scenes': 1800, 'scene_repair': 900}
 NAMES = {'claude': 'claude_plan', 'codex': 'codex_plan', 'qwen': 'qwen_local', 'antigravity': 'antigravity_plan'}
 DEFAULT_AG_MODELS = ('claude-sonnet-5-5-high', 'gemini-4-neon-high')
 DEFAULT_IMAGE_ORDER = ('antigravity', 'codex')
@@ -194,10 +194,13 @@ def order_for(cfg, purpose: str, web: bool) -> list[str]:
     order = list(cfg.get('local_ai.order', DEFAULT_ORDER) if cfg is not None else DEFAULT_ORDER)
     qwen_for = set(cfg.get('local_ai.qwen_for', DEFAULT_QWEN_FOR) if cfg is not None else DEFAULT_QWEN_FOR)
     local_first = set(cfg.get('local_ai.local_first', ()) if cfg is not None else ())
+    # Owner, 9 Dec: these jobs may search the web on the local model too (src/web_tools.py, as the dashboard does).
+    local_web = set(cfg.get('local_ai.local_web', ()) if cfg is not None else ())
     job = job_name(purpose, web)
     # Antigravity's plain call has no web search, so it never researches.
     chain = [p for p in order if p in ('claude', 'codex') or (p == 'antigravity' and not web)
-             or (p == 'qwen' and not web and (purpose in qwen_for or job in qwen_for or job in local_first))]
+             or (p == 'qwen' and (not web or job in local_web)
+                 and (purpose in qwen_for or job in qwen_for or job in local_first))]
     if 'qwen' in chain and job in local_first:
         # Owner, 8 Dec: local model first for routine jobs so the plans stay free; the plans are the backup.
         chain = ['qwen'] + [p for p in chain if p != 'qwen']
@@ -352,20 +355,37 @@ def image(cfg, prompt: str, out_path: Path, references: list[Path] = (), timeout
     raise PlanUnavailable('No image provider could draw: ' + '; '.join(notes or ['none configured']))
 
 
-def _qwen(cfg, prompt: str, json_reply: bool, timeout: int, system: str = '', job: str = '') -> tuple[str, dict, str | None]:
+def _qwen(cfg, prompt: str, json_reply: bool, timeout: int, system: str = '', job: str = '',
+          web: bool = False) -> tuple[str, dict, str | None]:
     import requests
     model = cfg.get('local_ai.qwen_model', 'qwen3.5:9b') if cfg is not None else 'qwen3.5:9b'
     per_job = cfg.get('local_ai.qwen_model_for', {}) if cfg is not None else {}
     if isinstance(per_job, dict) and per_job.get(job):
         model = per_job[job]
+    if web:
+        from . import web_tools
+        system = (system + '\n' if system else '') + web_tools.GUIDE.strip() + (
+            ' Call web_search and fetch_page for what the task asks you to find, then answer with the final reply only.')
     body = {'model': model, 'stream': False, 'think': False, 'messages': ([{'role': 'system', 'content': system}] if system else []) + [{'role': 'user', 'content': prompt}],
             'options': {'temperature': 0.4, 'num_ctx': int(cfg.get('local_ai.qwen_context', 16384) if cfg is not None else 16384)}}
-    if json_reply:
+    if json_reply and not web:  # JSON mode would stop the model calling the web tools; the caller parses the reply
         body['format'] = 'json'
     host = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
-    response = requests.post(host + '/api/chat', json=body, timeout=timeout)
-    response.raise_for_status()
-    data = response.json()
+
+    def call(payload):
+        response = requests.post(host + '/api/chat', json=payload, timeout=timeout)
+        response.raise_for_status()
+        return response.json()
+
+    if web:
+        from . import web_tools
+        used: list = []
+        text = web_tools.chat_with_web(call, body, used).strip()
+        print(f'  local web ({model}): ' + '; '.join(f'{n} {a}' for n, a in used)[:300])
+        if not text:
+            raise RuntimeError('The local model returned an empty reply after searching')
+        return text, {}, model
+    data = call(body)
     text = (data.get('message') or {}).get('content', '').strip()
     if not text:
         raise RuntimeError('Qwen returned an empty reply')
@@ -373,14 +393,16 @@ def _qwen(cfg, prompt: str, json_reply: bool, timeout: int, system: str = '', jo
 
 
 def complete(cfg, purpose: str, prompt: str, *, system: str = '', web: bool = False, json_reply: bool = True,
-             timeout: int | None = None) -> tuple[str, str]:
-    """Answer with the first available plan provider. Returns (text, provider name)."""
+             timeout: int | None = None, skip_local: bool = False) -> tuple[str, str]:
+    """Answer with the first available plan provider. Returns (text, provider name).
+    skip_local: the caller already had a local answer rejected (it failed a source or fact check), so only the
+    plans try this time."""
     cfg = _with_live(cfg)
     full = (system.strip() + '\n\n' + prompt) if system else prompt
     timeout = timeout or TIMEOUTS.get(purpose, 600)
     ready = status(cfg)
     notes = []
-    for provider in order_for(cfg, purpose, web):
+    for provider in [p for p in order_for(cfg, purpose, web) if not (skip_local and p == 'qwen')]:
         if provider != 'qwen' and not ready[provider]['ready']:
             notes.append(f"{provider}: {'not installed' if not ready[provider]['installed'] else 'resting or capped'}")
             continue
@@ -394,7 +416,7 @@ def complete(cfg, purpose: str, prompt: str, *, system: str = '', web: bool = Fa
                 text, usage, model = _antigravity(cfg, full, timeout)
             else:
                 text, usage, model = _qwen(cfg, prompt, json_reply, timeout, system=system.strip(),
-                                           job=job_name(purpose, web))
+                                           job=job_name(purpose, web), web=web)
         except LimitError as exc:
             with _LOCK:
                 state = _load()

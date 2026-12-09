@@ -497,9 +497,13 @@ def web_prompt(cfg: Config, pillar: str, fmt: str, avoid: list[str], note: str) 
 
 def find_web_post(cfg: Config, pillar: str, fmt: str, avoid: list[str], attempts: int = 3) -> dict:
     note, reasons = '', []
-    for _ in range(attempts):
+    for attempt in range(attempts):
         phase('researching', _CURRENT.get('id'), f'{pillar} for a {fmt}')
-        post, provider = plan_ai.complete(cfg, 'research', web_prompt(cfg, pillar, fmt, avoid, note), web=True)
+        # Owner, 9 Dec trial: the local model may research news first (local_ai.local_web: news). It gets one try;
+        # when its post fails the source or fact check, the plans write the next attempts.
+        purpose = 'news' if pillar == 'news' else 'research'
+        post, provider = plan_ai.complete(cfg, purpose, web_prompt(cfg, pillar, fmt, avoid, note), web=True,
+                                          skip_local=attempt > 0)
         post = _json(post)
         post['provider'] = provider
         sources = verify_sources(cfg, pillar, post, reasons)
@@ -688,11 +692,12 @@ def make_meme(cfg: Config, rows: list[dict], attempts: int = 3) -> dict:
     note, reasons = '', []
     for _ in range(attempts):
         phase('joking', _CURRENT.get('id'), f'a {flavour} meme')
-        # Owner, 9 Dec: memes are written on this laptop (Gemma won the 9 Dec joke test) to keep the plans free;
-        # debugandchill.local_memes: false puts them back on the plans, riffing on this week's web trends.
-        web = not cfg.get('debugandchill.local_memes', False)
-        reply, provider = plan_ai.complete(cfg, 'research' if web else 'meme', meme_prompt(flavour, avoid, note, web),
-                                           web=web)
+        # Owner, 9 Dec: memes are written on this laptop (Gemma won the 9 Dec joke test) to keep the plans free,
+        # and it searches this week's dev news first (local_ai.local_web); debugandchill.local_memes: false puts
+        # them back on the plans.
+        local = cfg.get('debugandchill.local_memes', False)
+        reply, provider = plan_ai.complete(cfg, 'meme' if local else 'research', meme_prompt(flavour, avoid, note),
+                                           web=True)
         meme = _json(reply)
         setup, punch = str(meme.get('setup') or '').strip(), str(meme.get('punchline') or '').strip()
         text = ' '.join(str(meme.get(k) or '') for k in ('setup', 'punchline', 'caption', 'art'))
