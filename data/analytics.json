@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-09T08:00:40.217948+00:00",
+      "updated": "2026-12-09T09:00:41.327096+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -60,8 +60,8 @@
           ],
           "publishedAt": "2026-12-09T03:04:26Z",
           "thumbnail": "https://i.ytimg.com/vi/mUw91g_eUm8/mqdefault.jpg",
-          "views": 34,
-          "likes": 0,
+          "views": 61,
+          "likes": 1,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
@@ -71,7 +71,7 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
             "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
             "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
@@ -115,7 +115,7 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
             "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
             "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
@@ -159,7 +159,7 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
             "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
             "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
@@ -204,7 +204,7 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
             "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
             "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
@@ -249,7 +249,7 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
             "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
             "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
@@ -290,20 +290,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 31.900000000000002,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 15.0,
+          "shares": 0,
+          "analytics_views": 9,
+          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "HSfUL6t9NS4",
@@ -338,20 +337,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 24.07,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 6.0,
+          "shares": 0,
+          "analytics_views": 200,
+          "engaged_views": 13,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "TSREXDUTdV4",
@@ -384,20 +382,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 99.9,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 163.0,
+          "shares": 0,
+          "analytics_views": 1,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "Zj0m7SvkGgY",
@@ -430,20 +427,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 20.65,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 6.0,
+          "shares": 0,
+          "analytics_views": 5,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "mxhLhGeuQk0",
@@ -480,14 +476,14 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
+            "avg_view_pct": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "subs_gained": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "average_watch_time_seconds": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "shares": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "analytics_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "engaged_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count)."
           }
         },
         {
@@ -520,20 +516,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 28.470000000000002,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 14.0,
+          "shares": 0,
+          "analytics_views": 15,
+          "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "ESYnX2HlSsw",
@@ -566,20 +561,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 63.129999999999995,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 19.0,
+          "shares": 0,
+          "analytics_views": 17,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "NtQY3K8AFc4",
@@ -611,20 +605,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 13.600000000000001,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 6.0,
+          "shares": 0,
+          "analytics_views": 8,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "d2PSuTIj0-I",
@@ -658,20 +651,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 19.31,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 10.0,
+          "shares": 0,
+          "analytics_views": 12,
+          "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "-afjF_lGaGg",
@@ -707,20 +699,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 44.47,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 14.0,
+          "shares": 0,
+          "analytics_views": 10,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "ENJj-IRqzoE",
@@ -752,20 +743,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 17.74,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 5.0,
+          "shares": 0,
+          "analytics_views": 5,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "b6e362MNDyc",
@@ -799,20 +789,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 34.3,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 17.0,
+          "shares": 0,
+          "analytics_views": 11,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "0iUM66QWXHg",
@@ -842,20 +831,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 31.730000000000004,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 9.0,
+          "shares": 0,
+          "analytics_views": 23,
+          "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "X7ZpjovOMLc",
@@ -886,20 +874,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 13.23,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 4.0,
+          "shares": 0,
+          "analytics_views": 4,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "pfVd4BQUrAM",
@@ -932,20 +919,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 2,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "-v5MJCw1nr8",
@@ -977,20 +963,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 54.36,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 19.0,
+          "shares": 0,
+          "analytics_views": 2,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "H2RFFOR7uWo",
@@ -1023,20 +1008,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 21.29,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 7.0,
+          "shares": 0,
+          "analytics_views": 24,
+          "engaged_views": 4,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "lvrEqGYCv_E",
@@ -1068,20 +1052,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 2,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "U1riGM13MvQ",
@@ -1114,20 +1097,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 1,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "Fk5E32-5Suo",
@@ -1157,20 +1139,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 46.15,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 14.0,
+          "shares": 0,
+          "analytics_views": 9,
+          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "ZuRmfRCxKK8",
@@ -1202,20 +1183,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 1,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "miSOEcUFo-U",
@@ -1249,20 +1229,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 244.49999999999997,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 97.0,
+          "shares": 0,
+          "analytics_views": 15,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "DPXrUkEmSJM",
@@ -1294,20 +1273,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 11.71,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 4.0,
+          "shares": 0,
+          "analytics_views": 9,
+          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "PgozAL6EdPQ",
@@ -1339,20 +1317,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 14.19,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 6.0,
+          "shares": 0,
+          "analytics_views": 4,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "oqzR8WQ92AI",
@@ -1386,20 +1363,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 17.12,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 23.0,
+          "shares": 0,
+          "analytics_views": 6,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "9Ld_Mwc06Pg",
@@ -1431,20 +1407,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 57.89,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 22.0,
+          "shares": 0,
+          "analytics_views": 9,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "-qOHNRw2ZVs",
@@ -1477,20 +1452,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 11.43,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 4.0,
+          "shares": 0,
+          "analytics_views": 36,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "s9eFrS018aY",
@@ -1521,20 +1495,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 17.1,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 6.0,
+          "shares": 0,
+          "analytics_views": 17,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "z8FXKZVAFQE",
@@ -1568,20 +1541,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 40.02,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 16.0,
+          "shares": 0,
+          "analytics_views": 9,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "AkEb2UW0-vo",
@@ -1614,20 +1586,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 38.03,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 15.0,
+          "shares": 0,
+          "analytics_views": 13,
+          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "zNnDAV_c8Fs",
@@ -1661,20 +1632,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 0.0,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 0.0,
+          "shares": 0,
+          "analytics_views": 5,
+          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "8XAlGVTZqiE",
@@ -1707,20 +1677,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 50.12,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 19.0,
+          "shares": 0,
+          "analytics_views": 37,
+          "engaged_views": 18,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "FQt7hL5lDBI",
@@ -1752,20 +1721,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 41.94,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 16.0,
+          "shares": 0,
+          "analytics_views": 29,
+          "engaged_views": 8,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "XZaKs-OVykM",
@@ -1797,20 +1765,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 39.6,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 17.0,
+          "shares": 0,
+          "analytics_views": 13,
+          "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "zEwl7ook7VE",
@@ -1842,20 +1809,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 74.8,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 32.0,
+          "shares": 0,
+          "analytics_views": 4,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "KNkWpUQfKL0",
@@ -1888,20 +1854,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 44.05,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 17.0,
+          "shares": 0,
+          "analytics_views": 22,
+          "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "wvlqEqhFxsM",
@@ -1934,20 +1899,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 20.53,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 7.0,
+          "shares": 0,
+          "analytics_views": 3,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "vArZjtS1MRY",
@@ -1979,20 +1943,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 18.29,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 7.0,
+          "shares": 0,
+          "analytics_views": 5,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "n7DdFZD-ssU",
@@ -2029,7 +1992,7 @@
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
+          "analytics_status": "no_row",
           "unavailable_metrics": {
             "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
             "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
@@ -2070,20 +2033,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 13.11,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 5.0,
+          "shares": 0,
+          "analytics_views": 15,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "fEJ_p-XAW-4",
@@ -2116,20 +2078,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 8.54,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 3.0,
+          "shares": 0,
+          "analytics_views": 1,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "v7fM7kWvKF4",
@@ -2161,20 +2122,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 32.6,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 11.0,
+          "shares": 0,
+          "analytics_views": 55,
+          "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "zMUOPEgxclQ",
@@ -2206,20 +2166,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 29.29,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 13.0,
+          "shares": 0,
+          "analytics_views": 8,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "-7-YlK4o8mM",
@@ -2252,20 +2211,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 28.74,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 13.0,
+          "shares": 0,
+          "analytics_views": 41,
+          "engaged_views": 7,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         },
         {
           "id": "yd3PWoRjNac",
@@ -2298,20 +2256,19 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
+          "avg_view_pct": 38.54,
+          "subs_gained": 0,
+          "average_watch_time_seconds": 15.0,
+          "shares": 0,
+          "analytics_views": 7,
+          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
-          "analytics_status": "unavailable",
-          "unavailable_metrics": {
-            "avg_view_pct": "YouTube Analytics permission, report delay, or missing response row.",
-            "subs_gained": "YouTube Analytics permission, report delay, or missing response row.",
-            "average_watch_time_seconds": "YouTube Analytics permission, report delay, or missing response row.",
-            "shares": "YouTube Analytics permission, report delay, or missing response row.",
-            "analytics_views": "YouTube Analytics permission, report delay, or missing response row.",
-            "engaged_views": "YouTube Analytics permission, report delay, or missing response row."
-          }
+          "analytics_status": "reported",
+          "unavailable_metrics": {}
         }
       ]
     }
