@@ -277,20 +277,21 @@ def has_text(image: Path) -> bool | None:
             import io
             buffer = io.BytesIO()
             im.save(buffer, 'JPEG', quality=85)
-        reply = None
-        # Gemma read burned-in text best in the 9 Dec test; qwen3.5:9b stands in where Gemma is not pulled.
-        for model in ('gemma4:12b-it-qat', 'qwen3.5:9b'):
-            response = requests.post(os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434') + '/api/chat', timeout=180, json={
-                'model': model, 'stream': False, 'format': 'json', 'think': False, 'keep_alive': '60s',
-                'options': {'temperature': 0},
-                'messages': [{'role': 'user', 'images': [base64.b64encode(buffer.getvalue()).decode()],
-                              'content': 'Is there any readable text, letters, numbers, signature or watermark painted in this '
-                                         'image? Ignore texture. Reply JSON {"text": true|false}.'}]})
-            if response.status_code == 404:
+        # Owner, 9 Dec: qwen3.5:9b first, because it is the model already loaded for nearly every other job; Gemma
+        # (best at burned-in text in the 9 Dec test) only when qwen fails, so a fact post no longer swaps models.
+        for model in ('qwen3.5:9b', 'gemma4:12b-it-qat'):
+            try:
+                response = requests.post(os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434') + '/api/chat', timeout=180, json={
+                    'model': model, 'stream': False, 'format': 'json', 'think': False, 'keep_alive': '60s',
+                    'options': {'temperature': 0},
+                    'messages': [{'role': 'user', 'images': [base64.b64encode(buffer.getvalue()).decode()],
+                                  'content': 'Is there any readable text, letters, numbers, signature or watermark painted in this '
+                                             'image? Ignore texture. Reply JSON {"text": true|false}.'}]})
+                response.raise_for_status()
+                return bool(json.loads(response.json()['message']['content']).get('text'))
+            except Exception:  # noqa: BLE001 - not pulled, failed or unreadable: the next model gets a turn
                 continue
-            reply = response.json()
-            break
-        return bool(json.loads(reply['message']['content']).get('text'))
+        return None
     except Exception:  # noqa: BLE001
         return None
 

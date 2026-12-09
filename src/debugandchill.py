@@ -681,29 +681,101 @@ def review_meme(cfg: Config, meme: dict) -> list[str]:
     return problems or ['rejected']
 
 
+MEME_BANK_DAYS = 7  # unused local drafts older than this are dropped
+
+
+def meme_bank_path() -> Path:
+    return POSTS / 'meme_bank.json'
+
+
+def _meme_problem(meme: dict) -> str | None:
+    """Why a draft can't be used before review, or None when its lines are fine."""
+    setup, punch = str(meme.get('setup') or '').strip(), str(meme.get('punchline') or '').strip()
+    text = ' '.join(str(meme.get(k) or '') for k in ('setup', 'punchline', 'caption', 'art'))
+    if not setup or not punch:
+        return 'missing a line'
+    if BLOCKED.search(text) or len(setup.split()) > 18 or len(punch.split()) > 18:
+        return f"'{setup[:30]}': blocked word or too long"
+    return None
+
+
+def _load_meme_bank() -> list[dict]:
+    try:
+        bank = json.loads(meme_bank_path().read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    cutoff = time.time() - MEME_BANK_DAYS * 86400
+    return [d for d in bank if isinstance(d, dict) and isinstance(d.get('meme'), dict) and d.get('at', 0) >= cutoff]
+
+
+def _save_meme_bank(bank: list[dict]) -> None:
+    meme_bank_path().parent.mkdir(parents=True, exist_ok=True)
+    meme_bank_path().write_text(json.dumps(bank, indent=1, ensure_ascii=False), encoding='utf-8')
+
+
+def write_meme_batch(cfg: Config, first_flavour: str, avoid: list[str], count: int) -> list[dict]:
+    """Write `count` local meme drafts back to back, alternating flavours, so the joke model (Gemma) is loaded
+    once for the batch instead of once per meme. Owner, 9 Dec: Ollama holds one model at a time, and every
+    Gemma <-> qwen swap reloads ~7 GB from the SSD."""
+    flavours = ('tech', 'gamedev') if first_flavour == 'tech' else ('gamedev', 'tech')
+    avoid, drafts = list(avoid), []
+    for n in range(count):
+        flavour = flavours[n % 2]
+        try:
+            reply, provider = plan_ai.complete(cfg, 'meme', meme_prompt(flavour, avoid, '', False), web=False)
+            meme = _json(reply)
+        except Exception as exc:  # noqa: BLE001 - one bad draft must not lose the rest of the batch
+            print(f'  ! meme draft skipped ({type(exc).__name__})')
+            continue
+        if _meme_problem(meme):
+            continue
+        avoid.append(str(meme.get('setup') or ''))
+        drafts.append({'at': time.time(), 'flavour': flavour, 'provider': provider, 'meme': meme})
+    return drafts
+
+
+def _next_local_meme(cfg: Config, flavour: str, avoid: list[str]) -> tuple[dict, str] | None:
+    """The next unused local draft, preferring `flavour`; writes a fresh batch when the bank is empty."""
+    used = {a.strip().lower() for a in avoid if a}
+    bank = [d for d in _load_meme_bank() if str(d['meme'].get('setup') or '').strip().lower() not in used]
+    if not bank:
+        bank = write_meme_batch(cfg, flavour, avoid, max(1, int(settings(cfg).get('meme_batch', 4))))
+    if not bank:
+        _save_meme_bank([])
+        return None
+    pick = next((d for d in bank if d.get('flavour') == flavour), bank[0])
+    bank.remove(pick)
+    _save_meme_bank(bank)
+    return pick['meme'], pick.get('provider') or 'qwen'
+
+
 def make_meme(cfg: Config, rows: list[dict], attempts: int = 3) -> dict:
     done = [r for r in rows if r.get('pillar') == 'meme' and r.get('status') not in ('failed', 'making')]
     flavour = 'gamedev' if len(done) % 2 else 'tech'  # alternate tech and game dev
     avoid = [r.get('headline', '') for r in rows if r.get('pillar') == 'meme' and r.get('headline')]
     note, reasons = '', []
+    # Owner, 9 Dec: memes are written on this laptop (Gemma won the 9 Dec joke test) to keep the plans free;
+    # debugandchill.local_memes: false puts them back on the plans, riffing on this week's web trends.
+    web = not cfg.get('debugandchill.local_memes', False)
     for _ in range(attempts):
         phase('joking', _CURRENT.get('id'), f'a {flavour} meme')
-        # Owner, 9 Dec: memes are written on this laptop (Gemma won the 9 Dec joke test) to keep the plans free;
-        # debugandchill.local_memes: false puts them back on the plans, riffing on this week's web trends.
-        web = not cfg.get('debugandchill.local_memes', False)
-        reply, provider = plan_ai.complete(cfg, 'research' if web else 'meme', meme_prompt(flavour, avoid, note, web),
-                                           web=web)
-        meme = _json(reply)
-        setup, punch = str(meme.get('setup') or '').strip(), str(meme.get('punchline') or '').strip()
-        text = ' '.join(str(meme.get(k) or '') for k in ('setup', 'punchline', 'caption', 'art'))
-        if not setup or not punch:
-            reasons.append('missing a line')
-            note = 'The previous reply had no setup or punchline. Write both.\n'
+        if web:
+            reply, provider = plan_ai.complete(cfg, 'research', meme_prompt(flavour, avoid, note, web), web=web)
+            meme = _json(reply)
+        else:
+            # Local drafts come from a bank written in one Gemma session (see write_meme_batch).
+            got = _next_local_meme(cfg, flavour, avoid)
+            if got is None:
+                reasons.append('no local draft could be written')
+                continue
+            meme, provider = got
+        problem = _meme_problem(meme)
+        if problem:
+            reasons.append(problem)
+            note = ('The previous reply had no setup or punchline. Write both.\n' if problem == 'missing a line' else
+                    'The previous meme was too long or off-topic. Keep each line short and on topic.\n')
             continue
-        if BLOCKED.search(text) or len(setup.split()) > 18 or len(punch.split()) > 18:
-            reasons.append(f"'{setup[:30]}': blocked word or too long")
-            note = 'The previous meme was too long or off-topic. Keep each line short and on topic.\n'
-            continue
+        setup, punch = str(meme.get('setup')).strip(), str(meme.get('punchline')).strip()
         phase('checking', _CURRENT.get('id'), 'Is it funny and safe?')
         problems = review_meme(cfg, meme)
         if problems:
