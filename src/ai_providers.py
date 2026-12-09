@@ -23,7 +23,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-LABELS = {'local': 'Local qwen3:8b', 'claude': 'Claude (your plan)', 'codex': 'Codex (your plan)'}
+LABELS = {'local': 'Local Qwen 3.5', 'claude': 'Claude (your plan)', 'codex': 'Codex (your plan)'}
 DEFAULTS = {'mode': 'auto', 'order': ['codex', 'claude', 'local'],
             'claude': {'per_5h': 20, 'per_week': 120},
             'codex': {'per_5h': 20, 'per_week': 120}}

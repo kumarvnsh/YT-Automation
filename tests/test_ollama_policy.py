@@ -24,7 +24,7 @@ class _Cfg(dict):
 
 def test_writer_model_uses_the_9b_when_pulled_and_falls_back_to_the_chat_model():
     assert _writer(['qwen3:8b','qwen3.5:9b'])=='qwen3.5:9b'
-    assert _writer(['qwen3:8b'])=='qwen3:8b'
+    assert _writer(['gemma4:12b-it-qat'])=='qwen3.5:9b'  # the chat model is the same 9B since 9 Dec
     assert _writer(['qwen3:8b'],{'REVIEW_MODEL':'other:7b'})=='other:7b'
     assert _writer(['qwen3:8b','big:14b'],cfg=_Cfg({'local_ai.writer_model':'big:14b'}))=='big:14b'
     assert _writer(['qwen3:8b','env:1b'],{'WRITER_MODEL':'env:1b'})=='env:1b'

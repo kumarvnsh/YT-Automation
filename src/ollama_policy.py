@@ -3,13 +3,11 @@ import json
 import os
 import urllib.request
 
-# Two local models, one loaded at a time (OLLAMA_MAX_LOADED_MODELS=1):
-# - chat model: fast, strict-format jobs (chat, tool calls, clip scoring, nicknames); fully in 8 GB VRAM.
-# - writer model: background written analysis (weekly review, content insights, analyst reports).
-#   qwen3.5:9b won the 3 Dec 2026 benchmark on reasoning and write-ups but is ~40% slower at 8K
-#   context and slips on strict formats, so it never serves chat. Always call it with think=False:
-#   with thinking on it overran 3,000 tokens without answering.
-CHAT_MODEL='qwen3:8b'
+# Owner, 9 Dec 2026: two local models only, one loaded at a time (OLLAMA_MAX_LOADED_MODELS=1):
+# qwen3.5:9b for chat, tool calls, written analysis and image checks, and Gemma 4 12B for jokes
+# (config local_ai.qwen_model_for). qwen3.5:9b is ~40% slower than the old qwen3:8b at 8K context.
+# Always call it with think=False: with thinking on it overran 3,000 tokens without answering.
+CHAT_MODEL='qwen3.5:9b'
 WRITER_MODEL='qwen3.5:9b'
 
 SERVER_SETTINGS={

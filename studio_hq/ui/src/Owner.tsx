@@ -180,7 +180,7 @@ export function AiSettingsPanel({ data, busy, send, recent, time }: { data: AiSe
   const [caps, setCaps] = useState<Record<string, { per_5h: number; per_week: number }>>(() => Object.fromEntries(
     Object.entries(data.providers).filter(([, p]) => p.per_5h != null).map(([id, p]) => [id, { per_5h: p.per_5h!, per_week: p.per_week! }])));
   const modes = [['auto', 'Auto', 'Codex, then Claude, then local'], ['claude', 'Claude', 'Falls back to local'],
-    ['codex', 'Codex', 'Falls back to local'], ['local', 'Local only', 'qwen3:8b on this PC']] as const;
+    ['codex', 'Codex', 'Falls back to local'], ['local', 'Local only', 'Qwen 3.5 on this PC']] as const;
   return <div className="page-stack">
     {recent && <p className="analytics-info" role="status">{recent.message} · {time(recent.at)} IST</p>}
     <section className="panel control-form">

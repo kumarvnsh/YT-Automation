@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07T12:00:07.906052+00:00",
-  "status": "changed one hour",
+  "updated": "2026-12-08T08:00:15.514510+00:00",
+  "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
     11,
@@ -56,44 +56,44 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 7,
-      "mean": 0.346,
-      "shrunk": 0.392
+      "n": 6,
+      "mean": 0.3,
+      "shrunk": 0.367
     },
     "07": {
-      "n": 4,
-      "mean": 0.809,
-      "shrunk": 0.677
+      "n": 3,
+      "mean": 0.833,
+      "shrunk": 0.667
     },
     "11": {
       "n": 3,
-      "mean": 0.462,
-      "shrunk": 0.481
+      "mean": 0.481,
+      "shrunk": 0.49
     },
     "12": {
-      "n": 7,
-      "mean": 0.462,
-      "shrunk": 0.473
+      "n": 6,
+      "mean": 0.463,
+      "shrunk": 0.476
     },
     "16": {
-      "n": 4,
-      "mean": 0.348,
-      "shrunk": 0.413
+      "n": 3,
+      "mean": 0.405,
+      "shrunk": 0.452
     },
     "17": {
       "n": 1,
-      "mean": 0.263,
-      "shrunk": 0.441
+      "mean": 0.29,
+      "shrunk": 0.448
     },
     "18": {
-      "n": 9,
-      "mean": 0.575,
-      "shrunk": 0.557
+      "n": 8,
+      "mean": 0.56,
+      "shrunk": 0.543
     },
     "23": {
       "n": 5,
-      "mean": 0.577,
-      "shrunk": 0.548
+      "mean": 0.599,
+      "shrunk": 0.562
     }
   },
   "masked_metrics": [
@@ -101,7 +101,37 @@
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
       "views": 10,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 10 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
+      "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
+    },
+    {
+      "video_id": "zNnDAV_c8Fs",
+      "platform": "yt",
+      "views": 5,
+      "reason": "Average viewed exactly 0% despite 5 recorded YouTube views"
+    },
+    {
+      "video_id": "pfVd4BQUrAM",
+      "platform": "yt",
+      "views": 2,
+      "reason": "Average viewed exactly 0% despite 2 recorded YouTube views"
+    },
+    {
+      "video_id": "lvrEqGYCv_E",
+      "platform": "yt",
+      "views": 2,
+      "reason": "Average viewed exactly 0% despite 2 recorded YouTube views"
+    },
+    {
+      "video_id": "U1riGM13MvQ",
+      "platform": "yt",
+      "views": 1,
+      "reason": "Average viewed exactly 0% despite 1 recorded YouTube view"
+    },
+    {
+      "video_id": "n7DdFZD-ssU",
+      "platform": "yt",
+      "views": 0,
+      "reason": "0 lifetime YouTube views about 14 days after upload while Facebook shows 233 plays; may be a visibility or linking issue rather than audience response"
     },
     {
       "video_id": "-afjF_lGaGg",
@@ -112,32 +142,8 @@
     {
       "video_id": "ENJj-IRqzoE",
       "platform": "yt",
-      "views": 5,
+      "views": 7,
       "reason": "yt_pct is 0.0 with yt_pct_status reported despite 5 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "pfVd4BQUrAM",
-      "platform": "yt",
-      "views": 2,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 2 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "lvrEqGYCv_E",
-      "platform": "yt",
-      "views": 2,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 2 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "U1riGM13MvQ",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 1 lifetime YouTube view, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "zNnDAV_c8Fs",
-      "platform": "yt",
-      "views": 5,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 4 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
     },
     {
       "video_id": "ZuRmfRCxKK8",
@@ -192,18 +198,6 @@
       "platform": "fb",
       "views": 3,
       "reason": "FB 3 plays with 23s watch time while IG 129"
-    },
-    {
-      "video_id": "2aRdkpMSsVY",
-      "platform": "yt",
-      "views": 4,
-      "reason": "0.0% average viewed reported despite 4 views"
-    },
-    {
-      "video_id": "yUDJaAj3Zvg",
-      "platform": "fb",
-      "views": 3,
-      "reason": "FB 3 plays vs IG 107 and YT 40 during Nov 13-16 low-FB window"
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
