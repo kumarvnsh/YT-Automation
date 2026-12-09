@@ -10792,5 +10792,43 @@
     "production_profile": 2,
     "facebook_id": "1672521067753634",
     "instagram_id": "18135385024765410"
+  },
+  {
+    "video_id": "NZ-iF7Uy9ZM",
+    "run_id": "",
+    "stage_dir_name": "20261210_023014_532030_short",
+    "title": "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
+    "published_at": "2026-12-09T23:02:09.838546+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Archive dossier",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "almost",
+    "editorial_slot": 190,
+    "editorial_region": "india",
+    "editorial_series": "History's Almost Moments",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Churchill's envoy and Nehru could strike a deal in five minutes, an American said. So why didn't they?",
+    "duration": 47.978625,
+    "production_profile": 2,
+    "facebook_id": "2393008381488037",
+    "instagram_id": "17899814874614889"
   }
 ]
