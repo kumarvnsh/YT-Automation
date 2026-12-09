@@ -467,6 +467,7 @@ debugandchill:
   image_rotation: [[repo, image], [meme, image], [news, image], [tip, image], [meme, image], [dyk, image], [repo, image], [tip, image]]
   art: true                      # covers and memes get a picture from Gemini (Antigravity), Codex as backup; text stays ours
   meme_min_funny: 6              # the reviewer's 1-10 score a meme needs before it is queued
+  local_memes: true              # owner, 9 Dec: Gemma writes memes on this laptop (no web trends); false = plans + web
   reel_rotation: [[repo, reel], [tip, reel], [dyk, reel], [news, reel], [repo, reel], [tip, reel]]
   # Reels in Histold's video style (owner, 30 Nov): animated code-editor scenes with typed text and code, one
   # Chatterbox narration timed by forced alignment, burned captions, Histold's transition ticks and soft key clicks.
@@ -481,9 +482,16 @@ local_ai:
   antigravity_models: [claude-sonnet-5-5-high, gemini-4-neon-high]   # tried in order, each on its own Antigravity quota
   image_order: [antigravity, codex]        # fact-post art and painted scenes: Gemini first, Codex as backup
   antigravity_image_model: gemini-3.8-flash-high
-  qwen_for: [assess, thumbnail, title]   # Qwen never researches (no web) or writes scene code
-  qwen_model: "qwen3:8b"
-  writer_model: "qwen3.5:9b"   # local model for weekly review, content insights and analyst reports (think off); falls back to qwen3:8b if not pulled
+  qwen_for: [assess, thumbnail, title, write, meme]   # Qwen never researches (no web) or writes scene code
+  # Owner, 8 Dec: these go to the local model FIRST, with the plans as backup, to keep the plans free.
+  # write = rewriting text it is handed (repo posts from a README, a post reworded to its sources); a fact
+  # check (assess) still runs on the plans afterwards. Research, scripts, scenes and fact checks stay on the plans.
+  local_first: [thumbnail, title, write, meme]
+  # Owner, 9 Dec: only two local models, qwen3.5:9b for everything and Gemma 4 12B for jokes (it won the
+  # 9 Dec meme test but invents facts, so it never writes anything factual).
+  qwen_model: "qwen3.5:9b"
+  qwen_model_for: {meme: "gemma4:12b-it-qat"}
+  writer_model: "qwen3.5:9b"   # local model for weekly review, content insights and analyst reports (think off)
   claude_model: ""             # "" = your plan's default model; e.g. "sonnet" or "opus"
   claude_model_for: {scenes: sonnet, scene_repair: sonnet}   # owner prefers the Sonnet look (23 Nov Opus vs Sonnet test); lighter on the plan
   parallel_scenes: 3           # scene batches written at the same time

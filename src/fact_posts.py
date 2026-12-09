@@ -277,11 +277,19 @@ def has_text(image: Path) -> bool | None:
             import io
             buffer = io.BytesIO()
             im.save(buffer, 'JPEG', quality=85)
-        reply = requests.post(os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434') + '/api/chat', timeout=180, json={
-            'model': 'qwen3-vl:4b-instruct', 'stream': False, 'format': 'json', 'options': {'temperature': 0},
-            'messages': [{'role': 'user', 'images': [base64.b64encode(buffer.getvalue()).decode()],
-                          'content': 'Is there any readable text, letters, numbers, signature or watermark painted in this '
-                                     'image? Ignore texture. Reply JSON {"text": true|false}.'}]}).json()
+        reply = None
+        # Gemma read burned-in text best in the 9 Dec test; qwen3.5:9b stands in where Gemma is not pulled.
+        for model in ('gemma4:12b-it-qat', 'qwen3.5:9b'):
+            response = requests.post(os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434') + '/api/chat', timeout=180, json={
+                'model': model, 'stream': False, 'format': 'json', 'think': False, 'keep_alive': '60s',
+                'options': {'temperature': 0},
+                'messages': [{'role': 'user', 'images': [base64.b64encode(buffer.getvalue()).decode()],
+                              'content': 'Is there any readable text, letters, numbers, signature or watermark painted in this '
+                                         'image? Ignore texture. Reply JSON {"text": true|false}.'}]})
+            if response.status_code == 404:
+                continue
+            reply = response.json()
+            break
         return bool(json.loads(reply['message']['content']).get('text'))
     except Exception:  # noqa: BLE001
         return None
