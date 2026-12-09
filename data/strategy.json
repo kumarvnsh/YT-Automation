@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T03:01:47.894010+00:00",
+  "updated": "2026-12-09T07:02:27.631333+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
-      "measured_videos": 91
+      "measured_videos": 90
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "Your Garden Wheelbarrow's Surprising Ancestor: Where Did It Start?"
       ],
-      "measured_videos": 102
+      "measured_videos": 101
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -28,42 +28,42 @@
   "videos_scored": 80,
   "weights": {
     "series": {
-      "school_myths": 0.0704,
-      "mistakes": 0.0735,
-      "almost": 0.0714,
+      "school_myths": 0.0706,
+      "mistakes": 0.0736,
+      "almost": 0.0709,
       "erased": 0.0688,
-      "unsolved": 0.0871,
+      "unsolved": 0.0872,
       "weird_dark": 0.0598,
       "photo_story": 0.0669,
-      "spy_gadgets": 0.0742,
-      "animals": 0.0742,
-      "secretly_deadly": 0.065,
-      "worst_jobs": 0.0742,
+      "spy_gadgets": 0.0743,
+      "animals": 0.0743,
+      "secretly_deadly": 0.0651,
+      "worst_jobs": 0.0743,
       "forgotten_rules": 0.0638,
       "behind_legend": 0.0618,
       "found_by_accident": 0.0886
     },
     "region": {
-      "india": 0.0847,
-      "africa": 0.1351,
-      "japan": 0.1375,
-      "china": 0.0937,
+      "india": 0.0849,
+      "africa": 0.1352,
+      "japan": 0.1376,
+      "china": 0.0931,
       "russia": 0.0811,
-      "middle_east": 0.1048,
-      "europe": 0.1202,
-      "americas": 0.1334,
+      "middle_east": 0.1049,
+      "europe": 0.1203,
+      "americas": 0.1335,
       "asia_pacific": 0.1096
     },
     "duration_variant": {
-      "concise": 0.5113,
-      "story": 0.4887
+      "concise": 0.5117,
+      "story": 0.4883
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.474
+        "mean_score": 0.475
       },
       "mistakes": {
         "n": 5,
@@ -71,7 +71,7 @@
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.477
+        "mean_score": 0.472
       },
       "erased": {
         "n": 4,
@@ -121,7 +121,7 @@
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.382
+        "mean_score": 0.383
       },
       "africa": {
         "n": 5,
@@ -133,7 +133,7 @@
       },
       "china": {
         "n": 5,
-        "mean_score": 0.419
+        "mean_score": 0.415
       },
       "russia": {
         "n": 5,
@@ -163,7 +163,7 @@
       },
       "story": {
         "n": 25,
-        "mean_score": 0.488
+        "mean_score": 0.487
       }
     }
   },
