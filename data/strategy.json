@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T07:02:27.631333+00:00",
+  "updated": "2026-12-09T11:02:48.024207+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
-      "measured_videos": 90
+      "measured_videos": 89
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "Your Garden Wheelbarrow's Surprising Ancestor: Where Did It Start?"
       ],
-      "measured_videos": 101
+      "measured_videos": 100
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -184,16 +184,16 @@
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
     {
+      "video_id": "zNnDAV_c8Fs",
+      "platform": "yt",
+      "views": 5,
+      "reason": "Average percentage viewed reported as 0.0 with 5 YouTube views and status 'reported'; likely an analytics/export mismatch rather than real viewing"
+    },
+    {
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
       "views": 10,
       "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
-    },
-    {
-      "video_id": "zNnDAV_c8Fs",
-      "platform": "yt",
-      "views": 5,
-      "reason": "Average viewed exactly 0% despite 5 recorded YouTube views"
     },
     {
       "video_id": "pfVd4BQUrAM",
