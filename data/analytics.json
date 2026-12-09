@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-09T03:00:40.080354+00:00",
+      "updated": "2026-12-09T04:00:41.346601+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,53 @@
       },
       "videos": [
         {
+          "id": "mUw91g_eUm8",
+          "title": "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+          "description": "In 1998, fishermen diving for sea cucumbers off Belitung, an Indonesian island in the Java Sea, found an ancient shipwreck by chance. It turned out to be an Arab dhow carrying about 70,000 Chinese ceramic pieces. The Smithsonian called it the first physical proof of a sea trade route between West Asia and China, which is why it said Sinbad the Sailor might have existed.\n#history #shipwreck #foundbyaccident\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "arab dhow",
+            "belitung shipwreck",
+            "chinese ceramics",
+            "did you know",
+            "education",
+            "everyday origins",
+            "found by accident",
+            "historical facts",
+            "history shorts",
+            "indonesia history",
+            "java sea",
+            "maritime silk road",
+            "shipwreck discovery",
+            "silk road",
+            "sinbad the sailor",
+            "smithsonian",
+            "tang dynasty",
+            "world history"
+          ],
+          "publishedAt": "2026-12-09T03:04:26Z",
+          "thumbnail": "https://i.ytimg.com/vi/mUw91g_eUm8/mqdefault.jpg",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-22",
+            "end_date": "2026-12-09",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "fnHRxPjJqqg",
           "title": "Who Really Dug the Suez Canal?",
           "description": "The Suez Canal took about ten years to build, but the people who dug it rarely get named. U.S. diplomatic reports from Egypt in the 1860s describe farm workers drafted to the canal works, each given a quota of earth to move. They also record the fight over whether this was forced labour, which ended up before Emperor Napoleon III of France.\n#SuezCanal #WorstJobsInHistory #EgyptHistory\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Ferdinand de Lesseps: Nadar, Public domain, via Wikimedia Commons\nPortrait of Napoleon III: Franz Xaver Winterhalter, Public domain, via Wikimedia Commons",
@@ -57,7 +104,7 @@
           ],
           "publishedAt": "2026-12-08T23:03:18Z",
           "thumbnail": "https://i.ytimg.com/vi/fnHRxPjJqqg/mqdefault.jpg",
-          "views": 113,
+          "views": 128,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -463,7 +510,7 @@
           ],
           "publishedAt": "2026-12-05T11:03:48Z",
           "thumbnail": "https://i.ytimg.com/vi/Wz73mfX5KN4/mqdefault.jpg",
-          "views": 15,
+          "views": 16,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2215,50 +2262,6 @@
           "shares": 0,
           "analytics_views": 7,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-22",
-            "end_date": "2026-12-09",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "Jc1jzJNlqHc",
-          "title": "Railroad Clocks Ran on Standard Time 35 Years Before U.S. Law Did",
-          "description": "Before standard time, American cities set their clocks by the sun. At noon on November 18, 1883, railroad clocks across the United States were reset to a new standard time, and several cities heard noon strike twice. Congress did not pass its Standard Time Act until 1918.\n#history #timezones #railroads\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "1883",
-            "american history",
-            "clocks",
-            "day of two noons",
-            "did you know",
-            "education",
-            "everyday objects",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history shorts",
-            "railroad history",
-            "standard time",
-            "standard time act",
-            "time zones",
-            "world history"
-          ],
-          "publishedAt": "2026-11-22T11:20:17Z",
-          "thumbnail": "https://i.ytimg.com/vi/Jc1jzJNlqHc/mqdefault.jpg",
-          "views": 12,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 83.25,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 31.0,
-          "shares": 0,
-          "analytics_views": 12,
-          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-22",
             "end_date": "2026-12-09",
