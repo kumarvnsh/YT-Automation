@@ -253,6 +253,39 @@ class Memes(unittest.TestCase):
             dnc.make_meme(CFG, [{'pillar': 'meme', 'status': 'posted', 'headline': 'x'}])
         self.assertIn('funny gamedev meme', ai.call_args_list[0].args[2])
 
+    def test_local_memes_are_written_in_one_batch_and_drawn_from_the_bank(self):
+        cfg = Config({'debugandchill': {'approve_until': '2026-12-14', 'local_memes': True, 'meme_batch': 3},
+                      'meta': {'api_version': 'v21.0'}})
+        drafts = [{'setup': f'Setup number {n}', 'punchline': f'Punch {n}', 'art': 'a dev', 'caption': 'c',
+                   'headline': f'h{n}'} for n in range(3)]
+        ok = (json.dumps({'ok': True, 'funny': 8}), 'claude')
+        replies = [(json.dumps(d), 'qwen') for d in drafts] + [ok]
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies) as ai:
+            meme = dnc.make_meme(cfg, [])
+        purposes = [c.args[1] for c in ai.call_args_list]
+        self.assertEqual(purposes, ['meme', 'meme', 'meme', 'assess'])  # all drafts before any review: one model swap
+        self.assertEqual(meme['setup'], 'Setup number 0')
+        self.assertIn('funny tech meme', ai.call_args_list[0].args[2])
+        self.assertIn('funny gamedev meme', ai.call_args_list[1].args[2])
+        self.assertFalse(ai.call_args_list[0].kwargs.get('web'))
+        rows = [{'pillar': 'meme', 'status': 'posted', 'headline': 'h0'}]
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=[ok]) as ai:
+            second = dnc.make_meme(cfg, rows)
+        self.assertEqual([c.args[1] for c in ai.call_args_list], ['assess'])  # taken from the bank, no new drafts
+        self.assertEqual(second['setup'], 'Setup number 1')  # the gamedev draft, as flavours alternate
+        self.assertEqual(len(json.loads(dnc.meme_bank_path().read_text(encoding='utf-8'))), 1)
+
+    def test_a_rejected_bank_draft_moves_on_to_the_next_one(self):
+        cfg = Config({'debugandchill': {'approve_until': '2026-12-14', 'local_memes': True, 'meme_batch': 2},
+                      'meta': {'api_version': 'v21.0'}})
+        drafts = [{'setup': f'Setup {n}', 'punchline': f'Punch {n}', 'art': 'a', 'caption': 'c'} for n in range(2)]
+        replies = [(json.dumps(d), 'qwen') for d in drafts] + [
+            (json.dumps({'ok': True, 'funny': 2}), 'claude'), (json.dumps({'ok': True, 'funny': 9}), 'claude')]
+        with mock.patch.object(dnc.plan_ai, 'complete', side_effect=replies) as ai:
+            meme = dnc.make_meme(cfg, [])
+        self.assertEqual(meme['setup'], 'Setup 1')
+        self.assertEqual([c.args[1] for c in ai.call_args_list], ['meme', 'meme', 'assess', 'assess'])
+
     def test_art_never_blocks_a_post(self):
         post = {'headline': 'h', 'art': 'a robot debugging a rocket'}
         with mock.patch.object(dnc.plan_ai, 'image', side_effect=dnc.plan_ai.PlanUnavailable('quota')):

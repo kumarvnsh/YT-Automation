@@ -16,6 +16,10 @@ SERVER_SETTINGS={
     'OLLAMA_NUM_PARALLEL':'1',
     'OLLAMA_CONTEXT_LENGTH':'4096',
     'OLLAMA_MAX_QUEUE':'4',
+    # Owner, 9 Dec: an 8-bit context cache needs about half the VRAM of f16 (it needs flash attention), so 8K
+    # requests fit on the 8 GB GPU instead of spilling layers to the CPU.
+    'OLLAMA_FLASH_ATTENTION':'1',
+    'OLLAMA_KV_CACHE_TYPE':'q8_0',
 }
 
 

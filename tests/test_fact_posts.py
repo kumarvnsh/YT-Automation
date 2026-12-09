@@ -309,3 +309,31 @@ class StudioView(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HasText(unittest.TestCase):
+    """Pillow is faked so the check runs on any interpreter; only the model order is under test."""
+
+    def setUp(self):
+        import sys
+        import types
+        image = mock.MagicMock()
+        image.__enter__.return_value.convert.return_value = mock.MagicMock()
+        fake = types.ModuleType('PIL')
+        fake.Image = mock.Mock(open=mock.Mock(return_value=image))
+        self.modules = mock.patch.dict(sys.modules, {'PIL': fake})
+        self.modules.start()
+        self.addCleanup(self.modules.stop)
+
+    def test_qwen_checks_first_and_gemma_only_when_qwen_fails(self):
+        import requests
+        image = Path('art.jpg')
+        ok = mock.Mock(status_code=200, **{'json.return_value': {'message': {'content': '{"text": true}'}}})
+        with mock.patch.object(requests, 'post', return_value=ok) as post:
+            self.assertTrue(fp.has_text(image))
+        self.assertEqual([c.kwargs['json']['model'] for c in post.call_args_list], ['qwen3.5:9b'])
+        with mock.patch.object(requests, 'post', side_effect=[requests.Timeout('slow'), ok]) as post:
+            self.assertTrue(fp.has_text(image))
+        self.assertEqual([c.kwargs['json']['model'] for c in post.call_args_list], ['qwen3.5:9b', 'gemma4:12b-it-qat'])
+        with mock.patch.object(requests, 'post', side_effect=requests.ConnectionError('down')):
+            self.assertIsNone(fp.has_text(image))
