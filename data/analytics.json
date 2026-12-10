@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-10T11:00:42.424399+00:00",
+      "updated": "2026-12-10T12:00:36.108110+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,52 @@
       },
       "videos": [
         {
+          "id": "0zH79x8pcX0",
+          "title": "Why Would Anyone Plot to Steal Abraham Lincoln's Body?",
+          "description": "In 1876, a gang planned to take Abraham Lincoln's remains from his tomb in Springfield, Illinois, and hide them in the Indiana Dunes for ransom. One of its own members was secretly working for the Secret Service. This Short follows the plot from its strange ransom demand to the jailed man it was meant to free.\n#history #abrahamlincoln #weirdhistory\n\nPortrait of Abraham Lincoln: Alexander Gardner, Public domain, via Wikimedia Commons",
+          "tags": [
+            "1876",
+            "abraham lincoln",
+            "american history",
+            "counterfeiters",
+            "dark history",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "lincoln tomb",
+            "oak ridge cemetery",
+            "secret service",
+            "springfield illinois",
+            "true crime history",
+            "weird history",
+            "world history"
+          ],
+          "publishedAt": "2026-12-10T11:02:52Z",
+          "thumbnail": "https://i.ytimg.com/vi/0zH79x8pcX0/mqdefault.jpg",
+          "views": 2,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-12-10",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "bHhG-dQk0SY",
           "title": "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
           "description": "Around the year 1000, Norse seafarers from Greenland built a base at L'Anse aux Meadows, on the northern tip of Newfoundland. Archaeologists there found three butternuts and a piece of butternut wood, but butternut trees grow no farther north than New Brunswick and Nova Scotia. Parks Canada gives two explanations: the Norse sailed farther south, or they traded with Indigenous peoples. It is still unsolved.\n#vikings #history #unsolved\n\nIllustrations: game-icons.net (CC BY 3.0)",
@@ -59,7 +105,7 @@
           ],
           "publishedAt": "2026-12-10T03:03:06Z",
           "thumbnail": "https://i.ytimg.com/vi/bHhG-dQk0SY/mqdefault.jpg",
-          "views": 31,
+          "views": 37,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -106,7 +152,7 @@
           ],
           "publishedAt": "2026-12-09T23:02:32Z",
           "thumbnail": "https://i.ytimg.com/vi/NZ-iF7Uy9ZM/mqdefault.jpg",
-          "views": 41,
+          "views": 40,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2219,50 +2265,6 @@
           "shares": 0,
           "analytics_views": 1,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-23",
-            "end_date": "2026-12-10",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "v7fM7kWvKF4",
-          "title": "U.S. Lifesavers Fired a Cannon to Rescue Shipwrecked Crews",
-          "description": "When a ship ran aground near the U.S. coast, lifesavers on the beach used a small cannon to send a thin line out to the stranded ship. Army officer David Lyle designed the gun. The crew hauled heavier lines aboard, and survivors came ashore one at a time in a life ring with canvas pants sewn into it. It did not always work, and the National Park Service explains why.\n#history #shipwreck #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "breeches buoy",
-            "coast guard history",
-            "david lyle",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history shorts",
-            "ingenious solutions",
-            "lyle gun",
-            "maritime history",
-            "rescue technology",
-            "shipwreck rescue",
-            "us life-saving service",
-            "world history"
-          ],
-          "publishedAt": "2026-11-23T18:18:05Z",
-          "thumbnail": "https://i.ytimg.com/vi/v7fM7kWvKF4/mqdefault.jpg",
-          "views": 55,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 32.6,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 11.0,
-          "shares": 0,
-          "analytics_views": 55,
-          "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-23",
             "end_date": "2026-12-10",
