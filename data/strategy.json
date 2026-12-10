@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T00:01:53.907780+00:00",
+  "updated": "2026-12-10T04:01:28.248070+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -7,10 +7,10 @@
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
         "Why Did Italy's Army Lose to an African Empire in 1896?",
         "Why Does the Rickshaw Carry a Japanese Name?",
-        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
-        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
+        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone"
       ],
-      "measured_videos": 88
+      "measured_videos": 89
     },
     "facebook": {
       "winners": [
@@ -20,62 +20,62 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 99
+      "measured_videos": 100
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 83,
+  "videos_scored": 84,
   "weights": {
     "series": {
-      "school_myths": 0.0793,
-      "mistakes": 0.0738,
-      "almost": 0.071,
-      "erased": 0.0688,
-      "unsolved": 0.0939,
-      "weird_dark": 0.0599,
-      "photo_story": 0.0535,
-      "spy_gadgets": 0.0742,
-      "animals": 0.0742,
-      "secretly_deadly": 0.0652,
-      "worst_jobs": 0.0742,
-      "forgotten_rules": 0.061,
-      "behind_legend": 0.0621,
-      "found_by_accident": 0.0889
+      "school_myths": 0.0787,
+      "mistakes": 0.0734,
+      "almost": 0.0706,
+      "erased": 0.0685,
+      "unsolved": 0.0935,
+      "weird_dark": 0.0596,
+      "photo_story": 0.0532,
+      "spy_gadgets": 0.074,
+      "animals": 0.074,
+      "secretly_deadly": 0.0691,
+      "worst_jobs": 0.074,
+      "forgotten_rules": 0.0608,
+      "behind_legend": 0.062,
+      "found_by_accident": 0.0884
     },
     "region": {
-      "india": 0.086,
-      "africa": 0.1345,
-      "japan": 0.137,
-      "china": 0.093,
-      "russia": 0.081,
-      "middle_east": 0.1042,
-      "europe": 0.1255,
-      "americas": 0.13,
-      "asia_pacific": 0.109
+      "india": 0.0858,
+      "africa": 0.1353,
+      "japan": 0.1367,
+      "china": 0.0927,
+      "russia": 0.0809,
+      "middle_east": 0.1043,
+      "europe": 0.1257,
+      "americas": 0.1298,
+      "asia_pacific": 0.1088
     },
     "duration_variant": {
-      "concise": 0.4986,
-      "story": 0.5014
+      "concise": 0.4997,
+      "story": 0.5003
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.533
+        "mean_score": 0.531
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.497
+        "mean_score": 0.495
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.473
+        "mean_score": 0.471
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.454
+        "mean_score": 0.453
       },
       "unsolved": {
         "n": 3,
@@ -83,11 +83,11 @@
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.372
+        "mean_score": 0.371
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.224
+        "mean_score": 0.221
       },
       "spy_gadgets": {
         "n": 0,
@@ -98,8 +98,8 @@
         "mean_score": null
       },
       "secretly_deadly": {
-        "n": 3,
-        "mean_score": 0.41
+        "n": 4,
+        "mean_score": 0.458
       },
       "worst_jobs": {
         "n": 0,
@@ -107,7 +107,7 @@
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.333
+        "mean_score": 0.332
       },
       "behind_legend": {
         "n": 3,
@@ -115,29 +115,29 @@
       },
       "found_by_accident": {
         "n": 3,
-        "mean_score": 0.63
+        "mean_score": 0.628
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.396
+        "mean_score": 0.395
       },
       "africa": {
-        "n": 5,
-        "mean_score": 0.636
+        "n": 6,
+        "mean_score": 0.63
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.661
+        "mean_score": 0.659
       },
       "china": {
         "n": 5,
-        "mean_score": 0.419
+        "mean_score": 0.417
       },
       "russia": {
         "n": 5,
-        "mean_score": 0.342
+        "mean_score": 0.341
       },
       "middle_east": {
         "n": 4,
@@ -149,21 +149,21 @@
       },
       "americas": {
         "n": 9,
-        "mean_score": 0.596
+        "mean_score": 0.594
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.511
+        "mean_score": 0.508
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 58,
-        "mean_score": 0.499
+        "n": 59,
+        "mean_score": 0.5
       },
       "story": {
         "n": 25,
-        "mean_score": 0.501
+        "mean_score": 0.5
       }
     }
   },
@@ -171,8 +171,8 @@
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Why Did Italy's Army Lose to an African Empire in 1896?",
     "Why Does the Rickshaw Carry a Japanese Name?",
-    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
-    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
+    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone"
   ],
   "losers": [
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
@@ -187,7 +187,7 @@
       "video_id": "zNnDAV_c8Fs",
       "platform": "yt",
       "views": 5,
-      "reason": "Average percentage viewed reported as 0.0 with 5 YouTube views and status 'reported'; likely an analytics/export mismatch rather than real viewing"
+      "reason": "Average percentage viewed is reported as 0.0 despite 5 public YouTube views, which looks like an analytics row counting no views rather than a real audience result"
     },
     {
       "video_id": "0xHy2ZVArUg",
