@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T05:00:09.457691+00:00",
+  "updated": "2026-12-10T02:00:09.507875+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -57,57 +57,52 @@
   "hour_stats": {
     "04": {
       "n": 5,
-      "mean": 0.287,
-      "shrunk": 0.367
+      "mean": 0.302,
+      "shrunk": 0.377
     },
     "07": {
-      "n": 3,
-      "mean": 0.837,
-      "shrunk": 0.668
+      "n": 2,
+      "mean": 0.84,
+      "shrunk": 0.636
     },
     "11": {
       "n": 3,
-      "mean": 0.507,
-      "shrunk": 0.504
+      "mean": 0.529,
+      "shrunk": 0.514
     },
     "12": {
-      "n": 5,
-      "mean": 0.423,
-      "shrunk": 0.452
+      "n": 4,
+      "mean": 0.398,
+      "shrunk": 0.442
     },
     "16": {
       "n": 2,
-      "mean": 0.349,
-      "shrunk": 0.44
-    },
-    "17": {
-      "n": 1,
-      "mean": 0.328,
-      "shrunk": 0.457
+      "mean": 0.377,
+      "shrunk": 0.451
     },
     "18": {
-      "n": 7,
-      "mean": 0.54,
-      "shrunk": 0.528
+      "n": 6,
+      "mean": 0.527,
+      "shrunk": 0.518
     },
     "23": {
       "n": 5,
-      "mean": 0.623,
-      "shrunk": 0.577
+      "mean": 0.643,
+      "shrunk": 0.59
     }
   },
   "masked_metrics": [
+    {
+      "video_id": "zNnDAV_c8Fs",
+      "platform": "yt",
+      "views": 5,
+      "reason": "Average percentage viewed reported as 0.0 with 5 YouTube views and status 'reported'; likely an analytics/export mismatch rather than real viewing"
+    },
     {
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
       "views": 10,
       "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
-    },
-    {
-      "video_id": "zNnDAV_c8Fs",
-      "platform": "yt",
-      "views": 5,
-      "reason": "Average viewed exactly 0% despite 5 recorded YouTube views"
     },
     {
       "video_id": "pfVd4BQUrAM",
@@ -142,7 +137,7 @@
     {
       "video_id": "ENJj-IRqzoE",
       "platform": "yt",
-      "views": 7,
+      "views": 9,
       "reason": "yt_pct is 0.0 with yt_pct_status reported despite 5 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
     },
     {
@@ -174,18 +169,6 @@
       "platform": "yt",
       "views": 2,
       "reason": "Average percentage viewed is missing despite 2 exported views and an upload older than the usual reporting delay."
-    },
-    {
-      "video_id": "SfvGGm6eaok",
-      "platform": "fb",
-      "views": 2,
-      "reason": "Two total plays in the Nov 14\u201316 cluster, alongside 139 Instagram views."
-    },
-    {
-      "video_id": "yd3PWoRjNac",
-      "platform": "yt",
-      "views": 7,
-      "reason": "Viewing percentage reported as exactly 0.0% despite 7 views; looks like a placeholder"
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
