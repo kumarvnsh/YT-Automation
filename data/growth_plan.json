@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T02:00:09.507875+00:00",
+  "updated": "2026-12-10T22:00:10.797028+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -56,39 +56,39 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 5,
-      "mean": 0.302,
-      "shrunk": 0.377
+      "n": 4,
+      "mean": 0.193,
+      "shrunk": 0.325
     },
     "07": {
-      "n": 2,
-      "mean": 0.84,
-      "shrunk": 0.636
+      "n": 1,
+      "mean": 0.765,
+      "shrunk": 0.566
     },
     "11": {
       "n": 3,
-      "mean": 0.529,
-      "shrunk": 0.514
+      "mean": 0.578,
+      "shrunk": 0.539
     },
     "12": {
-      "n": 4,
-      "mean": 0.398,
-      "shrunk": 0.442
+      "n": 3,
+      "mean": 0.351,
+      "shrunk": 0.426
     },
     "16": {
-      "n": 2,
-      "mean": 0.377,
-      "shrunk": 0.451
+      "n": 1,
+      "mean": 0.189,
+      "shrunk": 0.422
     },
     "18": {
-      "n": 6,
-      "mean": 0.527,
-      "shrunk": 0.518
+      "n": 5,
+      "mean": 0.614,
+      "shrunk": 0.571
     },
     "23": {
       "n": 5,
-      "mean": 0.643,
-      "shrunk": 0.59
+      "mean": 0.683,
+      "shrunk": 0.615
     }
   },
   "masked_metrics": [
@@ -96,7 +96,7 @@
       "video_id": "zNnDAV_c8Fs",
       "platform": "yt",
       "views": 5,
-      "reason": "Average percentage viewed reported as 0.0 with 5 YouTube views and status 'reported'; likely an analytics/export mismatch rather than real viewing"
+      "reason": "YouTube percentage viewed is 0.0 even though public views show 5; likely an analytics row mismatch rather than real viewing"
     },
     {
       "video_id": "0xHy2ZVArUg",
@@ -157,18 +157,6 @@
       "platform": "yt",
       "views": 1,
       "reason": "yt_analytics is null while yt_pct is recorded as 0.0 and yt_pct_status is reported"
-    },
-    {
-      "video_id": "wUYjpa6ICeU",
-      "platform": "fb",
-      "views": 0,
-      "reason": "Lifetime plays remain zero despite Insights being marked available. Verify against native Insights."
-    },
-    {
-      "video_id": "ZE9tGMBB7Fg",
-      "platform": "yt",
-      "views": 2,
-      "reason": "Average percentage viewed is missing despite 2 exported views and an upload older than the usual reporting delay."
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
