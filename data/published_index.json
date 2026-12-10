@@ -10906,5 +10906,43 @@
     "production_profile": 2,
     "facebook_id": "999306969491590",
     "instagram_id": "18120157430587564"
+  },
+  {
+    "video_id": "VQwz7lrxyew",
+    "run_id": "",
+    "stage_dir_name": "20261211_023013_270391_short",
+    "title": "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
+    "published_at": "2026-12-10T23:02:43.593366+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Split-screen comparison",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "spy_gadgets",
+    "editorial_slot": 193,
+    "editorial_region": "japan",
+    "editorial_series": "Secret Gadgets and Spy Tricks",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "In World War Two, Japan sent bomb balloons toward America. So why did Japan quit?",
+    "duration": 49.508875,
+    "production_profile": 2,
+    "facebook_id": "1681073133665412",
+    "instagram_id": "18124278149071576"
   }
 ]
