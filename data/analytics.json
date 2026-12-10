@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-10T03:00:42.384176+00:00",
+      "updated": "2026-12-10T03:34:56.267977+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,52 @@
         ]
       },
       "videos": [
+        {
+          "id": "bHhG-dQk0SY",
+          "title": "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
+          "description": "Around the year 1000, Norse seafarers from Greenland built a base at L'Anse aux Meadows, on the northern tip of Newfoundland. Archaeologists there found three butternuts and a piece of butternut wood, but butternut trees grow no farther north than New Brunswick and Nova Scotia. Parks Canada gives two explanations: the Norse sailed farther south, or they traded with Indigenous peoples. It is still unsolved.\n#vikings #history #unsolved\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "archaeology",
+            "butternuts",
+            "canada history",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "l'anse aux meadows",
+            "leif eriksson",
+            "newfoundland",
+            "norse",
+            "unsolved history",
+            "viking age",
+            "vikings",
+            "vinland",
+            "world history"
+          ],
+          "publishedAt": "2026-12-10T03:03:06Z",
+          "thumbnail": "https://i.ytimg.com/vi/bHhG-dQk0SY/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-12-10",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "NZ-iF7Uy9ZM",
           "title": "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
@@ -152,7 +198,7 @@
           ],
           "publishedAt": "2026-12-09T03:04:26Z",
           "thumbnail": "https://i.ytimg.com/vi/mUw91g_eUm8/mqdefault.jpg",
-          "views": 106,
+          "views": 110,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -196,7 +242,7 @@
           ],
           "publishedAt": "2026-12-08T23:03:18Z",
           "thumbnail": "https://i.ytimg.com/vi/fnHRxPjJqqg/mqdefault.jpg",
-          "views": 171,
+          "views": 173,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2217,50 +2263,6 @@
           "shares": 0,
           "analytics_views": 55,
           "engaged_views": 6,
-          "analytics_period": {
-            "start_date": "2026-11-23",
-            "end_date": "2026-12-10",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "zMUOPEgxclQ",
-          "title": "The Library of Congress Was Rebuilt From One Man's Private Bookshelves",
-          "description": "In 1814, the burning of Washington destroyed the small congressional library inside the Capitol, a collection limited to law, economics and history. Congress chose to replace it with Thomas Jefferson's personal library of 6,487 volumes, which covered almost every subject. The Library of Congress still names Jefferson's idea of universality as the reason it collects so widely.\n#history #libraryofcongress #thomasjefferson\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Thomas Jefferson: Rembrandt Peale, Public domain, via Wikimedia Commons",
-          "tags": [
-            "american history",
-            "books",
-            "burning of washington",
-            "decisions with consequences",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history shorts",
-            "libraries",
-            "library of congress",
-            "thomas jefferson",
-            "us capitol",
-            "war of 1812",
-            "world history"
-          ],
-          "publishedAt": "2026-11-23T11:17:24Z",
-          "thumbnail": "https://i.ytimg.com/vi/zMUOPEgxclQ/mqdefault.jpg",
-          "views": 8,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 29.29,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 13.0,
-          "shares": 0,
-          "analytics_views": 8,
-          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-23",
             "end_date": "2026-12-10",
