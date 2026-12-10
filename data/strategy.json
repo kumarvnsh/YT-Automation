@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T08:01:39.973994+00:00",
+  "updated": "2026-12-10T12:01:19.358731+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone"
       ],
-      "measured_videos": 87
+      "measured_videos": 89
     },
     "facebook": {
       "winners": [
@@ -20,50 +20,50 @@
         "What Was Taps Originally Meant to Do?",
         "Old Lighthouse Flames Wasted Nearly All of Their Light"
       ],
-      "measured_videos": 98
+      "measured_videos": 99
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 84,
+  "videos_scored": 85,
   "weights": {
     "series": {
-      "school_myths": 0.0788,
-      "mistakes": 0.0734,
-      "almost": 0.0708,
-      "erased": 0.0686,
-      "unsolved": 0.0936,
-      "weird_dark": 0.0601,
-      "photo_story": 0.0532,
-      "spy_gadgets": 0.0741,
-      "animals": 0.0741,
-      "secretly_deadly": 0.0692,
-      "worst_jobs": 0.0741,
+      "school_myths": 0.0787,
+      "mistakes": 0.0735,
+      "almost": 0.0707,
+      "erased": 0.0684,
+      "unsolved": 0.0939,
+      "weird_dark": 0.06,
+      "photo_story": 0.0533,
+      "spy_gadgets": 0.0742,
+      "animals": 0.0742,
+      "secretly_deadly": 0.0691,
+      "worst_jobs": 0.0742,
       "forgotten_rules": 0.0593,
-      "behind_legend": 0.0623,
+      "behind_legend": 0.0622,
       "found_by_accident": 0.0885
     },
     "region": {
       "india": 0.0858,
-      "africa": 0.1354,
-      "japan": 0.1367,
-      "china": 0.0928,
-      "russia": 0.0809,
+      "africa": 0.135,
+      "japan": 0.1369,
+      "china": 0.0927,
+      "russia": 0.0808,
       "middle_east": 0.1047,
-      "europe": 0.126,
-      "americas": 0.1286,
-      "asia_pacific": 0.1091
+      "europe": 0.1259,
+      "americas": 0.1288,
+      "asia_pacific": 0.1093
     },
     "duration_variant": {
-      "concise": 0.5008,
-      "story": 0.4992
+      "concise": 0.5017,
+      "story": 0.4983
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.531
+        "mean_score": 0.53
       },
       "mistakes": {
         "n": 5,
@@ -71,23 +71,23 @@
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.472
+        "mean_score": 0.471
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.453
+        "mean_score": 0.451
       },
       "unsolved": {
         "n": 3,
-        "mean_score": 0.671
+        "mean_score": 0.672
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.374
+        "mean_score": 0.373
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.221
+        "mean_score": 0.222
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,7 +99,7 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.458
+        "mean_score": 0.457
       },
       "worst_jobs": {
         "n": 0,
@@ -107,11 +107,11 @@
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.311
+        "mean_score": 0.309
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.381
+        "mean_score": 0.379
       },
       "found_by_accident": {
         "n": 3,
@@ -121,11 +121,11 @@
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.395
+        "mean_score": 0.394
       },
       "africa": {
         "n": 6,
-        "mean_score": 0.63
+        "mean_score": 0.628
       },
       "japan": {
         "n": 4,
@@ -133,37 +133,37 @@
       },
       "china": {
         "n": 5,
-        "mean_score": 0.417
+        "mean_score": 0.416
       },
       "russia": {
         "n": 5,
-        "mean_score": 0.341
+        "mean_score": 0.34
       },
       "middle_east": {
         "n": 4,
-        "mean_score": 0.484
+        "mean_score": 0.483
       },
       "europe": {
         "n": 6,
-        "mean_score": 0.589
+        "mean_score": 0.588
       },
       "americas": {
         "n": 9,
-        "mean_score": 0.589
+        "mean_score": 0.59
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.51
+        "mean_score": 0.511
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 59,
-        "mean_score": 0.5
+        "n": 60,
+        "mean_score": 0.501
       },
       "story": {
         "n": 25,
-        "mean_score": 0.499
+        "mean_score": 0.498
       }
     }
   },
@@ -254,12 +254,6 @@
       "platform": "fb",
       "views": 0,
       "reason": "Lifetime plays remain zero despite Insights being marked available. Verify against native Insights."
-    },
-    {
-      "video_id": "ZE9tGMBB7Fg",
-      "platform": "yt",
-      "views": 2,
-      "reason": "Average percentage viewed is missing despite 2 exported views and an upload older than the usual reporting delay."
     }
   ]
 }
