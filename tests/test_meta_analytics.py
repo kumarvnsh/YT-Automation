@@ -196,13 +196,25 @@ class GraphRetryTests(unittest.TestCase):
     def test_facebook_videos_are_fetched_in_pages(self, get: Mock, _tok, _ins, sleep: Mock) -> None:
         views = {"data": [{"name": "total_video_views", "values": [{"value": 5}]}]}
         page = lambda ids, after=None: _resp(200, {  # noqa: E731
-            "data": [{"id": i, "video_insights": views} for i in ids],
+            "data": [{"id": i, "title": f"Reel {i}", "video_insights": views} for i in ids],
             "paging": {"cursors": {"after": after}, "next": "more" if after else None}})
         get.side_effect = [page(["a", "b"], after="c1"), page(["c"])]
         vids = export_meta_analytics.fetch_facebook("token", "pg", "v21.0", 100)
         self.assertEqual([v["id"] for v in vids], ["a", "b", "c"])
         self.assertEqual(get.call_args_list[1].kwargs["params"]["after"], "c1")
         self.assertEqual(get.call_args_list[0].kwargs["params"]["limit"], export_meta_analytics.FB_PAGE_SIZE)
+
+    @patch("scripts.export_meta_analytics._facebook_reel_insights", return_value={})
+    @patch("scripts.export_meta_analytics._page_access_token", return_value="page")
+    @patch("scripts.export_meta_analytics.requests.get")
+    def test_story_copies_are_left_out(self, get: Mock, _tok, _ins, sleep: Mock) -> None:
+        get.return_value = _resp(200, {"data": [
+            {"id": "reel", "title": "Why did Rome fall?", "permalink_url": "/reel/reel/"},
+            {"id": "story", "permalink_url": "/122/videos/story"},
+            {"id": "old", "description": "An older captioned video", "permalink_url": "/122/videos/old"},
+        ], "paging": {}})
+        vids = export_meta_analytics.fetch_facebook("token", "pg", "v21.0", 100)
+        self.assertEqual([v["id"] for v in vids], ["reel", "old"])
 
 
 class ExportCommandTests(unittest.TestCase):

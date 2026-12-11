@@ -181,6 +181,16 @@ def _insight_views(insights: dict) -> int:
     )
 
 
+def _is_story_copy(v: dict) -> bool:
+    """The Story copy of each reel: no title, no caption, and a /videos/ link rather than /reel/.
+
+    Every post also goes to the Page's Story about 90 s after the reel. The /videos edge lists that copy as an
+    "(untitled)" video that never collects reel views, so it used to fill half the rows with zeros and drag
+    every per-post average down."""
+    caption = (v.get("title") or "").strip() or (v.get("description") or "").strip()
+    return not caption and "/reel/" not in (v.get("permalink_url") or "")
+
+
 def fetch_facebook(token: str, page_id: str, ver: str, limit: int) -> list[dict]:
     page_token = _page_access_token(token, page_id, ver)
     rows: list[dict] = []
@@ -194,7 +204,7 @@ def fetch_facebook(token: str, page_id: str, ver: str, limit: int) -> list[dict]
         r = _graph_get(f"{GRAPH}/{ver}/{page_id}/videos", params=params)
         _raise_graph(r, "Facebook video analytics")
         body = r.json()
-        rows.extend(body.get("data", []))
+        rows.extend(v for v in body.get("data", []) if not _is_story_copy(v))
         after = ((body.get("paging") or {}).get("cursors") or {}).get("after")
         if not after or not (body.get("paging") or {}).get("next") or not body.get("data"):
             break
