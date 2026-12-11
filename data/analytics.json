@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-11T03:00:47.595174+00:00",
+      "updated": "2026-12-11T04:00:44.075547+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,50 @@
       },
       "videos": [
         {
+          "id": "tPJWAG6zgTs",
+          "title": "How Was This Jade Turtle Carved?",
+          "description": "A jade turtle surfaced during engineering work at Allahabad Fort in northern India in 1803. The British Museum dates it to around 1600 and reports microscopic evidence of diamond abrasives used in its carving.\n#WorldHistory #IndianHistory #FoundByAccident",
+          "tags": [
+            "allahabad fort",
+            "british museum",
+            "diamond tools",
+            "did you know",
+            "education",
+            "everyday origins",
+            "found by accident",
+            "historical discoveries",
+            "historical facts",
+            "history shorts",
+            "indian history",
+            "jade carving",
+            "jade turtle",
+            "mughal history",
+            "world history"
+          ],
+          "publishedAt": "2026-12-11T03:03:09Z",
+          "thumbnail": "https://i.ytimg.com/vi/tPJWAG6zgTs/mqdefault.jpg",
+          "views": 42,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-24",
+            "end_date": "2026-12-11",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "VQwz7lrxyew",
           "title": "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
           "description": "In World War Two, Japan launched more than nine thousand Fu-Go balloons from Honshu, Japan's main island, to carry bombs across the Pacific to North America. Some reached the United States, so why did Japan scrap the program? The answer is a quiet counter-trick: American newspapers mostly kept the landings out of print, which helped leave Japan with no evidence its balloons were working.\n#WorldWarTwo #SecretGadgets #History\n\nIllustrations: game-icons.net (CC BY 3.0)",
@@ -59,7 +103,7 @@
           ],
           "publishedAt": "2026-12-10T23:03:28Z",
           "thumbnail": "https://i.ytimg.com/vi/VQwz7lrxyew/mqdefault.jpg",
-          "views": 28,
+          "views": 13,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -151,7 +195,7 @@
           ],
           "publishedAt": "2026-12-10T03:03:06Z",
           "thumbnail": "https://i.ytimg.com/vi/bHhG-dQk0SY/mqdefault.jpg",
-          "views": 66,
+          "views": 70,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -243,7 +287,7 @@
           ],
           "publishedAt": "2026-12-09T11:03:52Z",
           "thumbnail": "https://i.ytimg.com/vi/wQ1luOfj_-0/mqdefault.jpg",
-          "views": 70,
+          "views": 69,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -2225,51 +2269,6 @@
             "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
             "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
           }
-        },
-        {
-          "id": "CYQTvgSN0wc",
-          "title": "A 2,500-Pound Machine of Gears Did America's Tide Math",
-          "description": "Predicting a tide meant adding many smaller constituent tides into one curve, which was too much labor to do by hand. The U.S. Coast and Geodetic Survey's Tide-Predicting Machine No. 2 did that adding with gears, shafts and summation chains, and a pointer on a dial showed the result. It made U.S. tide predictions from 1912 to 1965, and electronic computers took over in 1966.\n#history #engineering #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "analog computing",
-            "coast and geodetic survey",
-            "did you know",
-            "education",
-            "engineering history",
-            "everyday origins",
-            "harmonic analysis",
-            "historical facts",
-            "history of science",
-            "history shorts",
-            "ingenious solutions",
-            "mechanical computer",
-            "noaa",
-            "oceanography",
-            "tide predicting machine",
-            "tides",
-            "world history"
-          ],
-          "publishedAt": "2026-11-24T11:24:07Z",
-          "thumbnail": "https://i.ytimg.com/vi/CYQTvgSN0wc/mqdefault.jpg",
-          "views": 15,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 13.11,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 5.0,
-          "shares": 0,
-          "analytics_views": 15,
-          "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-24",
-            "end_date": "2026-12-11",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
         }
       ]
     }
