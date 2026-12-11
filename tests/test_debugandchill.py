@@ -361,3 +361,13 @@ def test_facebook_reel_stats_come_from_the_video_and_its_post():
     assert stats == {'fb_reactions': 5, 'fb_comments': 2, 'fb_shares': 4}
     assert session.asked[1][0] == 'page_p9'
     assert dnc._facebook_reel_stats(type('S', (), {'get': lambda *a, **k: Reply({}, ok=False)})(), 'g', 'v', 'p', 'x', 't') == {}
+
+
+def test_facebook_link_blocked_and_strip_links():
+    from src import debugandchill as d
+    err = ('FB photo failed [400]: {"error":{"message":"http:\\/\\/github.com\\/x\\/y\\n\\nYour content couldn\'t be '
+           'shared, because this link goes against our Community Standards","type":"OAuthException","code":368}}')
+    assert d.facebook_link_blocked(err)
+    assert not d.facebook_link_blocked('FB photo failed [500]: {"error":{"code":2}}')
+    text = 'Run iOS apps on Android\n\nSources: obsidian-prism\nhttps://github.com/rmvdesi/obsidian-prism\n\n#android'
+    assert d.strip_links(text) == 'Run iOS apps on Android\n\nSources: obsidian-prism\n\n#android'
