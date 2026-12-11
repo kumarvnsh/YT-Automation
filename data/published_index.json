@@ -10944,5 +10944,43 @@
     "production_profile": 2,
     "facebook_id": "1681073133665412",
     "instagram_id": "18124278149071576"
+  },
+  {
+    "video_id": "tPJWAG6zgTs",
+    "run_id": "",
+    "stage_dir_name": "20261204_023008_975274_short",
+    "title": "How Was This Jade Turtle Carved?",
+    "published_at": "2026-12-11T03:02:31.488140+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Archive dossier",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261203-0701",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "found_by_accident",
+    "editorial_slot": 174,
+    "editorial_region": "india",
+    "editorial_series": "Found by Accident",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "A jade turtle turned up during engineering work at a fort in northern India.",
+    "duration": 27.346292,
+    "production_profile": 2,
+    "facebook_id": "1681577846677732",
+    "instagram_id": "18122594501002862"
   }
 ]
