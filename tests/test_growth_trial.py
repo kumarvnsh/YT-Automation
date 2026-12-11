@@ -121,6 +121,28 @@ def test_selected_opening_visual_reaches_cinematic_scene_request():
     assert 'YouTube Shorts world-history' in prompt and 'Do not start with a series card' in prompt
 
 
+def test_fully_measured_trial_reports_done_with_facebook_watch_seconds():
+    start = datetime(2026, 11, 20, tzinfo=timezone.utc)
+    def video(index, fb_watch):
+        lane = trial.LANES[index % 3]['id']
+        return {'trial': {'id': 'trial', 'index': index, 'lane': lane, 'planned_posts': 6},
+                'published_at': (start + timedelta(hours=index)).isoformat(),
+                'checkpoints': {'72h': {'youtube': {'metrics': {'views': 10, 'average_watch_time_seconds': 20}},
+                                        'facebook': {'metrics': {'plays': 5, 'average_watch_time_seconds': fb_watch}}}}}
+    data = {'videos': {str(i): video(i, 4 + i) for i in range(6)}}
+    report = trial.summarize(data, start + timedelta(days=4))
+    assert report['status'] == 'measured_72h'
+    lane = next(r for r in report['lanes'] if r['lane'] == trial.LANES[0]['id'])
+    assert lane['facebook']['median_watch_seconds_72h'] == 5.5 and lane['facebook']['watch_seconds_samples_72h'] == 2
+    # one slot still unpublished keeps the trial collecting
+    del data['videos']['5']
+    assert trial.summarize(data, start + timedelta(days=30))['status'] == 'collecting'
+    # a missed Facebook checkpoint is waited on only until its 72h window closes
+    data['videos']['5'] = video(5, 9);del data['videos']['5']['checkpoints']['72h']['facebook']
+    assert trial.summarize(data, start + timedelta(hours=75))['status'] == 'collecting'
+    assert trial.summarize(data, start + timedelta(hours=90))['status'] == 'measured_72h'
+
+
 def test_a_slot_published_twice_counts_once():
     video = lambda index, lane, at, views: {'trial': {'id': 'trial', 'index': index, 'lane': lane}, 'published_at': at,
                                             'checkpoints': {'72h': {'youtube': {'metrics': {'views': views}}}}}
@@ -131,15 +153,3 @@ def test_a_slot_published_twice_counts_once():
     assert lanes['decisions']['published'] == 1 and lanes['decisions']['repeated_slots'] == 1
     assert lanes['decisions']['youtube']['median_72h'] == 100  # the repeat's views stay out of the lane
     assert lanes['origins']['published'] == 1 and 'repeated_slots' not in lanes['origins']
-
-
-def test_trial_reports_complete_and_watch_medians_once_every_slot_is_measured():
-    def video(index, views=None, watch=None):
-        metrics = {'youtube': {'metrics': {'views': views}}, 'facebook': {'metrics': {'plays': 200, 'average_watch_time_seconds': watch}}}
-        return {'trial': {'id': 't', 'index': index, 'lane': 'decisions', 'planned_posts': 2},
-                'published_at': f'2026-11-2{index}T10:00:00+00:00', 'checkpoints': {'72h': metrics}}
-    half = trial.summarize({'videos': {'a': video(0, 10, 3.0), 'b': video(1)}})
-    assert half['status'] == 'collecting' and half['measured_72h'] == 1
-    done = trial.summarize({'videos': {'a': video(0, 10, 3.0), 'b': video(1, 20, 5.0)}})
-    assert done['status'] == 'complete' and done['planned'] == 2
-    assert done['lanes'][0]['facebook']['median_watch_seconds_72h'] == 4.0

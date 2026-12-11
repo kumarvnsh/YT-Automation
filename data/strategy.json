@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T08:02:22.379300+00:00",
+  "updated": "2026-12-11T12:02:23.042246+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,17 +10,17 @@
         "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
         "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
       ],
-      "measured_videos": 86
+      "measured_videos": 87
     },
     "facebook": {
       "winners": [
         "The Automobile Has No Single, Simple Inventor Story",
         "Bubble Wrap Kept One Framed Photo Afloat in a New Orleans Flood",
+        "Why Did America Turn on Britain and France at Suez?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
-        "What Was Taps Originally Meant to Do?",
-        "Old Lighthouse Flames Wasted Nearly All of Their Light"
+        "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 97
+      "measured_videos": 98
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
