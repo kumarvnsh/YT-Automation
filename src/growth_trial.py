@@ -99,25 +99,46 @@ def record(root,index,youtube,facebook,now=None):
     return summarize(data,now)
 
 
+def _status(groups,planned,now):
+    """'measured_72h' once every planned slot is published and each post has its 72h checkpoint on both platforms
+    or its 72h window has closed (a missed observation stays unknown, it is never waited on forever)."""
+    if not planned: return 'collecting'
+    target,tolerance=CHECKPOINTS['72h']
+    for trial_id,posts in planned.items():
+        lanes=[g for (tid,_),g in groups.items() if tid==trial_id]
+        if sum(g['published'] for g in lanes)<posts: return 'collecting'
+        for g in lanes:
+            if all(len(g[p])>=g['published'] for p in ('youtube','facebook')): continue
+            try: last=datetime.fromisoformat(g['last_published'].replace('Z','+00:00'))
+            except ValueError: return 'collecting'
+            if (now-last).total_seconds()<=(target+tolerance)*3600: return 'collecting'
+    return 'measured_72h'
+
+
 def summarize(data,now=None):
     now=now or datetime.now(timezone.utc)
     groups={}
     seen=set()
+    planned={}
     # A trial slot published twice (a retry that went out as a second video) counts once: the first post is the
     # assignment, so lane totals match the planned slots and the repeat does not tilt the lane comparison.
     for video in sorted(data.get('videos',{}).values(),key=lambda v:str(v.get('published_at') or '')):
-        trial=video['trial'];group=groups.setdefault((trial['id'],trial['lane']),{'id':trial['id'],'lane':trial['lane'],'published':0,'repeated':0,'youtube':[],'facebook':[],'youtube_rates':[],'facebook_rates':[]})
+        trial=video['trial'];group=groups.setdefault((trial['id'],trial['lane']),{'id':trial['id'],'lane':trial['lane'],'published':0,'repeated':0,'last_published':'','youtube':[],'facebook':[],'youtube_rates':[],'facebook_rates':[],'youtube_watch':[],'facebook_watch':[]})
+        if isinstance(trial.get('planned_posts'),int): planned[trial['id']]=trial['planned_posts']
         slot=(trial['id'],trial.get('index'))
         if trial.get('index') is not None and slot in seen:
             group['repeated']+=1;continue
         seen.add(slot)
         group['published']+=1
+        group['last_published']=max(group['last_published'],str(video.get('published_at') or ''))
         for platform,metric in [('youtube','views'),('facebook','plays')]:
             metrics = video.get('checkpoints',{}).get('72h',{}).get(platform,{}).get('metrics',{})
             value = metrics.get(metric)
             if isinstance(value,(int,float)) and not isinstance(value,bool): group[platform].append(value)
             if metrics.get('like_rate') is not None:
                 group[platform + '_rates'].append(metrics['like_rate'])
+            watch = metrics.get('average_watch_time_seconds')
+            if isinstance(watch,(int,float)) and not isinstance(watch,bool): group[platform + '_watch'].append(watch)
     rows=[]
     for group in groups.values():
         row={k:group[k] for k in ('id','lane','published')}
@@ -127,6 +148,9 @@ def summarize(data,now=None):
             rates = group[platform + '_rates']
             row[platform].update(like_rate_samples_72h=len(rates),
                                  median_like_rate_72h=statistics.median(rates) if rates else None)
+            watch = group[platform + '_watch']
+            row[platform].update(watch_seconds_samples_72h=len(watch),
+                                 median_watch_seconds_72h=statistics.median(watch) if watch else None)
         rows.append(row)
-    return {'updated':now.isoformat(),'lanes':rows,'status':'collecting',
+    return {'updated':now.isoformat(),'lanes':rows,'status':_status(groups,planned,now),
             'note':'No automatic winner or schedule change. Compare platforms separately; missing checkpoints are unknown, not zero.'}
