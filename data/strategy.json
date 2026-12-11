@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-11T12:02:23.042246+00:00",
+  "updated": "2026-12-11T16:02:00.902989+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-        "Why Does the Rickshaw Carry a Japanese Name?",
-        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
         "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
-        "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
+        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+        "Was Zimbabwe's Stone City Really Built by Outsiders?",
+        "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?"
       ],
-      "measured_videos": 87
+      "measured_videos": 84
     },
     "facebook": {
       "winners": [
@@ -20,74 +20,74 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 98
+      "measured_videos": 94
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 84,
+  "videos_scored": 81,
   "weights": {
     "series": {
-      "school_myths": 0.0789,
-      "mistakes": 0.0725,
-      "almost": 0.0692,
-      "erased": 0.0678,
-      "unsolved": 0.0928,
-      "weird_dark": 0.0589,
-      "photo_story": 0.0564,
-      "spy_gadgets": 0.0726,
-      "animals": 0.0726,
-      "secretly_deadly": 0.0694,
-      "worst_jobs": 0.0783,
-      "forgotten_rules": 0.0579,
-      "behind_legend": 0.0613,
-      "found_by_accident": 0.0916
+      "school_myths": 0.0806,
+      "mistakes": 0.0739,
+      "almost": 0.0702,
+      "erased": 0.0687,
+      "unsolved": 0.0949,
+      "weird_dark": 0.0595,
+      "photo_story": 0.0569,
+      "spy_gadgets": 0.073,
+      "animals": 0.073,
+      "secretly_deadly": 0.0698,
+      "worst_jobs": 0.0787,
+      "forgotten_rules": 0.0584,
+      "behind_legend": 0.062,
+      "found_by_accident": 0.0806
     },
     "region": {
-      "india": 0.0862,
-      "africa": 0.1222,
-      "japan": 0.1365,
-      "china": 0.093,
-      "russia": 0.0818,
-      "middle_east": 0.1094,
-      "europe": 0.127,
-      "americas": 0.123,
-      "asia_pacific": 0.1209
+      "india": 0.0881,
+      "africa": 0.125,
+      "japan": 0.1207,
+      "china": 0.104,
+      "russia": 0.0927,
+      "middle_east": 0.087,
+      "europe": 0.131,
+      "americas": 0.127,
+      "asia_pacific": 0.1246
     },
     "duration_variant": {
-      "concise": 0.4987,
-      "story": 0.5013
+      "concise": 0.4965,
+      "story": 0.5035
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 8,
-        "mean_score": 0.541
+        "mean_score": 0.549
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.5
+        "mean_score": 0.507
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.471
+        "mean_score": 0.476
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.458
+        "mean_score": 0.463
       },
       "unsolved": {
         "n": 3,
-        "mean_score": 0.681
+        "mean_score": 0.694
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.374
+        "mean_score": 0.377
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.283
+        "mean_score": 0.286
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,80 +99,80 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.472
+        "mean_score": 0.473
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.608
+        "mean_score": 0.609
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.306
+        "mean_score": 0.309
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.383
+        "mean_score": 0.388
       },
       "found_by_accident": {
-        "n": 4,
-        "mean_score": 0.65
+        "n": 5,
+        "mean_score": 0.558
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.393
+        "mean_score": 0.397
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.576
+        "mean_score": 0.58
       },
       "japan": {
-        "n": 4,
-        "mean_score": 0.657
+        "n": 3,
+        "mean_score": 0.574
       },
       "china": {
-        "n": 5,
-        "mean_score": 0.418
+        "n": 4,
+        "mean_score": 0.47
       },
       "russia": {
-        "n": 5,
-        "mean_score": 0.347
+        "n": 4,
+        "mean_score": 0.4
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.51
+        "mean_score": 0.374
       },
       "europe": {
         "n": 6,
-        "mean_score": 0.593
+        "mean_score": 0.602
       },
       "americas": {
         "n": 8,
-        "mean_score": 0.569
+        "mean_score": 0.577
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.57
+        "mean_score": 0.579
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 58,
-        "mean_score": 0.499
+        "n": 57,
+        "mean_score": 0.498
       },
       "story": {
-        "n": 26,
-        "mean_score": 0.501
+        "n": 24,
+        "mean_score": 0.504
       }
     }
   },
   "winners": [
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-    "Why Does the Rickshaw Carry a Japanese Name?",
-    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
     "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
-    "Why Did Persian Builders Dig Their Ice Stores Deep Underground?"
+    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+    "Was Zimbabwe's Stone City Really Built by Outsiders?",
+    "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?"
   ],
   "losers": [
     "Why Did India's Freedom Walk Start With Salt?",
@@ -187,31 +187,37 @@
       "video_id": "zNnDAV_c8Fs",
       "platform": "yt",
       "views": 5,
-      "reason": "yt_pct reported as 0.0 despite 5 public YouTube views; likely analytics/public count mismatch"
+      "reason": "yt_pct exactly 0.0 despite 5 YouTube views; likely analytics or export mismatch"
+    },
+    {
+      "video_id": "pfVd4BQUrAM",
+      "platform": "yt",
+      "views": 2,
+      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
+    },
+    {
+      "video_id": "lvrEqGYCv_E",
+      "platform": "yt",
+      "views": 2,
+      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
+    },
+    {
+      "video_id": "U1riGM13MvQ",
+      "platform": "yt",
+      "views": 1,
+      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
+    },
+    {
+      "video_id": "ZuRmfRCxKK8",
+      "platform": "yt",
+      "views": 1,
+      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
     },
     {
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
       "views": 10,
       "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
-    },
-    {
-      "video_id": "pfVd4BQUrAM",
-      "platform": "yt",
-      "views": 2,
-      "reason": "Average viewed exactly 0% despite 2 recorded YouTube views"
-    },
-    {
-      "video_id": "lvrEqGYCv_E",
-      "platform": "yt",
-      "views": 2,
-      "reason": "Average viewed exactly 0% despite 2 recorded YouTube views"
-    },
-    {
-      "video_id": "U1riGM13MvQ",
-      "platform": "yt",
-      "views": 1,
-      "reason": "Average viewed exactly 0% despite 1 recorded YouTube view"
     },
     {
       "video_id": "n7DdFZD-ssU",
@@ -224,18 +230,6 @@
       "platform": "yt",
       "views": 10,
       "reason": "yt_pct is 0.0 with yt_pct_status reported despite 10 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "ENJj-IRqzoE",
-      "platform": "yt",
-      "views": 9,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 5 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "ZuRmfRCxKK8",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct is null with yt_pct_status='missing' and yt_analytics=null despite yt=1 lifetime view and >6 days age"
     },
     {
       "video_id": "wVpETSM4egg",
