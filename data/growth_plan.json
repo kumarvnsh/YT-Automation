@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T22:00:10.797028+00:00",
+  "updated": "2026-12-11T19:00:09.230556+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -56,39 +56,34 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 4,
-      "mean": 0.193,
-      "shrunk": 0.325
-    },
-    "07": {
-      "n": 1,
-      "mean": 0.765,
-      "shrunk": 0.566
+      "n": 3,
+      "mean": 0.083,
+      "shrunk": 0.292
     },
     "11": {
       "n": 3,
-      "mean": 0.578,
-      "shrunk": 0.539
+      "mean": 0.614,
+      "shrunk": 0.557
     },
     "12": {
-      "n": 3,
-      "mean": 0.351,
-      "shrunk": 0.426
+      "n": 2,
+      "mean": 0.426,
+      "shrunk": 0.47
     },
     "16": {
       "n": 1,
-      "mean": 0.189,
-      "shrunk": 0.422
+      "mean": 0.213,
+      "shrunk": 0.428
     },
     "18": {
-      "n": 5,
-      "mean": 0.614,
-      "shrunk": 0.571
+      "n": 4,
+      "mean": 0.574,
+      "shrunk": 0.542
     },
     "23": {
       "n": 5,
-      "mean": 0.683,
-      "shrunk": 0.615
+      "mean": 0.709,
+      "shrunk": 0.631
     }
   },
   "masked_metrics": [
@@ -96,31 +91,37 @@
       "video_id": "zNnDAV_c8Fs",
       "platform": "yt",
       "views": 5,
-      "reason": "YouTube percentage viewed is 0.0 even though public views show 5; likely an analytics row mismatch rather than real viewing"
+      "reason": "yt_pct exactly 0.0 despite 5 YouTube views; likely analytics or export mismatch"
+    },
+    {
+      "video_id": "pfVd4BQUrAM",
+      "platform": "yt",
+      "views": 2,
+      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
+    },
+    {
+      "video_id": "lvrEqGYCv_E",
+      "platform": "yt",
+      "views": 2,
+      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
+    },
+    {
+      "video_id": "U1riGM13MvQ",
+      "platform": "yt",
+      "views": 1,
+      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
+    },
+    {
+      "video_id": "ZuRmfRCxKK8",
+      "platform": "yt",
+      "views": 1,
+      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
     },
     {
       "video_id": "0xHy2ZVArUg",
       "platform": "yt",
       "views": 10,
       "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
-    },
-    {
-      "video_id": "pfVd4BQUrAM",
-      "platform": "yt",
-      "views": 2,
-      "reason": "Average viewed exactly 0% despite 2 recorded YouTube views"
-    },
-    {
-      "video_id": "lvrEqGYCv_E",
-      "platform": "yt",
-      "views": 2,
-      "reason": "Average viewed exactly 0% despite 2 recorded YouTube views"
-    },
-    {
-      "video_id": "U1riGM13MvQ",
-      "platform": "yt",
-      "views": 1,
-      "reason": "Average viewed exactly 0% despite 1 recorded YouTube view"
     },
     {
       "video_id": "n7DdFZD-ssU",
@@ -133,18 +134,6 @@
       "platform": "yt",
       "views": 10,
       "reason": "yt_pct is 0.0 with yt_pct_status reported despite 10 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "ENJj-IRqzoE",
-      "platform": "yt",
-      "views": 9,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 5 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
-    },
-    {
-      "video_id": "ZuRmfRCxKK8",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct is null with yt_pct_status='missing' and yt_analytics=null despite yt=1 lifetime view and >6 days age"
     },
     {
       "video_id": "wVpETSM4egg",
