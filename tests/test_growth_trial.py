@@ -131,3 +131,15 @@ def test_a_slot_published_twice_counts_once():
     assert lanes['decisions']['published'] == 1 and lanes['decisions']['repeated_slots'] == 1
     assert lanes['decisions']['youtube']['median_72h'] == 100  # the repeat's views stay out of the lane
     assert lanes['origins']['published'] == 1 and 'repeated_slots' not in lanes['origins']
+
+
+def test_trial_reports_complete_and_watch_medians_once_every_slot_is_measured():
+    def video(index, views=None, watch=None):
+        metrics = {'youtube': {'metrics': {'views': views}}, 'facebook': {'metrics': {'plays': 200, 'average_watch_time_seconds': watch}}}
+        return {'trial': {'id': 't', 'index': index, 'lane': 'decisions', 'planned_posts': 2},
+                'published_at': f'2026-11-2{index}T10:00:00+00:00', 'checkpoints': {'72h': metrics}}
+    half = trial.summarize({'videos': {'a': video(0, 10, 3.0), 'b': video(1)}})
+    assert half['status'] == 'collecting' and half['measured_72h'] == 1
+    done = trial.summarize({'videos': {'a': video(0, 10, 3.0), 'b': video(1, 20, 5.0)}})
+    assert done['status'] == 'complete' and done['planned'] == 2
+    assert done['lanes'][0]['facebook']['median_watch_seconds_72h'] == 4.0

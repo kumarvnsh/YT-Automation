@@ -106,7 +106,7 @@ def summarize(data,now=None):
     # A trial slot published twice (a retry that went out as a second video) counts once: the first post is the
     # assignment, so lane totals match the planned slots and the repeat does not tilt the lane comparison.
     for video in sorted(data.get('videos',{}).values(),key=lambda v:str(v.get('published_at') or '')):
-        trial=video['trial'];group=groups.setdefault((trial['id'],trial['lane']),{'id':trial['id'],'lane':trial['lane'],'published':0,'repeated':0,'youtube':[],'facebook':[],'youtube_rates':[],'facebook_rates':[]})
+        trial=video['trial'];group=groups.setdefault((trial['id'],trial['lane']),{'id':trial['id'],'lane':trial['lane'],'published':0,'repeated':0,'youtube':[],'facebook':[],'youtube_rates':[],'facebook_rates':[],'youtube_watch':[],'facebook_watch':[],'planned':trial.get('planned_posts')})
         slot=(trial['id'],trial.get('index'))
         if trial.get('index') is not None and slot in seen:
             group['repeated']+=1;continue
@@ -118,6 +118,8 @@ def summarize(data,now=None):
             if isinstance(value,(int,float)) and not isinstance(value,bool): group[platform].append(value)
             if metrics.get('like_rate') is not None:
                 group[platform + '_rates'].append(metrics['like_rate'])
+            watch = metrics.get('average_watch_time_seconds')
+            if isinstance(watch,(int,float)) and not isinstance(watch,bool): group[platform + '_watch'].append(watch)
     rows=[]
     for group in groups.values():
         row={k:group[k] for k in ('id','lane','published')}
@@ -127,6 +129,16 @@ def summarize(data,now=None):
             rates = group[platform + '_rates']
             row[platform].update(like_rate_samples_72h=len(rates),
                                  median_like_rate_72h=statistics.median(rates) if rates else None)
+            watch = group[platform + '_watch']
+            row[platform].update(watch_samples_72h=len(watch),
+                                 median_watch_seconds_72h=round(statistics.median(watch),2) if watch else None)
         rows.append(row)
-    return {'updated':now.isoformat(),'lanes':rows,'status':'collecting',
+    # 'complete' once every planned slot is published and has its 72 h YouTube checkpoint (11 Dec: all 3 x 14 were
+    # measured but the report still said 'collecting' forever, so the ops monitor flagged it as stuck).
+    planned=[g['planned'] for g in groups.values() if isinstance(g.get('planned'),int)]
+    published=sum(g['published'] for g in groups.values())
+    measured=sum(len(g['youtube']) for g in groups.values())
+    done=bool(planned) and published>=max(planned) and measured>=published
+    return {'updated':now.isoformat(),'lanes':rows,'status':'complete' if done else 'collecting',
+            'published':published,'measured_72h':measured,'planned':max(planned) if planned else None,
             'note':'No automatic winner or schedule change. Compare platforms separately; missing checkpoints are unknown, not zero.'}
