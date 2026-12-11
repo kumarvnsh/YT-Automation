@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-11T16:02:00.902989+00:00",
+  "updated": "2026-12-11T20:01:38.196740+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
         "Was Zimbabwe's Stone City Really Built by Outsiders?",
         "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?"
       ],
-      "measured_videos": 84
+      "measured_videos": 82
     },
     "facebook": {
       "winners": [
@@ -20,74 +20,74 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 94
+      "measured_videos": 92
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 81,
+  "videos_scored": 79,
   "weights": {
     "series": {
-      "school_myths": 0.0806,
-      "mistakes": 0.0739,
-      "almost": 0.0702,
-      "erased": 0.0687,
-      "unsolved": 0.0949,
-      "weird_dark": 0.0595,
+      "school_myths": 0.0807,
+      "mistakes": 0.0744,
+      "almost": 0.0703,
+      "erased": 0.0691,
+      "unsolved": 0.095,
+      "weird_dark": 0.0597,
       "photo_story": 0.0569,
-      "spy_gadgets": 0.073,
-      "animals": 0.073,
-      "secretly_deadly": 0.0698,
-      "worst_jobs": 0.0787,
-      "forgotten_rules": 0.0584,
-      "behind_legend": 0.062,
+      "spy_gadgets": 0.0723,
+      "animals": 0.0723,
+      "secretly_deadly": 0.0697,
+      "worst_jobs": 0.0783,
+      "forgotten_rules": 0.0585,
+      "behind_legend": 0.0623,
       "found_by_accident": 0.0806
     },
     "region": {
-      "india": 0.0881,
-      "africa": 0.125,
-      "japan": 0.1207,
-      "china": 0.104,
-      "russia": 0.0927,
-      "middle_east": 0.087,
-      "europe": 0.131,
-      "americas": 0.127,
-      "asia_pacific": 0.1246
+      "india": 0.0895,
+      "africa": 0.1262,
+      "japan": 0.1219,
+      "china": 0.1054,
+      "russia": 0.0946,
+      "middle_east": 0.0885,
+      "europe": 0.1266,
+      "americas": 0.1202,
+      "asia_pacific": 0.127
     },
     "duration_variant": {
-      "concise": 0.4965,
-      "story": 0.5035
+      "concise": 0.5026,
+      "story": 0.4974
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 8,
-        "mean_score": 0.549
+        "mean_score": 0.554
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.507
+        "mean_score": 0.516
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.476
+        "mean_score": 0.482
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.463
+        "mean_score": 0.472
       },
       "unsolved": {
         "n": 3,
-        "mean_score": 0.694
+        "mean_score": 0.702
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.377
+        "mean_score": 0.384
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.286
+        "mean_score": 0.294
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,78 +99,78 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.473
+        "mean_score": 0.477
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.609
+        "mean_score": 0.614
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.309
+        "mean_score": 0.316
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.388
+        "mean_score": 0.396
       },
       "found_by_accident": {
         "n": 5,
-        "mean_score": 0.558
+        "mean_score": 0.563
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.397
+        "mean_score": 0.403
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.58
+        "mean_score": 0.584
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.574
+        "mean_score": 0.578
       },
       "china": {
         "n": 4,
-        "mean_score": 0.47
+        "mean_score": 0.476
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.4
+        "mean_score": 0.41
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.374
+        "mean_score": 0.381
       },
       "europe": {
-        "n": 6,
-        "mean_score": 0.602
+        "n": 5,
+        "mean_score": 0.586
       },
       "americas": {
-        "n": 8,
-        "mean_score": 0.577
+        "n": 7,
+        "mean_score": 0.549
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.579
+        "mean_score": 0.588
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 57,
-        "mean_score": 0.498
+        "n": 56,
+        "mean_score": 0.501
       },
       "story": {
-        "n": 24,
-        "mean_score": 0.504
+        "n": 23,
+        "mean_score": 0.497
       }
     }
   },
   "winners": [
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
     "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
+    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
     "Was Zimbabwe's Stone City Really Built by Outsiders?",
     "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?"
   ],
