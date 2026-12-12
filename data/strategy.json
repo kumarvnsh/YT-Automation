@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-12T00:01:53.717426+00:00",
+  "updated": "2026-12-12T04:01:55.515278+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Why Did America Turn on Britain and France at Suez?",
-        "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+        "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
         "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
-      "measured_videos": 81
+      "measured_videos": 82
     },
     "facebook": {
       "winners": [
@@ -20,50 +20,50 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 91
+      "measured_videos": 92
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 79,
+  "videos_scored": 80,
   "weights": {
     "series": {
-      "school_myths": 0.074,
-      "mistakes": 0.0791,
-      "almost": 0.0753,
-      "erased": 0.0638,
-      "unsolved": 0.0846,
-      "weird_dark": 0.0552,
-      "photo_story": 0.0611,
-      "spy_gadgets": 0.0698,
-      "animals": 0.0698,
-      "secretly_deadly": 0.0651,
-      "worst_jobs": 0.079,
-      "forgotten_rules": 0.0785,
-      "behind_legend": 0.0578,
+      "school_myths": 0.0738,
+      "mistakes": 0.0792,
+      "almost": 0.0752,
+      "erased": 0.0641,
+      "unsolved": 0.0835,
+      "weird_dark": 0.0553,
+      "photo_story": 0.0614,
+      "spy_gadgets": 0.0699,
+      "animals": 0.0699,
+      "secretly_deadly": 0.065,
+      "worst_jobs": 0.0793,
+      "forgotten_rules": 0.0786,
+      "behind_legend": 0.0579,
       "found_by_accident": 0.087
     },
     "region": {
-      "india": 0.108,
-      "africa": 0.1352,
-      "japan": 0.1155,
-      "china": 0.0984,
-      "russia": 0.0883,
-      "middle_east": 0.0922,
+      "india": 0.1078,
+      "africa": 0.1349,
+      "japan": 0.1153,
+      "china": 0.0982,
+      "russia": 0.0885,
+      "middle_east": 0.0928,
       "europe": 0.1188,
       "americas": 0.1186,
-      "asia_pacific": 0.1249
+      "asia_pacific": 0.1252
     },
     "duration_variant": {
-      "concise": 0.4566,
-      "story": 0.5434
+      "concise": 0.4567,
+      "story": 0.5433
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 8,
-        "mean_score": 0.529
+        "mean_score": 0.527
       },
       "mistakes": {
         "n": 6,
@@ -71,23 +71,23 @@
       },
       "almost": {
         "n": 5,
-        "mean_score": 0.544
+        "mean_score": 0.542
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.444
+        "mean_score": 0.446
       },
       "unsolved": {
-        "n": 2,
-        "mean_score": 0.678
+        "n": 3,
+        "mean_score": 0.632
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.355
+        "mean_score": 0.357
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.382
+        "mean_score": 0.384
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,15 +99,15 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.456
+        "mean_score": 0.454
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.681
+        "mean_score": 0.685
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.672
+        "mean_score": 0.671
       },
       "behind_legend": {
         "n": 3,
@@ -115,50 +115,50 @@
       },
       "found_by_accident": {
         "n": 5,
-        "mean_score": 0.631
+        "mean_score": 0.63
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.503
+        "mean_score": 0.502
       },
       "africa": {
         "n": 6,
-        "mean_score": 0.63
+        "mean_score": 0.628
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.554
+        "mean_score": 0.552
       },
       "china": {
         "n": 4,
-        "mean_score": 0.446
+        "mean_score": 0.444
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.379
+        "mean_score": 0.38
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.414
+        "mean_score": 0.417
       },
       "europe": {
-        "n": 5,
-        "mean_score": 0.56
+        "n": 6,
+        "mean_score": 0.556
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.553
+        "mean_score": 0.552
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.598
+        "mean_score": 0.6
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 55,
+        "n": 56,
         "mean_score": 0.479
       },
       "story": {
@@ -169,8 +169,8 @@
   },
   "winners": [
     "Why Did America Turn on Britain and France at Suez?",
-    "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+    "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
     "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
   ],
