@@ -11052,5 +11052,43 @@
     "production_profile": 2,
     "facebook_id": "1703912641238162",
     "instagram_id": "18155088463487778"
+  },
+  {
+    "video_id": "Y0VqV5Tc7wI",
+    "run_id": "48907994506",
+    "stage_dir_name": "20261212_004659_331253_short",
+    "title": "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
+    "published_at": "2026-12-12T00:55:53.213127+00:00",
+    "channel": "histold",
+    "slot": "morning",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": "run-48907994506",
+    "design": "Split-screen comparison",
+    "workflow": "publish",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "mistakes",
+    "editorial_slot": 196,
+    "editorial_region": "europe",
+    "editorial_series": "Mistakes That Changed History",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "The Vasa was built to rule the Baltic. So why did it sink on its first trip?",
+    "duration": 27.075,
+    "production_profile": 2,
+    "facebook_id": "1164111756538954",
+    "instagram_id": "17900233947615856"
   }
 ]

@@ -3490,5 +3490,14 @@
     "slot": "morning",
     "date": "2026-12-04",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261212_004659_331253_short",
+    "title": "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
+    "fingerprint": "did_great_its_maiden_on_s_sink_sweden_voyage_warship",
+    "format": "short",
+    "slot": "morning",
+    "date": "2026-12-12",
+    "status": "reserved"
   }
 ]
