@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T08:01:29.308374+00:00",
+  "updated": "2026-12-12T12:02:43.136661+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
-      "measured_videos": 79
+      "measured_videos": 80
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 89
+      "measured_videos": 90
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -29,29 +29,29 @@
   "weights": {
     "series": {
       "school_myths": 0.0784,
-      "mistakes": 0.0777,
+      "mistakes": 0.0778,
       "almost": 0.0734,
-      "erased": 0.0627,
-      "unsolved": 0.0821,
+      "erased": 0.0629,
+      "unsolved": 0.0824,
       "weird_dark": 0.0541,
-      "photo_story": 0.06,
+      "photo_story": 0.0594,
       "spy_gadgets": 0.0695,
       "animals": 0.0695,
       "secretly_deadly": 0.0638,
       "worst_jobs": 0.0784,
-      "forgotten_rules": 0.0776,
+      "forgotten_rules": 0.0777,
       "behind_legend": 0.0672,
       "found_by_accident": 0.0856
     },
     "region": {
-      "india": 0.1045,
+      "india": 0.104,
       "africa": 0.151,
       "japan": 0.1123,
       "china": 0.106,
       "russia": 0.0855,
       "middle_east": 0.0896,
-      "europe": 0.115,
-      "americas": 0.1148,
+      "europe": 0.1153,
+      "americas": 0.115,
       "asia_pacific": 0.1213
     },
     "duration_variant": {
@@ -75,11 +75,11 @@
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.436
+        "mean_score": 0.438
       },
       "unsolved": {
         "n": 3,
-        "mean_score": 0.623
+        "mean_score": 0.626
       },
       "weird_dark": {
         "n": 4,
@@ -87,7 +87,7 @@
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.37
+        "mean_score": 0.36
       },
       "spy_gadgets": {
         "n": 0,
@@ -121,7 +121,7 @@
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.495
+        "mean_score": 0.493
       },
       "africa": {
         "n": 5,
@@ -145,11 +145,11 @@
       },
       "europe": {
         "n": 6,
-        "mean_score": 0.548
+        "mean_score": 0.549
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.544
+        "mean_score": 0.545
       },
       "asia_pacific": {
         "n": 4,
