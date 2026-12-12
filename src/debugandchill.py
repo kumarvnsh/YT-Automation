@@ -469,6 +469,13 @@ SHAPE = ('Return ONLY one JSON object: {"headline": "<=9 words, catchy and true"
          '"sources": [{"url": "...", "publisher": "...", "excerpt": "copied WORD FOR WORD, at least 12 words"}]}')
 
 
+# Every tip claim is fact-checked against the cited pages only. On 11-12 Dec a git log -L tip kept opening with
+# "git blame only shows the last change", which its one cited page never says, and was rejected six times.
+TIP_SCOPE = ('Say only what the cited pages state: no comparison with another command, tool or API, and no claim '
+             'about how often people use a feature, unless a cited page says it. To contrast with another tool, cite '
+             "that tool's own official page as a second source.")
+
+
 def _slides_for(fmt: str) -> int:
     return 1 if fmt == 'image' else 5
 
@@ -486,11 +493,12 @@ def web_prompt(cfg: Config, pillar: str, fmt: str, avoid: list[str], note: str) 
                 'Use two DIFFERENT sources that each state the fact.'),
         'tip': ('Write ONE genuinely useful tip for developers. Prefer Unity and C# (about half the time), otherwise '
                 'git, VS Code, Python, JavaScript or the command line. A real, lesser-known feature with a short code '
-                'snippet that compiles. Take it from the official documentation and cite that page.'),
+                'snippet that compiles. Take it from the official documentation and cite that page. ' + TIP_SCOPE),
     }[pillar]
     count = 1 if pillar == 'tip' else 2
     return (ask + ' Use web search and web fetch on these approved sites only: ' + ', '.join(domains(cfg, pillar)) + '. '
-            f'Cite {count} source{"s" if count > 1 else ""}; fetch each page and copy a supporting excerpt word for word, '
+            f'Cite {"at least " if pillar == "tip" else ""}{count} source{"s" if count > 1 else ""}; fetch each page and '
+            'copy a supporting excerpt word for word from its main text, '
             'because every excerpt is checked against the live page.\nAvoid these recent topics: '
             + '; '.join(avoid[-40:]) + '.\n' + note + SHAPE.replace('SLIDES', str(_slides_for(fmt))) + _growth_note())
 
