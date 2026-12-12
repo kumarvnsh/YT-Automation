@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T12:02:43.136661+00:00",
+  "updated": "2026-12-12T16:02:39.904382+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -8,9 +8,9 @@
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
         "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
-        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
+        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone"
       ],
-      "measured_videos": 80
+      "measured_videos": 75
     },
     "facebook": {
       "winners": [
@@ -20,74 +20,74 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 90
+      "measured_videos": 85
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 78,
+  "videos_scored": 73,
   "weights": {
     "series": {
-      "school_myths": 0.0784,
-      "mistakes": 0.0778,
-      "almost": 0.0734,
-      "erased": 0.0629,
-      "unsolved": 0.0824,
-      "weird_dark": 0.0541,
-      "photo_story": 0.0594,
-      "spy_gadgets": 0.0695,
-      "animals": 0.0695,
-      "secretly_deadly": 0.0638,
-      "worst_jobs": 0.0784,
-      "forgotten_rules": 0.0777,
-      "behind_legend": 0.0672,
-      "found_by_accident": 0.0856
+      "school_myths": 0.079,
+      "mistakes": 0.0831,
+      "almost": 0.0749,
+      "erased": 0.0552,
+      "unsolved": 0.081,
+      "weird_dark": 0.0508,
+      "photo_story": 0.0606,
+      "spy_gadgets": 0.0698,
+      "animals": 0.0698,
+      "secretly_deadly": 0.0643,
+      "worst_jobs": 0.0789,
+      "forgotten_rules": 0.078,
+      "behind_legend": 0.068,
+      "found_by_accident": 0.0863
     },
     "region": {
-      "india": 0.104,
-      "africa": 0.151,
-      "japan": 0.1123,
-      "china": 0.106,
-      "russia": 0.0855,
-      "middle_east": 0.0896,
-      "europe": 0.1153,
-      "americas": 0.115,
-      "asia_pacific": 0.1213
+      "india": 0.1054,
+      "africa": 0.1513,
+      "japan": 0.1138,
+      "china": 0.1071,
+      "russia": 0.0892,
+      "middle_east": 0.0897,
+      "europe": 0.1084,
+      "americas": 0.1134,
+      "asia_pacific": 0.1216
     },
     "duration_variant": {
-      "concise": 0.4623,
-      "story": 0.5377
+      "concise": 0.4659,
+      "story": 0.5341
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.563
+        "mean_score": 0.565
       },
       "mistakes": {
-        "n": 6,
-        "mean_score": 0.562
+        "n": 5,
+        "mean_score": 0.603
       },
       "almost": {
-        "n": 5,
-        "mean_score": 0.532
+        "n": 4,
+        "mean_score": 0.545
       },
       "erased": {
-        "n": 4,
-        "mean_score": 0.438
+        "n": 3,
+        "mean_score": 0.336
       },
       "unsolved": {
-        "n": 3,
-        "mean_score": 0.626
+        "n": 2,
+        "mean_score": 0.637
       },
       "weird_dark": {
-        "n": 4,
-        "mean_score": 0.346
+        "n": 3,
+        "mean_score": 0.279
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.36
+        "mean_score": 0.374
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,71 +99,71 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.446
+        "mean_score": 0.449
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.677
+        "mean_score": 0.679
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.663
+        "mean_score": 0.662
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.469
+        "mean_score": 0.476
       },
       "found_by_accident": {
         "n": 5,
-        "mean_score": 0.624
+        "mean_score": 0.626
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.493
+        "mean_score": 0.496
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.721
+        "mean_score": 0.718
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.546
+        "mean_score": 0.551
       },
       "china": {
         "n": 3,
-        "mean_score": 0.503
+        "mean_score": 0.506
       },
       "russia": {
-        "n": 4,
-        "mean_score": 0.369
+        "n": 3,
+        "mean_score": 0.376
       },
       "middle_east": {
-        "n": 5,
-        "mean_score": 0.406
+        "n": 4,
+        "mean_score": 0.395
       },
       "europe": {
-        "n": 6,
-        "mean_score": 0.549
+        "n": 5,
+        "mean_score": 0.512
       },
       "americas": {
-        "n": 7,
-        "mean_score": 0.545
+        "n": 6,
+        "mean_score": 0.536
       },
       "asia_pacific": {
-        "n": 4,
-        "mean_score": 0.591
+        "n": 3,
+        "mean_score": 0.601
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 54,
-        "mean_score": 0.481
+        "n": 52,
+        "mean_score": 0.484
       },
       "story": {
-        "n": 24,
-        "mean_score": 0.542
+        "n": 21,
+        "mean_score": 0.54
       }
     }
   },
@@ -172,7 +172,7 @@
     "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
     "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
-    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
+    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone"
   ],
   "losers": [
     "Coal Miners Sent a Caged Canary Underground Before Going Back In",

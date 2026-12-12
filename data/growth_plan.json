@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T19:00:09.230556+00:00",
+  "updated": "2026-12-12T16:02:40.300028+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -56,34 +56,34 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 3,
-      "mean": 0.083,
-      "shrunk": 0.292
+      "n": 2,
+      "mean": 0.059,
+      "shrunk": 0.324
     },
     "11": {
       "n": 3,
-      "mean": 0.614,
-      "shrunk": 0.557
+      "mean": 0.592,
+      "shrunk": 0.546
     },
     "12": {
       "n": 2,
-      "mean": 0.426,
-      "shrunk": 0.47
+      "mean": 0.392,
+      "shrunk": 0.457
     },
     "16": {
       "n": 1,
-      "mean": 0.213,
-      "shrunk": 0.428
+      "mean": 0.167,
+      "shrunk": 0.417
     },
     "18": {
       "n": 4,
-      "mean": 0.574,
-      "shrunk": 0.542
+      "mean": 0.549,
+      "shrunk": 0.528
     },
     "23": {
       "n": 5,
-      "mean": 0.709,
-      "shrunk": 0.631
+      "mean": 0.692,
+      "shrunk": 0.62
     }
   },
   "masked_metrics": [
