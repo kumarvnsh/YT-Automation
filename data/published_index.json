@@ -11128,5 +11128,43 @@
     "production_profile": 2,
     "facebook_id": "1161235566485452",
     "instagram_id": "18124591855964857"
+  },
+  {
+    "video_id": "lrQnXlo5A9I",
+    "run_id": "48983324568",
+    "stage_dir_name": "20261212_140711_308876_short",
+    "title": "Why Were Pharaohs' Letters Found in a Fertilizer Pit?",
+    "published_at": "2026-12-12T14:16:17.986462+00:00",
+    "channel": "histold",
+    "slot": "evening",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": "run-48983324568",
+    "design": "Museum object",
+    "workflow": "publish",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "found_by_accident",
+    "editorial_slot": 198,
+    "editorial_region": "africa",
+    "editorial_series": "Found by Accident",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Egypt's pharaohs ruled a mighty empire. Yet their letters turned up in a fertilizer dig.",
+    "duration": 32.425958,
+    "production_profile": 2,
+    "facebook_id": "1883865342625513",
+    "instagram_id": "18148987132519761"
   }
 ]

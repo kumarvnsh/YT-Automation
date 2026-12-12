@@ -3499,5 +3499,14 @@
     "slot": "morning",
     "date": "2026-12-12",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261212_140711_308876_short",
+    "title": "Why Were Pharaohs' Letters Found in a Fertilizer Pit?",
+    "fingerprint": "fertilizer_found_letters_pharaohs_pit_were",
+    "format": "short",
+    "slot": "evening",
+    "date": "2026-12-12",
+    "status": "reserved"
   }
 ]
