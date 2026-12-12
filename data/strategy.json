@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T04:01:55.515278+00:00",
+  "updated": "2026-12-12T08:01:29.308374+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
         "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
-      "measured_videos": 82
+      "measured_videos": 79
     },
     "facebook": {
       "winners": [
@@ -20,74 +20,74 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 92
+      "measured_videos": 89
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 80,
+  "videos_scored": 78,
   "weights": {
     "series": {
-      "school_myths": 0.0738,
-      "mistakes": 0.0792,
-      "almost": 0.0752,
-      "erased": 0.0641,
-      "unsolved": 0.0835,
-      "weird_dark": 0.0553,
-      "photo_story": 0.0614,
-      "spy_gadgets": 0.0699,
-      "animals": 0.0699,
-      "secretly_deadly": 0.065,
-      "worst_jobs": 0.0793,
-      "forgotten_rules": 0.0786,
-      "behind_legend": 0.0579,
-      "found_by_accident": 0.087
+      "school_myths": 0.0784,
+      "mistakes": 0.0777,
+      "almost": 0.0734,
+      "erased": 0.0627,
+      "unsolved": 0.0821,
+      "weird_dark": 0.0541,
+      "photo_story": 0.06,
+      "spy_gadgets": 0.0695,
+      "animals": 0.0695,
+      "secretly_deadly": 0.0638,
+      "worst_jobs": 0.0784,
+      "forgotten_rules": 0.0776,
+      "behind_legend": 0.0672,
+      "found_by_accident": 0.0856
     },
     "region": {
-      "india": 0.1078,
-      "africa": 0.1349,
-      "japan": 0.1153,
-      "china": 0.0982,
-      "russia": 0.0885,
-      "middle_east": 0.0928,
-      "europe": 0.1188,
-      "americas": 0.1186,
-      "asia_pacific": 0.1252
+      "india": 0.1045,
+      "africa": 0.151,
+      "japan": 0.1123,
+      "china": 0.106,
+      "russia": 0.0855,
+      "middle_east": 0.0896,
+      "europe": 0.115,
+      "americas": 0.1148,
+      "asia_pacific": 0.1213
     },
     "duration_variant": {
-      "concise": 0.4567,
-      "story": 0.5433
+      "concise": 0.4623,
+      "story": 0.5377
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 8,
-        "mean_score": 0.527
+        "n": 7,
+        "mean_score": 0.563
       },
       "mistakes": {
         "n": 6,
-        "mean_score": 0.569
+        "mean_score": 0.562
       },
       "almost": {
         "n": 5,
-        "mean_score": 0.542
+        "mean_score": 0.532
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.446
+        "mean_score": 0.436
       },
       "unsolved": {
         "n": 3,
-        "mean_score": 0.632
+        "mean_score": 0.623
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.357
+        "mean_score": 0.346
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.384
+        "mean_score": 0.37
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,71 +99,71 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.454
+        "mean_score": 0.446
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.685
+        "mean_score": 0.677
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.671
+        "mean_score": 0.663
       },
       "behind_legend": {
-        "n": 3,
-        "mean_score": 0.367
+        "n": 2,
+        "mean_score": 0.469
       },
       "found_by_accident": {
         "n": 5,
-        "mean_score": 0.63
+        "mean_score": 0.624
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.502
+        "mean_score": 0.495
       },
       "africa": {
-        "n": 6,
-        "mean_score": 0.628
+        "n": 5,
+        "mean_score": 0.721
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.552
+        "mean_score": 0.546
       },
       "china": {
-        "n": 4,
-        "mean_score": 0.444
+        "n": 3,
+        "mean_score": 0.503
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.38
+        "mean_score": 0.369
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.417
+        "mean_score": 0.406
       },
       "europe": {
         "n": 6,
-        "mean_score": 0.556
+        "mean_score": 0.548
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.552
+        "mean_score": 0.544
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.6
+        "mean_score": 0.591
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 56,
-        "mean_score": 0.479
+        "n": 54,
+        "mean_score": 0.481
       },
       "story": {
         "n": 24,
-        "mean_score": 0.549
+        "mean_score": 0.542
       }
     }
   },
@@ -175,7 +175,7 @@
     "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
   ],
   "losers": [
-    "Before Nigeria's Presidency, What Was Nnamdi Azikiwe Really Doing?",
+    "Coal Miners Sent a Caged Canary Underground Before Going Back In",
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
     "Why Did British Lawmakers Try to Ban a Flowery Indian Cotton?",
     "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
