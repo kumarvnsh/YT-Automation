@@ -1334,6 +1334,27 @@ def share_stories(user_token: str, page_id: str, ig_user: str, v: str, url: str,
             update(post_id, **{key.replace('_id', '_error'): f'{type(exc).__name__}: {exc}'[:200]})
 
 
+def facebook_link_blocked(error: str) -> bool:
+    """True when Facebook refused a post because a link in it is flagged (Graph error 368)."""
+    return '"code":368' in error.replace(' ', '') or "this link goes against our Community Standards" in error
+
+
+def strip_links(text: str) -> str:
+    """The caption without URLs, keeping everything else, for a retry after Facebook blocks a link."""
+    import re
+    lines = [re.sub(r'https?://\S+', '', line).rstrip() for line in str(text or '').splitlines()]
+    out, blank = [], False
+    for line in lines:
+        if not line.strip():
+            if not blank and out:
+                out.append('')
+            blank = True
+            continue
+        out.append(line)
+        blank = False
+    return '\n'.join(out).strip()
+
+
 def can_repost(entry: dict) -> bool:
     status = entry.get('status')
     return status == 'partly_posted' or (status == 'failed' and bool(entry.get('publish_attempted')) and ready(entry))
@@ -1360,19 +1381,29 @@ def publish(cfg: Config, post_id: str) -> dict:
     try:
         if fmt == 'reel':
             hosted = _host_video(files[0])
+        def post_facebook(text: str) -> str:
+            if fmt == 'image':
+                page_token = _page_access_token(t, page_id, v)
+                with files[0].open('rb') as handle:
+                    r = requests.post(f'{GRAPH}/{v}/{page_id}/photos', data={'message': text, 'access_token': page_token},
+                                      files={'source': ('card.jpg', handle, 'image/jpeg')}, timeout=120)
+                _raise_graph(r, 'FB photo')
+                return r.json().get('post_id') or r.json().get('id')
+            if fmt == 'carousel':
+                return facebook_carousel(t, page_id, v, files, text)
+            return _publish_facebook_reel(t, page_id, hosted[0], text, v, title=str(entry.get('headline') or ''))
+
         if not results['facebook_id']:
             try:
-                if fmt == 'image':
-                    page_token = _page_access_token(t, page_id, v)
-                    with files[0].open('rb') as handle:
-                        r = requests.post(f'{GRAPH}/{v}/{page_id}/photos', data={'message': fb_text, 'access_token': page_token},
-                                          files={'source': ('card.jpg', handle, 'image/jpeg')}, timeout=120)
-                    _raise_graph(r, 'FB photo')
-                    results['facebook_id'] = r.json().get('post_id') or r.json().get('id')
-                elif fmt == 'carousel':
-                    results['facebook_id'] = facebook_carousel(t, page_id, v, files, fb_text)
-                else:
-                    results['facebook_id'] = _publish_facebook_reel(t, page_id, hosted[0], fb_text, v, title=str(entry.get('headline') or ''))
+                try:
+                    results['facebook_id'] = post_facebook(fb_text)
+                except Exception as exc:  # noqa: BLE001
+                    # Facebook sometimes blocks a GitHub link as against Community Standards (code 368). Retrying the
+                    # same text fails forever, so post once more without links; the repo is still named in the text.
+                    if not facebook_link_blocked(str(exc)) or not strip_links(fb_text) or strip_links(fb_text) == fb_text:
+                        raise
+                    results['facebook_id'] = post_facebook(strip_links(fb_text))
+                    update(post_id, facebook_link_dropped=True)
                 update(post_id, **results)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f'Facebook: {exc}'[:240])
