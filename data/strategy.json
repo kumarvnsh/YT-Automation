@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:02:39.904382+00:00",
+  "updated": "2026-12-12T20:01:32.927215+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
         "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone"
       ],
-      "measured_videos": 75
+      "measured_videos": 72
     },
     "facebook": {
       "winners": [
@@ -20,74 +20,74 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 85
+      "measured_videos": 82
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 73,
+  "videos_scored": 70,
   "weights": {
     "series": {
-      "school_myths": 0.079,
-      "mistakes": 0.0831,
-      "almost": 0.0749,
-      "erased": 0.0552,
-      "unsolved": 0.081,
-      "weird_dark": 0.0508,
-      "photo_story": 0.0606,
-      "spy_gadgets": 0.0698,
-      "animals": 0.0698,
-      "secretly_deadly": 0.0643,
-      "worst_jobs": 0.0789,
-      "forgotten_rules": 0.078,
-      "behind_legend": 0.068,
-      "found_by_accident": 0.0863
+      "school_myths": 0.0757,
+      "mistakes": 0.085,
+      "almost": 0.0761,
+      "erased": 0.0567,
+      "unsolved": 0.0822,
+      "weird_dark": 0.052,
+      "photo_story": 0.0618,
+      "spy_gadgets": 0.0703,
+      "animals": 0.0703,
+      "secretly_deadly": 0.0654,
+      "worst_jobs": 0.0802,
+      "forgotten_rules": 0.0792,
+      "behind_legend": 0.0631,
+      "found_by_accident": 0.082
     },
     "region": {
-      "india": 0.1054,
-      "africa": 0.1513,
-      "japan": 0.1138,
-      "china": 0.1071,
-      "russia": 0.0892,
-      "middle_east": 0.0897,
-      "europe": 0.1084,
-      "americas": 0.1134,
-      "asia_pacific": 0.1216
+      "india": 0.1043,
+      "africa": 0.1474,
+      "japan": 0.1019,
+      "china": 0.1096,
+      "russia": 0.0918,
+      "middle_east": 0.0925,
+      "europe": 0.1112,
+      "americas": 0.1162,
+      "asia_pacific": 0.1249
     },
     "duration_variant": {
-      "concise": 0.4659,
-      "story": 0.5341
+      "concise": 0.4682,
+      "story": 0.5318
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 7,
-        "mean_score": 0.565
+        "n": 6,
+        "mean_score": 0.54
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.603
+        "mean_score": 0.612
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.545
+        "mean_score": 0.55
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.336
+        "mean_score": 0.349
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.637
+        "mean_score": 0.643
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.279
+        "mean_score": 0.29
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.374
+        "mean_score": 0.386
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,71 +99,71 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.449
+        "mean_score": 0.455
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.679
+        "mean_score": 0.691
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.662
+        "mean_score": 0.673
       },
       "behind_legend": {
-        "n": 2,
-        "mean_score": 0.476
+        "n": 1,
+        "mean_score": 0.346
       },
       "found_by_accident": {
-        "n": 5,
-        "mean_score": 0.626
+        "n": 4,
+        "mean_score": 0.599
       }
     },
     "region": {
       "india": {
-        "n": 8,
-        "mean_score": 0.496
+        "n": 7,
+        "mean_score": 0.485
       },
       "africa": {
-        "n": 5,
-        "mean_score": 0.718
+        "n": 4,
+        "mean_score": 0.711
       },
       "japan": {
-        "n": 3,
-        "mean_score": 0.551
+        "n": 2,
+        "mean_score": 0.453
       },
       "china": {
         "n": 3,
-        "mean_score": 0.506
+        "mean_score": 0.515
       },
       "russia": {
         "n": 3,
-        "mean_score": 0.376
+        "mean_score": 0.389
       },
       "middle_east": {
         "n": 4,
-        "mean_score": 0.395
+        "mean_score": 0.408
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.512
+        "mean_score": 0.521
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.536
+        "mean_score": 0.544
       },
       "asia_pacific": {
         "n": 3,
-        "mean_score": 0.601
+        "mean_score": 0.612
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 52,
-        "mean_score": 0.484
+        "n": 50,
+        "mean_score": 0.485
       },
       "story": {
-        "n": 21,
-        "mean_score": 0.54
+        "n": 20,
+        "mean_score": 0.537
       }
     }
   },
@@ -183,6 +183,12 @@
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
+    {
+      "video_id": "lrQnXlo5A9I",
+      "platform": "fb",
+      "views": 0,
+      "reason": "0 Facebook plays and 0 watch seconds with insight status 'available' about 4h after upload, while Instagram shows 72 and YouTube 61 and other Shorts sit near 200+; possibly not yet cross-posted or cou"
+    },
     {
       "video_id": "zNnDAV_c8Fs",
       "platform": "yt",
