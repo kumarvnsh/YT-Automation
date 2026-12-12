@@ -312,15 +312,31 @@ LIVE = ('making', 'awaiting_approval', 'approved', 'posting', 'posted', 'partly_
 
 
 def next_to_make(cfg: Config, when: datetime | None = None) -> str | None:
-    """The earliest upcoming slot that has no post being made, waiting or ready for it."""
+    """The earliest upcoming slot that has no post being made, waiting or ready for it.
+
+    An approved post whose slot was missed (its posting run never got its turn) keeps the next free slot
+    of its kind, where claim_slot picks it up; otherwise every slot gets a fresh post and it never goes out.
+    """
     when = when or datetime.now(timezone.utc)
     horizon = when + timedelta(hours=int(settings(cfg).get('make_ahead_hours', 12)))
-    taken = {r.get('for_slot') for r in load_queue() if r.get('status') in LIVE}
+    rows = load_queue()
+    taken = {r.get('for_slot') for r in rows if r.get('status') in LIVE}
+    current = when.strftime('%Y-%m-%dT%H')
+    missed = {'image': 0, 'reel': 0}
+    for r in rows:  # the same rows claim_slot treats as left from a missed slot
+        if r.get('status') == 'approved' and ready(r) and not r.get('facebook_id') and not r.get('instagram_id') \
+                and (r.get('for_slot') or '') < current:
+            missed['reel' if r.get('format') == 'reel' else 'image'] += 1
     for slot in upcoming_slots(cfg, when):
         if datetime.strptime(slot, '%Y-%m-%dT%H').replace(tzinfo=timezone.utc) > horizon:
             return None
-        if slot not in taken:
-            return slot
+        if slot in taken:
+            continue
+        stream = stream_of(cfg, slot) or 'image'
+        if missed.get(stream):
+            missed[stream] -= 1  # kept free for the missed post
+            continue
+        return slot
     return None
 
 
