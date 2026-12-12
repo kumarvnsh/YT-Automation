@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-11T20:01:38.196740+00:00",
+  "updated": "2026-12-12T00:01:53.717426+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
+        "Why Did America Turn on Britain and France at Suez?",
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-        "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
-        "Was Zimbabwe's Stone City Really Built by Outsiders?",
-        "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?"
+        "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
+        "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
       ],
-      "measured_videos": 82
+      "measured_videos": 81
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 92
+      "measured_videos": 91
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -28,66 +28,66 @@
   "videos_scored": 79,
   "weights": {
     "series": {
-      "school_myths": 0.0807,
-      "mistakes": 0.0744,
-      "almost": 0.0703,
-      "erased": 0.0691,
-      "unsolved": 0.095,
-      "weird_dark": 0.0597,
-      "photo_story": 0.0569,
-      "spy_gadgets": 0.0723,
-      "animals": 0.0723,
-      "secretly_deadly": 0.0697,
-      "worst_jobs": 0.0783,
-      "forgotten_rules": 0.0585,
-      "behind_legend": 0.0623,
-      "found_by_accident": 0.0806
+      "school_myths": 0.074,
+      "mistakes": 0.0791,
+      "almost": 0.0753,
+      "erased": 0.0638,
+      "unsolved": 0.0846,
+      "weird_dark": 0.0552,
+      "photo_story": 0.0611,
+      "spy_gadgets": 0.0698,
+      "animals": 0.0698,
+      "secretly_deadly": 0.0651,
+      "worst_jobs": 0.079,
+      "forgotten_rules": 0.0785,
+      "behind_legend": 0.0578,
+      "found_by_accident": 0.087
     },
     "region": {
-      "india": 0.0895,
-      "africa": 0.1262,
-      "japan": 0.1219,
-      "china": 0.1054,
-      "russia": 0.0946,
-      "middle_east": 0.0885,
-      "europe": 0.1266,
-      "americas": 0.1202,
-      "asia_pacific": 0.127
+      "india": 0.108,
+      "africa": 0.1352,
+      "japan": 0.1155,
+      "china": 0.0984,
+      "russia": 0.0883,
+      "middle_east": 0.0922,
+      "europe": 0.1188,
+      "americas": 0.1186,
+      "asia_pacific": 0.1249
     },
     "duration_variant": {
-      "concise": 0.5026,
-      "story": 0.4974
+      "concise": 0.4566,
+      "story": 0.5434
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 8,
-        "mean_score": 0.554
+        "mean_score": 0.529
       },
       "mistakes": {
-        "n": 5,
-        "mean_score": 0.516
+        "n": 6,
+        "mean_score": 0.569
       },
       "almost": {
-        "n": 4,
-        "mean_score": 0.482
+        "n": 5,
+        "mean_score": 0.544
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.472
+        "mean_score": 0.444
       },
       "unsolved": {
-        "n": 3,
-        "mean_score": 0.702
+        "n": 2,
+        "mean_score": 0.678
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.384
+        "mean_score": 0.355
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.294
+        "mean_score": 0.382
       },
       "spy_gadgets": {
         "n": 0,
@@ -99,83 +99,83 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.477
+        "mean_score": 0.456
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.614
+        "mean_score": 0.681
       },
       "forgotten_rules": {
-        "n": 2,
-        "mean_score": 0.316
+        "n": 1,
+        "mean_score": 0.672
       },
       "behind_legend": {
         "n": 3,
-        "mean_score": 0.396
+        "mean_score": 0.367
       },
       "found_by_accident": {
         "n": 5,
-        "mean_score": 0.563
+        "mean_score": 0.631
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.403
+        "mean_score": 0.503
       },
       "africa": {
-        "n": 5,
-        "mean_score": 0.584
+        "n": 6,
+        "mean_score": 0.63
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.578
+        "mean_score": 0.554
       },
       "china": {
         "n": 4,
-        "mean_score": 0.476
+        "mean_score": 0.446
       },
       "russia": {
         "n": 4,
-        "mean_score": 0.41
+        "mean_score": 0.379
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.381
+        "mean_score": 0.414
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.586
+        "mean_score": 0.56
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.549
+        "mean_score": 0.553
       },
       "asia_pacific": {
-        "n": 5,
-        "mean_score": 0.588
+        "n": 4,
+        "mean_score": 0.598
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 56,
-        "mean_score": 0.501
+        "n": 55,
+        "mean_score": 0.479
       },
       "story": {
-        "n": 23,
-        "mean_score": 0.497
+        "n": 24,
+        "mean_score": 0.549
       }
     }
   },
   "winners": [
+    "Why Did America Turn on Britain and France at Suez?",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure",
-    "A Washington ZIP Code Still Carries a Pre-1963 Mail Zone",
-    "Was Zimbabwe's Stone City Really Built by Outsiders?",
-    "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?"
+    "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
+    "Ohio's 1820s Canal Route Was Shaped by Landowner Pressure"
   ],
   "losers": [
-    "Why Did India's Freedom Walk Start With Salt?",
+    "Before Nigeria's Presidency, What Was Nnamdi Azikiwe Really Doing?",
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
     "Why Did British Lawmakers Try to Ban a Flowery Indian Cotton?",
     "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
