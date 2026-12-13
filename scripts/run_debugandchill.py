@@ -192,6 +192,8 @@ def main() -> int:
                 return 0
             time.sleep(10)
     else:
+        log('gave up waiting for the post being made:', f'slot {args.slot}' if args.scheduled else f'post {args.post}',
+            'was not published', kind='error')
         return 1
     try:
         if not dnc.settings(cfg).get('always_approve'):
