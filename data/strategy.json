@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-13T18:03:32.772213+00:00",
+  "updated": "2026-12-13T22:04:43.910512+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Why Did America Turn on Britain and France at Suez?",
-        "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
+        "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
-        "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
+        "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 71
+      "measured_videos": 70
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
       ],
-      "measured_videos": 81
+      "measured_videos": 80
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -28,70 +28,70 @@
   "videos_scored": 69,
   "weights": {
     "series": {
-      "school_myths": 0.0641,
-      "mistakes": 0.0793,
-      "almost": 0.0844,
-      "erased": 0.0533,
-      "unsolved": 0.0929,
-      "weird_dark": 0.0587,
-      "photo_story": 0.0582,
-      "spy_gadgets": 0.0884,
-      "animals": 0.0675,
-      "secretly_deadly": 0.0607,
-      "worst_jobs": 0.0764,
-      "forgotten_rules": 0.0747,
-      "behind_legend": 0.0599,
-      "found_by_accident": 0.0815
+      "school_myths": 0.0621,
+      "mistakes": 0.0848,
+      "almost": 0.082,
+      "erased": 0.0517,
+      "unsolved": 0.0928,
+      "weird_dark": 0.0594,
+      "photo_story": 0.0602,
+      "spy_gadgets": 0.0958,
+      "animals": 0.0667,
+      "secretly_deadly": 0.0586,
+      "worst_jobs": 0.0748,
+      "forgotten_rules": 0.0731,
+      "behind_legend": 0.0589,
+      "found_by_accident": 0.0793
     },
     "region": {
-      "india": 0.1059,
-      "africa": 0.13,
-      "japan": 0.1192,
-      "china": 0.1047,
-      "russia": 0.1027,
-      "middle_east": 0.0888,
-      "europe": 0.1101,
-      "americas": 0.1193,
-      "asia_pacific": 0.1195
+      "india": 0.1062,
+      "africa": 0.1343,
+      "japan": 0.1333,
+      "china": 0.1014,
+      "russia": 0.1,
+      "middle_east": 0.0853,
+      "europe": 0.108,
+      "americas": 0.117,
+      "asia_pacific": 0.1144
     },
     "duration_variant": {
-      "concise": 0.4393,
-      "story": 0.5607
+      "concise": 0.4242,
+      "story": 0.5758
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.47
+        "mean_score": 0.458
       },
       "mistakes": {
-        "n": 5,
-        "mean_score": 0.597
+        "n": 4,
+        "mean_score": 0.661
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.67
+        "mean_score": 0.657
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.332
+        "mean_score": 0.317
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.807
+        "mean_score": 0.819
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.412
+        "mean_score": 0.426
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.367
+        "mean_score": 0.407
       },
       "spy_gadgets": {
-        "n": 1,
-        "mean_score": 0.912
+        "n": 2,
+        "mean_score": 0.853
       },
       "animals": {
         "n": 0,
@@ -99,49 +99,49 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.433
+        "mean_score": 0.418
       },
       "worst_jobs": {
         "n": 1,
-        "mean_score": 0.686
+        "mean_score": 0.671
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.651
+        "mean_score": 0.636
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.328
+        "mean_score": 0.319
       },
       "found_by_accident": {
         "n": 4,
-        "mean_score": 0.624
+        "mean_score": 0.615
       }
     },
     "region": {
       "india": {
         "n": 7,
-        "mean_score": 0.503
+        "mean_score": 0.514
       },
       "africa": {
-        "n": 3,
-        "mean_score": 0.658
+        "n": 4,
+        "mean_score": 0.674
       },
       "japan": {
-        "n": 3,
-        "mean_score": 0.592
+        "n": 2,
+        "mean_score": 0.742
       },
       "china": {
         "n": 3,
-        "mean_score": 0.496
+        "mean_score": 0.485
       },
       "russia": {
         "n": 2,
-        "mean_score": 0.477
+        "mean_score": 0.468
       },
       "middle_east": {
         "n": 4,
-        "mean_score": 0.393
+        "mean_score": 0.378
       },
       "europe": {
         "n": 4,
@@ -153,26 +153,26 @@
       },
       "asia_pacific": {
         "n": 3,
-        "mean_score": 0.594
+        "mean_score": 0.575
       }
     },
     "duration_variant": {
       "concise": {
         "n": 48,
-        "mean_score": 0.469
+        "mean_score": 0.46
       },
       "story": {
         "n": 21,
-        "mean_score": 0.57
+        "mean_score": 0.587
       }
     }
   },
   "winners": [
     "Why Did America Turn on Britain and France at Suez?",
-    "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
+    "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
-    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
-    "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
+    "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
   ],
   "losers": [
     "The Washington Monument's Mismatched Stone Has a Political Backstory",
