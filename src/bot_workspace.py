@@ -437,7 +437,8 @@ class Workspace:
                 '\nEVIDENCE SNAPSHOT: '+snapshot_json(evidence)+'\nASSIGNMENT: '+task['instruction']+bot_findings.PROMPT+bot_decisions.prompt(task['channel'])+
                 '\nOPEN OWNER DECISIONS (reuse their keys, do not duplicate): '+json.dumps([{'key':d['decision_key'],'title':d['proposal']['title']} for d in self.decisions(task['channel']) if d['status']=='pending'])[:4000]+
                 '\nOWNER STRATEGY CHOICES: '+json.dumps(self.owner_choices(task['channel']))[:6000]+
-                bot_findings.known_keys(self.directory,task['channel'],self.directory.parent/'operator'))
+                # Own line: local compaction may shorten the choices line but must keep the open problem keys.
+                '\nOPEN PROBLEMS:'+bot_findings.known_keys(self.directory,task['channel'],self.directory.parent/'operator'))
 
     def run_remote(self, task, prompt):
         with self.db() as db:
@@ -618,7 +619,7 @@ class Workspace:
                         if findings is not None and not held:self.share(task,findings)
                     continue
             except Exception as exc:
-                if task:self.update(task['id'],status='failed',stage='Assignment needs attention',error=str(exc)[:200] if isinstance(exc,RuntimeError) else 'Task failed; inspect the private runtime log')
+                if task:self.update(task['id'],status='failed',stage='Assignment needs attention',error=str(exc)[:450] if isinstance(exc,RuntimeError) else 'Task failed; inspect the private runtime log')
             self.wake.wait(5);self.wake.clear()
 
     def start(self):

@@ -62,6 +62,33 @@ def writer_model(host,cfg=None):
     return chat_model()
 
 
+# Labelled prompt lines that may be shortened (newest content first is kept) so the evidence keeps
+# room in the local context. Bot prompts carry two earlier reports (~6K) and the owner's strategy
+# choices (~6K); with them whole, the evidence had ~1-2K left while it needs ~5.5K even fully
+# sampled, so every local run failed from 8 Dec 2026 when Neon High's quota ran out.
+SHRINKABLE_SECTIONS=('\nPREVIOUS RESULTS: ','\nOWNER STRATEGY CHOICES: ')
+SECTION_MIN=600
+EVIDENCE_FLOOR=8000
+SECTION_NOTE=' [abbreviated for local memory limits]'
+
+
+def _shrink_sections(text,excess):
+    """Shorten the labelled sections in `text` until `excess` characters are freed (or each is at its minimum)."""
+    for label in SHRINKABLE_SECTIONS:
+        if excess<=0:break
+        start=text.find(label)
+        if start<0:continue
+        body_start=start+len(label)
+        end=text.find('\n',body_start)
+        end=len(text) if end<0 else end
+        body=text[body_start:end]
+        keep=max(SECTION_MIN,len(body)-excess-len(SECTION_NOTE))
+        if keep>=len(body):continue
+        text=text[:body_start]+body[:keep]+SECTION_NOTE+text[end:]
+        excess-=len(body)-keep-len(SECTION_NOTE)
+    return text
+
+
 def compact_local_prompt(text,limit=18000):
     if len(text)<=limit:return text
     marker='\nEVIDENCE SNAPSHOT: '
@@ -70,6 +97,12 @@ def compact_local_prompt(text,limit=18000):
         prefix, raw = text.split(marker, 1)
         evidence, end = json.JSONDecoder().raw_decode(raw)
         suffix = raw[end:]
+        want = min(EVIDENCE_FLOOR, len(json.dumps(evidence, default=str, ensure_ascii=False, separators=(',', ':'))))
+        excess = len(prefix)+len(marker)+len(suffix)+want-limit
+        if excess > 0:
+            prefix = _shrink_sections(prefix, excess)
+            excess = len(prefix)+len(marker)+len(suffix)+want-limit
+            suffix = _shrink_sections(suffix, excess)
         budget = limit-len(prefix)-len(marker)-len(suffix)
         return prefix+marker+snapshot_json(evidence, budget)+suffix
     # Keep the role/constraints and the final assignment. Explicitly disclose

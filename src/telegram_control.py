@@ -28,6 +28,7 @@ from pathlib import Path
 import requests
 
 from src import bot_findings, bot_decisions
+from src import telegram_antigravity as ag
 
 HOME = Path(os.environ.get('HISTOLD_HOME', r'D:\histold'))
 CODE = Path(__file__).resolve().parent.parent
@@ -42,6 +43,8 @@ APPROVAL_TTL = 3600
 PICK_TTL = 12 * 3600  # a Shotsnip pick can wait overnight; the clipper gives up on it after its own wait
 TEXT_LIMIT = 3900
 CHANNELS = ('histold', 'shotsnip', 'debugandchill')
+AG_RETRY_AFTER = 900  # seconds before Antigravity is asked again about an item it could not judge
+AG_MAX_CALLS = 5      # most Antigravity requests in one sync pass, so the poll loop stays responsive
 
 # Every action the phone can trigger. Arguments are validated against these patterns.
 ACTIONS = {
@@ -57,6 +60,9 @@ ACTIONS = {
     'shotsnip_pick': {'label': 'Choose a Shotsnip clip', 'args': {'id': '^[0-9]{8}-[0-9]{6}-[0-9a-f]{6}$',
                                                                'choice': '^([1-3]|skip)$'}},
     'dismiss_problem': {'label': 'Not a problem', 'args': {'channel': '^(histold|shotsnip|debugandchill)$', 'key': '^[a-z0-9-]{1,60}$'}},
+    'ag_pause': {'label': 'Pause Antigravity autopilot', 'args': {}},
+    'ag_resume': {'label': 'Resume Antigravity autopilot', 'args': {}},
+    'ag_run': {'label': 'Run Antigravity triage now', 'args': {}},
     'operator_run': {'label': 'Run the Operator now', 'args': {}},
     'operator_pause': {'label': 'Pause the Operator', 'args': {}},
     'operator_resume': {'label': 'Resume the Operator', 'args': {}},
@@ -85,21 +91,24 @@ COMMANDS = [
     ('status', 'Is everything OK? Quick health check'),
     ('problems', 'What is broken, with a Fix button'),
     ('review', 'Ask the checker to look at a channel'),
+    ('auto', 'Antigravity autopilot for all 3 channels'),
     ('operator', 'Start, pause or resume the auto-fixer'),
     ('dashboard', 'Restart the dashboard if it is stuck'),
     ('admin', 'Laptop maintenance (admin rights)'),
     ('help', 'Everything I can do'),
 ]
 DESCRIPTION = ('Histold Control, at your service.\n\n'
-               'Your private assistant for the Histold and Shotsnip channels: daily uploads, fact posts '
-               'for your approval, channel stats, and problems with one-tap fixes.\n\n'
+               'Your private assistant for the Histold, Shotsnip and Debug and Chill channels: daily uploads, '
+               'fact posts for your approval, channel stats, problems with one-tap fixes, and an Antigravity '
+               'autopilot that handles bot questions and problems for you. Type any question and I will answer it.\n\n'
                'I answer only to my paired owner.')
-SHORT_DESCRIPTION = 'Private control desk for the Histold and Shotsnip channels.'
+SHORT_DESCRIPTION = 'Private control desk for Histold, Shotsnip and Debug and Chill. Ask me anything.'
 # The menu under the typing box; each label stands for a command.
 KEYBOARD = [['📅 Today', '📈 Stats'], ['🖼 Posts', '✅ Status'], ['⚠️ Problems', '⚙️ More']]
 KEYS = {label.split(' ', 1)[1].lower(): '/' + label.split(' ', 1)[1].lower() for row in KEYBOARD for label in row}
 RULE = '━━━━━━━━━━━━━━'
-CONTROLS = ('/review · ask the checker to look at a channel\n'
+CONTROLS = ('/auto · Antigravity autopilot for all 3 channels\n'
+            '/review · ask the checker to look at a channel\n'
             '/operator · start, pause or resume the auto-fixer\n'
             '/dashboard · restart the dashboard if it is stuck\n'
             '/admin · laptop maintenance (admin rights)')
@@ -113,9 +122,13 @@ HELP = ('🏛 <b>Histold Control</b>\n<i>At your service, sir.</i>\n' + RULE + '
         '/status · is everything OK?\n'
         '/problems · what is broken, with a Fix button\n\n'
         '<b>Controls</b>\n' + CONTROLS + '\n\n'
+        '<b>Ask me anything</b>\n'
+        'Just type a question about Histold, Shotsnip or Debug and Chill. Antigravity reads the live data and '
+        'answers here. It never changes anything on its own from a chat answer; changes come as buttons you tap.\n\n'
         '<i>The menu below the typing box has the everyday ones. Each button works once and expires after an hour.</i>')
 MORE = '⚙️ <b>Controls</b>\n' + RULE + '\n' + CONTROLS + '\n/help · everything I can do'
-NAMES = {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (funny animal and baby clips)'}
+NAMES = {'histold': 'Histold (history channel)', 'shotsnip': 'Shotsnip (funny animal and baby clips)',
+         'debugandchill': 'Debug and Chill (coding shorts)'}
 SHORT = {'histold': '🏛 Histold', 'shotsnip': '🐾 Shotsnip', 'debugandchill': '🧑‍💻 Debug and Chill'}
 
 
@@ -236,6 +249,10 @@ class Telegram:
         if not result.get('ok'):
             raise RuntimeError(f"Telegram sendMediaGroup failed: {str(result.get('description'))[:200]}")
         return result['result']
+
+    def typing(self, chat_id: int):
+        """Show 'typing...' while Antigravity thinks. Callers treat it as best-effort."""
+        return self.call('sendChatAction', chat_id=chat_id, action='typing')
 
     def edit(self, chat_id: int, message_id: int, text: str):
         return self.call('editMessageText', chat_id=chat_id, message_id=message_id, text=text[:TEXT_LIMIT],
@@ -406,7 +423,7 @@ def bot_questions(workspace: Path = WORKSPACE, *, pending_only: bool = True) -> 
     database = Path(workspace) / 'tasks.sqlite'
     if not database.is_file():
         return []
-    with closing(sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=3)) as db:
+    with closing(sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=15)) as db:
         db.row_factory = sqlite3.Row
         where = "WHERE status='pending'" if pending_only else ''
         limit = 'LIMIT 100' if pending_only else ''
@@ -546,6 +563,7 @@ class Controller:
         self.run = run
         self.dashboard_post = self._dashboard_post
         self.sleep = time.sleep
+        self.ag_ask = None  # tests inject a fake Antigravity here; None means the real local app
 
     # ------------------------------------------------------------ entry point
     def handle(self, update: dict) -> None:
@@ -563,11 +581,15 @@ class Controller:
         command = text.split()[0].split('@')[0].lower()
         if not command.startswith('/'):  # a tap on the menu under the typing box
             command = KEYS.get(text.split(' ', 1)[-1].strip().lower(), command)
-        handler = {'/start': self.help, '/help': self.help, '/status': self.status, '/problems': self.problems,
-                   '/questions': self.questions,
-                   '/today': self.today, '/stats': self.stats, '/posts': self.posts, '/more': self.more,
-                   '/review': self.review_menu, '/operator': self.operator_menu, '/dashboard': self.dashboard_menu,
-                   '/admin': self.admin_menu}.get(command, self.help)
+        handlers = {'/start': self.help, '/help': self.help, '/status': self.status, '/problems': self.problems,
+                    '/questions': self.questions,
+                    '/today': self.today, '/stats': self.stats, '/posts': self.posts, '/more': self.more,
+                    '/review': self.review_menu, '/operator': self.operator_menu, '/dashboard': self.dashboard_menu,
+                    '/admin': self.admin_menu, '/auto': self.auto_menu,
+                    '/ask': lambda: self.ask_antigravity(text.split(None, 1)[1] if len(text.split(None, 1)) > 1 else '')}
+        handler = handlers.get(command)
+        if handler is None:  # plain words are a question for Antigravity; unknown /commands show the help
+            handler = self.help if text.startswith('/') else (lambda: self.ask_antigravity(text))
         handler()
 
     def pair(self, chat: dict, sender: dict, text: str) -> None:
@@ -594,6 +616,167 @@ class Controller:
 
     def more(self):
         self.send(MORE)
+
+    # ------------------------------------------------------------ Antigravity autopilot and Q&A
+    def auto_menu(self):
+        control = self.approvals.path.parent
+        paused = ag.is_paused(control, self.operator)
+        rows = [offer(self.approvals, 'ag_run', {}, '▶️ Run triage now')[:1],
+                offer(self.approvals, 'ag_resume' if paused else 'ag_pause', {},
+                      '✅ Resume autopilot' if paused else '⏸️ Pause autopilot')[:1]]
+        self.send(ag.status_summary(control, self.operator), rows)
+
+    def ask_antigravity(self, question_text: str):
+        question_text = (question_text or '').strip()
+        if not question_text:
+            return self.send('Just type any question about Histold, Shotsnip, or Debug and Chill.')
+        chat = int(self.config['owner_id'])
+        try:  # cosmetic 'typing...'; a fake or failing Telegram must never stop the answer
+            self.telegram.typing(chat)
+        except Exception:
+            pass
+        try:
+            reply, offers = ag.answer_chat(question_text[:2000], self.workspace, self.operator,
+                                           self.approvals.path.parent, ask_fn=self.ag_ask)
+        except Exception as exc:
+            logging.getLogger(__name__).warning('Antigravity chat failed (%s)', type(exc).__name__)
+            return self.send('😴 Antigravity could not answer right now. Try again in a minute.')
+        valid = []
+        for item in offers or []:
+            try:
+                action, args, label = item
+                validate(action, args)
+            except (TypeError, ValueError):
+                continue  # an offer the allowlist does not accept is dropped silently
+            valid.append((action, args, str(label)[:60]))
+        buttons = offer_rows(self.approvals, valid) if valid else None
+        message = self.send(escape(str(reply or '').strip() or 'I have nothing to add.'), buttons or None)
+        self.approvals.remember_question(chat, message, valid)
+
+    def _problem_card(self, channel: str, p: dict, note: str = '') -> None:
+        buttons = []
+        if p['fix']['state'] not in ('deployed', 'verified'):
+            buttons.append(offer(self.approvals, 'fix_problem', {'channel': channel, 'key': p['key']}, '🔧 Fix it now')[:1])
+        buttons.append(offer(self.approvals, 'dismiss_problem', {'channel': channel, 'key': p['key']}, '🙅 Not a problem')[:1])
+        self.send(f"⚠️ <b>{SHORT[channel]} problem</b>\n{RULE}\n{escape(p.get('plain') or p['title'])}\n\n"
+                  f"<b>Status</b> · {escape(p['fix']['label'])}"
+                  + (f"\n\n🤖 <b>Antigravity</b> · {escape(note)}" if note else ''), buttons)
+
+    def _ag_retry_path(self) -> Path:
+        return self.approvals.path.parent / 'telegram-ag-retry.json'
+
+    def _ag_cooling(self, key: str) -> bool:
+        try:
+            until = float(json.loads(self._ag_retry_path().read_text(encoding='utf-8')).get(key) or 0)
+        except (OSError, ValueError, TypeError, AttributeError):
+            return False
+        return until > time.time()
+
+    def _ag_cool(self, key: str) -> None:
+        """Remember (on disk: the bot builds a new Controller every poll) that this item got no usable
+        verdict, so an offline or confused Antigravity is not asked again on every poll."""
+        path, now = self._ag_retry_path(), time.time()
+        try:
+            data = json.loads(path.read_text(encoding='utf-8'))
+            data = {k: v for k, v in data.items() if float(v) > now}
+        except (OSError, ValueError, TypeError, AttributeError):
+            data = {}
+        data[key] = now + AG_RETRY_AFTER
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_name(path.name + '.' + str(os.getpid()) + '.tmp')
+        temp.write_text(json.dumps(data), encoding='utf-8')
+        os.replace(temp, path)
+
+    def sync_antigravity(self, force: bool = False) -> dict:
+        """Let Antigravity answer waiting bot questions and triage open problems on all 3 channels.
+
+        Everything it does goes through execute(), so the same allowlist and validation apply as for a button
+        tap. Anything it is unsure about, or cannot judge, stays with the owner as the normal buttons."""
+        counts = {'questions': 0, 'problems': 0, 'escalated': 0, 'skipped': False}
+        control = self.approvals.path.parent
+        # 'Run now' (force) may override Antigravity's own pause, never the Operator's PAUSE kill switch.
+        if (not self.config.get('owner_id') or (self.operator / 'PAUSE').exists()
+                or (not force and ag.is_paused(control, self.operator))):
+            counts['skipped'] = True
+            return counts
+        store = ag.StateStore(control)
+        calls, unavailable = 0, False  # unavailable: no usable verdict this pass, stop asking until the next poll
+        for q in bot_questions(self.workspace)[:10]:
+            key = 'decision:' + q['id'] + ':' + q['version']
+            if store.has(key) or (not force and self._ag_cooling(key)):
+                continue
+            if unavailable or calls >= AG_MAX_CALLS:
+                break
+            calls += 1
+            verdict = ag.decide_question(q, self.workspace, self.operator, ask_fn=self.ag_ask)
+            if verdict.get('model') is None:
+                self._ag_cool(key)
+                unavailable = True
+                continue
+            title = escape(str(q['proposal'].get('title') or '')[:140])
+            reason = str(verdict.get('reason') or '')
+            if verdict.get('action') == 'choose' and verdict.get('option_id'):
+                try:
+                    ok, result = self.execute('bot_decision', {'channel': q['channel'], 'id': q['id'],
+                                                               'option': verdict['option_id'], 'version': q['version']})
+                except Exception as exc:
+                    ok, result = False, type(exc).__name__
+                if ok:
+                    store.mark(key, 'chosen', reason, q['channel'])
+                    counts['questions'] += 1
+                    label = next((o['label'] for o in q['proposal'].get('options', [])
+                                  if o.get('id') == verdict['option_id']), verdict['option_id'])
+                    self.send(f"🤖 <b>Antigravity answered</b> · {SHORT[q['channel']]}\n{title}\n\n"
+                              f"✅ {escape(str(label)[:80])}\n<i>{escape(reason[:300])}</i>")
+                else:  # could not apply: the owner gets the normal card instead of a retry loop
+                    store.mark(key, 'escalated', 'Could not apply: ' + result[:200], q['channel'])
+                    counts['escalated'] += 1
+            elif verdict.get('model') is not None:
+                store.mark(key, 'escalated', reason, q['channel'])
+                counts['escalated'] += 1
+                self.send(f"🤖 <b>Antigravity needs you</b> · {SHORT[q['channel']]}\n{title}\n\n"
+                          f"<i>{escape(reason[:300])}</i>\nThe question card follows.")
+            # model is None: Antigravity is offline. Not marked, so it retries later while the card still goes out.
+        for channel in CHANNELS:
+            for p in bot_findings.problems(self.workspace, self.operator, channel):
+                if p['fix']['state'] in ('queued', 'deployed', 'verified', 'recovery_pending', 'escalated'):
+                    continue
+                key = f"problem:{channel}:{p['key']}:{p.get('last_seen', '')}"
+                if store.has(key) or (not force and self._ag_cooling(key)):
+                    continue
+                if unavailable or calls >= AG_MAX_CALLS:
+                    break
+                calls += 1
+                verdict = ag.triage_problem(channel, p, self.workspace, self.operator, ask_fn=self.ag_ask)
+                if verdict.get('model') is None:
+                    self._ag_cool(key)
+                    unavailable = True
+                    continue
+                reason = str(verdict.get('reason') or '')
+                plain = escape((p.get('plain') or p['title'])[:150])
+                if verdict.get('action') == 'fix':
+                    try:
+                        ok, result = self.execute('fix_problem', {'channel': channel, 'key': p['key']})
+                    except Exception as exc:
+                        ok, result = False, type(exc).__name__
+                    if ok:
+                        store.mark(key, 'fixed', reason, channel)
+                        counts['problems'] += 1
+                        self.send(f"🤖 <b>Antigravity is fixing</b> · {SHORT[channel]}\n{plain}\n\n<i>{escape(reason[:300])}</i>")
+                    else:
+                        store.mark(key, 'escalated', 'Could not start the fix: ' + result[:200], channel)
+                        counts['escalated'] += 1
+                        self._problem_card(channel, p, reason + ' (the fix could not start: ' + result[:150] + ')')
+                elif verdict.get('action') == 'dismiss':
+                    bot_findings.settle(self.workspace, channel, p['key'], 'Antigravity: ' + reason, 'antigravity')
+                    store.mark(key, 'dismissed', reason, channel)
+                    counts['problems'] += 1
+                    self.send(f"🤖 <b>Antigravity dismissed</b> · {SHORT[channel]}\n{plain}\n\n<i>{escape(reason[:300])}</i>")
+                elif verdict.get('model') is not None:
+                    store.mark(key, 'escalated', reason, channel)
+                    counts['escalated'] += 1
+                    self._problem_card(channel, p, reason)
+        return counts
 
     def questions(self):
         questions = bot_questions(self.workspace)
@@ -844,6 +1027,22 @@ class Controller:
             bot_findings.settle(self.workspace, args['channel'], args['key'], 'The owner marked this as not a problem.', 'owner')
             return True, ('Removed from your problems. Repeat reports of it are ignored for '
                           + str(bot_findings.SETTLED_TTL.days) + ' days.')
+        if action == 'ag_pause':
+            ag.set_paused(self.approvals.path.parent, True)
+            return True, 'Antigravity autopilot is paused. It will not answer questions or fix problems until you resume it.'
+        if action == 'ag_resume':
+            ag.set_paused(self.approvals.path.parent, False)
+            if (self.operator / 'PAUSE').exists():
+                return True, 'Antigravity autopilot is on, but the auto-fixer is paused too (/operator), which also pauses it.'
+            return True, 'Antigravity autopilot is back on.'
+        if action == 'ag_run':
+            counts = self.sync_antigravity(force=True)
+            if counts['skipped']:
+                return False, ('Antigravity triage did not run: the auto-fixer is paused. Turn it back on with /operator first.'
+                               if (self.operator / 'PAUSE').exists() else
+                               'Antigravity triage could not run (the bot is not paired yet).')
+            return True, (f"Antigravity triage finished: {counts['questions']} question(s) answered, "
+                          f"{counts['problems']} problem(s) handled, {counts['escalated']} left for you.")
         if action == 'operator_run':
             return self.start_operator()
         if action == 'operator_pause':

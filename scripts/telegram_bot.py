@@ -23,7 +23,7 @@ sys.path.insert(0, str(CODE))
 from src import telegram_control as tc  # noqa: E402
 
 WATCHED = ['scripts/telegram_bot.py', 'src/telegram_control.py', 'src/telegram_views.py', 'src/bot_findings.py',
-           'src/bot_decisions.py']
+           'src/bot_decisions.py', 'src/telegram_antigravity.py']
 LOG = tc.CONTROL / 'telegram-bot.log'
 OFFSET = tc.CONTROL / 'telegram-offset.json'
 
@@ -108,6 +108,10 @@ def main() -> int:
                     controller.handle(update)
                 except Exception as exc:
                     log('update failed', type(exc).__name__, str(exc)[:300])
+            try:
+                controller.sync_antigravity()
+            except Exception as exc:
+                log('antigravity sync failed', type(exc).__name__, str(exc)[:200])
             try:
                 controller.sync_questions()
             except Exception as exc:
