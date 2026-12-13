@@ -142,6 +142,18 @@ class Repos(unittest.TestCase):
         self.assertIn('a/tool', ig)
 
 
+class TipPrompt(unittest.TestCase):
+    def test_tips_keep_claims_inside_the_cited_pages(self):
+        # 12 Dec: a git log -L tip claimed "git blame only shows the last change" six times; its one page never says so.
+        with mock.patch.object(dnc, '_growth_note', return_value=''):
+            tip = dnc.web_prompt(CFG, 'tip', 'reel', [], '')
+            news = dnc.web_prompt(CFG, 'news', 'reel', [], '')
+        self.assertIn(dnc.TIP_SCOPE, tip)
+        self.assertIn('Cite at least 1 source', tip)
+        self.assertNotIn(dnc.TIP_SCOPE, news)
+        self.assertIn('Cite 2 sources', news)
+
+
 class Publish(unittest.TestCase):
     def test_facebook_carousel_attaches_unpublished_photos(self):
         calls = []

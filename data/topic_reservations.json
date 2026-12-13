@@ -3490,5 +3490,32 @@
     "slot": "morning",
     "date": "2026-12-04",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261212_004659_331253_short",
+    "title": "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
+    "fingerprint": "did_great_its_maiden_on_s_sink_sweden_voyage_warship",
+    "format": "short",
+    "slot": "morning",
+    "date": "2026-12-12",
+    "status": "reserved"
+  },
+  {
+    "job_id": "20261212_140711_308876_short",
+    "title": "Why Were Pharaohs' Letters Found in a Fertilizer Pit?",
+    "fingerprint": "fertilizer_found_letters_pharaohs_pit_were",
+    "format": "short",
+    "slot": "evening",
+    "date": "2026-12-12",
+    "status": "reserved"
+  },
+  {
+    "job_id": "20261212_230756_501461_short",
+    "title": "The Taj Mahal Has One Artist's Name. Why Was He Chosen?",
+    "fingerprint": "artist_chosen_has_he_mahal_name_one_s_taj_was",
+    "format": "short",
+    "slot": "morning",
+    "date": "2026-12-12",
+    "status": "reserved"
   }
 ]
