@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:02:40.300028+00:00",
+  "updated": "2026-12-13T14:04:51.354404+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -56,37 +56,43 @@
   ],
   "hour_stats": {
     "04": {
-      "n": 2,
-      "mean": 0.059,
-      "shrunk": 0.324
+      "n": 1,
+      "mean": 0.033,
+      "shrunk": 0.383
     },
     "11": {
       "n": 3,
-      "mean": 0.592,
-      "shrunk": 0.546
+      "mean": 0.537,
+      "shrunk": 0.519
     },
     "12": {
-      "n": 2,
-      "mean": 0.392,
-      "shrunk": 0.457
+      "n": 1,
+      "mean": 0.5,
+      "shrunk": 0.5
     },
     "16": {
       "n": 1,
-      "mean": 0.167,
-      "shrunk": 0.417
+      "mean": 0.1,
+      "shrunk": 0.4
     },
     "18": {
       "n": 4,
-      "mean": 0.549,
-      "shrunk": 0.528
+      "mean": 0.5,
+      "shrunk": 0.5
     },
     "23": {
       "n": 5,
-      "mean": 0.692,
-      "shrunk": 0.62
+      "mean": 0.651,
+      "shrunk": 0.594
     }
   },
   "masked_metrics": [
+    {
+      "video_id": "lrQnXlo5A9I",
+      "platform": "fb",
+      "views": 0,
+      "reason": "0 FB plays and 0 watch seconds with insight status 'available' after ~15h, while YT has 170 and IG 89 and every other Short has 135-276 FB plays; likely failed or unlinked cross-post on a run that pub"
+    },
     {
       "video_id": "zNnDAV_c8Fs",
       "platform": "yt",

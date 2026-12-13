@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-13T10:02:59.736808+00:00",
+  "updated": "2026-12-13T14:04:50.772023+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Why Did America Turn on Britain and France at Suez?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
-        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
         "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
+        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
       ],
-      "measured_videos": 72
+      "measured_videos": 71
     },
     "facebook": {
       "winners": [
@@ -20,58 +20,58 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
       ],
-      "measured_videos": 82
+      "measured_videos": 81
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 71,
+  "videos_scored": 69,
   "weights": {
     "series": {
-      "school_myths": 0.0702,
-      "mistakes": 0.0792,
-      "almost": 0.0849,
-      "erased": 0.0534,
-      "unsolved": 0.0927,
-      "weird_dark": 0.0588,
-      "photo_story": 0.0584,
-      "spy_gadgets": 0.0887,
-      "animals": 0.0676,
-      "secretly_deadly": 0.0611,
-      "worst_jobs": 0.0766,
-      "forgotten_rules": 0.0746,
-      "behind_legend": 0.06,
-      "found_by_accident": 0.0737
+      "school_myths": 0.0641,
+      "mistakes": 0.0793,
+      "almost": 0.0844,
+      "erased": 0.0533,
+      "unsolved": 0.0929,
+      "weird_dark": 0.0587,
+      "photo_story": 0.0582,
+      "spy_gadgets": 0.0884,
+      "animals": 0.0675,
+      "secretly_deadly": 0.0607,
+      "worst_jobs": 0.0764,
+      "forgotten_rules": 0.0747,
+      "behind_legend": 0.0599,
+      "found_by_accident": 0.0815
     },
     "region": {
-      "india": 0.0993,
-      "africa": 0.1402,
-      "japan": 0.1189,
-      "china": 0.1041,
-      "russia": 0.1018,
-      "middle_east": 0.0885,
-      "europe": 0.1094,
-      "americas": 0.1188,
-      "asia_pacific": 0.1189
+      "india": 0.1059,
+      "africa": 0.13,
+      "japan": 0.1192,
+      "china": 0.1047,
+      "russia": 0.1027,
+      "middle_east": 0.0888,
+      "europe": 0.1101,
+      "americas": 0.1193,
+      "asia_pacific": 0.1195
     },
     "duration_variant": {
-      "concise": 0.4516,
-      "story": 0.5484
+      "concise": 0.4393,
+      "story": 0.5607
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 6,
-        "mean_score": 0.521
+        "n": 5,
+        "mean_score": 0.47
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.595
+        "mean_score": 0.597
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.672
+        "mean_score": 0.67
       },
       "erased": {
         "n": 3,
@@ -79,7 +79,7 @@
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.803
+        "mean_score": 0.807
       },
       "weird_dark": {
         "n": 4,
@@ -87,11 +87,11 @@
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.368
+        "mean_score": 0.367
       },
       "spy_gadgets": {
         "n": 1,
-        "mean_score": 0.914
+        "mean_score": 0.912
       },
       "animals": {
         "n": 0,
@@ -99,7 +99,7 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.436
+        "mean_score": 0.433
       },
       "worst_jobs": {
         "n": 1,
@@ -107,37 +107,37 @@
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.646
+        "mean_score": 0.651
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.327
+        "mean_score": 0.328
       },
       "found_by_accident": {
-        "n": 5,
-        "mean_score": 0.551
+        "n": 4,
+        "mean_score": 0.624
       }
     },
     "region": {
       "india": {
-        "n": 8,
-        "mean_score": 0.472
+        "n": 7,
+        "mean_score": 0.503
       },
       "africa": {
-        "n": 4,
-        "mean_score": 0.694
+        "n": 3,
+        "mean_score": 0.658
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.593
+        "mean_score": 0.592
       },
       "china": {
         "n": 3,
-        "mean_score": 0.494
+        "mean_score": 0.496
       },
       "russia": {
         "n": 2,
-        "mean_score": 0.472
+        "mean_score": 0.477
       },
       "middle_east": {
         "n": 4,
@@ -145,7 +145,7 @@
       },
       "europe": {
         "n": 4,
-        "mean_score": 0.527
+        "mean_score": 0.528
       },
       "americas": {
         "n": 7,
@@ -153,30 +153,30 @@
       },
       "asia_pacific": {
         "n": 3,
-        "mean_score": 0.592
+        "mean_score": 0.594
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 49,
-        "mean_score": 0.475
+        "n": 48,
+        "mean_score": 0.469
       },
       "story": {
-        "n": 22,
-        "mean_score": 0.555
+        "n": 21,
+        "mean_score": 0.57
       }
     }
   },
   "winners": [
     "Why Did America Turn on Britain and France at Suez?",
     "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
-    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
     "Electric Tattoo Machines Borrowed Their Design From an Edison Pen",
+    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
     "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
   ],
   "losers": [
+    "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
-    "Coal Miners Sent a Caged Canary Underground Before Going Back In",
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
     "Why Did British Lawmakers Try to Ban a Flowery Indian Cotton?",
     "Edison Marketed His Phonograph for Office Dictation, Not Music"
