@@ -54,6 +54,11 @@ class ImageOrder(unittest.TestCase):
             patcher = mock.patch.object(plan_ai, name, return_value=value)
             patcher.start()
             self.addCleanup(patcher.stop)
+        # Nor the laptop's live config.yaml: its image_order adds Codex, which really drew a "p" into x.png in
+        # the repo root on every local test run, and the Operator then committed it (Dec 10 to 13).
+        live = mock.patch.object(plan_ai, '_with_live', side_effect=lambda cfg: cfg)
+        live.start()
+        self.addCleanup(live.stop)
 
     def test_gemini_first_then_codex_backup(self):
         cfg = Config({'local_ai': {'image_order': ['antigravity', 'codex']}})
@@ -74,7 +79,7 @@ class ImageOrder(unittest.TestCase):
         with mock.patch.object(ag, 'image', side_effect=ag.Unavailable('closed')), \
                 mock.patch.object(plan_ai, 'codex_image', side_effect=plan_ai.PlanUnavailable('capped')):
             with self.assertRaises(plan_ai.PlanUnavailable):
-                plan_ai.image(cfg, 'p', Path('x.png'))
+                plan_ai.image(cfg, 'p', Path(tempfile.gettempdir()) / 'never-drawn.png')
 
 
 class Drawing(unittest.TestCase):
@@ -116,10 +121,11 @@ class Drawing(unittest.TestCase):
         cfg = Config({'local_ai': {'image_order': ['antigravity']}})
         state = {'usage': {}, 'cooldown': {}, 'last_error': {}}
         with mock.patch.object(plan_ai, '_load', return_value=state), mock.patch.object(plan_ai, '_save'), \
+                mock.patch.object(plan_ai, '_with_live', side_effect=lambda cfg: cfg), \
                 mock.patch.object(ag, 'image', side_effect=ag.Unavailable('Antigravity image quota used up', 4102444800.0)) as drawn:
             with self.assertRaises(plan_ai.PlanUnavailable):
-                plan_ai.image(cfg, 'p', Path('x.png'))
+                plan_ai.image(cfg, 'p', Path(tempfile.gettempdir()) / 'never-drawn.png')
             self.assertEqual(state['cooldown']['antigravity_image'], 4102444800.0)
             with self.assertRaises(plan_ai.PlanUnavailable):
-                plan_ai.image(cfg, 'p', Path('x.png'))
+                plan_ai.image(cfg, 'p', Path(tempfile.gettempdir()) / 'never-drawn.png')
             self.assertEqual(drawn.call_count, 1)  # second call never opened a conversation
