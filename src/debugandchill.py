@@ -321,6 +321,9 @@ def next_to_make(cfg: Config, when: datetime | None = None) -> str | None:
     horizon = when + timedelta(hours=int(settings(cfg).get('make_ahead_hours', 12)))
     rows = load_queue()
     taken = {r.get('for_slot') for r in rows if r.get('status') in LIVE}
+    # A slot a missed post went out in is used too: a fresh post made for it could never go out (claim_slot allows one
+    # post per slot) and would itself be left over as a missed post.
+    taken |= {r['publish_slot'] for r in rows if r.get('publish_slot')}
     current = when.strftime('%Y-%m-%dT%H')
     missed = {'image': 0, 'reel': 0}
     for r in rows:  # the same rows claim_slot treats as left from a missed slot

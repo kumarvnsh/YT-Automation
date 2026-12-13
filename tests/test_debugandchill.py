@@ -97,6 +97,11 @@ class Queue(unittest.TestCase):
         self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T14')
         self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T10', datetime(2026, 12, 20, 10, 1, tzinfo=timezone.utc))['id'], 'missed')
         dnc.update('missed', status='posted', facebook_id='1')
+        # The posting run makes the next posts right after; slot 10 is used, so no fresh post is made for it
+        # (one made then could never go out and would be stuck as a missed post itself).
+        self.assertEqual(dnc.next_to_make(CFG, datetime(2026, 12, 20, 10, 2, tzinfo=timezone.utc)), '2026-12-20T14')
+        # A missed post sent by hand (no posting slot) gives its kept slot back.
+        dnc.update('missed', publish_slot=None)
         self.assertEqual(dnc.next_to_make(CFG, datetime(2026, 12, 20, 9, 30, tzinfo=timezone.utc)), '2026-12-20T10')
 
     def test_claim_takes_its_own_slot_then_a_missed_one_of_the_same_kind(self):
