@@ -57,6 +57,16 @@ def test_claude_and_codex_only_when_both_engines_are_out():
     assert calls == ['assignment']
 
 
+def test_all_engines_out_names_the_local_reasons():
+    def capped(prompt):
+        raise RuntimeError('No AI available: Claude and Codex capped')
+    with patch.object(ar, 'qwen', out), patch.object(ar, 'neon', out):
+        for job in (ar.research, ar.checked):
+            with pytest.raises(RuntimeError) as failure:
+                job('task', capped)
+            assert 'Claude and Codex capped' in str(failure.value) and '[local: out of quota; out of quota]' in str(failure.value)
+
+
 def _operator():
     spec = importlib.util.spec_from_file_location('operator_tick_test', Path(__file__).resolve().parents[1] / 'scripts/operator_tick.py')
     module = importlib.util.module_from_spec(spec)

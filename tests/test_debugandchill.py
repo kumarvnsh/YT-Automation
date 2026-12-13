@@ -361,6 +361,74 @@ class ArtSwitch(unittest.TestCase):
             view.check({'action': 'dnc_settings', 'settings': {'art': 'no'}})
 
 
+class RenderFitting(unittest.TestCase):
+    def test_code_cover_uses_compact_art_height(self):
+        post = {'headline': 'Skip sorting in Unity searches', 'body': 'Use FindObjectsSortMode.None.'}
+        with_code = dnc.slide_html(post, 'tip', {'title': post['headline'], 'text': post['body'], 'code': 'var x = 1;', 'kind': 'cover'},
+                                   0, 1, dnc.POST_SIZE, 1.0, 'data:image/png;base64,AAA')
+        no_code = dnc.slide_html(post, 'tip', {'title': post['headline'], 'text': post['body'], 'kind': 'cover'},
+                                 0, 1, dnc.POST_SIZE, 1.0, 'data:image/png;base64,AAA')
+        self.assertIn('height: 320px;', with_code)
+        self.assertIn('height: 450px;', no_code)
+
+    def test_render_slides_falls_back_to_plain_template_when_art_is_too_tight(self):
+        seen_html = []
+
+        class FakePage:
+            def set_content(self, html, wait_until=None):
+                seen_html.append(html)
+
+            def evaluate(self, script):
+                if 'fonts.ready' in script:
+                    return None
+                # Overflow whenever art is present, fit once rendered on the plain template.
+                return 'class="art"' not in seen_html[-1]
+
+            def screenshot(self, path, type=None, quality=None):
+                Path(path).write_bytes(b'\xff\xd8\xff')
+
+        class FakeBrowser:
+            def new_page(self, viewport=None):
+                return FakePage()
+
+            def close(self):
+                pass
+
+        class FakePlaywright:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            class chromium:
+                @staticmethod
+                def launch():
+                    return FakeBrowser()
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            art = root / 'art.png'
+            art.write_bytes(b'\x89PNG')
+            post = dnc.single_image({'headline': 'Long tip', 'body': 'Body', 'slides': [{'code': '\n'.join(f'line {i};' for i in range(15))}]})
+            with mock.patch.object(dnc, 'POSTS', root), \
+                    mock.patch('playwright.sync_api.sync_playwright', return_value=FakePlaywright()):
+                files = dnc.render_slides(post, 'tip', root, dnc.POST_SIZE, 'slide', art)
+            self.assertEqual(len(files), 1)
+            self.assertNotIn('class="art"', seen_html[-1])
+            events = json.loads((root / 'live.json').read_text(encoding='utf-8'))['events']
+            self.assertTrue(any('plain template' in e['text'] for e in events))
+
+            # Memes must never silently drop their picture.
+            seen_html.clear()
+            meme = {'setup': 'Too tall', 'punchline': 'Still needs art', 'slides': [{'kind': 'cover'}]}
+            with mock.patch.object(dnc, 'POSTS', root), \
+                    mock.patch('playwright.sync_api.sync_playwright', return_value=FakePlaywright()):
+                with self.assertRaisesRegex(RuntimeError, 'Slide 1 does not fit'):
+                    dnc.render_slides(meme, 'meme', root, dnc.POST_SIZE, 'slide', art)
+            self.assertTrue(all('class="art"' in h for h in seen_html))
+
+
 def test_facebook_reel_stats_come_from_the_video_and_its_post():
     from src import debugandchill as dnc
 
