@@ -84,6 +84,21 @@ class Queue(unittest.TestCase):
         self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T04')
         self.assertIsNone(dnc.next_to_make(Config({'debugandchill': {'make_ahead_hours': 1}}), when))
 
+    def test_a_missed_approved_post_keeps_the_next_free_slot_of_its_kind(self):
+        # The 07 image slot's run never got its turn (a long make held the lock), so its approved post is left over.
+        files = [str(self.card)]
+        rows = [{'id': 'missed', 'status': 'approved', 'format': 'image', 'for_slot': '2026-12-20T07', 'files': files, 'caption': 'x'},
+                {'id': 'reel11', 'status': 'approved', 'format': 'reel', 'for_slot': '2026-12-20T11', 'files': files, 'caption': 'x'}]
+        dnc.save_queue(rows)
+        when = datetime(2026, 12, 20, 8, 30, tzinfo=timezone.utc)
+        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T13')  # 10 (image) waits for the missed post
+        rows.append({'id': 'img13', 'status': 'approved', 'format': 'image', 'for_slot': '2026-12-20T13', 'files': files, 'caption': 'x'})
+        dnc.save_queue(rows)
+        self.assertEqual(dnc.next_to_make(CFG, when), '2026-12-20T14')
+        self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T10', datetime(2026, 12, 20, 10, 1, tzinfo=timezone.utc))['id'], 'missed')
+        dnc.update('missed', status='posted', facebook_id='1')
+        self.assertEqual(dnc.next_to_make(CFG, datetime(2026, 12, 20, 9, 30, tzinfo=timezone.utc)), '2026-12-20T10')
+
     def test_claim_takes_its_own_slot_then_a_missed_one_of_the_same_kind(self):
         files = [str(self.card)]
         dnc.save_queue([{'id': 'old', 'status': 'approved', 'format': 'carousel', 'for_slot': '2026-12-20T01', 'files': files, 'caption': 'x'},
