@@ -11315,5 +11315,43 @@
     "production_profile": 2,
     "facebook_id": "1121934890844034",
     "instagram_id": "18035314391945287"
+  },
+  {
+    "video_id": "XUADgtrtqpM",
+    "run_id": "",
+    "stage_dir_name": "20261214_023007_957832_short",
+    "title": "Why Does a Famous London Museum Seal Its Old Hats in Plastic?",
+    "published_at": "2026-12-13T23:02:45.326238+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Annotated blueprint",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "secretly_deadly",
+    "editorial_slot": 202,
+    "editorial_region": "europe",
+    "editorial_series": "It Was Secretly Deadly",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "London's Victoria and Albert Museum seals some old hats in plastic bags. Why?",
+    "duration": 30.737875,
+    "production_profile": 2,
+    "facebook_id": "2728469090988347",
+    "instagram_id": "18150070948598337"
   }
 ]
