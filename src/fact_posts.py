@@ -110,7 +110,7 @@ def _norm(text: str) -> str:
 def verify_sources(cfg: Config, fact: dict, reasons: list[str] | None = None) -> list[dict]:
     """Fetch every source; keep those whose quote is on the page. Needs two institutions.
     Why each source was rejected is added to `reasons`."""
-    from .research import _authority, _fetch_page
+    from .research import _authority, _fetch_page, fetch_error
     verified, institutions = [], set()
     reasons = [] if reasons is None else reasons
     for source in fact.get('sources') or []:
@@ -125,8 +125,8 @@ def verify_sources(cfg: Config, fact: dict, reasons: list[str] | None = None) ->
         try:
             page = _fetch_page(cfg, url, limit=None)  # a quote can sit anywhere on a long page
         except Exception as exc:  # noqa: BLE001 - an unreachable source simply does not count
-            print(f'  ! fact source not fetched ({type(exc).__name__}): {url}')
-            reasons.append(f'{name}: page not fetched ({type(exc).__name__})')
+            print(f'  ! fact source not fetched {fetch_error(exc)}: {url}')
+            reasons.append(f'{name}: page not fetched {fetch_error(exc)}')
             continue
         text, quote = _norm(page['cited_text']), _norm(excerpt)
         at = text.find(quote)
