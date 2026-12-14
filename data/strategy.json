@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T02:02:03.873158+00:00",
+  "updated": "2026-12-14T06:03:06.399853+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -7,8 +7,8 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
-        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
-        "Electric Tattoo Machines Borrowed Their Design From an Edison Pen"
+        "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?"
       ],
       "measured_videos": 71
     },
@@ -18,7 +18,7 @@
         "Bubble Wrap Kept One Framed Photo Afloat in a New Orleans Flood",
         "Why Did America Turn on Britain and France at Suez?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
-        "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
+        "What Was Taps Originally Meant to Do?"
       ],
       "measured_videos": 81
     }
@@ -28,54 +28,54 @@
   "videos_scored": 70,
   "weights": {
     "series": {
-      "school_myths": 0.0608,
-      "mistakes": 0.0862,
-      "almost": 0.0808,
-      "erased": 0.0514,
-      "unsolved": 0.0905,
-      "weird_dark": 0.0588,
-      "photo_story": 0.0596,
-      "spy_gadgets": 0.0936,
-      "animals": 0.0663,
-      "secretly_deadly": 0.0576,
-      "worst_jobs": 0.0863,
-      "forgotten_rules": 0.0719,
-      "behind_legend": 0.0586,
-      "found_by_accident": 0.0775
+      "school_myths": 0.0667,
+      "mistakes": 0.085,
+      "almost": 0.0883,
+      "erased": 0.0504,
+      "unsolved": 0.0896,
+      "weird_dark": 0.0579,
+      "photo_story": 0.0584,
+      "spy_gadgets": 0.092,
+      "animals": 0.0657,
+      "secretly_deadly": 0.0564,
+      "worst_jobs": 0.0848,
+      "forgotten_rules": 0.0707,
+      "behind_legend": 0.0578,
+      "found_by_accident": 0.0764
     },
     "region": {
-      "india": 0.113,
-      "africa": 0.1319,
-      "japan": 0.1315,
-      "china": 0.1054,
-      "russia": 0.0989,
-      "middle_east": 0.0852,
-      "europe": 0.1057,
-      "americas": 0.1153,
-      "asia_pacific": 0.1132
+      "india": 0.1101,
+      "africa": 0.1283,
+      "japan": 0.1286,
+      "china": 0.1135,
+      "russia": 0.0966,
+      "middle_east": 0.0958,
+      "europe": 0.104,
+      "americas": 0.1124,
+      "asia_pacific": 0.1108
     },
     "duration_variant": {
-      "concise": 0.4133,
-      "story": 0.5867
+      "concise": 0.4075,
+      "story": 0.5925
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 5,
-        "mean_score": 0.449
+        "n": 6,
+        "mean_score": 0.508
       },
       "mistakes": {
         "n": 4,
-        "mean_score": 0.676
+        "mean_score": 0.674
       },
       "almost": {
-        "n": 3,
-        "mean_score": 0.65
+        "n": 2,
+        "mean_score": 0.786
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.317
+        "mean_score": 0.309
       },
       "unsolved": {
         "n": 2,
@@ -83,15 +83,15 @@
       },
       "weird_dark": {
         "n": 4,
-        "mean_score": 0.423
+        "mean_score": 0.419
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.404
+        "mean_score": 0.392
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.835
+        "mean_score": 0.828
       },
       "animals": {
         "n": 0,
@@ -99,71 +99,71 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.411
+        "mean_score": 0.402
       },
       "worst_jobs": {
         "n": 2,
-        "mean_score": 0.753
+        "mean_score": 0.745
       },
       "forgotten_rules": {
         "n": 1,
-        "mean_score": 0.621
+        "mean_score": 0.61
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.32
+        "mean_score": 0.311
       },
       "found_by_accident": {
         "n": 4,
-        "mean_score": 0.603
+        "mean_score": 0.599
       }
     },
     "region": {
       "india": {
         "n": 8,
-        "mean_score": 0.546
+        "mean_score": 0.54
       },
       "africa": {
         "n": 4,
-        "mean_score": 0.663
+        "mean_score": 0.655
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.73
+        "mean_score": 0.723
       },
       "china": {
-        "n": 2,
-        "mean_score": 0.518
+        "n": 1,
+        "mean_score": 0.661
       },
       "russia": {
         "n": 2,
-        "mean_score": 0.459
+        "mean_score": 0.451
       },
       "middle_east": {
-        "n": 4,
-        "mean_score": 0.378
+        "n": 5,
+        "mean_score": 0.463
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.513
+        "mean_score": 0.512
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.559
+        "mean_score": 0.553
       },
       "asia_pacific": {
         "n": 3,
-        "mean_score": 0.568
+        "mean_score": 0.562
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 49,
-        "mean_score": 0.454
+        "n": 48,
+        "mean_score": 0.449
       },
       "story": {
-        "n": 21,
-        "mean_score": 0.601
+        "n": 22,
+        "mean_score": 0.605
       }
     }
   },
@@ -171,8 +171,8 @@
     "Why Did America Turn on Britain and France at Suez?",
     "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
     "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
-    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
-    "Electric Tattoo Machines Borrowed Their Design From an Edison Pen"
+    "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?",
+    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?"
   ],
   "losers": [
     "The Washington Monument's Mismatched Stone Has a Political Backstory",
