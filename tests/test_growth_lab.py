@@ -147,6 +147,26 @@ class GrowthLabTest(unittest.TestCase):
         crowded = [['tip', 'image']] * 3 + [['meme', 'image']] * 3
         self.assertIsNone(lab.propose_mix(crowded, {'tip': {'median': .9, 'posts': 9}, 'meme': {'median': .1, 'posts': 9}}))
 
+    def test_stored_reel_rotation_matches_the_planned_slots(self):
+        # 15 Dec 2026: the lab stored [repo,tip,repo,tip,tip,dyk,news] while Reels were planned as
+        # tip,repo,tip,repo,tip,dyk,news, so the stored mix showed tip/tip and disagreed with the schedule.
+        reported = [[p, 'reel'] for p in ('repo', 'tip', 'repo', 'tip', 'tip', 'dyk', 'news')]
+        planned = lab.spread_reels(reported, 6)
+        self.assertEqual([p for p, _ in planned], ['tip', 'repo', 'tip', 'repo', 'tip', 'dyk', 'news'])
+        self.assertEqual(lab.spread_reels(planned, 6), planned)  # a spaced-out deck keeps its order
+        state = lab.empty()
+        state['mix']['reel_rotation'] = reported
+        lab.save('debugandchill', state, self.folder)
+        self.tick([], {}, base_rotations={'image': IMAGE, 'reel': planned})
+        self.assertEqual(self.state()['mix']['reel_rotation'], planned)
+
+    def test_mix_change_does_not_put_the_same_pillar_back_to_back(self):
+        deck = [[p, 'reel'] for p in ('repo', 'dyk', 'news', 'tip', 'dyk', 'tip', 'news')]
+        idea = lab.propose_mix(deck, {'tip': {'median': .9, 'posts': 9}, 'dyk': {'median': .1, 'posts': 9}})
+        pillars = [p for p, _ in idea['value']]
+        self.assertTrue(all(pillars[i] != pillars[i - 1] for i in range(len(pillars))), pillars)
+        self.assertEqual(lab.spread_reels(idea['value'], 6), idea['value'])
+
     def test_harmful_mix_change_is_undone(self):
         state = lab.empty()
         applied = NOW - timedelta(days=8)

@@ -204,6 +204,8 @@ def spread_reels(rows: list, slots_per_day: int) -> list:
     counts = Counter(row[0] for row in deck)
     if max(counts.values()) > len(deck) // 2:
         raise ValueError('Reel mix cannot avoid consecutive pillars')
+    if all(deck[i][0] != deck[i - 1][0] for i in range(len(deck))):
+        return deck  # already spaced out (wrap included): keep the stored order so stored and planned slots agree
     formats = {row[0]: row[1] for row in deck}
 
     def arrange(order):
@@ -303,7 +305,10 @@ def propose_mix(current: list, scores: dict, min_posts: int = MIX_MIN_POSTS, min
     count = lambda p: sum(1 for r in current if r[0] == p)
     if ready[best]['median'] - ready[worst]['median'] < MIX_GAP or count(worst) < 2 or count(best) >= MIX_MAX_SHARE:
         return None
-    index = max(i for i, r in enumerate(current) if r[0] == worst)  # the later duplicate, so the order stays mixed
+    # The later duplicate whose neighbours (wrap included) are not already `best`, so the order stays mixed.
+    spots = [i for i, r in enumerate(current) if r[0] == worst]
+    clear = [i for i in spots if best not in (current[i - 1][0], current[(i + 1) % len(current)][0])]
+    index = max(clear or spots)
     new = [list(r) for r in current]
     new[index] = [best, current[index][1]]
     return {'from': worst, 'to': best, 'value': new, 'gap': round(ready[best]['median'] - ready[worst]['median'], 3)}
@@ -433,6 +438,15 @@ def tick(channel: str, rows: list[dict], stats: dict, *, analyst=None, notify=No
 
     # 2. mix: apply a pending change after its veto window, or undo one that hurt the metric
     mix = state['mix']
+    if profile['mix'] == 'rotation':
+        # The poster re-spaces a stored Reel rotation (no back-to-back pillars, padded to rotate across hours), so
+        # keep the stored copy equal to the deck that is actually planned once it is a re-spacing of the same mix.
+        for stream in profile['streams']:
+            key, live = f'{stream}_rotation', (base_rotations or {}).get(stream)
+            stored = mix.get(key)
+            if stored and live and stored != live and \
+                    not Counter(r[0] for r in stored) - Counter(r[0] for r in live):
+                mix[key] = [list(r) for r in live]
     pending = mix.get('pending')
     if pending and not pending.get('vetoed') and now >= _date(pending['apply_at']):
         mix[_mix_key(pending)] = pending['value']
