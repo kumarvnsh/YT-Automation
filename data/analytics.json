@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-16T19:00:41.398822+00:00",
+      "updated": "2026-12-16T21:22:24.046554+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -70,7 +70,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 40.0,
           "shares": 0,
-          "analytics_views": 2,
+          "analytics_views": 5,
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-28",
@@ -110,12 +110,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 69.1,
+          "avg_view_pct": 65.64,
           "subs_gained": 0,
-          "average_watch_time_seconds": 21.0,
+          "average_watch_time_seconds": 20.0,
           "shares": 0,
-          "analytics_views": 36,
-          "engaged_views": 12,
+          "analytics_views": 42,
+          "engaged_views": 13,
           "analytics_period": {
             "start_date": "2026-11-28",
             "end_date": "2026-12-16",
@@ -155,12 +155,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 45.61,
+          "avg_view_pct": 46.2,
           "subs_gained": 0,
           "average_watch_time_seconds": 14.0,
           "shares": 0,
-          "analytics_views": 170,
-          "engaged_views": 60,
+          "analytics_views": 178,
+          "engaged_views": 62,
           "analytics_period": {
             "start_date": "2026-11-28",
             "end_date": "2026-12-16",
@@ -244,12 +244,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 59.99,
+          "avg_view_pct": 59.62,
           "subs_gained": 0,
           "average_watch_time_seconds": 20.0,
           "shares": 0,
-          "analytics_views": 294,
-          "engaged_views": 139,
+          "analytics_views": 303,
+          "engaged_views": 144,
           "analytics_period": {
             "start_date": "2026-11-28",
             "end_date": "2026-12-16",
@@ -286,12 +286,12 @@
           "playlist_ids": [],
           "playlists": [],
           "is_unsorted": true,
-          "avg_view_pct": 41.32,
+          "avg_view_pct": 40.63,
           "subs_gained": 0,
-          "average_watch_time_seconds": 22.0,
+          "average_watch_time_seconds": 21.0,
           "shares": 0,
-          "analytics_views": 150,
-          "engaged_views": 59,
+          "analytics_views": 145,
+          "engaged_views": 60,
           "analytics_period": {
             "start_date": "2026-11-28",
             "end_date": "2026-12-16",
@@ -335,7 +335,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 22.0,
           "shares": 0,
-          "analytics_views": 187,
+          "analytics_views": 184,
           "engaged_views": 43,
           "analytics_period": {
             "start_date": "2026-11-28",
@@ -467,7 +467,7 @@
           "subs_gained": 2,
           "average_watch_time_seconds": 30.0,
           "shares": 0,
-          "analytics_views": 296,
+          "analytics_views": 297,
           "engaged_views": 159,
           "analytics_period": {
             "start_date": "2026-11-28",
@@ -512,7 +512,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 25.0,
           "shares": 0,
-          "analytics_views": 67,
+          "analytics_views": 69,
           "engaged_views": 25,
           "analytics_period": {
             "start_date": "2026-11-28",
@@ -826,7 +826,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 46.0,
           "shares": 0,
-          "analytics_views": 116,
+          "analytics_views": 117,
           "engaged_views": 46,
           "analytics_period": {
             "start_date": "2026-11-28",
@@ -1000,7 +1000,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 18.0,
           "shares": 0,
-          "analytics_views": 23,
+          "analytics_views": 25,
           "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-28",
