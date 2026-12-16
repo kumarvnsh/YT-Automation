@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:03:33.639256+00:00",
+  "updated": "2026-12-16T17:02:15.804725+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "0 Facebook plays and 0.0 watch seconds with insight status available, while IG 108 and YT 186; all other Shorts show 136-276 FB plays, suggesting a failed cross-post or export fault"
+      "reason": "0 Facebook plays and 0 watch seconds while IG=108 and YT=186, and every other Short has about 136-276 FB plays; looks like a failed cross-post, not real audience response"
     },
     {
       "video_id": "zNnDAV_c8Fs",
