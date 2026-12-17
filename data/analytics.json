@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-17T14:00:43.194906+00:00",
+      "updated": "2026-12-17T15:00:46.791602+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,50 @@
         ]
       },
       "videos": [
+        {
+          "id": "XscoFpEqsjk",
+          "title": "Who Really Named Philadelphia's Liberty Bell?",
+          "description": "Most people assume the Liberty Bell got its name during the American Revolution. The record shows that the name came later, from abolitionists in the 1830s who borrowed the bell's Bible inscription for their fight against slavery. This short explains who named the bell and why it mattered.\n#LibertyBell #USHistory #Abolitionism",
+          "tags": [
+            "abolitionists",
+            "american history",
+            "anti slavery movement",
+            "did you know",
+            "education",
+            "erased from history",
+            "everyday origins",
+            "hidden history",
+            "historical facts",
+            "history shorts",
+            "independence hall",
+            "liberty bell",
+            "philadelphia history",
+            "us history facts",
+            "world history"
+          ],
+          "publishedAt": "2026-12-17T14:15:50Z",
+          "thumbnail": "https://i.ytimg.com/vi/XscoFpEqsjk/mqdefault.jpg",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-28",
+            "end_date": "2026-12-17",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "M3tPWkl-KK8",
           "title": "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
@@ -545,7 +589,7 @@
           ],
           "publishedAt": "2026-12-11T03:03:09Z",
           "thumbnail": "https://i.ytimg.com/vi/tPJWAG6zgTs/mqdefault.jpg",
-          "views": 649,
+          "views": 651,
           "likes": 4,
           "comments": 0,
           "playlist_ids": [],
@@ -990,7 +1034,7 @@
           ],
           "publishedAt": "2026-12-07T23:03:46Z",
           "thumbnail": "https://i.ytimg.com/vi/lxonr7LBJ38/mqdefault.jpg",
-          "views": 28,
+          "views": 29,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2208,49 +2252,6 @@
           "shares": 0,
           "analytics_views": 36,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-28",
-            "end_date": "2026-12-17",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "s9eFrS018aY",
-          "title": "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
-          "description": "James Smithson never visited the United States, yet his will named the country as a backup heir. The money would go there only if his nephew died without an heir. That clause, the nephew's death and a decision in Congress to accept the gift led President Polk to sign the act creating the Smithsonian in 1846.\n#history #smithsonian #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of James K. Polk: James_Polk.jpg: Brady, Mathew B., 1823 (ca.)-1896, photographer.\nderivative work, Public domain, via Wikimedia Commons\nPortrait of James Smithson: Henri-Joseph Johns, Public domain, via Wikimedia Commons",
-          "tags": [
-            "american history",
-            "congress",
-            "decisions with consequences",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history shorts",
-            "james k polk",
-            "james smithson",
-            "museum history",
-            "smithsonian institution",
-            "washington dc",
-            "world history"
-          ],
-          "publishedAt": "2026-11-28T11:03:17Z",
-          "thumbnail": "https://i.ytimg.com/vi/s9eFrS018aY/mqdefault.jpg",
-          "views": 18,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 58.15,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 20.0,
-          "shares": 0,
-          "analytics_views": 18,
-          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-28",
             "end_date": "2026-12-17",
