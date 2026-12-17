@@ -3517,5 +3517,14 @@
     "slot": "morning",
     "date": "2026-12-12",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261217_140854_448590_short",
+    "title": "Who Really Named Philadelphia's Liberty Bell?",
+    "fingerprint": "bell_liberty_named_philadelphia_really_s_who",
+    "format": "short",
+    "slot": "evening",
+    "date": "2026-12-17",
+    "status": "reserved"
   }
 ]
