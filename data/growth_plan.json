@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T05:02:56.485681+00:00",
+  "updated": "2026-12-17T05:03:42.428203+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -56,19 +56,19 @@
   ],
   "hour_stats": {
     "11": {
-      "n": 2,
-      "mean": 0.521,
-      "shrunk": 0.508
+      "n": 1,
+      "mean": 0.567,
+      "shrunk": 0.517
     },
     "18": {
-      "n": 3,
-      "mean": 0.382,
-      "shrunk": 0.441
+      "n": 2,
+      "mean": 0.233,
+      "shrunk": 0.393
     },
     "23": {
-      "n": 3,
-      "mean": 0.604,
-      "shrunk": 0.552
+      "n": 2,
+      "mean": 0.733,
+      "shrunk": 0.593
     }
   },
   "masked_metrics": [
@@ -76,7 +76,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "0 plays and 0s watch time with insight status available while peers show 136-276 plays and the video has 186 YT and 108 IG views"
+      "reason": "0 Facebook plays and 0 watch seconds while IG=108 and YT=186, and every other Short has about 136-276 FB plays; looks like a failed cross-post, not real audience response"
     },
     {
       "video_id": "zNnDAV_c8Fs",

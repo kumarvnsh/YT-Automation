@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T17:02:15.804725+00:00",
+  "updated": "2026-12-17T05:03:41.958087+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 66
+      "measured_videos": 64
     },
     "facebook": {
       "winners": [
@@ -20,43 +20,43 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 75
+      "measured_videos": 73
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 65,
+  "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.079,
-      "mistakes": 0.0873,
-      "almost": 0.0925,
-      "erased": 0.0554,
-      "unsolved": 0.0823,
+      "school_myths": 0.0788,
+      "mistakes": 0.0875,
+      "almost": 0.0926,
+      "erased": 0.0551,
+      "unsolved": 0.0819,
       "weird_dark": 0.0582,
-      "photo_story": 0.0499,
-      "spy_gadgets": 0.087,
-      "animals": 0.0631,
-      "secretly_deadly": 0.0546,
-      "worst_jobs": 0.0848,
-      "forgotten_rules": 0.0728,
-      "behind_legend": 0.0631,
-      "found_by_accident": 0.0698
+      "photo_story": 0.0498,
+      "spy_gadgets": 0.0863,
+      "animals": 0.063,
+      "secretly_deadly": 0.0551,
+      "worst_jobs": 0.0849,
+      "forgotten_rules": 0.0729,
+      "behind_legend": 0.063,
+      "found_by_accident": 0.0709
     },
     "region": {
-      "india": 0.1141,
-      "africa": 0.1323,
-      "japan": 0.1212,
-      "china": 0.1074,
-      "russia": 0.0961,
-      "middle_east": 0.0883,
-      "europe": 0.1143,
-      "americas": 0.1015,
+      "india": 0.1156,
+      "africa": 0.132,
+      "japan": 0.1206,
+      "china": 0.1075,
+      "russia": 0.0959,
+      "middle_east": 0.088,
+      "europe": 0.1149,
+      "americas": 0.1009,
       "asia_pacific": 0.1246
     },
     "duration_variant": {
-      "concise": 0.3684,
-      "story": 0.6316
+      "concise": 0.367,
+      "story": 0.633
     }
   },
   "stats": {
@@ -67,23 +67,23 @@
       },
       "mistakes": {
         "n": 2,
-        "mean_score": 0.821
+        "mean_score": 0.825
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.806
+        "mean_score": 0.808
       },
       "erased": {
         "n": 1,
-        "mean_score": 0.306
+        "mean_score": 0.3
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.76
+        "mean_score": 0.757
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.439
+        "mean_score": 0.44
       },
       "photo_story": {
         "n": 2,
@@ -91,7 +91,7 @@
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.817
+        "mean_score": 0.811
       },
       "animals": {
         "n": 0,
@@ -99,15 +99,15 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.406
+        "mean_score": 0.412
       },
       "worst_jobs": {
         "n": 2,
-        "mean_score": 0.791
+        "mean_score": 0.794
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.637
+        "mean_score": 0.64
       },
       "behind_legend": {
         "n": 0,
@@ -115,13 +115,13 @@
       },
       "found_by_accident": {
         "n": 5,
-        "mean_score": 0.561
+        "mean_score": 0.572
       }
     },
     "region": {
       "india": {
         "n": 7,
-        "mean_score": 0.596
+        "mean_score": 0.605
       },
       "africa": {
         "n": 5,
@@ -129,11 +129,11 @@
       },
       "japan": {
         "n": 1,
-        "mean_score": 0.866
+        "mean_score": 0.862
       },
       "china": {
         "n": 1,
-        "mean_score": 0.672
+        "mean_score": 0.678
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.449
+        "mean_score": 0.448
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.609
+        "mean_score": 0.614
       },
       "americas": {
         "n": 5,
-        "mean_score": 0.533
+        "mean_score": 0.531
       },
       "asia_pacific": {
         "n": 3,
-        "mean_score": 0.706
+        "mean_score": 0.708
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 48,
-        "mean_score": 0.431
+        "n": 46,
+        "mean_score": 0.428
       },
       "story": {
         "n": 17,
-        "mean_score": 0.672
+        "mean_score": 0.671
       }
     }
   },
@@ -175,7 +175,7 @@
     "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
   ],
   "losers": [
-    "Coal Miners Sent a Caged Canary Underground Before Going Back In",
+    "The Library of Congress Was Rebuilt From One Man's Private Bookshelves",
     "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
     "A 2,500-Pound Machine of Gears Did America's Tide Math",
