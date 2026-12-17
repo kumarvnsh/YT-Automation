@@ -366,6 +366,8 @@ def _step_research(cfg: Config, stage: Path, st: dict) -> None:
         # The avoid list covers 60 days of stories with their opening lines, so the researcher sees what each one
         # was really about rather than only a reworded title.
         stories = topics.story_lines(topics.recent_stories())[:150] or recent
+        # Stories this stage already wrote and had rejected as repeats go first, so the researcher skips them.
+        stories = [f'REJECTED AS A REPEAT, pick a different story: {r}' for r in st.get('rejected_stories', [])] + list(stories)
         topic = brief(st['editorial'], stories, topics.overused_subjects(recent, protected=topics.rotation_words(cfg)))
         leads = cfg.get('research.regional_source_leads', {}).get(st['editorial_region'], [])
         if st.get('growth_trial'):
@@ -735,6 +737,25 @@ def _skip_upload(st: dict) -> bool:
     return bool(st.get("no_upload")) and "upload" not in st.get("done", [])
 
 
+def _queue_reresearch(st: dict, step: str, exc: Exception) -> None:
+    """A script rejected as a repeat of an old story makes the next attempt research a new story.
+
+    The script is written from the stage's saved research, so retrying only the script step rewrites the
+    same story and is rejected again every time. Up to two fresh researches per stage; the rejected
+    story is passed to the researcher so it picks something else.
+    """
+    if step != 'script' or 'duplicate topic rejected' not in str(exc) or st.get('overrides', {}).get('topic'):
+        return
+    if st.get('reresearches', 0) >= 2:
+        return
+    st['reresearches'] = st.get('reresearches', 0) + 1
+    rejected = st.setdefault('rejected_stories', [])
+    rejected.append(str(exc).replace('duplicate topic rejected: ', '', 1)[:300])
+    st['done'] = [s for s in st['done'] if s != 'research']
+    st.pop('research', None)
+    print('  ↻ story repeats an earlier video: the next attempt researches a new story')
+
+
 def _queue_rerender(st: dict, step: str, exc: Exception) -> None:
     """On the laptop, a failed render check makes the next attempt render the video again.
 
@@ -843,6 +864,7 @@ def _run_stage(cfg, stage, *, one_step, notifier, force_upload, privacy_override
         except Exception as exc:  # noqa: BLE001
             st["error"] = str(exc)
             _queue_rerender(st, step, exc)
+            _queue_reresearch(st, step, exc)
             save_state(stage, st)
             print(f"  !! step '{step}' failed: {exc}")
             if notifier is not None:
