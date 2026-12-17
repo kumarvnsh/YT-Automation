@@ -3526,5 +3526,14 @@
     "slot": "evening",
     "date": "2026-12-17",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261218_023009_585078_short",
+    "title": "How Did Napoleon's Soldiers Find a Way to Read Hieroglyphs?",
+    "fingerprint": "did_find_hieroglyphs_napoleon_read_s_soldiers_way",
+    "format": "short",
+    "slot": "manual",
+    "date": "2026-12-18",
+    "status": "reserved"
   }
 ]
