@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-18T19:01:03.645872+00:00",
+      "updated": "2026-12-18T20:00:45.570846+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -863,7 +863,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 16.0,
           "shares": 0,
-          "analytics_views": 107,
+          "analytics_views": 108,
           "engaged_views": 54,
           "analytics_period": {
             "start_date": "2026-11-29",
@@ -1173,7 +1173,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 18.0,
           "shares": 0,
-          "analytics_views": 25,
+          "analytics_views": 27,
           "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-29",
