@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:02:45.218323+00:00",
+  "updated": "2026-12-18T05:02:11.832108+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -20,7 +20,7 @@
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?"
       ],
-      "measured_videos": 72
+      "measured_videos": 71
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
