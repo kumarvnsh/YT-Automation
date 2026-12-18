@@ -453,6 +453,12 @@ def collect():
                 'built':datetime.now(timezone.utc).isoformat()}
 
 
+# sync_analytics.py refreshes Facebook and Instagram first, then reads up to 50 YouTube pages one by one. That
+# regularly takes longer than 4 minutes, and the old 240 s limit killed it before the YouTube part was saved, so
+# YouTube stats only landed now and then while FB/IG updated every few minutes (Shotsnip checkpoint gaps, Dec 9-13).
+REFRESH_TIMEOUT = 900
+
+
 def launch_job(kind):
     with LOCK:
         if JOB['running']:
@@ -462,7 +468,7 @@ def launch_job(kind):
         try:
             if kind == 'refresh':
                 result = subprocess.run([str(CLIP_ROOT/'.venv/Scripts/python.exe'), str(CLIP_ROOT/'sync_analytics.py')],
-                    cwd=CLIP_ROOT, capture_output=True, text=True, encoding='utf-8', timeout=240)
+                    cwd=CLIP_ROOT, capture_output=True, text=True, encoding='utf-8', timeout=REFRESH_TIMEOUT)
                 if result.returncode:
                     raise RuntimeError((result.stderr or result.stdout)[-250:])
             review()
