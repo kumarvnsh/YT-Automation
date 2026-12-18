@@ -115,6 +115,25 @@ class Queue(unittest.TestCase):
         self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T07', datetime(2026, 12, 20, 7, 1, tzinfo=timezone.utc))['id'], 'old')
         self.assertIsNone(dnc.claim_slot(CFG, '2026-12-20T08', datetime(2026, 12, 20, 8, 1, tzinfo=timezone.utc)))
 
+    def test_a_post_stuck_at_posting_is_picked_up_again(self):
+        # 14 Dec: the 10 UTC tip reel's posting run died, leaving it at 'posting' with nothing posted, and no run or
+        # Retry button would touch it again.
+        files = [str(self.card)]
+        dnc.save_queue([{'id': 'stuck', 'status': 'posting', 'format': 'reel', 'for_slot': '2026-12-20T10',
+                         'publish_slot': '2026-12-20T10', 'publish_attempted': '2026-12-20T10:00:30+00:00',
+                         'files': files, 'caption': 'x'}])
+        soon = datetime(2026, 12, 20, 10, 40, tzinfo=timezone.utc)
+        self.assertFalse(dnc.stuck_posting(dnc.find('stuck'), soon))  # may still be posting
+        self.assertIsNone(dnc.claim_slot(CFG, '2026-12-20T10', soon))
+        later = datetime(2026, 12, 20, 14, 1, tzinfo=timezone.utc)
+        self.assertTrue(dnc.stuck_posting(dnc.find('stuck'), later))
+        self.assertEqual(dnc.claim_slot(CFG, '2026-12-20T14', later)['id'], 'stuck')
+        self.assertTrue(dnc.can_repost(dnc.find('stuck'), later))  # the Retry button works on it too
+        dnc.update('stuck', publish_attempted='2026-01-01T00:00:00+00:00')  # retry() checks against the real clock
+        started = []
+        self.assertIn('again', dnc.retry('stuck', start=lambda *a: started.append(a)))
+        self.assertEqual(started, [('--post', 'stuck')])
+
     def test_approving_a_future_post_waits_for_its_slot(self):
         dnc.save_queue([{'id': 'p', 'status': 'awaiting_approval', 'for_slot': '2026-12-01T16'},
                         {'id': 'q', 'status': 'awaiting_approval', 'for_slot': '2026-12-01T08'}])
