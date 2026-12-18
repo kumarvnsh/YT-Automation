@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T09:03:24.506596+00:00",
+  "updated": "2026-12-18T13:03:45.095852+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,17 +10,17 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     },
     "facebook": {
       "winners": [
         "The Automobile Has No Single, Simple Inventor Story",
-        "Bubble Wrap Kept One Framed Photo Afloat in a New Orleans Flood",
         "Why Did America Turn on Britain and France at Suez?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
-        "What Was Taps Originally Meant to Do?"
+        "What Was Taps Originally Meant to Do?",
+        "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
       ],
-      "measured_videos": 71
+      "measured_videos": 70
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
