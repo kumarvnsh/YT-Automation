@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-18T11:00:46.955855+00:00",
+      "updated": "2026-12-18T12:00:51.061513+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,49 @@
       },
       "videos": [
         {
+          "id": "WQILBCTlGTQ",
+          "title": "Worst Jobs in History: Why Couldn't Korean War Trucks Finish the Journey?",
+          "description": "In late March 1951, South Korean porters carried food and ammunition to Canadian troops advancing over snowy mountain ridges. Canada's official histories document their nightly work and the terrain that made it essential.\n\nSources: [Strange Battleground, printed pages 79\u201381](https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/official/book-1966-korea-army-en.pdf), [Canada's Army in Korea, PDF page 11](https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/general/book-1956-korea-aftermath-en.pdf)\n\n#WorldHistory #KoreanWar #WorstJobsInHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "asian history",
+            "canadian army",
+            "did you know",
+            "education",
+            "everyday origins",
+            "forgotten history",
+            "historical facts",
+            "history shorts",
+            "korean porters",
+            "korean war",
+            "military logistics",
+            "south korea",
+            "world history",
+            "worst jobs in history"
+          ],
+          "publishedAt": "2026-12-18T11:04:44Z",
+          "thumbnail": "https://i.ytimg.com/vi/WQILBCTlGTQ/mqdefault.jpg",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-29",
+            "end_date": "2026-12-18",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "Ps9Ojbug-2I",
           "title": "What Happened When Ho Chi Minh Appealed to President Truman?",
           "description": "Ho Chi Minh led North Vietnam against the United States, but his earlier appeals to President Truman went unanswered. This Behind the Legend episode follows those messages and Truman's decision to aid France in Vietnam.\n\nSources: [National Archives Museum](https://visit.archives.gov/whats-on/explore-exhibits/episode-1-truman-sides-france), [State Department historical overview](https://history.state.gov/milestones/1953-1960/dien-bien-phu)\n\n#BehindTheLegend #VietnamHistory #WorldHistory\n\nPortrait of Ho Chi Minh: Unknown author, Public domain, via Wikimedia Commons",
@@ -56,7 +99,7 @@
           ],
           "publishedAt": "2026-12-18T03:04:47Z",
           "thumbnail": "https://i.ytimg.com/vi/Ps9Ojbug-2I/mqdefault.jpg",
-          "views": 61,
+          "views": 57,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -99,7 +142,7 @@
           ],
           "publishedAt": "2026-12-17T23:28:40Z",
           "thumbnail": "https://i.ytimg.com/vi/19iJr1BqWUY/mqdefault.jpg",
-          "views": 402,
+          "views": 400,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -143,7 +186,7 @@
           ],
           "publishedAt": "2026-12-17T14:15:50Z",
           "thumbnail": "https://i.ytimg.com/vi/XscoFpEqsjk/mqdefault.jpg",
-          "views": 26,
+          "views": 28,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2203,52 +2246,6 @@
           "shares": 0,
           "analytics_views": 4,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "oqzR8WQ92AI",
-          "title": "Why Is the World's Cuddliest Toy Named After a Hunting Trip?",
-          "description": "The teddy bear takes its name from a real bear hunt in Mississippi in November 1902. There, President Theodore Roosevelt refused to shoot a bear that had been tied to a tree. This video follows the trail from that refusal to Clifford Berryman's Washington Post cartoon and the New York shop where Morris and Rose Michtom created Teddy's Bear. It also explains the less famous ending: the real bear was not spared.\n#teddybear #theodoreroosevelt #historyfacts\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Clifford Berryman: Harris & Ewing, Public domain, via Wikimedia Commons\nPortrait of Theodore Roosevelt: Adam Cuerden, Public domain, via Wikimedia Commons",
-          "tags": [
-            "1902 bear hunt",
-            "american history",
-            "clifford berryman",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "ideal toy company",
-            "mississippi history",
-            "morris michtom",
-            "origin of everyday objects",
-            "rose michtom",
-            "teddy bear",
-            "teddy bear history",
-            "theodore roosevelt",
-            "toy history",
-            "world history"
-          ],
-          "publishedAt": "2026-11-29T05:01:17Z",
-          "thumbnail": "https://i.ytimg.com/vi/oqzR8WQ92AI/mqdefault.jpg",
-          "views": 6,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 17.12,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 23.0,
-          "shares": 0,
-          "analytics_views": 6,
-          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-29",
             "end_date": "2026-12-18",
