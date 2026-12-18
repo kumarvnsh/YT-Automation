@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:03:45.095852+00:00",
+  "updated": "2026-12-18T17:04:18.575858+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -28,20 +28,20 @@
   "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0813,
-      "mistakes": 0.0867,
+      "school_myths": 0.0815,
+      "mistakes": 0.0868,
       "almost": 0.092,
       "erased": 0.0555,
       "unsolved": 0.0818,
       "weird_dark": 0.0585,
       "photo_story": 0.0485,
-      "spy_gadgets": 0.0859,
+      "spy_gadgets": 0.0856,
       "animals": 0.0628,
-      "secretly_deadly": 0.055,
+      "secretly_deadly": 0.0551,
       "worst_jobs": 0.0849,
       "forgotten_rules": 0.0728,
       "behind_legend": 0.0628,
-      "found_by_accident": 0.0714
+      "found_by_accident": 0.0715
     },
     "region": {
       "india": 0.116,
@@ -55,15 +55,15 @@
       "asia_pacific": 0.1248
     },
     "duration_variant": {
-      "concise": 0.3619,
-      "story": 0.6381
+      "concise": 0.3623,
+      "story": 0.6377
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.678
+        "mean_score": 0.68
       },
       "mistakes": {
         "n": 2,
@@ -91,7 +91,7 @@
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.811
+        "mean_score": 0.806
       },
       "animals": {
         "n": 0,
@@ -163,7 +163,7 @@
       },
       "story": {
         "n": 17,
-        "mean_score": 0.679
+        "mean_score": 0.678
       }
     }
   },
