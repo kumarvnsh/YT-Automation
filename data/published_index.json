@@ -11505,5 +11505,43 @@
     "production_profile": 2,
     "facebook_id": "2689120078255588",
     "instagram_id": "17963499615015072"
+  },
+  {
+    "video_id": "WQILBCTlGTQ",
+    "run_id": "",
+    "stage_dir_name": "20261218_143011_291641_short",
+    "title": "Worst Jobs in History: Why Couldn't Korean War Trucks Finish the Journey?",
+    "published_at": "2026-12-18T11:04:11.878700+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Moving atlas",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "worst_jobs",
+    "editorial_slot": 210,
+    "editorial_region": "asia_pacific",
+    "editorial_series": "Worst Jobs in History",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Korean War armies had trucks. So why were people hauling supplies over snowy mountains?",
+    "duration": 43.875625,
+    "production_profile": 2,
+    "facebook_id": "3228073330724215",
+    "instagram_id": "18000395553099483"
   }
 ]
