@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T02:00:06.483438+00:00",
+  "updated": "2026-12-18T22:04:56.628620+00:00",
   "status": "holding: last change 2026-12-07, measuring its effect",
   "hours_utc": [
     3,
@@ -55,20 +55,15 @@
     }
   ],
   "hour_stats": {
-    "11": {
-      "n": 1,
-      "mean": 0.567,
-      "shrunk": 0.517
-    },
     "18": {
-      "n": 2,
-      "mean": 0.233,
-      "shrunk": 0.393
+      "n": 1,
+      "mean": 0.167,
+      "shrunk": 0.417
     },
     "23": {
       "n": 2,
-      "mean": 0.733,
-      "shrunk": 0.593
+      "mean": 0.667,
+      "shrunk": 0.567
     }
   },
   "masked_metrics": [
@@ -131,12 +126,6 @@
       "platform": "yt",
       "views": 5,
       "reason": "0.0% average viewed reported with 5 public views at ~15 days"
-    },
-    {
-      "video_id": "UEqFpOBSXdU",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_analytics is null while yt_pct is recorded as 0.0 and yt_pct_status is reported"
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
