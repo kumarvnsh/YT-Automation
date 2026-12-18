@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime
@@ -147,6 +148,37 @@ def post(cfg, post_id: str) -> int:
     return 1
 
 
+def clear_stale_lock() -> bool:
+    """Remove a lock older than an hour. On Windows a run that hung still holds the file open, so removing it
+    fails and every later run used to crash silently (17 Dec: nothing posted for hours). Only then is the
+    hung run, named by the PID in the lock, stopped first."""
+    try:
+        LOCK.unlink(missing_ok=True)
+        return True
+    except OSError:
+        pass
+    try:
+        pid = int(LOCK.read_text(encoding='utf-8').strip() or 0)
+    except (OSError, ValueError):
+        pid = 0
+    if pid and pid != os.getpid():
+        log(f'stopping a Debug and Chill run (process {pid}) stuck for over an hour', kind='error')
+        try:
+            if os.name == 'nt':
+                subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True, timeout=60)
+            else:
+                os.kill(pid, 9)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        time.sleep(3)
+    try:
+        LOCK.unlink(missing_ok=True)
+        return True
+    except OSError as exc:
+        log('a stuck Debug and Chill run holds the lock and could not be stopped:', exc, kind='error')
+        return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = ap.add_mutually_exclusive_group(required=True)
@@ -182,11 +214,13 @@ def main() -> int:
     for _ in range(90):  # one post is made at a time; a posting request waits its turn
         try:
             fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())  # lets a later run stop this one if it hangs
             break
         except FileExistsError:
             if time.time() - LOCK.stat().st_mtime > 3600:
-                LOCK.unlink(missing_ok=True)
-                continue
+                if clear_stale_lock():
+                    continue
+                return 1
             if not (args.post or args.scheduled):
                 log('another Debug and Chill post is being made')
                 return 0
