@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-18T15:01:05.269784+00:00",
+      "updated": "2026-12-18T16:00:45.767366+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -56,8 +56,8 @@
           ],
           "publishedAt": "2026-12-18T11:04:44Z",
           "thumbnail": "https://i.ytimg.com/vi/WQILBCTlGTQ/mqdefault.jpg",
-          "views": 29,
-          "likes": 2,
+          "views": 20,
+          "likes": 1,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
@@ -142,7 +142,7 @@
           ],
           "publishedAt": "2026-12-17T23:28:40Z",
           "thumbnail": "https://i.ytimg.com/vi/19iJr1BqWUY/mqdefault.jpg",
-          "views": 408,
+          "views": 410,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -186,7 +186,7 @@
           ],
           "publishedAt": "2026-12-17T14:15:50Z",
           "thumbnail": "https://i.ytimg.com/vi/XscoFpEqsjk/mqdefault.jpg",
-          "views": 28,
+          "views": 29,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -367,7 +367,7 @@
           ],
           "publishedAt": "2026-12-13T05:01:32Z",
           "thumbnail": "https://i.ytimg.com/vi/eCpYj-Ezbqs/mqdefault.jpg",
-          "views": 0,
+          "views": 1,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -380,12 +380,12 @@
           },
           "analytics_status": "no_row",
           "unavailable_metrics": {
-            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+            "avg_view_pct": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "subs_gained": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "average_watch_time_seconds": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "shares": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "analytics_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count).",
+            "engaged_views": "No counted views: YouTube Analytics returned rows for other videos but none for this one, so it has counted no views for it (the public view count can include views Analytics does not count)."
           }
         },
         {
@@ -587,7 +587,7 @@
           ],
           "publishedAt": "2026-12-12T00:56:18Z",
           "thumbnail": "https://i.ytimg.com/vi/Y0VqV5Tc7wI/mqdefault.jpg",
-          "views": 624,
+          "views": 625,
           "likes": 5,
           "comments": 0,
           "playlist_ids": [],
@@ -675,7 +675,7 @@
           ],
           "publishedAt": "2026-12-11T11:03:00Z",
           "thumbnail": "https://i.ytimg.com/vi/n58qAvUhpbg/mqdefault.jpg",
-          "views": 70,
+          "views": 71,
           "likes": 0,
           "comments": 1,
           "playlist_ids": [],
