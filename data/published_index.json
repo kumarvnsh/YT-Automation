@@ -11467,5 +11467,43 @@
     "production_profile": 2,
     "facebook_id": "1160568546709836",
     "instagram_id": "18054488066818031"
+  },
+  {
+    "video_id": "Ps9Ojbug-2I",
+    "run_id": "",
+    "stage_dir_name": "20261218_063011_189142_short",
+    "title": "What Happened When Ho Chi Minh Appealed to President Truman?",
+    "published_at": "2026-12-18T03:04:14.480303+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Graphic novel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "behind_legend",
+    "editorial_slot": 209,
+    "editorial_region": "asia_pacific",
+    "editorial_series": "Behind the Legend",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "Vietnam War leader Ho Chi Minh appealed to President Truman. Did he get an answer?",
+    "duration": 26.977958,
+    "production_profile": 2,
+    "facebook_id": "2689120078255588",
+    "instagram_id": "17963499615015072"
   }
 ]
