@@ -11581,5 +11581,43 @@
     "production_profile": 2,
     "facebook_id": "1474645467585910",
     "instagram_id": "18122150143815600"
+  },
+  {
+    "video_id": "SolN6zDwws4",
+    "run_id": "",
+    "stage_dir_name": "20261219_063013_586090_short",
+    "title": "Why Was This Ancient Egyptian Temple Being Taken Apart?",
+    "published_at": "2026-12-19T03:02:44.655504+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Paper theater",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "photo_story",
+    "editorial_slot": 212,
+    "editorial_region": "africa",
+    "editorial_series": "The Story Behind This Photo",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Ancient Egypt's temples survived for centuries. So why does this photograph show one being taken apart?",
+    "duration": 44.242792,
+    "production_profile": 2,
+    "facebook_id": "2737818373322922",
+    "instagram_id": "18671902993055824"
   }
 ]
