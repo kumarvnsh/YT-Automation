@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-18T23:00:51.761304+00:00",
+      "updated": "2026-12-19T00:06:17.352921+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,49 @@
       },
       "videos": [
         {
+          "id": "31FRs9rFGfA",
+          "title": "Why Didn't the British Empire's Prisoners Stay Behind Bars?",
+          "description": "At Meerut in 1857, eighty-five cavalrymen were sentenced to imprisonment in irons. British correspondence records their mismanagement and release during a rebellion with wider causes.\n\nSources: [British Library correspondence](https://searcharchives.bl.uk/catalog/040-003310069), [Governor-general's correspondence](https://searcharchives.bl.uk/catalog/040-003310369), [Sykes correspondence](https://searcharchives.bl.uk/catalog/041-003311159)\n\n#IndianHistory #BritishEmpire #MistakesThatChangedHistory",
+          "tags": [
+            "1857 rebellion",
+            "british empire",
+            "british india",
+            "did you know",
+            "east india company",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "historical mistakes",
+            "history explained",
+            "history shorts",
+            "indian history",
+            "meerut",
+            "world history"
+          ],
+          "publishedAt": "2026-12-18T23:03:33Z",
+          "thumbnail": "https://i.ytimg.com/vi/31FRs9rFGfA/mqdefault.jpg",
+          "views": 21,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-29",
+            "end_date": "2026-12-19",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "WQILBCTlGTQ",
           "title": "Worst Jobs in History: Why Couldn't Korean War Trucks Finish the Journey?",
           "description": "In late March 1951, South Korean porters carried food and ammunition to Canadian troops advancing over snowy mountain ridges. Canada's official histories document their nightly work and the terrain that made it essential.\n\nSources: [Strange Battleground, printed pages 79\u201381](https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/official/book-1966-korea-army-en.pdf), [Canada's Army in Korea, PDF page 11](https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/general/book-1956-korea-aftermath-en.pdf)\n\n#WorldHistory #KoreanWar #WorstJobsInHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
@@ -64,7 +107,7 @@
           "is_unsorted": true,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "no_row",
@@ -99,7 +142,7 @@
           ],
           "publishedAt": "2026-12-18T03:04:47Z",
           "thumbnail": "https://i.ytimg.com/vi/Ps9Ojbug-2I/mqdefault.jpg",
-          "views": 62,
+          "views": 64,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -107,7 +150,7 @@
           "is_unsorted": true,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "no_row",
@@ -150,7 +193,7 @@
           "is_unsorted": true,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "no_row",
@@ -194,7 +237,7 @@
           "is_unsorted": true,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "no_row",
@@ -247,7 +290,7 @@
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -291,7 +334,7 @@
           "engaged_views": 13,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -336,7 +379,7 @@
           "engaged_views": 62,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -375,7 +418,7 @@
           "is_unsorted": true,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "no_row",
@@ -425,7 +468,7 @@
           "engaged_views": 145,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -467,7 +510,7 @@
           "engaged_views": 60,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -512,7 +555,7 @@
           "engaged_views": 43,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -557,7 +600,7 @@
           "engaged_views": 39,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -601,7 +644,7 @@
           "engaged_views": 198,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -644,7 +687,7 @@
           "engaged_views": 159,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -689,7 +732,7 @@
           "engaged_views": 25,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -732,7 +775,7 @@
           "engaged_views": 132,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -777,7 +820,7 @@
           "engaged_views": 36,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -822,7 +865,7 @@
           "engaged_views": 26,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -867,7 +910,7 @@
           "engaged_views": 54,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -913,7 +956,7 @@
           "engaged_views": 24,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -957,7 +1000,7 @@
           "engaged_views": 36,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1003,7 +1046,7 @@
           "engaged_views": 46,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1046,7 +1089,7 @@
           "engaged_views": 42,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1089,7 +1132,7 @@
           "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1133,7 +1176,7 @@
           "engaged_views": 8,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1177,7 +1220,7 @@
           "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1222,7 +1265,7 @@
           "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1269,7 +1312,7 @@
           "engaged_views": 13,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1314,7 +1357,7 @@
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1359,7 +1402,7 @@
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1403,7 +1446,7 @@
           "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1447,7 +1490,7 @@
           "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1492,7 +1535,7 @@
           "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1536,7 +1579,7 @@
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1582,7 +1625,7 @@
           "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1630,7 +1673,7 @@
           "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1674,7 +1717,7 @@
           "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1720,7 +1763,7 @@
           "engaged_views": 4,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1762,7 +1805,7 @@
           "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1805,7 +1848,7 @@
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1850,7 +1893,7 @@
           "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1894,7 +1937,7 @@
           "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1939,7 +1982,7 @@
           "engaged_views": 4,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -1983,7 +2026,7 @@
           "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -2028,7 +2071,7 @@
           "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -2070,7 +2113,7 @@
           "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -2114,7 +2157,7 @@
           "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -2160,7 +2203,7 @@
           "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
@@ -2204,51 +2247,7 @@
           "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "PgozAL6EdPQ",
-          "title": "Your Phone's Keyboard Outlasted a Rival Layout the U.S. Navy Tested",
-          "description": "The letter layout on your phone comes from a typewriter designed by Christopher Latham Sholes and made popular by Remington. A rival layout patented in 1936 reportedly raised production in a wartime Navy test, and a 1956 U.S. government experiment considered switching, yet QWERTY stayed. Source: Library of Congress, Inside Adams blog, \"There'll always be a Q-W-E-R-T-Y.\" (2023).\n#history #qwerty #didyouknow\n\nPortrait of Christopher Latham Sholes: Unknown author, Public domain, via Wikimedia Commons",
-          "tags": [
-            "august dvorak",
-            "christopher latham sholes",
-            "did you know",
-            "dvorak keyboard",
-            "education",
-            "everyday objects",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "keyboard history",
-            "library of congress",
-            "qwerty",
-            "remington",
-            "smartphone keyboard",
-            "typewriter",
-            "world history"
-          ],
-          "publishedAt": "2026-11-29T15:49:58Z",
-          "thumbnail": "https://i.ytimg.com/vi/PgozAL6EdPQ/mqdefault.jpg",
-          "views": 4,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 14.19,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 6.0,
-          "shares": 0,
-          "analytics_views": 4,
-          "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-11-29",
-            "end_date": "2026-12-18",
+            "end_date": "2026-12-19",
             "note": "Rates use views from this same Analytics report; Data API counts may differ."
           },
           "analytics_status": "reported",
