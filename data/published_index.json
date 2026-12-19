@@ -11657,5 +11657,43 @@
     "production_profile": 2,
     "facebook_id": "1714739966992863",
     "instagram_id": "17943639375407998"
+  },
+  {
+    "video_id": "Sl6G8NrGwjs",
+    "run_id": "",
+    "stage_dir_name": "20261217_143008_251139_short",
+    "title": "Why Couldn't This World War Two Soldier Tell His Story?",
+    "published_at": "2026-12-19T23:13:04.575920+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Illustrated newsreel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "erased",
+    "editorial_slot": 207,
+    "editorial_region": "japan",
+    "editorial_series": "Erased From History",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "World War Two had Japanese American soldiers saving Okinawan civilians. Why couldn't one tell his story?",
+    "duration": 27.742667,
+    "production_profile": 2,
+    "facebook_id": "1181702944354969",
+    "instagram_id": "18195493693411505"
   }
 ]
