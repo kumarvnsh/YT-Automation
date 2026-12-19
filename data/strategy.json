@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T22:04:55.839970+00:00",
+  "updated": "2026-12-19T02:04:02.731931+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,72 +10,72 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 62
+      "measured_videos": 61
     },
     "facebook": {
       "winners": [
-        "The Automobile Has No Single, Simple Inventor Story",
         "Why Did America Turn on Britain and France at Suez?",
         "Sichuan's Ancient Water Scheme Manages a River Without Blocking It",
         "What Was Taps Originally Meant to Do?",
-        "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?"
+        "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
+        "Old Lighthouse Flames Wasted Nearly All of Their Light"
       ],
-      "measured_videos": 69
+      "measured_videos": 68
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 62,
+  "videos_scored": 61,
   "weights": {
     "series": {
       "school_myths": 0.0813,
-      "mistakes": 0.0869,
-      "almost": 0.092,
-      "erased": 0.0556,
-      "unsolved": 0.0818,
-      "weird_dark": 0.0583,
-      "photo_story": 0.0485,
-      "spy_gadgets": 0.0856,
-      "animals": 0.063,
+      "mistakes": 0.0868,
+      "almost": 0.0918,
+      "erased": 0.0558,
+      "unsolved": 0.0819,
+      "weird_dark": 0.0584,
+      "photo_story": 0.0486,
+      "spy_gadgets": 0.0854,
+      "animals": 0.0631,
       "secretly_deadly": 0.0548,
-      "worst_jobs": 0.085,
-      "forgotten_rules": 0.0728,
-      "behind_legend": 0.063,
-      "found_by_accident": 0.0714
+      "worst_jobs": 0.0852,
+      "forgotten_rules": 0.0725,
+      "behind_legend": 0.0631,
+      "found_by_accident": 0.0715
     },
     "region": {
-      "india": 0.1162,
+      "india": 0.1161,
       "africa": 0.1318,
       "japan": 0.1204,
-      "china": 0.1068,
-      "russia": 0.0959,
-      "middle_east": 0.0892,
-      "europe": 0.114,
-      "americas": 0.1011,
-      "asia_pacific": 0.1247
+      "china": 0.1065,
+      "russia": 0.096,
+      "middle_east": 0.0897,
+      "europe": 0.1139,
+      "americas": 0.1007,
+      "asia_pacific": 0.125
     },
     "duration_variant": {
-      "concise": 0.3637,
-      "story": 0.6363
+      "concise": 0.3638,
+      "story": 0.6362
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.675
+        "mean_score": 0.674
       },
       "mistakes": {
         "n": 2,
-        "mean_score": 0.819
+        "mean_score": 0.816
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.803
+        "mean_score": 0.8
       },
       "erased": {
         "n": 1,
-        "mean_score": 0.315
+        "mean_score": 0.316
       },
       "unsolved": {
         "n": 2,
@@ -83,15 +83,15 @@
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.441
+        "mean_score": 0.442
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.259
+        "mean_score": 0.26
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.803
+        "mean_score": 0.8
       },
       "animals": {
         "n": 0,
@@ -103,11 +103,11 @@
       },
       "worst_jobs": {
         "n": 2,
-        "mean_score": 0.795
+        "mean_score": 0.797
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.639
+        "mean_score": 0.634
       },
       "behind_legend": {
         "n": 0,
@@ -121,19 +121,19 @@
     "region": {
       "india": {
         "n": 7,
-        "mean_score": 0.608
+        "mean_score": 0.607
       },
       "africa": {
         "n": 5,
-        "mean_score": 0.704
+        "mean_score": 0.703
       },
       "japan": {
         "n": 1,
-        "mean_score": 0.86
+        "mean_score": 0.857
       },
       "china": {
         "n": 1,
-        "mean_score": 0.668
+        "mean_score": 0.662
       },
       "russia": {
         "n": 0,
@@ -141,15 +141,15 @@
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.456
+        "mean_score": 0.459
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.609
+        "mean_score": 0.607
       },
       "americas": {
         "n": 5,
-        "mean_score": 0.533
+        "mean_score": 0.53
       },
       "asia_pacific": {
         "n": 3,
@@ -158,12 +158,12 @@
     },
     "duration_variant": {
       "concise": {
-        "n": 45,
-        "mean_score": 0.425
+        "n": 44,
+        "mean_score": 0.424
       },
       "story": {
         "n": 17,
-        "mean_score": 0.675
+        "mean_score": 0.673
       }
     }
   },
