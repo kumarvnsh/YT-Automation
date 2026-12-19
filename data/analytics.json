@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-19T03:00:52.922565+00:00",
+      "updated": "2026-12-19T04:00:43.987051+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,49 @@
       },
       "videos": [
         {
+          "id": "SolN6zDwws4",
+          "title": "Why Was This Ancient Egyptian Temple Being Taken Apart?",
+          "description": "A photograph credited to UNESCO/Nenadovic shows Abu Simbel being dismantled. Discover why rescuers took apart Ramses II's ancient Egyptian temple and rebuilt it elsewhere.\n\nSources: https://whc.unesco.org/en/story-abu-simbel/\nhttps://eol.jsc.nasa.gov/Collections/EarthObservatory/articles/AswanHighDam.htm\n\n#AncientEgypt #WorldHistory #AbuSimbel\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Ramses II: Unknown artist, CC BY-SA 4.0, via Wikimedia Commons",
+          "tags": [
+            "abu simbel",
+            "ancient egypt",
+            "archival photography",
+            "aswan high dam",
+            "did you know",
+            "education",
+            "egyptian history",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "ramses ii",
+            "the story behind this photo",
+            "unesco",
+            "world history"
+          ],
+          "publishedAt": "2026-12-19T03:03:30Z",
+          "thumbnail": "https://i.ytimg.com/vi/SolN6zDwws4/mqdefault.jpg",
+          "views": 2,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-11-29",
+            "end_date": "2026-12-19",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "31FRs9rFGfA",
           "title": "Why Didn't the British Empire's Prisoners Stay Behind Bars?",
           "description": "At Meerut in 1857, eighty-five cavalrymen were sentenced to imprisonment in irons. British correspondence records their mismanagement and release during a rebellion with wider causes.\n\nSources: [British Library correspondence](https://searcharchives.bl.uk/catalog/040-003310069), [Governor-general's correspondence](https://searcharchives.bl.uk/catalog/040-003310369), [Sykes correspondence](https://searcharchives.bl.uk/catalog/041-003311159)\n\n#IndianHistory #BritishEmpire #MistakesThatChangedHistory",
@@ -56,7 +99,7 @@
           ],
           "publishedAt": "2026-12-18T23:03:33Z",
           "thumbnail": "https://i.ytimg.com/vi/31FRs9rFGfA/mqdefault.jpg",
-          "views": 12,
+          "views": 99,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -454,7 +497,7 @@
           ],
           "publishedAt": "2026-12-13T03:03:42Z",
           "thumbnail": "https://i.ytimg.com/vi/D6Vp49T_3VQ/mqdefault.jpg",
-          "views": 307,
+          "views": 308,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -986,7 +1029,7 @@
           ],
           "publishedAt": "2026-12-09T11:03:52Z",
           "thumbnail": "https://i.ytimg.com/vi/wQ1luOfj_-0/mqdefault.jpg",
-          "views": 73,
+          "views": 74,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -2201,50 +2244,6 @@
           "shares": 0,
           "analytics_views": 15,
           "engaged_views": 3,
-          "analytics_period": {
-            "start_date": "2026-11-29",
-            "end_date": "2026-12-19",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "DPXrUkEmSJM",
-          "title": "Old Lighthouse Flames Wasted Nearly All Their Light",
-          "description": "An open flame loses nearly 97 percent of its light, and even lighthouse lamps with reflectors behind them lost most of theirs. In 1822 the French physicist Augustin Fresnel, pronounced Freh-nel, introduced a lens of glass prisms that bent scattered rays into a single beam. According to the U.S. National Park Service, his lens lost at most 20 percent of its light and could shine to the horizon.\n#history #lighthouse #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Augustin Jean Fresnel: Augustin-Jean Fresnel, Public domain, via Wikimedia Commons",
-          "tags": [
-            "19th century inventions",
-            "augustin fresnel",
-            "did you know",
-            "education",
-            "everyday origins",
-            "fresnel lens",
-            "glass prisms",
-            "historical facts",
-            "history of science",
-            "history shorts",
-            "ingenious solutions",
-            "lighthouse history",
-            "maritime history",
-            "navigation",
-            "optics",
-            "world history"
-          ],
-          "publishedAt": "2026-11-29T18:04:22Z",
-          "thumbnail": "https://i.ytimg.com/vi/DPXrUkEmSJM/mqdefault.jpg",
-          "views": 10,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 11.71,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 4.0,
-          "shares": 0,
-          "analytics_views": 10,
-          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-11-29",
             "end_date": "2026-12-19",
