@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T06:04:34.290077+00:00",
+  "updated": "2026-12-20T10:06:30.365863+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 62
+      "measured_videos": 61
     },
     "facebook": {
       "winners": [
@@ -20,62 +20,62 @@
         "Old Lighthouse Flames Wasted Nearly All of Their Light",
         "Early Tin Cans Were Hand-Soldered at a Delaware Cannery"
       ],
-      "measured_videos": 68
+      "measured_videos": 67
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 62,
+  "videos_scored": 61,
   "weights": {
     "series": {
-      "school_myths": 0.0794,
-      "mistakes": 0.0859,
-      "almost": 0.0903,
-      "erased": 0.0569,
+      "school_myths": 0.0793,
+      "mistakes": 0.0858,
+      "almost": 0.0899,
+      "erased": 0.0571,
       "unsolved": 0.081,
-      "weird_dark": 0.0571,
-      "photo_story": 0.0462,
-      "spy_gadgets": 0.0852,
+      "weird_dark": 0.0573,
+      "photo_story": 0.0463,
+      "spy_gadgets": 0.0849,
       "animals": 0.0631,
-      "secretly_deadly": 0.0536,
-      "worst_jobs": 0.0832,
-      "forgotten_rules": 0.0717,
-      "behind_legend": 0.0726,
-      "found_by_accident": 0.0738
+      "secretly_deadly": 0.0538,
+      "worst_jobs": 0.0833,
+      "forgotten_rules": 0.072,
+      "behind_legend": 0.0724,
+      "found_by_accident": 0.074
     },
     "region": {
-      "india": 0.1142,
+      "india": 0.1141,
       "africa": 0.1344,
-      "japan": 0.1212,
-      "china": 0.1059,
+      "japan": 0.121,
+      "china": 0.1055,
       "russia": 0.0968,
-      "middle_east": 0.086,
-      "europe": 0.113,
-      "americas": 0.0995,
-      "asia_pacific": 0.129
+      "middle_east": 0.0863,
+      "europe": 0.1131,
+      "americas": 0.0998,
+      "asia_pacific": 0.1289
     },
     "duration_variant": {
-      "concise": 0.3743,
-      "story": 0.6257
+      "concise": 0.3739,
+      "story": 0.6261
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.657
+        "mean_score": 0.656
       },
       "mistakes": {
         "n": 2,
-        "mean_score": 0.806
+        "mean_score": 0.804
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.786
+        "mean_score": 0.783
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.403
+        "mean_score": 0.407
       },
       "unsolved": {
         "n": 2,
@@ -83,15 +83,15 @@
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.426
+        "mean_score": 0.428
       },
       "photo_story": {
         "n": 2,
-        "mean_score": 0.215
+        "mean_score": 0.216
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.797
+        "mean_score": 0.793
       },
       "animals": {
         "n": 0,
@@ -99,23 +99,23 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.395
+        "mean_score": 0.396
       },
       "worst_jobs": {
         "n": 2,
-        "mean_score": 0.773
+        "mean_score": 0.774
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.624
+        "mean_score": 0.627
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.718
+        "mean_score": 0.713
       },
       "found_by_accident": {
         "n": 6,
-        "mean_score": 0.591
+        "mean_score": 0.592
       }
     },
     "region": {
@@ -129,11 +129,11 @@
       },
       "japan": {
         "n": 1,
-        "mean_score": 0.853
+        "mean_score": 0.851
       },
       "china": {
         "n": 1,
-        "mean_score": 0.639
+        "mean_score": 0.633
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.429
+        "mean_score": 0.431
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.596
+        "mean_score": 0.597
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.516
+        "mean_score": 0.517
       },
       "asia_pacific": {
         "n": 4,
-        "mean_score": 0.7
+        "mean_score": 0.699
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 45,
-        "mean_score": 0.431
+        "n": 44,
+        "mean_score": 0.43
       },
       "story": {
         "n": 17,
-        "mean_score": 0.658
+        "mean_score": 0.657
       }
     }
   },
