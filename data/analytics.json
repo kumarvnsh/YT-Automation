@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-20T11:01:02.088166+00:00",
+      "updated": "2026-12-20T12:00:43.526809+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,49 @@
         ]
       },
       "videos": [
+        {
+          "id": "gG5udd11aVc",
+          "title": "How Did Churchill Get Out of a South African Prison?",
+          "description": "In 1899, Winston Churchill was a newspaper correspondent held prisoner in Pretoria during the Boer War. Follow his escape and arrival in British-controlled Durban.\n\nSources: https://www.loc.gov/exhibits/churchill/interactive/_html/wc0025.html\nhttps://collections.mnhs.org/MNHistoryMagazine/articles/57/v57i07p346-355.pdf\n\n#WinstonChurchill #SouthAfricanHistory #HistoryShorts\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Winston Churchill: Unknown, Public domain, via Wikimedia Commons",
+          "tags": [
+            "boer war",
+            "did you know",
+            "durban",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "pretoria",
+            "prison escape",
+            "secret gadgets and spy tricks",
+            "south africa",
+            "war correspondent",
+            "winston churchill",
+            "world history"
+          ],
+          "publishedAt": "2026-12-20T11:04:50Z",
+          "thumbnail": "https://i.ytimg.com/vi/gG5udd11aVc/mqdefault.jpg",
+          "views": 44,
+          "likes": 1,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-01",
+            "end_date": "2026-12-20",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "YdQ9CVzpEtQ",
           "title": "Why Were People Writing Inside Pompeii's Beautiful Homes?",
@@ -187,7 +230,7 @@
           ],
           "publishedAt": "2026-12-19T11:03:58Z",
           "thumbnail": "https://i.ytimg.com/vi/RIteCZaY3Co/mqdefault.jpg",
-          "views": 92,
+          "views": 93,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2194,50 +2237,6 @@
           "shares": 0,
           "analytics_views": 24,
           "engaged_views": 4,
-          "analytics_period": {
-            "start_date": "2026-12-01",
-            "end_date": "2026-12-20",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "lvrEqGYCv_E",
-          "title": "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector",
-          "description": "In 1913, Congress approved San Francisco's plan to dam the Hetch Hetchy Valley inside Yosemite National Park, and the valley now lies under about 300 feet of water. The fight over that decision helped build the case for a federal agency to look after the parks, and in 1916 President Woodrow Wilson signed the act creating the National Park Service. Sources from the U.S. National Archives and the National Park Service call the dam fight one of the driving forces, not the only cause.\n#history #yosemite #nationalparks\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Woodrow Wilson: Harris & Ewing, photographer, Public domain, via Wikimedia Commons",
-          "tags": [
-            "american history",
-            "conservation history",
-            "decisions with consequences",
-            "did you know",
-            "education",
-            "everyday origins",
-            "hetch hetchy",
-            "historical facts",
-            "history shorts",
-            "john muir",
-            "national park service",
-            "raker act",
-            "san francisco",
-            "woodrow wilson",
-            "world history",
-            "yosemite"
-          ],
-          "publishedAt": "2026-12-01T11:02:35Z",
-          "thumbnail": "https://i.ytimg.com/vi/lvrEqGYCv_E/mqdefault.jpg",
-          "views": 2,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 0.0,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 0.0,
-          "shares": 0,
-          "analytics_views": 2,
-          "engaged_views": 0,
           "analytics_period": {
             "start_date": "2026-12-01",
             "end_date": "2026-12-20",
