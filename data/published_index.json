@@ -11695,5 +11695,43 @@
     "production_profile": 2,
     "facebook_id": "1181702944354969",
     "instagram_id": "18195493693411505"
+  },
+  {
+    "video_id": "LMydUQew6aw",
+    "run_id": "",
+    "stage_dir_name": "20261220_083034_313875_short",
+    "title": "How Did World War Two Tanks Hide in Egypt's Open Desert?",
+    "published_at": "2026-12-20T03:46:35.093597+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Museum object",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "spy_gadgets",
+    "editorial_slot": 214,
+    "editorial_region": "middle_east",
+    "editorial_series": "Secret Gadgets and Spy Tricks",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "World War Two tanks gathered in Egypt's open desert. How could anyone hide them?",
+    "duration": 46.109125,
+    "production_profile": 2,
+    "facebook_id": "1610888671071352",
+    "instagram_id": "18125035156749220"
   }
 ]
