@@ -11768,5 +11768,43 @@
     "production_profile": 2,
     "facebook_id": null,
     "instagram_id": null
+  },
+  {
+    "video_id": "gG5udd11aVc",
+    "run_id": "",
+    "stage_dir_name": "20261220_143015_857109_short",
+    "title": "How Did Churchill Get Out of a South African Prison?",
+    "published_at": "2026-12-20T11:04:09.879357+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Moving atlas",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261211-0301",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "spy_gadgets",
+    "editorial_slot": 215,
+    "editorial_region": "africa",
+    "editorial_series": "Secret Gadgets and Spy Tricks",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Winston Churchill escaped from a prison in South Africa. How did he get out?",
+    "duration": 45.05,
+    "production_profile": 2,
+    "facebook_id": "2691507421367314",
+    "instagram_id": "18208807771379843"
   }
 ]
