@@ -133,54 +133,9 @@ def scheduled(cfg, slot: str) -> int:
     return prepare(cfg)
 
 
-def _reconcile_posting(dnc, row: dict, reason: str) -> dict:
-    """Resolve a post left in status='posting' after a crash or uncaught publish error."""
-    fb_id, ig_id = row.get('facebook_id'), row.get('instagram_id')
-    if fb_id and ig_id:
-        return dnc.update(row['id'], status='posted', posted_at=row.get('posted_at') or row.get('updated') or dnc.now(), error=None)
-    if fb_id or ig_id:
-        return dnc.update(row['id'], status='partly_posted', error=reason)
-    return dnc.update(row['id'], status='failed', error=reason)
-
-
-def recover_stuck_posting(dnc) -> list[dict]:
-    """Reconcile any queue rows left in status='posting' when no other worker holds the lock."""
-    recovered = []
-    for row in dnc.load_queue():
-        if row.get('status') != 'posting' or not row.get('id'):
-            continue
-        reason = ('Posting was interrupted before finishing both platforms.'
-                  if row.get('facebook_id') or row.get('instagram_id') else
-                  'Posting was interrupted before any platform ID was recorded.')
-        updated = _reconcile_posting(dnc, row, reason)
-        log('recovered stuck posting', updated['id'], '->', updated['status'], updated.get('error') or '', kind='warn')
-        recovered.append(updated)
-    return recovered
-
-
 def post(cfg, post_id: str) -> int:
     from src import debugandchill as dnc, telegram_control
-    try:
-        entry = dnc.publish(cfg, post_id)
-    except Exception as exc:  # noqa: BLE001
-        reason = f'{type(exc).__name__}: {str(exc)[:240]}'
-        row = dnc.find(post_id)
-        if row and row.get('status') == 'posting':
-            entry = _reconcile_posting(dnc, row, reason)
-        else:
-            entry = row or {'id': post_id, 'status': 'failed', 'error': reason}
-            if row and not row.get('error'):
-                entry = dnc.update(post_id, error=reason)
-        log('post crashed:', post_id, entry.get('status'), reason, kind='error')
-        if entry.get('status') == 'posted':
-            return 0
-        again = ' Tap Retry to send it again.' if row and dnc.can_repost(entry) else ''
-        telegram_control.notify(f"⚠️ Sir, the Debug and Chill post \"{entry.get('headline') or post_id}\" was "
-                                f"{str(entry.get('status', 'failed')).replace('_', ' ')}: {entry.get('error') or reason}{again}",
-                                retry_button(post_id) if again else None)
-        return 1
-    if entry.get('status') == 'posting':
-        entry = _reconcile_posting(dnc, entry, entry.get('error') or 'Publishing finished without recording a final status.')
+    entry = dnc.publish(cfg, post_id)
     log('posted' if entry['status'] == 'posted' else 'post', post_id, entry['status'], entry.get('error') or '',
         kind='good' if entry['status'] == 'posted' else 'error')
     if entry['status'] == 'posted':
@@ -241,7 +196,6 @@ def main() -> int:
             'was not published', kind='error')
         return 1
     try:
-        recover_stuck_posting(dnc)
         if not dnc.settings(cfg).get('always_approve'):
             for row in dnc.load_queue():
                 if row.get('status') == 'awaiting_approval' and not dnc.needs_approval(cfg, row.get('pillar', '')):
