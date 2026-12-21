@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20T19:02:41.134304+00:00",
-  "status": "holding: last change 2026-12-07, measuring its effect",
+  "updated": "2026-12-21T16:02:18.595907+00:00",
+  "status": "no hour clearly better; holding",
   "hours_utc": [
     3,
     11,
@@ -60,7 +60,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "0 Facebook plays and 0 watch seconds while IG=108 and YT=186, and every other Short has about 136-276 FB plays; looks like a failed cross-post, not real audience response"
+      "reason": "9-day-old Short shows 0 Facebook plays and 0.0s watch seconds despite fb_insight_status available, 186 YouTube views, and 108 Instagram views"
     },
     {
       "video_id": "zNnDAV_c8Fs",
@@ -103,12 +103,6 @@
       "platform": "yt",
       "views": 0,
       "reason": "0 lifetime YouTube views about 14 days after upload while Facebook shows 233 plays; may be a visibility or linking issue rather than audience response"
-    },
-    {
-      "video_id": "-afjF_lGaGg",
-      "platform": "yt",
-      "views": 10,
-      "reason": "yt_pct is 0.0 with yt_pct_status reported despite 10 lifetime YouTube views, suggesting zero-filled unavailable watch-time data."
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."

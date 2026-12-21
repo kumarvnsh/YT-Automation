@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T12:02:48.858179+00:00",
+  "updated": "2026-12-21T16:02:18.262915+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Shows 0 Facebook plays and 0.0s watch time ~9 days after Dec 12 upload despite fb_insight_status available, 186 YT views, and 108 IG views."
+      "reason": "9-day-old Short shows 0 Facebook plays and 0.0s watch seconds despite fb_insight_status available, 186 YouTube views, and 108 Instagram views"
     },
     {
       "video_id": "zNnDAV_c8Fs",
