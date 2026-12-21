@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-21T03:01:05.808331+00:00",
+      "updated": "2026-12-21T04:00:52.345716+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,52 @@
         ]
       },
       "videos": [
+        {
+          "id": "-Y79Ec4glfQ",
+          "title": "India Was Free. So Why Was Its Border Still Secret?",
+          "description": "India became independent in 1947, yet in Punjab and Bengal many families did not know which country their homes were in. A London lawyer drew the border in about five weeks, and Mountbatten held the maps back until after the celebrations. This is how one decision about timing left almost no time to prepare.\n#IndiaHistory #Partition1947 #MistakesThatChangedHistory\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "1947",
+            "bengal",
+            "british india",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "india history",
+            "indian independence",
+            "mistakes that changed history",
+            "mountbatten",
+            "pakistan",
+            "partition of india",
+            "punjab",
+            "radcliffe line",
+            "world history"
+          ],
+          "publishedAt": "2026-12-21T03:05:37Z",
+          "thumbnail": "https://i.ytimg.com/vi/-Y79Ec4glfQ/mqdefault.jpg",
+          "views": 9,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-01",
+            "end_date": "2026-12-21",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "gG5udd11aVc",
           "title": "How Did Churchill Get Out of a South African Prison?",
@@ -399,7 +445,7 @@
           ],
           "publishedAt": "2026-12-18T03:04:47Z",
           "thumbnail": "https://i.ytimg.com/vi/Ps9Ojbug-2I/mqdefault.jpg",
-          "views": 69,
+          "views": 70,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2188,51 +2234,6 @@
           "shares": 0,
           "analytics_views": 2,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-12-01",
-            "end_date": "2026-12-21",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "H2RFFOR7uWo",
-          "title": "Your Jeans' Pocket Rivets Were Borrowed From a Completely Different Job",
-          "description": "Jacob Davis testified that in January 1871 a woman asked him to make strong pants for her husband. He said he noticed the rivets he had been using to fasten straps to horse blankets and used them on the pockets instead. He later patented the pocket rivet, and he and his partner Levi Strauss defended that patent in court, as records at the U.S. National Archives show.\n#history #jeans #didyouknow\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Levi Strauss: Unknown author, Public domain, via Wikimedia Commons",
-          "tags": [
-            "clothing history",
-            "denim",
-            "did you know",
-            "education",
-            "everyday objects",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history shorts",
-            "horse blankets",
-            "jacob davis",
-            "jeans",
-            "levi strauss",
-            "national archives",
-            "patent",
-            "rivets",
-            "world history"
-          ],
-          "publishedAt": "2026-12-01T18:02:50Z",
-          "thumbnail": "https://i.ytimg.com/vi/H2RFFOR7uWo/mqdefault.jpg",
-          "views": 24,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 21.29,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 7.0,
-          "shares": 0,
-          "analytics_views": 24,
-          "engaged_views": 4,
           "analytics_period": {
             "start_date": "2026-12-01",
             "end_date": "2026-12-21",
