@@ -1,5 +1,12 @@
 {
-  "active": null,
+  "active": {
+    "id": "ct-20261221-0901",
+    "instruction": "Write the middle as a tense human-stakes scene, not a fact list: right after the hook, set up the obvious expectation, break it with a sharp 'but' reversal, and escalate the pressure beat-by-beat straight into the final reveal.",
+    "hypothesis": "Story-format Shorts (0.640) far outperform concise summaries (0.429), and winners center on sharp contradictions and human stakes rather than flat object trivia; building an expectation-reversal arc makes the final reveal land with a stronger emotional and intellectual payoff, lifting likes per view",
+    "start_slot": 220,
+    "posts": 20,
+    "started": "2026-12-21T09:01:55.402291+00:00"
+  },
   "measuring": [
     {
       "id": "ct-20261211-0301",
