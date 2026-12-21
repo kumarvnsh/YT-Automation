@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T16:02:18.262915+00:00",
+  "updated": "2026-12-21T20:02:39.965334+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 62
+      "measured_videos": 61
     },
     "facebook": {
       "winners": [
@@ -20,78 +20,78 @@
         "Old Lighthouse Flames Wasted Nearly All of Their Light",
         "Early Tin Cans Were Hand-Soldered at a Delaware Cannery"
       ],
-      "measured_videos": 67
+      "measured_videos": 66
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 61,
+  "videos_scored": 60,
   "weights": {
     "series": {
       "school_myths": 0.0769,
-      "mistakes": 0.0901,
-      "almost": 0.0888,
-      "erased": 0.0583,
-      "unsolved": 0.0809,
-      "weird_dark": 0.0559,
-      "photo_story": 0.0488,
-      "spy_gadgets": 0.0833,
-      "animals": 0.0633,
-      "secretly_deadly": 0.0511,
+      "mistakes": 0.0902,
+      "almost": 0.0889,
+      "erased": 0.0582,
+      "unsolved": 0.0812,
+      "weird_dark": 0.0557,
+      "photo_story": 0.0485,
+      "spy_gadgets": 0.0834,
+      "animals": 0.0636,
+      "secretly_deadly": 0.0508,
       "worst_jobs": 0.0865,
-      "forgotten_rules": 0.0701,
-      "behind_legend": 0.0762,
-      "found_by_accident": 0.0698
+      "forgotten_rules": 0.0702,
+      "behind_legend": 0.0763,
+      "found_by_accident": 0.0696
     },
     "region": {
-      "india": 0.1154,
-      "africa": 0.1281,
-      "japan": 0.1225,
-      "china": 0.1049,
-      "russia": 0.0983,
-      "middle_east": 0.0838,
-      "europe": 0.1118,
-      "americas": 0.0986,
-      "asia_pacific": 0.1365
+      "india": 0.1152,
+      "africa": 0.1276,
+      "japan": 0.123,
+      "china": 0.1052,
+      "russia": 0.0988,
+      "middle_east": 0.0834,
+      "europe": 0.1117,
+      "americas": 0.0985,
+      "asia_pacific": 0.1366
     },
     "duration_variant": {
-      "concise": 0.3816,
-      "story": 0.6184
+      "concise": 0.3834,
+      "story": 0.6166
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 4,
-        "mean_score": 0.632
+        "mean_score": 0.629
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.78
+        "mean_score": 0.777
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.767
+        "mean_score": 0.765
       },
       "erased": {
         "n": 2,
-        "mean_score": 0.423
+        "mean_score": 0.417
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.739
+        "mean_score": 0.738
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.407
+        "mean_score": 0.402
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.308
+        "mean_score": 0.301
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.769
+        "mean_score": 0.765
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.361
+        "mean_score": 0.355
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.746
+        "mean_score": 0.742
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.596
+        "mean_score": 0.594
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.785
+        "mean_score": 0.782
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.553
+        "mean_score": 0.549
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.583
+        "mean_score": 0.579
       },
       "africa": {
         "n": 7,
-        "mean_score": 0.649
+        "mean_score": 0.643
       },
       "japan": {
         "n": 1,
-        "mean_score": 0.844
+        "mean_score": 0.842
       },
       "china": {
         "n": 1,
-        "mean_score": 0.6
+        "mean_score": 0.597
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.406
+        "mean_score": 0.4
       },
       "europe": {
         "n": 5,
-        "mean_score": 0.58
+        "mean_score": 0.576
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.502
+        "mean_score": 0.498
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.708
+        "mean_score": 0.705
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 42,
+        "n": 41,
         "mean_score": 0.429
       },
       "story": {
         "n": 19,
-        "mean_score": 0.635
+        "mean_score": 0.631
       }
     }
   },
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "9-day-old Short shows 0 Facebook plays and 0.0s watch seconds despite fb_insight_status available, 186 YouTube views, and 108 Instagram views"
+      "reason": "9-day-old Short reports 0 Facebook plays and 0.0s watch seconds despite available insight status, 186 YT views, and 108 IG views"
     },
     {
       "video_id": "zNnDAV_c8Fs",
