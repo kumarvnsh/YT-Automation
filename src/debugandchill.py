@@ -146,6 +146,77 @@ def find(post_id: str) -> dict | None:
     return next((r for r in load_queue() if r.get('id') == post_id), None)
 
 
+STALE_POSTING_SECONDS = 3600
+
+
+def _posting_age_seconds(row: dict, when: datetime) -> float | None:
+    for key in ('updated', 'authorized_at', 'created'):
+        stamp = row.get(key)
+        if not stamp:
+            continue
+        try:
+            dt = datetime.fromisoformat(str(stamp).replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (when - dt).total_seconds()
+    for key in ('publish_slot', 'for_slot'):
+        slot = row.get(key)
+        if not slot:
+            continue
+        try:
+            dt = datetime.strptime(str(slot), '%Y-%m-%dT%H').replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        return (when - dt).total_seconds()
+    return None
+
+
+def _resolve_interrupted_posting(row: dict, reason: str, stamp: str) -> dict:
+    has_fb, has_ig = bool(row.get('facebook_id')), bool(row.get('instagram_id'))
+    if has_fb and has_ig:
+        row.update(status='posted', posted_at=row.get('posted_at') or stamp, error=None, updated=stamp)
+    elif has_fb or has_ig:
+        row.update(status='partly_posted', error=reason, updated=stamp)
+    else:
+        row.update(status='failed', error=reason, updated=stamp)
+    return row
+
+
+def finish_interrupted_post(post_id: str, reason: str) -> dict | None:
+    """If a posting run crashed before saving a final status, settle the row out of 'posting'."""
+    rows = load_queue()
+    for row in rows:
+        if row.get('id') == post_id:
+            if row.get('status') != 'posting':
+                return row
+            _resolve_interrupted_posting(row, str(reason)[:300], now())
+            save_queue(rows)
+            return row
+    return None
+
+
+def recover_stuck_posting(max_age_seconds: float = STALE_POSTING_SECONDS,
+                          when: datetime | None = None) -> list[dict]:
+    """Settle rows left in 'posting' after a crashed or killed run once no run can still be active."""
+    when = when or datetime.now(timezone.utc)
+    rows = load_queue()
+    recovered = []
+    stamp = when.isoformat()
+    reason = 'Posting was interrupted before completion; check Facebook and Instagram before retrying.'
+    for row in rows:
+        if row.get('status') != 'posting':
+            continue
+        age = _posting_age_seconds(row, when)
+        if age is not None and age < max_age_seconds:
+            continue
+        recovered.append(_resolve_interrupted_posting(row, reason, stamp))
+    if recovered:
+        save_queue(rows)
+    return recovered
+
+
 # ---------------------------------------------------------------- live state (Studio HQ's Live tab)
 
 PHASES = {'idle': 'Idle', 'researching': 'Finding the story', 'checking': 'Checking it against sources',

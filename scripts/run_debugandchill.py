@@ -135,7 +135,20 @@ def scheduled(cfg, slot: str) -> int:
 
 def post(cfg, post_id: str) -> int:
     from src import debugandchill as dnc, telegram_control
-    entry = dnc.publish(cfg, post_id)
+    try:
+        entry = dnc.publish(cfg, post_id)
+    except Exception as exc:  # noqa: BLE001
+        entry = dnc.finish_interrupted_post(post_id, f'{type(exc).__name__}: {exc}')
+        log('post failed:', post_id, type(exc).__name__, exc, kind='error')
+        if entry and entry.get('status') in ('failed', 'partly_posted'):
+            again = ' Tap Retry to send it again.' if dnc.can_repost(entry) else ''
+            telegram_control.notify(f"⚠️ Sir, the Debug and Chill post \"{entry.get('headline')}\" was "
+                                    f"{entry['status'].replace('_', ' ')}: {entry.get('error')}{again}",
+                                    retry_button(post_id) if again else None)
+        elif not entry or entry.get('status') != 'posted':
+            label = entry.get('headline') if entry else post_id
+            telegram_control.notify(f'⚠️ Sir, the Debug and Chill post "{label}" failed while posting: {str(exc)[:160]}')
+        return 1
     log('posted' if entry['status'] == 'posted' else 'post', post_id, entry['status'], entry.get('error') or '',
         kind='good' if entry['status'] == 'posted' else 'error')
     if entry['status'] == 'posted':
@@ -196,6 +209,8 @@ def main() -> int:
             'was not published', kind='error')
         return 1
     try:
+        for recovered in dnc.recover_stuck_posting():
+            log('recovered stuck post:', recovered['id'], recovered['status'], recovered.get('error') or '', kind='warn')
         if not dnc.settings(cfg).get('always_approve'):
             for row in dnc.load_queue():
                 if row.get('status') == 'awaiting_approval' and not dnc.needs_approval(cfg, row.get('pillar', '')):
