@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T20:02:39.965334+00:00",
+  "updated": "2026-12-22T00:02:41.371663+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -25,73 +25,73 @@
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 60,
+  "videos_scored": 61,
   "weights": {
     "series": {
-      "school_myths": 0.0769,
-      "mistakes": 0.0902,
-      "almost": 0.0889,
-      "erased": 0.0582,
-      "unsolved": 0.0812,
-      "weird_dark": 0.0557,
-      "photo_story": 0.0485,
-      "spy_gadgets": 0.0834,
-      "animals": 0.0636,
-      "secretly_deadly": 0.0508,
-      "worst_jobs": 0.0865,
-      "forgotten_rules": 0.0702,
-      "behind_legend": 0.0763,
-      "found_by_accident": 0.0696
+      "school_myths": 0.0755,
+      "mistakes": 0.0915,
+      "almost": 0.0887,
+      "erased": 0.0559,
+      "unsolved": 0.0809,
+      "weird_dark": 0.0556,
+      "photo_story": 0.051,
+      "spy_gadgets": 0.0839,
+      "animals": 0.0635,
+      "secretly_deadly": 0.0504,
+      "worst_jobs": 0.0871,
+      "forgotten_rules": 0.0698,
+      "behind_legend": 0.0769,
+      "found_by_accident": 0.0694
     },
     "region": {
-      "india": 0.1152,
-      "africa": 0.1276,
-      "japan": 0.123,
-      "china": 0.1052,
-      "russia": 0.0988,
-      "middle_east": 0.0834,
-      "europe": 0.1117,
-      "americas": 0.0985,
-      "asia_pacific": 0.1366
+      "india": 0.1157,
+      "africa": 0.1339,
+      "japan": 0.1129,
+      "china": 0.1062,
+      "russia": 0.0995,
+      "middle_east": 0.0838,
+      "europe": 0.1112,
+      "americas": 0.0984,
+      "asia_pacific": 0.1384
     },
     "duration_variant": {
-      "concise": 0.3834,
-      "story": 0.6166
+      "concise": 0.38,
+      "story": 0.62
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 4,
-        "mean_score": 0.629
+        "n": 5,
+        "mean_score": 0.606
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.777
+        "mean_score": 0.789
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.765
+        "mean_score": 0.764
       },
       "erased": {
-        "n": 2,
-        "mean_score": 0.417
+        "n": 3,
+        "mean_score": 0.405
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.738
+        "mean_score": 0.735
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.402
+        "mean_score": 0.401
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.301
+        "mean_score": 0.338
       },
       "spy_gadgets": {
         "n": 2,
-        "mean_score": 0.765
+        "mean_score": 0.772
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.355
+        "mean_score": 0.35
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.742
+        "mean_score": 0.748
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.594
+        "mean_score": 0.589
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.782
+        "mean_score": 0.795
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.549
+        "mean_score": 0.548
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.579
+        "mean_score": 0.578
       },
       "africa": {
         "n": 7,
-        "mean_score": 0.643
+        "mean_score": 0.667
       },
       "japan": {
-        "n": 1,
-        "mean_score": 0.842
+        "n": 2,
+        "mean_score": 0.621
       },
       "china": {
         "n": 1,
-        "mean_score": 0.597
+        "mean_score": 0.6
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 5,
-        "mean_score": 0.4
+        "mean_score": 0.399
       },
       "europe": {
-        "n": 5,
-        "mean_score": 0.576
+        "n": 6,
+        "mean_score": 0.564
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.498
+        "mean_score": 0.494
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.705
+        "mean_score": 0.708
       }
     },
     "duration_variant": {
       "concise": {
         "n": 41,
-        "mean_score": 0.429
+        "mean_score": 0.425
       },
       "story": {
-        "n": 19,
-        "mean_score": 0.631
+        "n": 20,
+        "mean_score": 0.633
       }
     }
   },
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "9-day-old Short reports 0 Facebook plays and 0.0s watch seconds despite available insight status, 186 YT views, and 108 IG views"
+      "reason": "Reports 0 plays and 0.0s watch time 9 days after publish despite 186 YouTube views and 108 Instagram views (likely cross-post or export fault)"
     },
     {
       "video_id": "zNnDAV_c8Fs",
