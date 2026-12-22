@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-22T00:02:41.371663+00:00",
+  "updated": "2026-12-22T04:02:22.926008+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
+        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 61
+      "measured_videos": 63
     },
     "facebook": {
       "winners": [
@@ -20,66 +20,66 @@
         "Old Lighthouse Flames Wasted Nearly All of Their Light",
         "Early Tin Cans Were Hand-Soldered at a Delaware Cannery"
       ],
-      "measured_videos": 66
+      "measured_videos": 67
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 61,
+  "videos_scored": 62,
   "weights": {
     "series": {
-      "school_myths": 0.0755,
-      "mistakes": 0.0915,
-      "almost": 0.0887,
+      "school_myths": 0.0756,
+      "mistakes": 0.0914,
+      "almost": 0.0893,
       "erased": 0.0559,
-      "unsolved": 0.0809,
-      "weird_dark": 0.0556,
+      "unsolved": 0.0814,
+      "weird_dark": 0.0558,
       "photo_story": 0.051,
-      "spy_gadgets": 0.0839,
-      "animals": 0.0635,
-      "secretly_deadly": 0.0504,
-      "worst_jobs": 0.0871,
-      "forgotten_rules": 0.0698,
-      "behind_legend": 0.0769,
-      "found_by_accident": 0.0694
+      "spy_gadgets": 0.0812,
+      "animals": 0.0638,
+      "secretly_deadly": 0.0505,
+      "worst_jobs": 0.0875,
+      "forgotten_rules": 0.07,
+      "behind_legend": 0.0771,
+      "found_by_accident": 0.0695
     },
     "region": {
-      "india": 0.1157,
-      "africa": 0.1339,
-      "japan": 0.1129,
+      "india": 0.1153,
+      "africa": 0.1334,
+      "japan": 0.1122,
       "china": 0.1062,
-      "russia": 0.0995,
-      "middle_east": 0.0838,
-      "europe": 0.1112,
-      "americas": 0.0984,
+      "russia": 0.0994,
+      "middle_east": 0.086,
+      "europe": 0.1111,
+      "americas": 0.0981,
       "asia_pacific": 0.1384
     },
     "duration_variant": {
-      "concise": 0.38,
-      "story": 0.62
+      "concise": 0.3823,
+      "story": 0.6177
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.606
+        "mean_score": 0.605
       },
       "mistakes": {
         "n": 3,
-        "mean_score": 0.789
+        "mean_score": 0.785
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.764
+        "mean_score": 0.765
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.405
+        "mean_score": 0.402
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.735
+        "mean_score": 0.737
       },
       "weird_dark": {
         "n": 3,
@@ -87,11 +87,11 @@
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.338
+        "mean_score": 0.336
       },
       "spy_gadgets": {
-        "n": 2,
-        "mean_score": 0.772
+        "n": 3,
+        "mean_score": 0.688
       },
       "animals": {
         "n": 0,
@@ -103,33 +103,33 @@
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.748
+        "mean_score": 0.749
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.589
+        "mean_score": 0.588
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.795
+        "mean_score": 0.792
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.548
+        "mean_score": 0.547
       }
     },
     "region": {
       "india": {
         "n": 9,
-        "mean_score": 0.578
+        "mean_score": 0.576
       },
       "africa": {
         "n": 7,
-        "mean_score": 0.667
+        "mean_score": 0.665
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.621
+        "mean_score": 0.616
       },
       "china": {
         "n": 1,
@@ -140,8 +140,8 @@
         "mean_score": null
       },
       "middle_east": {
-        "n": 5,
-        "mean_score": 0.399
+        "n": 6,
+        "mean_score": 0.42
       },
       "europe": {
         "n": 6,
@@ -149,11 +149,11 @@
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.494
+        "mean_score": 0.492
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.708
+        "mean_score": 0.709
       }
     },
     "duration_variant": {
@@ -162,15 +162,15 @@
         "mean_score": 0.425
       },
       "story": {
-        "n": 20,
-        "mean_score": 0.633
+        "n": 21,
+        "mean_score": 0.626
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
+    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did America Turn on Britain and France at Suez?",
     "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
   ],
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Reports 0 plays and 0.0s watch time 9 days after publish despite 186 YouTube views and 108 Instagram views (likely cross-post or export fault)"
+      "reason": "Recorded 0 Facebook plays and 0.0s watch seconds despite fb_insight_status 'available' and 186 YouTube views / 108 Instagram views; all other mature Shorts have 48-276 FB plays."
     },
     {
       "video_id": "zNnDAV_c8Fs",
@@ -218,18 +218,6 @@
       "platform": "yt",
       "views": 1,
       "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
-    },
-    {
-      "video_id": "0xHy2ZVArUg",
-      "platform": "yt",
-      "views": 10,
-      "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
-    },
-    {
-      "video_id": "n7DdFZD-ssU",
-      "platform": "yt",
-      "views": 0,
-      "reason": "0 lifetime YouTube views about 14 days after upload while Facebook shows 233 plays; may be a visibility or linking issue rather than audience response"
     }
   ]
 }
