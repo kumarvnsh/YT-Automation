@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-22T03:00:49.453611+00:00",
+      "updated": "2026-12-22T04:00:45.799199+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,50 @@
         ]
       },
       "videos": [
+        {
+          "id": "zltxJUoTf3o",
+          "title": "Why Did Akbar Have a Hindu Epic Translated?",
+          "description": "Mughal emperor Akbar ordered a Persian translation of the Mahabharata in 1582. His interest in Hindu epics brought together illustrated stories, advice on kingship and a hope for less hostility.\n#IndianHistory #MughalEmpire #BehindTheLegend",
+          "tags": [
+            "akbar",
+            "behind the legend",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "indian history",
+            "krishna",
+            "mahabharata",
+            "manuscripts",
+            "mughal art",
+            "mughal empire",
+            "mughals",
+            "world history"
+          ],
+          "publishedAt": "2026-12-22T03:05:24Z",
+          "thumbnail": "https://i.ytimg.com/vi/zltxJUoTf3o/mqdefault.jpg",
+          "views": 5,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-02",
+            "end_date": "2026-12-22",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "9pYHrHfk32E",
           "title": "Why Did the British Empire Stop Retreating in Iraq?",
@@ -2186,49 +2230,6 @@
           "shares": 0,
           "analytics_views": 23,
           "engaged_views": 5,
-          "analytics_period": {
-            "start_date": "2026-12-02",
-            "end_date": "2026-12-22",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "X7ZpjovOMLc",
-          "title": "Fire Island's Lighthouse Had More Than a Lamp Inside",
-          "description": "Fire Island's lighthouse began operating in 1858 with a revolving glass-prism lens driven by clockwork. See how moving lenses created flashes sailors could match to charts to recognize a lighthouse.\n\n#History #Lighthouses #IngeniousSolutions",
-          "tags": [
-            "did you know",
-            "education",
-            "engineering history",
-            "everyday origins",
-            "fire island",
-            "fresnel lens",
-            "historical facts",
-            "historical inventions",
-            "history",
-            "history shorts",
-            "ingenious solutions",
-            "lighthouses",
-            "maritime history",
-            "navigation",
-            "world history"
-          ],
-          "publishedAt": "2026-12-02T18:04:57Z",
-          "thumbnail": "https://i.ytimg.com/vi/X7ZpjovOMLc/mqdefault.jpg",
-          "views": 5,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 13.23,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 4.0,
-          "shares": 0,
-          "analytics_views": 5,
-          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-12-02",
             "end_date": "2026-12-22",
