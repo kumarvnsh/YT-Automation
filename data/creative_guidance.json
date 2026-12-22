@@ -7,22 +7,19 @@
     "posts": 20,
     "started": "2026-12-21T09:01:55.402291+00:00"
   },
-  "measuring": [
-    {
-      "id": "ct-20261211-0301",
-      "instruction": "Open with a familiar thing viewers still see or use today (an object, word, place or code), state the surprising link to the past in the first line, then close by returning to that modern thing so the payoff lands in the present.",
-      "hypothesis": "Winners like the tattoo machine, rickshaw, ZIP code and canal route tie the past to something viewers know now, while losers open on distant institutions, machines or well-known events. Starting and ending on something viewers recognise should make the reveal feel personal and lift likes per view.",
-      "start_slot": 196,
-      "posts": 20,
-      "started": "2026-12-11T03:01:56.271821+00:00"
-    }
-  ],
+  "measuring": [],
   "learned": [
     {
       "id": "ct-20261203-0701",
       "instruction": "Open on one concrete, familiar object or named person and ask the specific why/how question the Short answers. Keep the single deciding cause (one clause, one decision, one pressure) out of the title and reveal it only in the last few seconds.",
       "lift": 0.017,
       "promoted": "2026-12-13T07:01:55.524790+00:00"
+    },
+    {
+      "id": "ct-20261211-0301",
+      "instruction": "Open with a familiar thing viewers still see or use today (an object, word, place or code), state the surprising link to the past in the first line, then close by returning to that modern thing so the payoff lands in the present.",
+      "lift": 0.008,
+      "promoted": "2026-12-22T11:05:06.283274+00:00"
     }
   ],
   "history": [
@@ -39,6 +36,20 @@
       "n_variant": 11,
       "n_control": 9,
       "assigned": 20
+    },
+    {
+      "id": "ct-20261211-0301",
+      "instruction": "Open with a familiar thing viewers still see or use today (an object, word, place or code), state the surprising link to the past in the first line, then close by returning to that modern thing so the payoff lands in the present.",
+      "hypothesis": "Winners like the tattoo machine, rickshaw, ZIP code and canal route tie the past to something viewers know now, while losers open on distant institutions, machines or well-known events. Starting and ending on something viewers recognise should make the reveal feel personal and lift likes per view.",
+      "start_slot": 196,
+      "posts": 20,
+      "started": "2026-12-11T03:01:56.271821+00:00",
+      "decision": "promote",
+      "concluded": "2026-12-22T11:05:06.283274+00:00",
+      "lift": 0.008,
+      "n_variant": 9,
+      "n_control": 9,
+      "assigned": 18
     }
   ]
 }
