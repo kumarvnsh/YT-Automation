@@ -369,13 +369,30 @@ def _ipv4_get(url, **kwargs):
         connection.allowed_gai_family = original
 
 
+# Several museum and agency sites (Smithsonian, British Museum, NASA) answer a bare bot User-Agent with
+# 403 or a stub page, which made every fact draft fail its source check. Ask like a normal browser does.
+FETCH_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+                  'Chrome/131.0 Safari/537.36 HistoldResearch/1.1',
+    'Accept': 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5',
+    'Accept-Language': 'en-US,en;q=0.9',
+}
+
+
+def fetch_error(exc: Exception) -> str:
+    """Why a source page was not fetched, e.g. '(HTTPError) 403' or '(ValueError) Evidence page returned ...'."""
+    status = getattr(getattr(exc, 'response', None), 'status_code', None)
+    detail = str(status) if status else ' '.join(str(exc).split())[:90]
+    return f'({type(exc).__name__}) {detail}'.rstrip()
+
+
 def _fetch_page(cfg, url, limit=24000):
     """`limit` caps the text kept for prompts; None keeps the whole page (exact-quote checks)."""
     for _ in range(4):
         if not _authority(cfg, url):
             raise ValueError('Direct evidence retrieval requires an approved HTTPS authority')
         with _ipv4_get(url, timeout=(5, 15), allow_redirects=False, stream=True,
-                       headers={'User-Agent': 'HistoldResearch/1.0'}) as response:
+                       headers=FETCH_HEADERS) as response:
             if response.status_code in (301, 302, 303, 307, 308):
                 url = urljoin(url, response.headers['Location'])
                 continue

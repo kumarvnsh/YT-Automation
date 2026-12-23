@@ -466,7 +466,7 @@ def _json(text: str) -> dict:
 def verify_sources(cfg: Config, pillar: str, post: dict, reasons: list[str]) -> list[dict]:
     """Fetch each source; keep those on an approved domain whose quote is really on the page."""
     from .fact_posts import _norm
-    from .research import _authority, _fetch_page
+    from .research import _authority, _fetch_page, fetch_error
     scoped = _Scoped(cfg, domains(cfg, pillar))
     verified, institutions = [], set()
     for source in post.get('sources') or []:
@@ -481,7 +481,7 @@ def verify_sources(cfg: Config, pillar: str, post: dict, reasons: list[str]) -> 
         try:
             page = _fetch_page(scoped, url, limit=None)
         except Exception as exc:  # noqa: BLE001
-            reasons.append(f'{name}: page not fetched ({type(exc).__name__})')
+            reasons.append(f'{name}: page not fetched {fetch_error(exc)}')
             continue
         text, q = _norm(page['cited_text']), _norm(excerpt)
         at = text.find(q)
