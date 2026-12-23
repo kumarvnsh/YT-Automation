@@ -398,8 +398,8 @@ def next_to_make(cfg: Config, when: datetime | None = None) -> str | None:
     current = when.strftime('%Y-%m-%dT%H')
     missed = {'image': 0, 'reel': 0}
     for r in rows:  # the same rows claim_slot treats as left from a missed slot
-        if r.get('status') == 'approved' and ready(r) and not r.get('facebook_id') and not r.get('instagram_id') \
-                and (r.get('for_slot') or '') < current:
+        if (r.get('status') == 'approved' or stuck_posting(r, when)) and ready(r) and not r.get('facebook_id') \
+                and not r.get('instagram_id') and (r.get('for_slot') or '') < current:
             missed['reel' if r.get('format') == 'reel' else 'image'] += 1
     for slot in upcoming_slots(cfg, when):
         if datetime.strptime(slot, '%Y-%m-%dT%H').replace(tzinfo=timezone.utc) > horizon:
@@ -412,6 +412,23 @@ def next_to_make(cfg: Config, when: datetime | None = None) -> str | None:
             continue
         return slot
     return None
+
+
+STUCK_POSTING = timedelta(hours=1)
+
+
+def stuck_posting(entry: dict, when: datetime | None = None) -> bool:
+    """A post left at 'posting' for over an hour: its posting run died part way (laptop asleep, process killed),
+    so nothing would ever pick it up again. It may be posted again; a platform that has it is skipped."""
+    if entry.get('status') != 'posting':
+        return False
+    try:
+        started = datetime.fromisoformat(str(entry.get('publish_attempted')))
+    except ValueError:
+        return False
+    if started.tzinfo is None:
+        started = started.replace(tzinfo=timezone.utc)
+    return (when or datetime.now(timezone.utc)) - started > STUCK_POSTING
 
 
 def ready(entry: dict) -> bool:
@@ -427,9 +444,10 @@ def claim_slot(cfg: Config, slot: str, when: datetime | None = None) -> dict | N
     if any(r.get('publish_slot') == slot for r in rows):
         return None
     reel = stream_of(cfg, slot) == 'reel'
-    approved = [r for r in rows if r.get('status') == 'approved' and ready(r) and not r.get('facebook_id') and not r.get('instagram_id')
+    approved = [r for r in rows if (r.get('status') == 'approved' or stuck_posting(r, when)) and ready(r)
+                and not r.get('facebook_id') and not r.get('instagram_id')
                 and (r.get('format') == 'reel') == reel]  # a missed reel only fills a reel slot, and images likewise
-    mine = [r for r in approved if r.get('for_slot') == slot]
+    mine = [r for r in approved if r.get('for_slot') == slot and r.get('status') == 'approved']
     late = sorted([r for r in approved if (r.get('for_slot') or '') < slot], key=lambda r: r.get('for_slot') or '')
     pick = (mine or late or [None])[0]
     if not pick:
@@ -1461,9 +1479,10 @@ def strip_links(text: str) -> str:
     return '\n'.join(out).strip()
 
 
-def can_repost(entry: dict) -> bool:
+def can_repost(entry: dict, when: datetime | None = None) -> bool:
     status = entry.get('status')
-    return status == 'partly_posted' or (status == 'failed' and bool(entry.get('publish_attempted')) and ready(entry))
+    return status == 'partly_posted' or (status == 'failed' and bool(entry.get('publish_attempted')) and ready(entry)) \
+        or (stuck_posting(entry, when) and ready(entry))
 
 
 def publish(cfg: Config, post_id: str) -> dict:
