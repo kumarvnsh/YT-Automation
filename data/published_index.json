@@ -12025,5 +12025,43 @@
     "production_profile": 2,
     "facebook_id": "1033390645900331",
     "instagram_id": "18125815660957240"
+  },
+  {
+    "video_id": "m8urzUbSIWs",
+    "run_id": "",
+    "stage_dir_name": "20261224_023009_555229_short",
+    "title": "Why Didn't Japan's Hidden World War Two Bombers Attack?",
+    "published_at": "2026-12-23T23:02:38.132561+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Graphic novel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "spy_gadgets",
+    "editorial_slot": 223,
+    "editorial_region": "japan",
+    "editorial_series": "Secret Gadgets and Spy Tricks",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "In World War Two, Japanese submarines carried bombers. Why didn't their planned attacks happen?",
+    "duration": 51.0,
+    "production_profile": 2,
+    "facebook_id": "3688701851284854",
+    "instagram_id": "17913096108329948"
   }
 ]
