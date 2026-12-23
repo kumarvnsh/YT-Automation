@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-23T05:13:19.636980+00:00",
+  "updated": "2026-12-23T12:02:55.499413+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
+        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did America Turn on Britain and France at Suez?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
@@ -17,81 +17,81 @@
         "What Was Taps Originally Meant to Do?",
         "Why Did America Turn on Britain and France at Suez?",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
-        "Old Lighthouse Flames Wasted Nearly All of Their Light",
-        "Early Tin Cans Were Hand-Soldered at a Delaware Cannery"
+        "Early Tin Cans Were Hand-Soldered at a Delaware Cannery",
+        "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?"
       ],
       "measured_videos": 67
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 63,
+  "videos_scored": 62,
   "weights": {
     "series": {
       "school_myths": 0.0747,
-      "mistakes": 0.0921,
-      "almost": 0.088,
-      "erased": 0.0574,
-      "unsolved": 0.0814,
+      "mistakes": 0.0922,
+      "almost": 0.0883,
+      "erased": 0.0573,
+      "unsolved": 0.0816,
       "weird_dark": 0.0543,
-      "photo_story": 0.0543,
+      "photo_story": 0.0544,
       "spy_gadgets": 0.0843,
-      "animals": 0.0642,
-      "secretly_deadly": 0.0491,
-      "worst_jobs": 0.0867,
-      "forgotten_rules": 0.0694,
-      "behind_legend": 0.0767,
-      "found_by_accident": 0.0675
+      "animals": 0.0646,
+      "secretly_deadly": 0.049,
+      "worst_jobs": 0.0869,
+      "forgotten_rules": 0.0686,
+      "behind_legend": 0.0765,
+      "found_by_accident": 0.0673
     },
     "region": {
-      "india": 0.1153,
-      "africa": 0.1308,
-      "japan": 0.1185,
-      "china": 0.1043,
-      "russia": 0.0999,
+      "india": 0.1155,
+      "africa": 0.1306,
+      "japan": 0.1187,
+      "china": 0.1046,
+      "russia": 0.1006,
       "middle_east": 0.0903,
-      "europe": 0.1103,
-      "americas": 0.0951,
-      "asia_pacific": 0.1354
+      "europe": 0.1105,
+      "americas": 0.094,
+      "asia_pacific": 0.1351
     },
     "duration_variant": {
-      "concise": 0.3758,
-      "story": 0.6242
+      "concise": 0.3789,
+      "story": 0.6211
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.593
+        "mean_score": 0.589
       },
       "mistakes": {
         "n": 4,
-        "mean_score": 0.749
+        "mean_score": 0.746
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.748
+        "mean_score": 0.744
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.417
+        "mean_score": 0.411
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.73
+        "mean_score": 0.726
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.377
+        "mean_score": 0.373
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.376
+        "mean_score": 0.374
       },
       "spy_gadgets": {
         "n": 4,
-        "mean_score": 0.685
+        "mean_score": 0.681
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.329
+        "mean_score": 0.324
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.735
+        "mean_score": 0.731
       },
       "forgotten_rules": {
         "n": 2,
-        "mean_score": 0.573
+        "mean_score": 0.557
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.773
+        "mean_score": 0.76
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.527
+        "mean_score": 0.522
       }
     },
     "region": {
       "india": {
         "n": 10,
-        "mean_score": 0.571
+        "mean_score": 0.568
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.645
+        "mean_score": 0.639
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.663
+        "mean_score": 0.658
       },
       "china": {
         "n": 1,
-        "mean_score": 0.565
+        "mean_score": 0.558
       },
       "russia": {
         "n": 0,
@@ -141,36 +141,36 @@
       },
       "middle_east": {
         "n": 6,
-        "mean_score": 0.444
+        "mean_score": 0.44
       },
       "europe": {
         "n": 6,
-        "mean_score": 0.556
+        "mean_score": 0.553
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.472
+        "mean_score": 0.462
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.691
+        "mean_score": 0.684
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 40,
-        "mean_score": 0.416
+        "n": 39,
+        "mean_score": 0.417
       },
       "story": {
         "n": 23,
-        "mean_score": 0.626
+        "mean_score": 0.621
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
+    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did America Turn on Britain and France at Suez?",
     "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
   ],
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Reports fb=0, fb_plays=0, and fb_watch_seconds=0.0 despite fb_insight_status='available', while lifetime YouTube views are 186 and Instagram views are 108."
+      "reason": "Mature 2026-12-12 Short reports 0 Facebook plays and 0.0 watch seconds despite fb_insight_status available while IG has 108 and YT has 186 views (all 45 other exported Shorts have 48-276 FB plays)."
     },
     {
       "video_id": "zNnDAV_c8Fs",
