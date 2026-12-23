@@ -11949,5 +11949,43 @@
     "production_profile": 2,
     "facebook_id": "2426424391228426",
     "instagram_id": "18081395384580983"
+  },
+  {
+    "video_id": "AEc31ZItCYY",
+    "run_id": "51283034447",
+    "stage_dir_name": "20261223_081000_351323_short",
+    "title": "Samurai Japan Paid Someone to Haul This. Who, and Why?",
+    "published_at": "2026-12-23T08:21:11.772416+00:00",
+    "channel": "histold",
+    "slot": "morning",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": "run-51283034447",
+    "design": "Illustrated newsreel",
+    "workflow": "publish",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "worst_jobs",
+    "editorial_slot": 221,
+    "editorial_region": "asia_pacific",
+    "editorial_series": "Worst Jobs in History",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Samurai swords and silk kimonos define old Japan. So who hauled the city's waste out to farms?",
+    "duration": 45.9,
+    "production_profile": 2,
+    "facebook_id": "1894032518455802",
+    "instagram_id": "18041856692657604"
   }
 ]
