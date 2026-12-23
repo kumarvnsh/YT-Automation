@@ -16,11 +16,12 @@ Started by scripts/dispatch.py, the Telegram buttons and Studio HQ. On the lapto
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -165,10 +166,124 @@ def post(cfg, post_id: str) -> int:
     return 1
 
 
+STALE_LOCK_SECONDS = 3600
+
+
+def _decode(value) -> str:
+    if isinstance(value, bytes):
+        return value.decode('utf-8', errors='replace').strip()
+    return value.strip() if isinstance(value, str) else ''
+
+
+def _stop_pid(pid: int) -> tuple[bool, str]:
+    log(f'stopping a Debug and Chill run (process {pid}) stuck for over an hour', kind='error')
+    if os.name == 'nt':
+        cmd = ['taskkill', '/F', '/T', '/PID', str(pid)]
+        try:
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        except FileNotFoundError:
+            exe = str(Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32' / 'taskkill.exe')
+            try:
+                result = subprocess.run([exe, *cmd[1:]], capture_output=True, text=True, timeout=60)
+            except (OSError, subprocess.SubprocessError) as exc:
+                return False, str(exc)
+        except (OSError, subprocess.SubprocessError) as exc:
+            return False, str(exc)
+        if isinstance(result.returncode, int) and result.returncode != 0:
+            detail = _decode(result.stderr) or _decode(result.stdout) or f'exit {result.returncode}'
+            return False, detail
+        return True, ''
+    try:
+        os.kill(pid, 9)
+        return True, ''
+    except OSError as exc:
+        return False, str(exc)
+
+
+def _wait_unlink(delays: tuple[float, ...] = (3, 2, 2)) -> OSError | None:
+    last_exc: OSError | None = None
+    for delay in delays:
+        time.sleep(delay)
+        try:
+            LOCK.unlink(missing_ok=True)
+            return None
+        except OSError as exc:
+            last_exc = exc
+    return last_exc
+
+
+def _live_stale_pid(min_age_seconds: float = STALE_LOCK_SECONDS) -> int:
+    try:
+        from src import debugandchill as dnc
+        data = json.loads((dnc.POSTS / 'live.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return 0
+    if not isinstance(data, dict) or data.get('phase') in (None, '', 'idle'):
+        return 0
+    try:
+        pid = int(data.get('pid') or 0)
+    except (TypeError, ValueError):
+        return 0
+    if pid <= 0:
+        return 0
+    stamp = data.get('heartbeat') or data.get('stage_started')
+    if not stamp:
+        return 0
+    try:
+        dt = datetime.fromisoformat(str(stamp).replace('Z', '+00:00'))
+    except ValueError:
+        return 0
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return pid if (datetime.now(timezone.utc) - dt).total_seconds() >= min_age_seconds else 0
+
+
+def _stale_windows_runner_pids(min_age_seconds: float = STALE_LOCK_SECONDS) -> list[int]:
+    if os.name != 'nt':
+        return []
+    ps_script = (
+        f'$cutoff = (Get-Date).AddSeconds(-{int(min_age_seconds)}); '
+        'Get-CimInstance Win32_Process | Where-Object { '
+        "$_.Name -match '^pythonw?[\\d.]*\\.exe$' -and $_.CommandLine -match '\\brun_debugandchill\\.py\\b' "
+        '-and $_.CreationDate -and $_.CreationDate -lt $cutoff '
+        '} | Sort-Object CreationDate | ForEach-Object { $_.ProcessId }'
+    )
+    try:
+        result = subprocess.run(
+            ['powershell', '-NoProfile', '-NonInteractive', '-Command', ps_script],
+            capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if isinstance(result.returncode, int) and result.returncode != 0:
+        return []
+    pids: list[int] = []
+    for line in _decode(result.stdout).splitlines():
+        try:
+            pid = int(line.strip())
+        except ValueError:
+            continue
+        if pid > 0 and pid not in pids:
+            pids.append(pid)
+    return pids
+
+
+def _fallback_stale_pids(exclude: set[int]) -> list[int]:
+    pids: list[int] = []
+    live_pid = _live_stale_pid()
+    if live_pid and live_pid not in exclude:
+        pids.append(live_pid)
+    for pid in _stale_windows_runner_pids():
+        if pid not in exclude and pid not in pids:
+            pids.append(pid)
+    return pids
+
+
 def clear_stale_lock() -> bool:
     """Remove a lock older than an hour. On Windows a run that hung still holds the file open, so removing it
     fails and every later run used to crash silently (17 Dec: nothing posted for hours). Only then is the
-    hung run, named by the PID in the lock, stopped first."""
+    hung run, named by the PID in the lock (or discovered from live state / stale runner processes if the
+    lock has no valid PID), stopped first."""
     try:
         LOCK.unlink(missing_ok=True)
         return True
@@ -178,21 +293,32 @@ def clear_stale_lock() -> bool:
         pid = int(LOCK.read_text(encoding='utf-8').strip() or 0)
     except (OSError, ValueError):
         pid = 0
-    if pid and pid != os.getpid():
-        log(f'stopping a Debug and Chill run (process {pid}) stuck for over an hour', kind='error')
-        try:
-            if os.name == 'nt':
-                subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True, timeout=60)
-            else:
-                os.kill(pid, 9)
-        except (OSError, subprocess.SubprocessError):
-            pass
-        time.sleep(3)
+    exclude = {os.getpid(), os.getppid()}
+    last_stop_error = ''
+    if pid and pid not in exclude:
+        exclude.add(pid)
+        stopped, detail = _stop_pid(pid)
+        if not stopped and detail:
+            last_stop_error = detail
+            log(f'could not stop Debug and Chill process {pid}: {detail}', kind='error')
+        if _wait_unlink() is None:
+            return True
+    for fallback_pid in _fallback_stale_pids(exclude):
+        exclude.add(fallback_pid)
+        stopped, detail = _stop_pid(fallback_pid)
+        if not stopped and detail:
+            last_stop_error = detail
+            log(f'could not stop Debug and Chill process {fallback_pid}: {detail}', kind='error')
+        if _wait_unlink() is None:
+            return True
     try:
         LOCK.unlink(missing_ok=True)
         return True
     except OSError as exc:
-        log('a stuck Debug and Chill run holds the lock and could not be stopped:', exc, kind='error')
+        if last_stop_error:
+            log('a stuck Debug and Chill run holds the lock and could not be stopped:', exc, f'({last_stop_error})', kind='error')
+        else:
+            log('a stuck Debug and Chill run holds the lock and could not be stopped:', exc, kind='error')
         return False
 
 
@@ -239,7 +365,7 @@ def main() -> int:
                 lock_age = time.time() - LOCK.stat().st_mtime
             except FileNotFoundError:
                 continue
-            if lock_age > 3600:
+            if lock_age > STALE_LOCK_SECONDS:
                 if clear_stale_lock():
                     stale_lock_cleared = True
                     continue
