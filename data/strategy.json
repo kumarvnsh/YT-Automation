@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T12:02:55.499413+00:00",
+  "updated": "2026-12-23T16:02:53.661561+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Mature 2026-12-12 Short reports 0 Facebook plays and 0.0 watch seconds despite fb_insight_status available while IG has 108 and YT has 186 views (all 45 other exported Shorts have 48-276 FB plays)."
+      "reason": "Mature Short (2026-12-12) reports 0 Facebook plays and 0.0s watch time despite fb_insight_status 'available', while yt=186 and ig=108."
     },
     {
       "video_id": "zNnDAV_c8Fs",
