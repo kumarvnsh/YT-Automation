@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T16:02:18.595907+00:00",
+  "updated": "2026-12-23T05:13:21.776734+00:00",
   "status": "no hour clearly better; holding",
   "hours_utc": [
     3,
@@ -60,7 +60,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "9-day-old Short shows 0 Facebook plays and 0.0s watch seconds despite fb_insight_status available, 186 YouTube views, and 108 Instagram views"
+      "reason": "Reports fb=0, fb_plays=0, and fb_watch_seconds=0.0 despite fb_insight_status='available', while lifetime YouTube views are 186 and Instagram views are 108."
     },
     {
       "video_id": "zNnDAV_c8Fs",
@@ -91,18 +91,6 @@
       "platform": "yt",
       "views": 1,
       "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
-    },
-    {
-      "video_id": "0xHy2ZVArUg",
-      "platform": "yt",
-      "views": 10,
-      "reason": "Average viewed exactly 0% despite 10 recorded YouTube views"
-    },
-    {
-      "video_id": "n7DdFZD-ssU",
-      "platform": "yt",
-      "views": 0,
-      "reason": "0 lifetime YouTube views about 14 days after upload while Facebook shows 233 plays; may be a visibility or linking issue rather than audience response"
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
