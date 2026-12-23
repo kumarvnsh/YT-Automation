@@ -147,6 +147,7 @@ def find(post_id: str) -> dict | None:
 
 
 STALE_POSTING_SECONDS = 3600
+STALE_MAKING_SECONDS = 3600
 
 
 def _posting_age_seconds(row: dict, when: datetime) -> float | None:
@@ -212,6 +213,29 @@ def recover_stuck_posting(max_age_seconds: float = STALE_POSTING_SECONDS,
         if age is not None and age < max_age_seconds:
             continue
         recovered.append(_resolve_interrupted_posting(row, reason, stamp))
+    if recovered:
+        save_queue(rows)
+    return recovered
+
+
+def recover_stuck_making(max_age_seconds: float = STALE_MAKING_SECONDS,
+                         when: datetime | None = None,
+                         reason: str | None = None) -> list[dict]:
+    """Settle rows left in 'making' after a crashed or killed run once no run can still be active."""
+    when = when or datetime.now(timezone.utc)
+    rows = load_queue()
+    recovered = []
+    stamp = when.isoformat()
+    message = str(reason or 'Post creation was interrupted before completion; retry to remake it.')[:300]
+    for row in rows:
+        if row.get('status') != 'making':
+            continue
+        if max_age_seconds > 0:
+            age = _posting_age_seconds(row, when)
+            if age is not None and age < max_age_seconds:
+                continue
+        row.update(status='failed', error=message, updated=stamp)
+        recovered.append(row)
     if recovered:
         save_queue(rows)
     return recovered

@@ -88,11 +88,15 @@ def make(cfg, slot: str = '', pillar: str = '', fmt: str = '', resume: str | Non
                                     'to reset. It is retried quietly.')
         return 0
     except Exception as exc:  # noqa: BLE001
+        dnc.recover_stuck_making(max_age_seconds=0, reason=f'{type(exc).__name__}: {exc}')
         log('post failed:', type(exc).__name__, exc, kind='error')
         failed = [r for r in dnc.load_queue() if r.get('status') == 'failed']
         telegram_control.notify(f'❌ Sir, a Debug and Chill post could not be made ({str(exc)[:160]}).',
                                 retry_button(failed[-1]['id']) if failed else None)
         return 1
+    except BaseException as exc:
+        dnc.recover_stuck_making(max_age_seconds=0, reason=f'Post creation was interrupted ({type(exc).__name__}).')
+        raise
     log('made', entry['id'], entry['pillar'], entry['format'], entry['status'], '-', entry.get('headline'))
     if entry['status'] == 'awaiting_approval':
         notify_draft(entry)
@@ -224,14 +228,20 @@ def main() -> int:
         print(f"Facebook {out['facebook']} · Instagram {out['instagram']} · {len(out['posts'])} posts · errors {out['errors']}")
         return 0
     LOCK.parent.mkdir(parents=True, exist_ok=True)
+    stale_lock_cleared = False
     for _ in range(90):  # one post is made at a time; a posting request waits its turn
         try:
             fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             os.write(fd, str(os.getpid()).encode())  # lets a later run stop this one if it hangs
             break
         except FileExistsError:
-            if time.time() - LOCK.stat().st_mtime > 3600:
+            try:
+                lock_age = time.time() - LOCK.stat().st_mtime
+            except FileNotFoundError:
+                continue
+            if lock_age > 3600:
                 if clear_stale_lock():
+                    stale_lock_cleared = True
                     continue
                 return 1
             if not (args.post or args.scheduled):
@@ -245,6 +255,8 @@ def main() -> int:
     try:
         for recovered in dnc.recover_stuck_posting():
             log('recovered stuck post:', recovered['id'], recovered['status'], recovered.get('error') or '', kind='warn')
+        for recovered in dnc.recover_stuck_making(0 if stale_lock_cleared else dnc.STALE_MAKING_SECONDS):
+            log('recovered stuck draft:', recovered['id'], recovered['status'], recovered.get('error') or '', kind='warn')
         if not dnc.settings(cfg).get('always_approve'):
             for row in dnc.load_queue():
                 if row.get('status') == 'awaiting_approval' and not dnc.needs_approval(cfg, row.get('pillar', '')):
