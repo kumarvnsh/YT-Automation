@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-24T03:00:47.779129+00:00",
+      "updated": "2026-12-24T04:00:44.882900+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,54 @@
         ]
       },
       "videos": [
+        {
+          "id": "6TEpIgkksuE",
+          "title": "Why Did a Spy's Prayer Beads Stop at 100?",
+          "description": "A Buddhist rosary normally has 108 beads, but the secret surveyor Nain Singh carried one with 100. In the 1860s, British India trained him to measure forbidden Tibet on foot, and the beads were a hidden counting tool. Here is how his disguise and his pace count put Lhasa on the map. #history #spytricks #india",
+          "tags": [
+            "british india",
+            "did you know",
+            "education",
+            "everyday origins",
+            "exploration",
+            "great trigonometrical survey",
+            "himalayas",
+            "historical facts",
+            "history shorts",
+            "india history",
+            "lhasa",
+            "nain singh",
+            "prayer wheel",
+            "pundit surveyors",
+            "rosary",
+            "secret gadgets",
+            "spy tricks",
+            "tibet",
+            "world history"
+          ],
+          "publishedAt": "2026-12-24T03:02:52Z",
+          "thumbnail": "https://i.ytimg.com/vi/6TEpIgkksuE/mqdefault.jpg",
+          "views": 3,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-04",
+            "end_date": "2026-12-24",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "m8urzUbSIWs",
           "title": "Why Didn't Japan's Hidden World War Two Bombers Attack?",
@@ -2176,54 +2224,6 @@
           "shares": 0,
           "analytics_views": 12,
           "engaged_views": 5,
-          "analytics_period": {
-            "start_date": "2026-12-04",
-            "end_date": "2026-12-24",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "-afjF_lGaGg",
-          "title": "Do Village Walls Near These Caves Echo Stone Age Art?",
-          "description": "Bhimbetka is a group of painted rock shelters in central India, where up to fifteen layers of paintings have been recorded on some walls. Excavations from 1972 to 1977 traced a continuous run of Stone Age cultures there, and 21 nearby villages still practise wall painting in styles that closely resemble the ancient images. #StoneAge #IndianHistory #RockArt\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "ancient art",
-            "archaeology",
-            "bhimbetka",
-            "cave paintings",
-            "did you know",
-            "did you know history",
-            "education",
-            "everyday origins",
-            "found by accident",
-            "historical facts",
-            "history shorts",
-            "india history",
-            "indian history",
-            "madhya pradesh",
-            "prehistory",
-            "rock art",
-            "stone age",
-            "surprising history",
-            "village art",
-            "world history"
-          ],
-          "publishedAt": "2026-12-04T05:43:14Z",
-          "thumbnail": "https://i.ytimg.com/vi/-afjF_lGaGg/mqdefault.jpg",
-          "views": 10,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 44.47,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 14.0,
-          "shares": 0,
-          "analytics_views": 9,
-          "engaged_views": 3,
           "analytics_period": {
             "start_date": "2026-12-04",
             "end_date": "2026-12-24",
