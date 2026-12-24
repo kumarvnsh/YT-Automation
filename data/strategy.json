@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:02:47.076981+00:00",
+  "updated": "2026-12-24T08:06:41.241762+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -38,9 +38,9 @@
       "spy_gadgets": 0.0865,
       "animals": 0.0656,
       "secretly_deadly": 0.049,
-      "worst_jobs": 0.0869,
+      "worst_jobs": 0.0873,
       "forgotten_rules": 0.0551,
-      "behind_legend": 0.0771,
+      "behind_legend": 0.0767,
       "found_by_accident": 0.0672
     },
     "region": {
@@ -55,8 +55,8 @@
       "asia_pacific": 0.1338
     },
     "duration_variant": {
-      "concise": 0.3856,
-      "story": 0.6144
+      "concise": 0.3853,
+      "story": 0.6147
     }
   },
   "stats": {
@@ -103,7 +103,7 @@
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.717
+        "mean_score": 0.72
       },
       "forgotten_rules": {
         "n": 3,
@@ -111,7 +111,7 @@
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.652
+        "mean_score": 0.648
       },
       "found_by_accident": {
         "n": 7,
@@ -159,7 +159,7 @@
     "duration_variant": {
       "concise": {
         "n": 36,
-        "mean_score": 0.415
+        "mean_score": 0.414
       },
       "story": {
         "n": 26,
