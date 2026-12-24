@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:09:49.070339+00:00",
+  "updated": "2026-12-24T22:07:21.717375+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -7,10 +7,10 @@
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
-        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
-        "Why Did America Turn on Britain and France at Suez?"
+        "Why Did the British Empire Stop Retreating in Iraq?",
+        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 61
+      "measured_videos": 60
     },
     "facebook": {
       "winners": [
@@ -20,78 +20,78 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 65
+      "measured_videos": 64
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 61,
+  "videos_scored": 60,
   "weights": {
     "series": {
-      "school_myths": 0.0751,
-      "mistakes": 0.1012,
-      "almost": 0.0874,
-      "erased": 0.0576,
+      "school_myths": 0.0754,
+      "mistakes": 0.1017,
+      "almost": 0.0872,
+      "erased": 0.0574,
       "unsolved": 0.0811,
-      "weird_dark": 0.0549,
-      "photo_story": 0.0549,
-      "spy_gadgets": 0.0867,
+      "weird_dark": 0.0546,
+      "photo_story": 0.0547,
+      "spy_gadgets": 0.0864,
       "animals": 0.0656,
-      "secretly_deadly": 0.049,
-      "worst_jobs": 0.087,
-      "forgotten_rules": 0.0552,
-      "behind_legend": 0.0768,
+      "secretly_deadly": 0.0487,
+      "worst_jobs": 0.0867,
+      "forgotten_rules": 0.0573,
+      "behind_legend": 0.0757,
       "found_by_accident": 0.0675
     },
     "region": {
-      "india": 0.1184,
-      "africa": 0.1319,
-      "japan": 0.1187,
+      "india": 0.1175,
+      "africa": 0.1317,
+      "japan": 0.1184,
       "china": 0.1048,
-      "russia": 0.1019,
-      "middle_east": 0.102,
-      "europe": 0.0958,
-      "americas": 0.0933,
-      "asia_pacific": 0.1332
+      "russia": 0.102,
+      "middle_east": 0.1023,
+      "europe": 0.0973,
+      "americas": 0.0932,
+      "asia_pacific": 0.1328
     },
     "duration_variant": {
-      "concise": 0.3828,
-      "story": 0.6172
+      "concise": 0.3809,
+      "story": 0.6191
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.582
+        "mean_score": 0.584
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.776
+        "mean_score": 0.778
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.723
+        "mean_score": 0.721
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.405
+        "mean_score": 0.403
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.704
+        "mean_score": 0.703
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.372
+        "mean_score": 0.367
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.371
+        "mean_score": 0.367
       },
       "spy_gadgets": {
         "n": 4,
-        "mean_score": 0.689
+        "mean_score": 0.686
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.317
+        "mean_score": 0.312
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.719
+        "mean_score": 0.715
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.375
+        "mean_score": 0.402
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.65
+        "mean_score": 0.635
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.516
+        "mean_score": 0.515
       }
     },
     "region": {
       "india": {
         "n": 11,
-        "mean_score": 0.572
+        "mean_score": 0.568
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.636
+        "mean_score": 0.635
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.644
+        "mean_score": 0.642
       },
       "china": {
         "n": 1,
-        "mean_score": 0.541
+        "mean_score": 0.54
       },
       "russia": {
         "n": 0,
@@ -141,11 +141,11 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.5
+        "mean_score": 0.501
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.467
+        "mean_score": 0.475
       },
       "americas": {
         "n": 6,
@@ -153,13 +153,13 @@
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.665
+        "mean_score": 0.663
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 35,
-        "mean_score": 0.411
+        "n": 34,
+        "mean_score": 0.408
       },
       "story": {
         "n": 26,
@@ -171,15 +171,15 @@
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
     "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
-    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
-    "Why Did America Turn on Britain and France at Suez?"
+    "Why Did the British Empire Stop Retreating in Iraq?",
+    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
   ],
   "losers": [
+    "Why Does Parliament Still Search for a Plot That Failed?",
     "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
-    "Edison Marketed His Phonograph for Office Dictation, Not Music",
-    "Why Does Parliament Still Search for a Plot That Failed?"
+    "Edison Marketed His Phonograph for Office Dictation, Not Music"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
