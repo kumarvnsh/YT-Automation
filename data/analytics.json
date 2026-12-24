@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-24T21:00:56.269157+00:00",
+      "updated": "2026-12-24T22:00:37.960211+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -58,7 +58,7 @@
           ],
           "publishedAt": "2026-12-24T11:26:32Z",
           "thumbnail": "https://i.ytimg.com/vi/wqWf-KPLoos/mqdefault.jpg",
-          "views": 26,
+          "views": 28,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -106,7 +106,7 @@
           ],
           "publishedAt": "2026-12-24T03:02:52Z",
           "thumbnail": "https://i.ytimg.com/vi/6TEpIgkksuE/mqdefault.jpg",
-          "views": 421,
+          "views": 426,
           "likes": 2,
           "comments": 0,
           "playlist_ids": [],
@@ -238,7 +238,7 @@
           ],
           "publishedAt": "2026-12-23T08:21:44Z",
           "thumbnail": "https://i.ytimg.com/vi/AEc31ZItCYY/mqdefault.jpg",
-          "views": 20,
+          "views": 21,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -464,7 +464,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 21.0,
           "shares": 0,
-          "analytics_views": 146,
+          "analytics_views": 145,
           "engaged_views": 36,
           "analytics_period": {
             "start_date": "2026-12-04",
@@ -550,7 +550,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 22.0,
           "shares": 0,
-          "analytics_views": 555,
+          "analytics_views": 554,
           "engaged_views": 205,
           "analytics_period": {
             "start_date": "2026-12-04",
