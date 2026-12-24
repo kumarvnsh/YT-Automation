@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-24T11:00:54.644663+00:00",
+      "updated": "2026-12-24T12:00:41.583647+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,51 @@
       },
       "videos": [
         {
+          "id": "wqWf-KPLoos",
+          "title": "Why Did Cleopatra's Family Ignore Egypt's Own Language?",
+          "description": "Cleopatra is remembered as Egypt's queen, but her family came from Macedonia in Greece. The Greek writer Plutarch noted that most of her royal ancestors never learned Egyptian, and that she did. This is a short look at a school-book assumption and what the ancient evidence says.\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "alexander the great",
+            "alexandria",
+            "ancient egypt",
+            "ancient history",
+            "cleopatra",
+            "did you know",
+            "education",
+            "egyptian language",
+            "everyday origins",
+            "historical facts",
+            "history facts",
+            "history shorts",
+            "myths you learned in school",
+            "plutarch",
+            "ptolemaic egypt",
+            "world history"
+          ],
+          "publishedAt": "2026-12-24T11:26:32Z",
+          "thumbnail": "https://i.ytimg.com/vi/wqWf-KPLoos/mqdefault.jpg",
+          "views": 3,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-04",
+            "end_date": "2026-12-24",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
+        {
           "id": "6TEpIgkksuE",
           "title": "Why Did a Spy's Prayer Beads Stop at 100?",
           "description": "A Buddhist rosary normally has 108 beads, but the secret surveyor Nain Singh carried one with 100. In the 1860s, British India trained him to measure forbidden Tibet on foot, and the beads were a hidden counting tool. Here is how his disguise and his pace count put Lhasa on the map. #history #spytricks #india",
@@ -61,7 +106,7 @@
           ],
           "publishedAt": "2026-12-24T03:02:52Z",
           "thumbnail": "https://i.ytimg.com/vi/6TEpIgkksuE/mqdefault.jpg",
-          "views": 388,
+          "views": 363,
           "likes": 2,
           "comments": 0,
           "playlist_ids": [],
@@ -2178,52 +2223,6 @@
           "shares": 0,
           "analytics_views": 9,
           "engaged_views": 1,
-          "analytics_period": {
-            "start_date": "2026-12-04",
-            "end_date": "2026-12-24",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "d2PSuTIj0-I",
-          "title": "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?",
-          "description": "In December 1888, two Colorado ranchers and their Ute guide rode out after lost cattle and came across Cliff Palace, a stone dwelling high on a canyon wall at Mesa Verde. It was a chance find for the ranchers, but it was not a true discovery. Ancestral Pueblo people built it, and their descendants still feel connected to it today.\n#history #mesaverde #foundbyaccident\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "american southwest",
-            "ancestral pueblo",
-            "archaeology",
-            "cliff palace",
-            "colorado history",
-            "did you know",
-            "education",
-            "everyday origins",
-            "found by accident",
-            "historical facts",
-            "history shorts",
-            "laguna pueblo",
-            "mesa verde",
-            "national parks",
-            "native american history",
-            "richard wetherill",
-            "ute",
-            "world history"
-          ],
-          "publishedAt": "2026-12-04T11:02:52Z",
-          "thumbnail": "https://i.ytimg.com/vi/d2PSuTIj0-I/mqdefault.jpg",
-          "views": 12,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 19.31,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 10.0,
-          "shares": 0,
-          "analytics_views": 12,
-          "engaged_views": 5,
           "analytics_period": {
             "start_date": "2026-12-04",
             "end_date": "2026-12-24",
