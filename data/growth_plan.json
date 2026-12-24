@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:13:21.776734+00:00",
+  "updated": "2026-12-24T02:00:07.771221+00:00",
   "status": "no hour clearly better; holding",
   "hours_utc": [
     3,
@@ -60,7 +60,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Reports fb=0, fb_plays=0, and fb_watch_seconds=0.0 despite fb_insight_status='available', while lifetime YouTube views are 186 and Instagram views are 108."
+      "reason": "Mature Short (2026-12-12) reports 0 Facebook plays and 0.0s watch time despite fb_insight_status 'available', while yt=186 and ig=108."
     },
     {
       "video_id": "zNnDAV_c8Fs",
