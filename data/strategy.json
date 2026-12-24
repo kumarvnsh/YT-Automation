@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-23T20:02:34.472415+00:00",
+  "updated": "2026-12-24T00:02:24.677741+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
+        "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
         "Why Did America Turn on Britain and France at Suez?"
       ],
@@ -25,73 +25,73 @@
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 60,
+  "videos_scored": 61,
   "weights": {
     "series": {
-      "school_myths": 0.0746,
-      "mistakes": 0.0912,
-      "almost": 0.0881,
-      "erased": 0.0573,
-      "unsolved": 0.0817,
-      "weird_dark": 0.0545,
-      "photo_story": 0.0545,
-      "spy_gadgets": 0.0845,
-      "animals": 0.065,
-      "secretly_deadly": 0.0488,
+      "school_myths": 0.0749,
+      "mistakes": 0.1017,
+      "almost": 0.0874,
+      "erased": 0.0576,
+      "unsolved": 0.0812,
+      "weird_dark": 0.055,
+      "photo_story": 0.0549,
+      "spy_gadgets": 0.0865,
+      "animals": 0.0656,
+      "secretly_deadly": 0.0491,
       "worst_jobs": 0.0868,
-      "forgotten_rules": 0.0691,
-      "behind_legend": 0.0766,
-      "found_by_accident": 0.0673
+      "forgotten_rules": 0.0552,
+      "behind_legend": 0.0767,
+      "found_by_accident": 0.0674
     },
     "region": {
-      "india": 0.1146,
-      "africa": 0.1305,
-      "japan": 0.1193,
-      "china": 0.1044,
-      "russia": 0.1012,
-      "middle_east": 0.0907,
-      "europe": 0.11,
-      "americas": 0.0941,
-      "asia_pacific": 0.135
+      "india": 0.1182,
+      "africa": 0.1318,
+      "japan": 0.1188,
+      "china": 0.1047,
+      "russia": 0.1021,
+      "middle_east": 0.1019,
+      "europe": 0.0959,
+      "americas": 0.0932,
+      "asia_pacific": 0.1334
     },
     "duration_variant": {
-      "concise": 0.3794,
-      "story": 0.6206
+      "concise": 0.3867,
+      "story": 0.6133
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.584
+        "mean_score": 0.58
       },
       "mistakes": {
-        "n": 4,
-        "mean_score": 0.733
+        "n": 5,
+        "mean_score": 0.778
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.737
+        "mean_score": 0.722
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.407
+        "mean_score": 0.405
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.721
+        "mean_score": 0.704
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.371
+        "mean_score": 0.372
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.372
+        "mean_score": 0.37
       },
       "spy_gadgets": {
         "n": 4,
-        "mean_score": 0.678
+        "mean_score": 0.687
       },
       "animals": {
         "n": 0,
@@ -99,29 +99,29 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.319
+        "mean_score": 0.317
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.726
+        "mean_score": 0.716
       },
       "forgotten_rules": {
-        "n": 2,
-        "mean_score": 0.558
+        "n": 3,
+        "mean_score": 0.375
       },
       "behind_legend": {
         "n": 1,
-        "mean_score": 0.752
+        "mean_score": 0.736
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.519
+        "mean_score": 0.514
       }
     },
     "region": {
       "india": {
         "n": 10,
-        "mean_score": 0.561
+        "mean_score": 0.572
       },
       "africa": {
         "n": 8,
@@ -129,57 +129,57 @@
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.657
+        "mean_score": 0.644
       },
       "china": {
         "n": 1,
-        "mean_score": 0.547
+        "mean_score": 0.538
       },
       "russia": {
         "n": 0,
         "mean_score": null
       },
       "middle_east": {
-        "n": 6,
-        "mean_score": 0.439
+        "n": 7,
+        "mean_score": 0.499
       },
       "europe": {
-        "n": 6,
-        "mean_score": 0.547
+        "n": 7,
+        "mean_score": 0.467
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.459
+        "mean_score": 0.45
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.679
+        "mean_score": 0.665
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 37,
-        "mean_score": 0.415
+        "n": 36,
+        "mean_score": 0.417
       },
       "story": {
-        "n": 23,
-        "mean_score": 0.617
+        "n": 25,
+        "mean_score": 0.603
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Why Did Japan Turn Back After Sinking an American Carrier?",
     "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
+    "Why Did Japan Turn Back After Sinking an American Carrier?",
     "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
     "Why Did America Turn on Britain and France at Suez?"
   ],
   "losers": [
-    "The Smithsonian Began With a Backup Clause in a Foreigner's Will",
     "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
-    "Edison Marketed His Phonograph for Office Dictation, Not Music"
+    "Edison Marketed His Phonograph for Office Dictation, Not Music",
+    "Why Does Parliament Still Search for a Plot That Failed?"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
   "masked_metrics": [
