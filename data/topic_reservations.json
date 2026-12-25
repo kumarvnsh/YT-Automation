@@ -3553,5 +3553,14 @@
     "slot": "morning",
     "date": "2026-12-23",
     "status": "reserved"
+  },
+  {
+    "job_id": "20261225_021101_855179_short",
+    "title": "Who Really Stitched This Mughal Hunting Coat?",
+    "fingerprint": "coat_hunting_mughal_really_stitched_this_who",
+    "format": "short",
+    "slot": "morning",
+    "date": "2026-12-25",
+    "status": "reserved"
   }
 ]

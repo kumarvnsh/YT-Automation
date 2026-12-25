@@ -12139,5 +12139,43 @@
     "production_profile": 2,
     "facebook_id": "1201477149116229",
     "instagram_id": "18134108182919968"
+  },
+  {
+    "video_id": "bbw1a9ACTAM",
+    "run_id": "51706377122",
+    "stage_dir_name": "20261225_021101_855179_short",
+    "title": "Who Really Stitched This Mughal Hunting Coat?",
+    "published_at": "2026-12-25T02:24:07.541763+00:00",
+    "channel": "histold",
+    "slot": "morning",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": "run-51706377122",
+    "design": "Paper theater",
+    "workflow": "publish",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "behind_legend",
+    "editorial_slot": 226,
+    "editorial_region": "india",
+    "editorial_series": "Behind the Legend",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Mughal emperors ruled India in silk and gold. So who stitched their hunting coats, and for whom?",
+    "duration": 44.85,
+    "production_profile": 2,
+    "facebook_id": "1203754102174669",
+    "instagram_id": "18124504979520712"
   }
 ]
