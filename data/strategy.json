@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T07:04:03.180393+00:00",
+  "updated": "2026-12-25T11:01:56.131190+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
         "Why Did the British Empire Stop Retreating in Iraq?"
       ],
-      "measured_videos": 59
+      "measured_videos": 60
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 63
+      "measured_videos": 64
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
