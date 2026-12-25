@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T22:07:22.665551+00:00",
+  "updated": "2026-12-25T19:00:13.605467+00:00",
   "status": "no hour clearly better; holding",
   "hours_utc": [
     3,
@@ -61,36 +61,6 @@
       "platform": "fb",
       "views": 0,
       "reason": "Mature Short (2026-12-12) reports 0 Facebook plays and 0.0s watch time despite fb_insight_status 'available', while yt=186 and ig=108."
-    },
-    {
-      "video_id": "zNnDAV_c8Fs",
-      "platform": "yt",
-      "views": 5,
-      "reason": "yt_pct exactly 0.0 despite 5 YouTube views; likely analytics or export mismatch"
-    },
-    {
-      "video_id": "pfVd4BQUrAM",
-      "platform": "yt",
-      "views": 2,
-      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
-    },
-    {
-      "video_id": "lvrEqGYCv_E",
-      "platform": "yt",
-      "views": 2,
-      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
-    },
-    {
-      "video_id": "U1riGM13MvQ",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
-    },
-    {
-      "video_id": "ZuRmfRCxKK8",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
