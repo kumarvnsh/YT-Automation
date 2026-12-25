@@ -12215,5 +12215,43 @@
     "production_profile": 2,
     "facebook_id": "2674633359616950",
     "instagram_id": "17954193288065158"
+  },
+  {
+    "video_id": "rPxh15doMg0",
+    "run_id": "",
+    "stage_dir_name": "20261225_143014_328999_short",
+    "title": "Why Did the Flying Tigers Carry Silk Notes Over China?",
+    "published_at": "2026-12-25T11:05:05.038037+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Annotated blueprint",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "spy_gadgets",
+    "editorial_slot": 227,
+    "editorial_region": "china",
+    "editorial_series": "Secret Gadgets and Spy Tricks",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "World War Two's Flying Tigers were American pilots over China. So why did each carry a silk note?",
+    "duration": 50.125,
+    "production_profile": 2,
+    "facebook_id": "1723522799293826",
+    "instagram_id": "18226075507358515"
   }
 ]
