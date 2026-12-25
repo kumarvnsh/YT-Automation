@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T11:01:56.131190+00:00",
+  "updated": "2026-12-25T15:07:17.772098+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
         "Why Did the British Empire Stop Retreating in Iraq?"
       ],
-      "measured_videos": 60
+      "measured_videos": 61
     },
     "facebook": {
       "winners": [
@@ -29,34 +29,34 @@
   "weights": {
     "series": {
       "school_myths": 0.0755,
-      "mistakes": 0.1009,
+      "mistakes": 0.1003,
       "almost": 0.0873,
       "erased": 0.0575,
       "unsolved": 0.0813,
       "weird_dark": 0.0547,
       "photo_story": 0.0547,
-      "spy_gadgets": 0.0865,
+      "spy_gadgets": 0.0868,
       "animals": 0.0653,
       "secretly_deadly": 0.0489,
       "worst_jobs": 0.0864,
       "forgotten_rules": 0.0575,
-      "behind_legend": 0.0759,
-      "found_by_accident": 0.0677
+      "behind_legend": 0.0762,
+      "found_by_accident": 0.0676
     },
     "region": {
-      "india": 0.1174,
-      "africa": 0.1317,
+      "india": 0.1172,
+      "africa": 0.132,
       "japan": 0.1182,
       "china": 0.1048,
       "russia": 0.1014,
       "middle_east": 0.102,
       "europe": 0.0977,
-      "americas": 0.0939,
+      "americas": 0.0938,
       "asia_pacific": 0.1328
     },
     "duration_variant": {
-      "concise": 0.3756,
-      "story": 0.6244
+      "concise": 0.3748,
+      "story": 0.6252
     }
   },
   "stats": {
@@ -67,7 +67,7 @@
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.777
+        "mean_score": 0.773
       },
       "almost": {
         "n": 3,
@@ -91,7 +91,7 @@
       },
       "spy_gadgets": {
         "n": 4,
-        "mean_score": 0.691
+        "mean_score": 0.693
       },
       "animals": {
         "n": 0,
@@ -111,7 +111,7 @@
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.642
+        "mean_score": 0.647
       },
       "found_by_accident": {
         "n": 7,
@@ -121,11 +121,11 @@
     "region": {
       "india": {
         "n": 11,
-        "mean_score": 0.571
+        "mean_score": 0.57
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.639
+        "mean_score": 0.64
       },
       "japan": {
         "n": 2,
@@ -159,11 +159,11 @@
     "duration_variant": {
       "concise": {
         "n": 33,
-        "mean_score": 0.403
+        "mean_score": 0.402
       },
       "story": {
         "n": 26,
-        "mean_score": 0.607
+        "mean_score": 0.608
       }
     }
   },
