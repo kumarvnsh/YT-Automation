@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T22:07:21.717375+00:00",
+  "updated": "2026-12-25T03:03:39.499638+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did the British Empire Stop Retreating in Iraq?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 60
+      "measured_videos": 59
     },
     "facebook": {
       "winners": [
@@ -20,78 +20,78 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 60,
+  "videos_scored": 59,
   "weights": {
     "series": {
-      "school_myths": 0.0754,
-      "mistakes": 0.1017,
-      "almost": 0.0872,
-      "erased": 0.0574,
-      "unsolved": 0.0811,
-      "weird_dark": 0.0546,
+      "school_myths": 0.0755,
+      "mistakes": 0.1012,
+      "almost": 0.0873,
+      "erased": 0.0575,
+      "unsolved": 0.081,
+      "weird_dark": 0.0547,
       "photo_story": 0.0547,
-      "spy_gadgets": 0.0864,
-      "animals": 0.0656,
-      "secretly_deadly": 0.0487,
-      "worst_jobs": 0.0867,
-      "forgotten_rules": 0.0573,
-      "behind_legend": 0.0757,
-      "found_by_accident": 0.0675
+      "spy_gadgets": 0.0865,
+      "animals": 0.0653,
+      "secretly_deadly": 0.0489,
+      "worst_jobs": 0.0864,
+      "forgotten_rules": 0.0575,
+      "behind_legend": 0.0758,
+      "found_by_accident": 0.0678
     },
     "region": {
-      "india": 0.1175,
+      "india": 0.1178,
       "africa": 0.1317,
-      "japan": 0.1184,
+      "japan": 0.1182,
       "china": 0.1048,
-      "russia": 0.102,
-      "middle_east": 0.1023,
-      "europe": 0.0973,
-      "americas": 0.0932,
+      "russia": 0.1014,
+      "middle_east": 0.102,
+      "europe": 0.0975,
+      "americas": 0.0938,
       "asia_pacific": 0.1328
     },
     "duration_variant": {
-      "concise": 0.3809,
-      "story": 0.6191
+      "concise": 0.3752,
+      "story": 0.6248
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.584
+        "mean_score": 0.588
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.778
+        "mean_score": 0.779
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.721
+        "mean_score": 0.725
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.403
+        "mean_score": 0.407
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.703
+        "mean_score": 0.707
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.367
+        "mean_score": 0.371
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.367
+        "mean_score": 0.371
       },
       "spy_gadgets": {
         "n": 4,
-        "mean_score": 0.686
+        "mean_score": 0.691
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.312
+        "mean_score": 0.317
       },
       "worst_jobs": {
         "n": 3,
-        "mean_score": 0.715
+        "mean_score": 0.717
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.402
+        "mean_score": 0.407
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.635
+        "mean_score": 0.642
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.515
+        "mean_score": 0.52
       }
     },
     "region": {
       "india": {
         "n": 11,
-        "mean_score": 0.568
+        "mean_score": 0.572
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.635
+        "mean_score": 0.639
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.642
+        "mean_score": 0.646
       },
       "china": {
         "n": 1,
-        "mean_score": 0.54
+        "mean_score": 0.549
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.501
+        "mean_score": 0.503
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.475
+        "mean_score": 0.479
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.451
+        "mean_score": 0.457
       },
       "asia_pacific": {
         "n": 5,
-        "mean_score": 0.663
+        "mean_score": 0.667
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 34,
-        "mean_score": 0.408
+        "n": 33,
+        "mean_score": 0.402
       },
       "story": {
         "n": 26,
-        "mean_score": 0.603
+        "mean_score": 0.607
       }
     }
   },
