@@ -17,6 +17,7 @@ import os
 import re
 import json
 import subprocess
+import time
 from pathlib import Path
 
 from .config import Config, env
@@ -1128,6 +1129,11 @@ def render_workers() -> int:
         return 1
 
 
+RENDER_POOL_MIN_SECONDS = 900
+RENDER_POOL_SECONDS_PER_SCENE = 180
+RENDER_POOL_CLOSE_GRACE = 60
+
+
 def _render_parallel(jobs: list[tuple[int, str, float, Path]], fps: int, preset: str, viewport: tuple[int, int],
                      workers: int) -> dict[int, Path | Exception]:
     """Capture several scenes at the same time, each worker with its own Chromium.
@@ -1171,9 +1177,24 @@ def _render_parallel(jobs: list[tuple[int, str, float, Path]], fps: int, preset:
     threads = [threading.Thread(target=work, daemon=True) for _ in range(max(1, min(workers, len(jobs))))]
     for thread in threads:
         thread.start()
-    for thread in threads:
-        thread.join()
-    return results
+    # Don't wait forever on a worker. On 25 Dec every scene was rendered but one worker never returned
+    # (Chromium hung while closing), so the Short sat frozen for hours and missed its slot. Once every
+    # scene has a result, give the workers a short grace to close and then move on; the threads are
+    # daemons, so a stuck one can't keep the run alive. A scene with no result is redone on the main page.
+    deadline = time.monotonic() + max(RENDER_POOL_MIN_SECONDS, RENDER_POOL_SECONDS_PER_SCENE * len(jobs))
+    finished_at = None
+    while any(thread.is_alive() for thread in threads):
+        now = time.monotonic()
+        if len(results) >= len(jobs):
+            finished_at = finished_at or now
+            if now - finished_at > RENDER_POOL_CLOSE_GRACE:
+                print('  ! a render worker did not close; carrying on without it')
+                break
+        elif now > deadline:
+            print('  ! render workers ran out of time; redoing the rest one at a time')
+            break
+        time.sleep(0.5)
+    return dict(results)
 
 
 def render_motion_video(cfg: Config, st: dict, stage: Path, words, duration: float) -> Path:
