@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-25T11:00:46.514005+00:00",
+      "updated": "2026-12-25T12:00:42.780369+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,51 @@
         ]
       },
       "videos": [
+        {
+          "id": "rPxh15doMg0",
+          "title": "Why Did the Flying Tigers Carry Silk Notes Over China?",
+          "description": "The Flying Tigers were American volunteer pilots who fought the Japanese over China in World War Two, and every one of them carried a small square of silk covered in Chinese writing. This Short explains what those silk blood chits said, why pilots needed them, and how one became evidence in the search to identify an American airman who crashed in Hunan in 1944.\n#ww2history #flyingtigers #chinahistory",
+          "tags": [
+            "american volunteer group",
+            "blood chit",
+            "china history",
+            "claire chennault",
+            "did you know",
+            "education",
+            "everyday origins",
+            "flying tigers",
+            "historical facts",
+            "history shorts",
+            "military history",
+            "secret gadgets and spy tricks",
+            "world history",
+            "world war two",
+            "ww2 china",
+            "ww2 pilots"
+          ],
+          "publishedAt": "2026-12-25T11:05:28Z",
+          "thumbnail": "https://i.ytimg.com/vi/rPxh15doMg0/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-05",
+            "end_date": "2026-12-25",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "n23lSLOuVX0",
           "title": "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?",
@@ -195,7 +240,7 @@
           ],
           "publishedAt": "2026-12-24T03:02:52Z",
           "thumbnail": "https://i.ytimg.com/vi/6TEpIgkksuE/mqdefault.jpg",
-          "views": 446,
+          "views": 454,
           "likes": 2,
           "comments": 0,
           "playlist_ids": [],
@@ -2179,50 +2224,6 @@
           "shares": 0,
           "analytics_views": 3,
           "engaged_views": 2,
-          "analytics_period": {
-            "start_date": "2026-12-05",
-            "end_date": "2026-12-25",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "Wz73mfX5KN4",
-          "title": "How Did an Island Two Miles From China Put Nukes on the Table?",
-          "description": "Jinmen, also called Quemoy, is a small island just two miles from the mainland city of Xiamen. In 1954 and 1955 it became the center of a crisis in which Washington weighed options that included nuclear weapons. This History's Almost Moments short explains what eased the crisis before any of those options became necessary.\n#history #china #coldwar\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Chiang Kai-shek: Unknown author, Public domain, via Wikimedia Commons\nPortrait of Dwight D. Eisenhower: White House, Public domain, via Wikimedia Commons\nPortrait of Zhou Enlai: Unknown author, Public domain, via Wikimedia Commons",
-          "tags": [
-            "chiang kai-shek",
-            "china history",
-            "cold war",
-            "did you know",
-            "education",
-            "eisenhower",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history shorts",
-            "history's almost moments",
-            "jinmen",
-            "quemoy",
-            "taiwan strait crisis",
-            "world history",
-            "zhou enlai"
-          ],
-          "publishedAt": "2026-12-05T11:03:48Z",
-          "thumbnail": "https://i.ytimg.com/vi/Wz73mfX5KN4/mqdefault.jpg",
-          "views": 17,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 30.09,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 15.0,
-          "shares": 0,
-          "analytics_views": 17,
-          "engaged_views": 6,
           "analytics_period": {
             "start_date": "2026-12-05",
             "end_date": "2026-12-25",
