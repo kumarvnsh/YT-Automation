@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-25T02:00:43.082881+00:00",
+      "updated": "2026-12-25T03:00:50.707210+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,50 @@
         ]
       },
       "videos": [
+        {
+          "id": "bbw1a9ACTAM",
+          "title": "Who Really Stitched This Mughal Hunting Coat?",
+          "description": "A 17th-century silk hunting coat was made for a man at the Mughal court in India. Its fine stitching points to professional embroiderers from Gujarat, and the Victoria and Albert Museum notes the same workshops may have served export buyers too. Hashtags: #MughalIndia #TextileHistory #HistoryShorts\n\nIllustrations: game-icons.net (CC BY 3.0)",
+          "tags": [
+            "17th century india",
+            "ari embroidery",
+            "behind the legend",
+            "did you know",
+            "education",
+            "everyday origins",
+            "gujarat embroidery",
+            "historical facts",
+            "history shorts",
+            "indian history",
+            "indian textiles",
+            "mughal empire",
+            "mughal india",
+            "victoria and albert museum",
+            "world history"
+          ],
+          "publishedAt": "2026-12-25T02:24:32Z",
+          "thumbnail": "https://i.ytimg.com/vi/bbw1a9ACTAM/mqdefault.jpg",
+          "views": 8,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-04",
+            "end_date": "2026-12-25",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "wqWf-KPLoos",
           "title": "Why Did Cleopatra's Family Ignore Egypt's Own Language?",
@@ -149,7 +193,7 @@
           ],
           "publishedAt": "2026-12-23T23:03:05Z",
           "thumbnail": "https://i.ytimg.com/vi/m8urzUbSIWs/mqdefault.jpg",
-          "views": 1016,
+          "views": 1017,
           "likes": 4,
           "comments": 0,
           "playlist_ids": [],
@@ -2179,50 +2223,6 @@
           "shares": 0,
           "analytics_views": 17,
           "engaged_views": 3,
-          "analytics_period": {
-            "start_date": "2026-12-04",
-            "end_date": "2026-12-25",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "NtQY3K8AFc4",
-          "title": "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
-          "description": "A Swedish chemist created a dazzling new green in the late 1700s, and by the mid-1800s it was a favourite for printing wallpaper. But that colour was made with arsenic. Here's how Victorians learned to test for it, and what a London museum found when it tested an old wallpaper.\n#history #victorian #itwassecretlydeadly",
-          "tags": [
-            "19th century britain",
-            "arsenic wallpaper",
-            "carl wilhelm scheele",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history",
-            "history of colour",
-            "history shorts",
-            "it was secretly deadly",
-            "scheeles green",
-            "v&a museum",
-            "victorian history",
-            "wallpaper history",
-            "world history"
-          ],
-          "publishedAt": "2026-12-04T18:04:05Z",
-          "thumbnail": "https://i.ytimg.com/vi/NtQY3K8AFc4/mqdefault.jpg",
-          "views": 9,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 13.600000000000001,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 6.0,
-          "shares": 0,
-          "analytics_views": 9,
-          "engaged_views": 1,
           "analytics_period": {
             "start_date": "2026-12-04",
             "end_date": "2026-12-25",
