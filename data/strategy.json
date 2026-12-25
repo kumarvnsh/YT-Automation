@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:07:17.772098+00:00",
+  "updated": "2026-12-25T21:07:08.941924+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
         "Why Did the British Empire Stop Retreating in Iraq?"
       ],
-      "measured_videos": 61
+      "measured_videos": 64
     },
     "facebook": {
       "winners": [
@@ -20,78 +20,78 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 59,
+  "videos_scored": 64,
   "weights": {
     "series": {
-      "school_myths": 0.0755,
-      "mistakes": 0.1003,
-      "almost": 0.0873,
-      "erased": 0.0575,
-      "unsolved": 0.0813,
-      "weird_dark": 0.0547,
-      "photo_story": 0.0547,
-      "spy_gadgets": 0.0868,
-      "animals": 0.0653,
-      "secretly_deadly": 0.0489,
-      "worst_jobs": 0.0864,
-      "forgotten_rules": 0.0575,
-      "behind_legend": 0.0762,
-      "found_by_accident": 0.0676
+      "school_myths": 0.0761,
+      "mistakes": 0.0952,
+      "almost": 0.0874,
+      "erased": 0.0584,
+      "unsolved": 0.0811,
+      "weird_dark": 0.0555,
+      "photo_story": 0.0551,
+      "spy_gadgets": 0.0862,
+      "animals": 0.0642,
+      "secretly_deadly": 0.0496,
+      "worst_jobs": 0.0899,
+      "forgotten_rules": 0.0574,
+      "behind_legend": 0.0755,
+      "found_by_accident": 0.0684
     },
     "region": {
-      "india": 0.1172,
-      "africa": 0.132,
-      "japan": 0.1182,
-      "china": 0.1048,
-      "russia": 0.1014,
-      "middle_east": 0.102,
-      "europe": 0.0977,
-      "americas": 0.0938,
-      "asia_pacific": 0.1328
+      "india": 0.117,
+      "africa": 0.1313,
+      "japan": 0.1174,
+      "china": 0.1026,
+      "russia": 0.099,
+      "middle_east": 0.1033,
+      "europe": 0.0981,
+      "americas": 0.0944,
+      "asia_pacific": 0.1368
     },
     "duration_variant": {
-      "concise": 0.3748,
-      "story": 0.6252
+      "concise": 0.3612,
+      "story": 0.6388
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 5,
-        "mean_score": 0.588
+        "mean_score": 0.604
       },
       "mistakes": {
-        "n": 5,
-        "mean_score": 0.773
+        "n": 6,
+        "mean_score": 0.735
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.725
+        "mean_score": 0.742
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.407
+        "mean_score": 0.43
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.711
+        "mean_score": 0.726
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.371
+        "mean_score": 0.393
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.371
+        "mean_score": 0.387
       },
       "spy_gadgets": {
         "n": 4,
-        "mean_score": 0.693
+        "mean_score": 0.702
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.317
+        "mean_score": 0.335
       },
       "worst_jobs": {
-        "n": 3,
-        "mean_score": 0.717
+        "n": 4,
+        "mean_score": 0.732
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.407
+        "mean_score": 0.418
       },
       "behind_legend": {
         "n": 2,
-        "mean_score": 0.647
+        "mean_score": 0.656
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.519
+        "mean_score": 0.534
       }
     },
     "region": {
       "india": {
         "n": 11,
-        "mean_score": 0.57
+        "mean_score": 0.582
       },
       "africa": {
         "n": 8,
-        "mean_score": 0.64
+        "mean_score": 0.652
       },
       "japan": {
         "n": 2,
-        "mean_score": 0.646
+        "mean_score": 0.664
       },
       "china": {
-        "n": 1,
-        "mean_score": 0.549
+        "n": 2,
+        "mean_score": 0.534
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.503
+        "mean_score": 0.523
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.48
+        "mean_score": 0.495
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.457
+        "mean_score": 0.473
       },
       "asia_pacific": {
-        "n": 5,
-        "mean_score": 0.667
+        "n": 6,
+        "mean_score": 0.691
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 33,
-        "mean_score": 0.402
+        "n": 36,
+        "mean_score": 0.392
       },
       "story": {
-        "n": 26,
-        "mean_score": 0.608
+        "n": 28,
+        "mean_score": 0.621
       }
     }
   },
@@ -175,9 +175,9 @@
     "Why Did the British Empire Stop Retreating in Iraq?"
   ],
   "losers": [
-    "Why Does Parliament Still Search for a Plot That Failed?",
-    "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
+    "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector",
+    "Lighting a Christmas Tree With Electricity Once Meant Hiring a Wireman",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
     "Edison Marketed His Phonograph for Office Dictation, Not Music"
   ],
@@ -187,37 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Mature Short (2026-12-12) reports 0 Facebook plays and 0.0s watch time despite fb_insight_status 'available', while yt=186 and ig=108."
-    },
-    {
-      "video_id": "zNnDAV_c8Fs",
-      "platform": "yt",
-      "views": 5,
-      "reason": "yt_pct exactly 0.0 despite 5 YouTube views; likely analytics or export mismatch"
-    },
-    {
-      "video_id": "pfVd4BQUrAM",
-      "platform": "yt",
-      "views": 2,
-      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
-    },
-    {
-      "video_id": "lvrEqGYCv_E",
-      "platform": "yt",
-      "views": 2,
-      "reason": "yt_pct exactly 0.0 despite 2 YouTube views"
-    },
-    {
-      "video_id": "U1riGM13MvQ",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
-    },
-    {
-      "video_id": "ZuRmfRCxKK8",
-      "platform": "yt",
-      "views": 1,
-      "reason": "yt_pct exactly 0.0 despite 1 YouTube view"
+      "reason": "0 Facebook plays and 0.0 watch seconds on a 12 Dec Short (vs 48-276 FB plays on all 46 other Shorts), despite 186 YouTube and 108 Instagram views."
     }
   ]
 }
