@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T03:03:39.499638+00:00",
+  "updated": "2026-12-25T07:04:03.180393+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -7,8 +7,8 @@
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
-        "Why Did the British Empire Stop Retreating in Iraq?",
-        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
+        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
+        "Why Did the British Empire Stop Retreating in Iraq?"
       ],
       "measured_videos": 59
     },
@@ -29,10 +29,10 @@
   "weights": {
     "series": {
       "school_myths": 0.0755,
-      "mistakes": 0.1012,
+      "mistakes": 0.1009,
       "almost": 0.0873,
       "erased": 0.0575,
-      "unsolved": 0.081,
+      "unsolved": 0.0813,
       "weird_dark": 0.0547,
       "photo_story": 0.0547,
       "spy_gadgets": 0.0865,
@@ -40,23 +40,23 @@
       "secretly_deadly": 0.0489,
       "worst_jobs": 0.0864,
       "forgotten_rules": 0.0575,
-      "behind_legend": 0.0758,
-      "found_by_accident": 0.0678
+      "behind_legend": 0.0759,
+      "found_by_accident": 0.0677
     },
     "region": {
-      "india": 0.1178,
+      "india": 0.1174,
       "africa": 0.1317,
       "japan": 0.1182,
       "china": 0.1048,
       "russia": 0.1014,
       "middle_east": 0.102,
-      "europe": 0.0975,
-      "americas": 0.0938,
+      "europe": 0.0977,
+      "americas": 0.0939,
       "asia_pacific": 0.1328
     },
     "duration_variant": {
-      "concise": 0.3752,
-      "story": 0.6248
+      "concise": 0.3756,
+      "story": 0.6244
     }
   },
   "stats": {
@@ -67,7 +67,7 @@
       },
       "mistakes": {
         "n": 5,
-        "mean_score": 0.779
+        "mean_score": 0.777
       },
       "almost": {
         "n": 3,
@@ -79,7 +79,7 @@
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.707
+        "mean_score": 0.711
       },
       "weird_dark": {
         "n": 3,
@@ -115,13 +115,13 @@
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.52
+        "mean_score": 0.519
       }
     },
     "region": {
       "india": {
         "n": 11,
-        "mean_score": 0.572
+        "mean_score": 0.571
       },
       "africa": {
         "n": 8,
@@ -145,7 +145,7 @@
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.479
+        "mean_score": 0.48
       },
       "americas": {
         "n": 6,
@@ -159,7 +159,7 @@
     "duration_variant": {
       "concise": {
         "n": 33,
-        "mean_score": 0.402
+        "mean_score": 0.403
       },
       "story": {
         "n": 26,
@@ -171,8 +171,8 @@
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
     "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
-    "Why Did the British Empire Stop Retreating in Iraq?",
-    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
+    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
+    "Why Did the British Empire Stop Retreating in Iraq?"
   ],
   "losers": [
     "Why Does Parliament Still Search for a Plot That Failed?",
