@@ -636,26 +636,54 @@ def web_prompt(cfg: Config, pillar: str, fmt: str, avoid: list[str], note: str) 
             + '; '.join(avoid[-40:]) + '.\n' + note + SHAPE.replace('SLIDES', str(_slides_for(fmt))) + _growth_note())
 
 
+class PostNotVerified(RuntimeError):
+    """No idea passed the checks. `tried` holds the headlines that failed, so later runs pick other topics."""
+
+    def __init__(self, message: str, tried: list[str]):
+        super().__init__(message)
+        self.tried = tried
+
+
+def failed_topics(rows: list[dict], pillar: str, days: float = 3) -> list[str]:
+    """Headlines of recent ideas that failed their checks. They never got a queue headline, so without this the
+    next run picked the same topic again (25 Dec: Mathf.PingPong failed every hour for a whole evening)."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    topics = []
+    for row in rows:
+        if row.get('pillar') == pillar and row.get('status') == 'failed' and str(row.get('updated') or '') >= cutoff:
+            topics += [str(t) for t in row.get('tried') or [] if t]
+    return topics
+
+
 def find_web_post(cfg: Config, pillar: str, fmt: str, avoid: list[str], attempts: int = 3) -> dict:
-    note, reasons = '', []
+    note, reasons, tried = '', [], []
+    avoid = list(avoid)
     for _ in range(attempts):
         phase('researching', _CURRENT.get('id'), f'{pillar} for a {fmt}')
         post, provider = plan_ai.complete(cfg, 'research', web_prompt(cfg, pillar, fmt, avoid, note), web=True)
         post = _json(post)
         post['provider'] = provider
+        headline = str(post.get('headline') or '').strip()
         sources = verify_sources(cfg, pillar, post, reasons)
         if not sources:
-            note = 'The previous idea failed: its excerpts were not found word for word on approved pages. Choose another.\n'
+            if headline:
+                tried.append(headline)
+                avoid.append(headline)
+            note = (f'The previous idea ("{headline[:80]}") failed: its excerpts were not found word for word on '
+                    'approved pages. Pick a DIFFERENT subject, not a reworded version of it.\n')
             continue
         passages = [{'publisher': s.get('publisher'), 'quote': s.get('excerpt'), 'passage': s['context']} for s in sources]
-        phase('checking', _CURRENT.get('id'), str(post.get('headline') or '')[:120])
+        phase('checking', _CURRENT.get('id'), headline[:120])
         checked = _checked(cfg, post, passages, reasons)
         if not checked:
-            note = 'The previous idea overstated its sources. Choose another.\n'
+            if headline:
+                tried.append(headline)
+                avoid.append(headline)
+            note = f'The previous idea ("{headline[:80]}") overstated its sources. Pick a DIFFERENT subject.\n'
             continue
         checked['verified_sources'] = sources
         return checked
-    raise RuntimeError(f'No {pillar} post could be verified (' + '; '.join(reasons)[-700:] + ')')
+    raise PostNotVerified(f'No {pillar} post could be verified (' + '; '.join(reasons)[-700:] + ')', tried)
 
 
 # ---------------------------------------------------------------- repos (GitHub API, no web search)
@@ -1279,7 +1307,8 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         elif pillar == 'meme':
             post = make_meme(cfg, rows)
         else:
-            post = find_web_post(cfg, pillar, fmt, [r.get('headline', '') for r in rows if r.get('headline')])
+            avoid = [r.get('headline', '') for r in rows if r.get('headline')] + failed_topics(rows, pillar)
+            post = find_web_post(cfg, pillar, fmt, avoid)
         (folder / 'post.json').write_text(json.dumps(post, indent=1, ensure_ascii=False), encoding='utf-8')
         update(post_id, headline=str(post.get('headline'))[:120], body=str(post.get('body'))[:400],
                sources=[{'publisher': s.get('publisher'), 'url': s.get('url')} for s in post.get('verified_sources') or []],
@@ -1303,7 +1332,8 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
         update(post_id, status='waiting_plans', error=str(exc)[:240], retry_at=plan_ai.next_ready_at(cfg))
         raise
     except Exception as exc:
-        update(post_id, status='failed', error=f'{type(exc).__name__}: {exc}'[:900])
+        extra = {'tried': [t[:120] for t in exc.tried][:6]} if isinstance(exc, PostNotVerified) else {}
+        update(post_id, status='failed', error=f'{type(exc).__name__}: {exc}'[:900], **extra)
         raise
 
 

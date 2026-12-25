@@ -59,6 +59,19 @@ def environment(cfg) -> None:
         log('tool environment not loaded:', type(exc).__name__, exc)
 
 
+ALERTS = HOME / 'control' / 'debugandchill-alerts.json'
+ALERT_HOURS = 6
+
+
+def failure_alert_id(exc: BaseException, at: float | None = None) -> str:
+    """One id per kind of failure per 6 hour window: the message up to its first quote or colon, so reworded
+    headlines and changing counts don't count as new failures."""
+    import re
+    kind = re.split(r"[\':]", str(exc), maxsplit=1)[0].strip()[:80]
+    window = int((at if at is not None else time.time()) // (ALERT_HOURS * 3600))
+    return f'make-failed:{type(exc).__name__}:{kind}:{window}'
+
+
 def retry_button(post_id: str) -> list:
     return [('dnc_retry', {'id': post_id}, '🔁 Retry')]
 
@@ -92,8 +105,10 @@ def make(cfg, slot: str = '', pillar: str = '', fmt: str = '', resume: str | Non
         dnc.recover_stuck_making(max_age_seconds=0, reason=f'{type(exc).__name__}: {exc}')
         log('post failed:', type(exc).__name__, exc, kind='error')
         failed = [r for r in dnc.load_queue() if r.get('status') == 'failed']
-        telegram_control.notify(f'❌ Sir, a Debug and Chill post could not be made ({str(exc)[:160]}).',
-                                retry_button(failed[-1]['id']) if failed else None)
+        # The same failure used to arrive every hour (25 Dec: four "No tip post could be verified" alerts in an
+        # evening). Send each kind of failure once per 6 hours; the log and Studio HQ still show every one.
+        telegram_control.notify_once(f'❌ Sir, a Debug and Chill post could not be made ({str(exc)[:160]}).',
+                                     failure_alert_id(exc), ALERTS, retry_button(failed[-1]['id']) if failed else None)
         return 1
     except BaseException as exc:
         dnc.recover_stuck_making(max_age_seconds=0, reason=f'Post creation was interrupted ({type(exc).__name__}).')
