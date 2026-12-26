@@ -720,34 +720,78 @@ def _commit_count(full_name: str) -> int:
     return int(last.group(1)) if last else len(r.json())
 
 
+def _repo_queries(when: datetime, max_age: int, min_stars: int) -> list[str]:
+    """Ordered GitHub search queries from newest/most-starred to wider fallback windows."""
+    d1 = (when - timedelta(days=max_age)).date().isoformat()
+    d2 = (when - timedelta(days=max_age * 3)).date().isoformat()
+    d3 = (when - timedelta(days=max_age * 6)).date().isoformat()
+    half = min(min_stars, max(50, min_stars // 2))
+    third = min(min_stars, max(50, min_stars // 3))
+    queries = [f'created:>{d1} stars:>{min_stars} archived:false fork:false']
+    if half < min_stars:
+        queries.append(f'created:>{d1} stars:{half}..{min_stars} archived:false fork:false')
+    queries.append(f'created:{d2}..{d1} stars:>{min_stars} archived:false fork:false')
+    if half < min_stars:
+        queries.append(f'created:{d2}..{d1} stars:{half}..{min_stars} archived:false fork:false')
+    queries.append(f'created:{d3}..{d2} stars:>{min_stars} archived:false fork:false')
+    if third < min_stars:
+        queries.append(f'created:{d3}..{d2} stars:{third}..{min_stars} archived:false fork:false')
+    return queries
+
+
 def find_repo(cfg: Config, posted: set[str]) -> dict:
     s = settings(cfg).get('repo') or {}
-    since = (datetime.now(timezone.utc) - timedelta(days=int(s.get('max_age_days', 30)))).date().isoformat()
-    query = f"created:>{since} stars:>{int(s.get('min_stars', 300))} archived:false fork:false"
-    items = _gh('/search/repositories', q=query, sort='stars', order='desc', per_page=40).json().get('items') or []
-    reasons = []
-    for repo in items:
-        problem = repo_problem(repo, posted)
-        if problem:
-            reasons.append(f"{repo.get('full_name')}: {problem}")
-            continue
-        try:
-            if _commit_count(repo['full_name']) < int(s.get('min_commits', 10)):
-                reasons.append(f"{repo['full_name']}: too few commits")
-                continue
-            readme = _gh(f"/repos/{repo['full_name']}/readme").json()
-            import base64
-            text = base64.b64decode(readme.get('content') or '').decode('utf-8', errors='replace')
-        except Exception as exc:  # noqa: BLE001
-            reasons.append(f"{repo['full_name']}: {type(exc).__name__}")
-            continue
-        if len(text) < 800 or BLOCKED.search(text[:6000]):
-            reasons.append(f"{repo['full_name']}: README too short or blocked topic")
-            continue
-        return {'full_name': repo['full_name'], 'url': repo['html_url'], 'description': repo['description'],
-                'stars': repo['stargazers_count'], 'forks': repo['forks_count'], 'language': repo.get('language'),
-                'license': repo['license']['spdx_id'], 'created': repo['created_at'], 'readme': text[:14000],
-                'owner_avatar': (repo.get('owner') or {}).get('avatar_url')}
+    max_age = max(1, int(s.get('max_age_days', 30)))
+    min_stars = max(0, int(s.get('min_stars', 300)))
+    min_commits = int(s.get('min_commits', 10))
+    per_page, max_pages = 100, 3
+    reasons, seen = [], set()
+    searched, stop = 0, False
+    for query in _repo_queries(datetime.now(timezone.utc), max_age, min_stars):
+        if stop:
+            break
+        for page in range(1, max_pages + 1):
+            params = {'q': query, 'sort': 'stars', 'order': 'desc', 'per_page': per_page}
+            if page > 1:
+                params['page'] = page
+            try:
+                items = _gh('/search/repositories', **params).json().get('items') or []
+            except Exception as exc:  # noqa: BLE001 - fallback search failure keeps earlier reasons
+                if searched == 0:
+                    raise
+                reasons.append(f'search stopped ({type(exc).__name__})')
+                stop = True
+                break
+            searched += 1
+            for repo in items:
+                key = str(repo.get('full_name') or '').lower()
+                if key:
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                problem = repo_problem(repo, posted)
+                if problem:
+                    reasons.append(f"{repo.get('full_name')}: {problem}")
+                    continue
+                try:
+                    if _commit_count(repo['full_name']) < min_commits:
+                        reasons.append(f"{repo['full_name']}: too few commits")
+                        continue
+                    readme = _gh(f"/repos/{repo['full_name']}/readme").json()
+                    import base64
+                    text = base64.b64decode(readme.get('content') or '').decode('utf-8', errors='replace')
+                except Exception as exc:  # noqa: BLE001
+                    reasons.append(f"{repo['full_name']}: {type(exc).__name__}")
+                    continue
+                if len(text) < 800 or BLOCKED.search(text[:6000]):
+                    reasons.append(f"{repo['full_name']}: README too short or blocked topic")
+                    continue
+                return {'full_name': repo['full_name'], 'url': repo['html_url'], 'description': repo['description'],
+                        'stars': repo['stargazers_count'], 'forks': repo['forks_count'], 'language': repo.get('language'),
+                        'license': repo['license']['spdx_id'], 'created': repo['created_at'], 'readme': text[:14000],
+                        'owner_avatar': (repo.get('owner') or {}).get('avatar_url')}
+            if len(items) < per_page:
+                break
     raise RuntimeError('No new repo passed the checks (' + '; '.join(reasons)[-600:] + ')')
 
 
