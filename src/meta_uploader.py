@@ -26,6 +26,7 @@ RUPLOAD = "https://rupload.facebook.com/video-upload"
 
 # GitHub Release used purely as an ephemeral public host for the mp4.
 _MEDIA_TAG = "auto-media"
+HOST_RETRY_WAITS = (10, 30, 60)  # seconds between release-asset upload tries
 
 
 # --------------------------------------------------------------------------- #
@@ -77,16 +78,31 @@ def _host_file(path: Path, content_type: str, prefix: str) -> tuple[str, callabl
             "which requires GITHUB_REPOSITORY and GITHUB_TOKEN in the environment "
             "(present in GitHub Actions). Set meta.enabled=false to skip cross-posting."
         )
-    release_id = _ensure_media_release(repo, token)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    asset_name = f"{prefix}_{stamp}{path.suffix}"
     data = video_path.read_bytes()
-    up = requests.post(
-        f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={asset_name}",
-        headers={**_gh_headers(token), "Content-Type": content_type},
-        data=data,
-        timeout=300,
-    )
+    # uploads.github.com sometimes answers a valid upload with a brief 404 or 5xx. One such blip
+    # used to cost a whole Histold slot (25 Dec 23:00 UTC), so retry with a fresh release id and name.
+    for attempt, wait in enumerate(HOST_RETRY_WAITS + (None,)):
+        release_id = _ensure_media_release(repo, token)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        asset_name = f"{prefix}_{stamp}{path.suffix}"
+        try:
+            up = requests.post(
+                f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={asset_name}",
+                headers={**_gh_headers(token), "Content-Type": content_type},
+                data=data,
+                timeout=300,
+            )
+            if wait is not None and (up.status_code == 404 or up.status_code >= 500):
+                print(f"  ! media host answered {up.status_code}; retrying in {wait}s")
+                time.sleep(wait)
+                continue
+        except requests.ConnectionError as exc:
+            if wait is None:
+                raise
+            print(f"  ! media host unreachable ({type(exc).__name__}); retrying in {wait}s")
+            time.sleep(wait)
+            continue
+        break
     up.raise_for_status()
     asset = up.json()
     asset_id = asset["id"]
