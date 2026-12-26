@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-26T14:02:04.251996+00:00",
+  "updated": "2026-12-26T18:02:46.663464+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
-        "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Why Did Japan Turn Back After Sinking an American Carrier?",
-        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
-        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
-        "Why Did the British Empire Stop Retreating in Iraq?"
+        "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
+        "Samurai Japan Paid Someone to Haul This. Who, and Why?",
+        "Why Didn't Japan's Hidden World War Two Bombers Attack?",
+        "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?",
+        "How Did an Island Two Miles From China Put Nukes on the Table?"
       ],
       "measured_videos": 65
     },
@@ -25,160 +25,160 @@
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 64,
+  "videos_scored": 27,
   "weights": {
     "series": {
-      "school_myths": 0.0754,
-      "mistakes": 0.095,
-      "almost": 0.0874,
-      "erased": 0.0577,
-      "unsolved": 0.0816,
-      "weird_dark": 0.0554,
-      "photo_story": 0.0544,
-      "spy_gadgets": 0.089,
-      "animals": 0.0651,
-      "secretly_deadly": 0.049,
-      "worst_jobs": 0.0897,
-      "forgotten_rules": 0.0574,
-      "behind_legend": 0.075,
-      "found_by_accident": 0.0678
+      "school_myths": 0.0656,
+      "mistakes": 0.0656,
+      "almost": 0.0977,
+      "erased": 0.0621,
+      "unsolved": 0.0767,
+      "weird_dark": 0.0559,
+      "photo_story": 0.0656,
+      "spy_gadgets": 0.0823,
+      "animals": 0.0656,
+      "secretly_deadly": 0.0525,
+      "worst_jobs": 0.0858,
+      "forgotten_rules": 0.0753,
+      "behind_legend": 0.0656,
+      "found_by_accident": 0.0836
     },
     "region": {
-      "india": 0.1199,
-      "africa": 0.1297,
-      "japan": 0.1184,
-      "china": 0.1022,
-      "russia": 0.1004,
-      "middle_east": 0.1023,
-      "europe": 0.0974,
-      "americas": 0.0931,
-      "asia_pacific": 0.1366
+      "india": 0.1172,
+      "africa": 0.1129,
+      "japan": 0.1221,
+      "china": 0.121,
+      "russia": 0.0977,
+      "middle_east": 0.0891,
+      "europe": 0.0934,
+      "americas": 0.1193,
+      "asia_pacific": 0.1272
     },
     "duration_variant": {
-      "concise": 0.3606,
-      "story": 0.6394
+      "concise": 0.3463,
+      "story": 0.6537
     }
   },
   "stats": {
     "series": {
       "school_myths": {
-        "n": 5,
-        "mean_score": 0.59
+        "n": 0,
+        "mean_score": null
       },
       "mistakes": {
-        "n": 6,
-        "mean_score": 0.724
+        "n": 0,
+        "mean_score": null
       },
       "almost": {
-        "n": 3,
-        "mean_score": 0.729
+        "n": 2,
+        "mean_score": 0.893
       },
       "erased": {
-        "n": 3,
-        "mean_score": 0.412
+        "n": 1,
+        "mean_score": 0.419
       },
       "unsolved": {
-        "n": 2,
-        "mean_score": 0.718
+        "n": 1,
+        "mean_score": 0.737
       },
       "weird_dark": {
-        "n": 3,
-        "mean_score": 0.382
+        "n": 2,
+        "mean_score": 0.354
       },
       "photo_story": {
-        "n": 3,
-        "mean_score": 0.369
+        "n": 0,
+        "mean_score": null
       },
       "spy_gadgets": {
-        "n": 6,
-        "mean_score": 0.683
+        "n": 1,
+        "mean_score": 0.848
       },
       "animals": {
         "n": 0,
         "mean_score": null
       },
       "secretly_deadly": {
-        "n": 4,
-        "mean_score": 0.321
+        "n": 1,
+        "mean_score": 0.178
       },
       "worst_jobs": {
-        "n": 4,
-        "mean_score": 0.719
+        "n": 1,
+        "mean_score": 0.915
       },
       "forgotten_rules": {
-        "n": 3,
-        "mean_score": 0.408
+        "n": 1,
+        "mean_score": 0.707
       },
       "behind_legend": {
-        "n": 2,
-        "mean_score": 0.634
+        "n": 0,
+        "mean_score": null
       },
       "found_by_accident": {
-        "n": 7,
-        "mean_score": 0.522
+        "n": 4,
+        "mean_score": 0.663
       }
     },
     "region": {
       "india": {
-        "n": 12,
-        "mean_score": 0.585
+        "n": 3,
+        "mean_score": 0.641
       },
       "africa": {
-        "n": 8,
-        "mean_score": 0.636
+        "n": 1,
+        "mean_score": 0.722
       },
       "japan": {
-        "n": 3,
-        "mean_score": 0.626
+        "n": 1,
+        "mean_score": 0.848
       },
       "china": {
-        "n": 2,
-        "mean_score": 0.516
+        "n": 1,
+        "mean_score": 0.833
       },
       "russia": {
         "n": 0,
         "mean_score": null
       },
       "middle_east": {
-        "n": 7,
-        "mean_score": 0.51
+        "n": 2,
+        "mean_score": 0.413
       },
       "europe": {
-        "n": 7,
-        "mean_score": 0.484
+        "n": 2,
+        "mean_score": 0.457
       },
       "americas": {
-        "n": 6,
-        "mean_score": 0.458
+        "n": 3,
+        "mean_score": 0.656
       },
       "asia_pacific": {
-        "n": 6,
-        "mean_score": 0.68
+        "n": 1,
+        "mean_score": 0.915
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 34,
-        "mean_score": 0.385
+        "n": 20,
+        "mean_score": 0.411
       },
       "story": {
-        "n": 30,
-        "mean_score": 0.612
+        "n": 7,
+        "mean_score": 0.753
       }
     }
   },
   "winners": [
-    "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Why Did Japan Turn Back After Sinking an American Carrier?",
-    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
-    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?",
-    "Why Did the British Empire Stop Retreating in Iraq?"
+    "Why Didn't Churchill's Envoy Close a Five-Minute Deal With India?",
+    "Samurai Japan Paid Someone to Haul This. Who, and Why?",
+    "Why Didn't Japan's Hidden World War Two Bombers Attack?",
+    "Ranchers Chased Lost Cattle. What Did They Find on the Cliff?",
+    "How Did an Island Two Miles From China Put Nukes on the Table?"
   ],
   "losers": [
+    "The Washington Monument's Mismatched Stone Has a Political Backstory",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
     "Yosemite Lost a Whole Valley to a Dam, and the Parks Gained a Protector",
     "Lighting a Christmas Tree With Electricity Once Meant Hiring a Wireman",
-    "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
     "Edison Marketed His Phonograph for Office Dictation, Not Music"
   ],
   "method": "Data-driven topic strategist: scores recent editorial Shorts across platforms and",
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Reports 0 Facebook plays and 0.0s watch seconds after 14 days despite available insight status, 186 YT views, and 108 IG views (all other 41 mature Shorts have 48-276 FB plays)."
+      "reason": "Reports 0 fb_plays and 0.0 fb_watch_seconds with fb_insight_status='available' 14 days after upload despite 108 IG and 186 YT views; all other 46 Shorts have 48-276 FB plays."
     }
   ]
 }
