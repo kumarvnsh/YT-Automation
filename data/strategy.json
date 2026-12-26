@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:03:25.074998+00:00",
+  "updated": "2026-12-26T10:02:48.899570+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -28,35 +28,35 @@
   "videos_scored": 65,
   "weights": {
     "series": {
-      "school_myths": 0.0755,
-      "mistakes": 0.0948,
-      "almost": 0.0871,
+      "school_myths": 0.0756,
+      "mistakes": 0.0949,
+      "almost": 0.0872,
       "erased": 0.0581,
       "unsolved": 0.0812,
-      "weird_dark": 0.0554,
-      "photo_story": 0.0549,
+      "weird_dark": 0.0557,
+      "photo_story": 0.0544,
       "spy_gadgets": 0.0889,
-      "animals": 0.0646,
+      "animals": 0.0647,
       "secretly_deadly": 0.0493,
-      "worst_jobs": 0.0895,
+      "worst_jobs": 0.0896,
       "forgotten_rules": 0.0576,
       "behind_legend": 0.0749,
       "found_by_accident": 0.0682
     },
     "region": {
-      "india": 0.1201,
+      "india": 0.1203,
       "africa": 0.1298,
       "japan": 0.1181,
       "china": 0.1022,
-      "russia": 0.0996,
-      "middle_east": 0.1027,
+      "russia": 0.0997,
+      "middle_east": 0.1022,
       "europe": 0.0976,
       "americas": 0.0935,
-      "asia_pacific": 0.1363
+      "asia_pacific": 0.1364
     },
     "duration_variant": {
-      "concise": 0.3571,
-      "story": 0.6429
+      "concise": 0.3577,
+      "story": 0.6423
     }
   },
   "stats": {
@@ -83,11 +83,11 @@
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.387
+        "mean_score": 0.39
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.38
+        "mean_score": 0.374
       },
       "spy_gadgets": {
         "n": 6,
@@ -121,7 +121,7 @@
     "region": {
       "india": {
         "n": 12,
-        "mean_score": 0.59
+        "mean_score": 0.591
       },
       "africa": {
         "n": 8,
@@ -141,7 +141,7 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.516
+        "mean_score": 0.514
       },
       "europe": {
         "n": 7,
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Historical Dec 12 Short records 0 Facebook plays and 0.0 watch seconds with fb_insight_status available despite 186 YouTube views and 108 Instagram views (all other 46 Shorts have 48-276 Facebook play"
+      "reason": "0 plays and 0.0s watch time despite available insight status, 186 YT views, and 108 IG views; all other 46 Shorts have 48-276 FB plays."
     }
   ]
 }
