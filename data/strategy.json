@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T10:04:30.073211+00:00",
+  "updated": "2026-12-27T14:04:04.123525+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 65
+      "measured_videos": 66
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 64
+      "measured_videos": 65
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -32,31 +32,31 @@
       "mistakes": 0.0983,
       "almost": 0.0883,
       "erased": 0.058,
-      "unsolved": 0.0831,
+      "unsolved": 0.0832,
       "weird_dark": 0.0558,
       "photo_story": 0.0544,
       "spy_gadgets": 0.0941,
-      "animals": 0.0665,
+      "animals": 0.0666,
       "secretly_deadly": 0.0491,
-      "worst_jobs": 0.09,
+      "worst_jobs": 0.0901,
       "forgotten_rules": 0.0577,
-      "behind_legend": 0.0636,
-      "found_by_accident": 0.0686
+      "behind_legend": 0.0631,
+      "found_by_accident": 0.0687
     },
     "region": {
-      "india": 0.114,
+      "india": 0.1137,
       "africa": 0.1268,
-      "japan": 0.121,
+      "japan": 0.1211,
       "china": 0.1059,
-      "russia": 0.1025,
-      "middle_east": 0.1031,
-      "europe": 0.0976,
+      "russia": 0.1026,
+      "middle_east": 0.1032,
+      "europe": 0.0977,
       "americas": 0.0925,
-      "asia_pacific": 0.1365
+      "asia_pacific": 0.1366
     },
     "duration_variant": {
-      "concise": 0.3803,
-      "story": 0.6197
+      "concise": 0.381,
+      "story": 0.619
     }
   },
   "stats": {
@@ -111,7 +111,7 @@
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.471
+        "mean_score": 0.466
       },
       "found_by_accident": {
         "n": 7,
@@ -121,7 +121,7 @@
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.548
+        "mean_score": 0.547
       },
       "africa": {
         "n": 9,
@@ -159,7 +159,7 @@
     "duration_variant": {
       "concise": {
         "n": 32,
-        "mean_score": 0.395
+        "mean_score": 0.396
       },
       "story": {
         "n": 33,
