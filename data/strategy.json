@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T06:04:26.368152+00:00",
+  "updated": "2026-12-27T10:04:30.073211+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Mature Short (2026-12-12) reports 0 Facebook plays and 0.0 watch seconds with fb_insight_status available despite 186 lifetime YouTube views and 108 Instagram views, while all 46 other Shorts report 4"
+      "reason": "15-day-old Short reports 0 Facebook plays and 0.0s watch time with status 'available' despite 186 YouTube views, 108 Instagram views, and 48-276 Facebook plays on all other Shorts."
     }
   ]
 }
