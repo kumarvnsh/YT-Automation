@@ -134,5 +134,25 @@ def _summary(stage, st: dict) -> dict:
     }
 
 
+def _arm_hang_trace() -> None:
+    """Print every thread's stack to the run log if a run is still going after HANG_TRACE_SECONDS,
+    then again at the same interval. On 24 and 27 Dec a made-ahead Short went silent for hours
+    after its painted backdrops and only the 5 h timeout freed it, with nothing in the log to say
+    where it was stuck. Windows has no signal to ask a hung process, so it reports on its own.
+    HISTOLD_HANG_TRACE_SECONDS=0 turns it off."""
+    import faulthandler
+    import os
+    try:
+        seconds = int(os.environ.get("HISTOLD_HANG_TRACE_SECONDS", HANG_TRACE_SECONDS))
+    except ValueError:
+        seconds = HANG_TRACE_SECONDS
+    if seconds > 0:
+        faulthandler.dump_traceback_later(seconds, repeat=True, file=sys.stderr)
+
+
+HANG_TRACE_SECONDS = 50 * 60  # a normal Short step finishes well inside this
+
+
 if __name__ == "__main__":
+    _arm_hang_trace()
     raise SystemExit(main())
