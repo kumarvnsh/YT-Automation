@@ -720,13 +720,23 @@ def _commit_count(full_name: str) -> int:
     return int(last.group(1)) if last else len(r.json())
 
 
+def _search_repos(query: str, pages: int, per_page: int = 40):
+    """Search results page by page. Only reading the first page meant every run saw the same top-starred 40 repos;
+    once those were posted or rejected, discovery failed hour after hour (26-27 Dec) while newer repos sat on page 2."""
+    for page in range(1, max(1, pages) + 1):
+        items = _gh('/search/repositories', q=query, sort='stars', order='desc', per_page=per_page,
+                    page=page).json().get('items') or []
+        yield from items
+        if len(items) < per_page:
+            return
+
+
 def find_repo(cfg: Config, posted: set[str]) -> dict:
     s = settings(cfg).get('repo') or {}
     since = (datetime.now(timezone.utc) - timedelta(days=int(s.get('max_age_days', 30)))).date().isoformat()
     query = f"created:>{since} stars:>{int(s.get('min_stars', 300))} archived:false fork:false"
-    items = _gh('/search/repositories', q=query, sort='stars', order='desc', per_page=40).json().get('items') or []
     reasons = []
-    for repo in items:
+    for repo in _search_repos(query, int(s.get('pages', 4))):
         problem = repo_problem(repo, posted)
         if problem:
             reasons.append(f"{repo.get('full_name')}: {problem}")
