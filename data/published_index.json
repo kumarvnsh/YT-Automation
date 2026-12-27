@@ -12440,5 +12440,43 @@
     "production_profile": 2,
     "facebook_id": null,
     "instagram_id": null
+  },
+  {
+    "video_id": "TPxerOJxmWA",
+    "run_id": "52119790561",
+    "stage_dir_name": "20261227_140551_311112_short",
+    "title": "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
+    "published_at": "2026-12-27T14:18:26.580699+00:00",
+    "channel": "histold",
+    "slot": "evening",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": "run-52119790561",
+    "design": "Archive dossier",
+    "workflow": "publish",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "this_week",
+    "editorial_slot": 233,
+    "editorial_region": "china",
+    "editorial_series": "This Week in History",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Ceres was once counted as a planet. So how did astronomers lose one for months?",
+    "duration": 48.925,
+    "production_profile": 2,
+    "facebook_id": "40918952234414858",
+    "instagram_id": "17903629077654560"
   }
 ]
