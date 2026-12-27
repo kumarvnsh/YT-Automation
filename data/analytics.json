@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-27T03:00:40.729091+00:00",
+      "updated": "2026-12-27T04:00:51.206288+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,52 @@
       },
       "videos": [
         {
+          "id": "jaJ0tuAvpL0",
+          "title": "What Happened After Ethiopia's Emperor Wrote to Queen Victoria?",
+          "description": "Emperor Tewodros II of Ethiopia wrote to Queen Victoria twice, in 1857 and 1862, asking for British military help, and neither letter was answered. This Short follows how that silence fed into a hostage crisis and a British and Indian expedition to his fortress at Maqdala in 1868. It was a documented diplomatic failure, not the only cause of the war, and it shows how one missing reply can matter.\n#history #ethiopia #queenvictoria\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Queen Victoria: Alexander Bassano, Public domain, via Wikimedia Commons",
+          "tags": [
+            "1868",
+            "british empire",
+            "did you know",
+            "diplomacy",
+            "education",
+            "ethiopia",
+            "ethiopian history",
+            "everyday origins",
+            "historical facts",
+            "history",
+            "history shorts",
+            "maqdala",
+            "mistakes that changed history",
+            "queen victoria",
+            "tewodros ii",
+            "victorian era",
+            "world history"
+          ],
+          "publishedAt": "2026-12-27T03:04:52Z",
+          "thumbnail": "https://i.ytimg.com/vi/jaJ0tuAvpL0/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-06",
+            "end_date": "2026-12-27",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
+        {
           "id": "nkUzVi73EQU",
           "title": "Worst Jobs in History: Who Really Caught Russian Alaska's Furs?",
           "description": "Before Alaska was American, it was Russian, and its settlements were paid for with sea otter furs. This Worst Jobs in History short looks at who actually caught those furs, and whether they had any choice. It is the story of the Unangax\u0302 people of the Aleutian Islands and the Russian-American Company that depended on their skill.\n#history #alaska #worstjobsinhistory",
@@ -59,7 +105,7 @@
           ],
           "publishedAt": "2026-12-26T23:03:34Z",
           "thumbnail": "https://i.ytimg.com/vi/nkUzVi73EQU/mqdefault.jpg",
-          "views": 63,
+          "views": 60,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -105,7 +151,7 @@
           ],
           "publishedAt": "2026-12-26T11:06:22Z",
           "thumbnail": "https://i.ytimg.com/vi/8hraFK6cL7U/mqdefault.jpg",
-          "views": 98,
+          "views": 101,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -2174,53 +2220,6 @@
           "shares": 0,
           "analytics_views": 17,
           "engaged_views": 6,
-          "analytics_period": {
-            "start_date": "2026-12-06",
-            "end_date": "2026-12-27",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "HSfUL6t9NS4",
-          "title": "What Was Really in the Glow of 1920s Watches?",
-          "description": "Glow-in-the-dark watch dials were painted by young women in Orange, New Jersey, who shaped each brush tip between their lips. They were told the radium in the paint was safe, but former painters fell ill and began suing in 1923. Their case showed that radiation harms people and later shaped safety rules for atomic workers. Sources: U.S. National Archives (The Text Message blog, 'The Radium Girls at the National Archives') and U.S. National Park Service (B Reactor Health Physics Exhibit).\n#history #radiumgirls #itwassecretlydeadly\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "1920s",
-            "american history",
-            "did you know",
-            "education",
-            "everyday origins",
-            "glow in the dark",
-            "historical facts",
-            "history",
-            "history shorts",
-            "it was secretly deadly",
-            "manhattan project",
-            "new jersey",
-            "orange new jersey",
-            "radium",
-            "radium girls",
-            "science history",
-            "watch dials",
-            "workplace safety",
-            "world history"
-          ],
-          "publishedAt": "2026-12-06T11:03:19Z",
-          "thumbnail": "https://i.ytimg.com/vi/HSfUL6t9NS4/mqdefault.jpg",
-          "views": 201,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 24.07,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 6.0,
-          "shares": 0,
-          "analytics_views": 201,
-          "engaged_views": 13,
           "analytics_period": {
             "start_date": "2026-12-06",
             "end_date": "2026-12-27",
