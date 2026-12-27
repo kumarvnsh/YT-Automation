@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-27T05:01:04.271681+00:00",
+      "updated": "2026-12-27T06:00:46.777241+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -57,7 +57,7 @@
             "world history",
             "world war two"
           ],
-          "publishedAt": "2026-12-27T05:00:29Z",
+          "publishedAt": "2026-12-27T05:01:26Z",
           "thumbnail": "https://i.ytimg.com/vi/Ou1p-Ob3Eo0/mqdefault.jpg",
           "views": 0,
           "likes": 0,
@@ -197,7 +197,7 @@
           ],
           "publishedAt": "2026-12-26T11:06:22Z",
           "thumbnail": "https://i.ytimg.com/vi/8hraFK6cL7U/mqdefault.jpg",
-          "views": 98,
+          "views": 102,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
