@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-27T18:07:39.837788+00:00",
+  "updated": "2026-12-28T00:02:39.379145+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Why Did a Spy's Prayer Beads Stop at 100?",
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
+        "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 63
+      "measured_videos": 62
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -28,70 +28,70 @@
   "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0727,
-      "mistakes": 0.0985,
-      "almost": 0.0887,
-      "erased": 0.0585,
-      "unsolved": 0.0839,
-      "weird_dark": 0.0566,
-      "photo_story": 0.0554,
-      "spy_gadgets": 0.0943,
-      "animals": 0.0673,
-      "secretly_deadly": 0.0425,
-      "worst_jobs": 0.0906,
-      "forgotten_rules": 0.0582,
-      "behind_legend": 0.0637,
-      "found_by_accident": 0.0692
+      "school_myths": 0.0734,
+      "mistakes": 0.0947,
+      "almost": 0.0877,
+      "erased": 0.0563,
+      "unsolved": 0.0838,
+      "weird_dark": 0.0556,
+      "photo_story": 0.055,
+      "spy_gadgets": 0.0926,
+      "animals": 0.0676,
+      "secretly_deadly": 0.0416,
+      "worst_jobs": 0.0882,
+      "forgotten_rules": 0.0571,
+      "behind_legend": 0.0801,
+      "found_by_accident": 0.0663
     },
     "region": {
-      "india": 0.1151,
-      "africa": 0.1179,
-      "japan": 0.1223,
-      "china": 0.1065,
-      "russia": 0.104,
-      "middle_east": 0.1053,
-      "europe": 0.0985,
-      "americas": 0.0929,
-      "asia_pacific": 0.1374
+      "india": 0.1247,
+      "africa": 0.1184,
+      "japan": 0.1201,
+      "china": 0.1075,
+      "russia": 0.1051,
+      "middle_east": 0.1022,
+      "europe": 0.0965,
+      "americas": 0.0897,
+      "asia_pacific": 0.1359
     },
     "duration_variant": {
-      "concise": 0.3816,
-      "story": 0.6184
+      "concise": 0.3695,
+      "story": 0.6305
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.543
+        "mean_score": 0.546
       },
       "mistakes": {
         "n": 6,
-        "mean_score": 0.723
+        "mean_score": 0.695
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.711
+        "mean_score": 0.698
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.399
+        "mean_score": 0.369
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.709
+        "mean_score": 0.702
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.376
+        "mean_score": 0.36
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.36
+        "mean_score": 0.353
       },
       "spy_gadgets": {
-        "n": 6,
-        "mean_score": 0.696
+        "n": 7,
+        "mean_score": 0.673
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.218
+        "mean_score": 0.204
       },
       "worst_jobs": {
         "n": 4,
-        "mean_score": 0.7
+        "mean_score": 0.677
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.395
+        "mean_score": 0.379
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.465
+        "mean_score": 0.612
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.515
+        "mean_score": 0.49
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.546
+        "mean_score": 0.578
       },
       "africa": {
         "n": 9,
-        "mean_score": 0.563
+        "mean_score": 0.559
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.622
+        "mean_score": 0.599
       },
       "china": {
-        "n": 2,
-        "mean_score": 0.521
+        "n": 3,
+        "mean_score": 0.516
       },
       "russia": {
         "n": 0,
@@ -141,37 +141,37 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.506
+        "mean_score": 0.486
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.472
+        "mean_score": 0.456
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.439
+        "mean_score": 0.415
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.66
+        "mean_score": 0.647
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 30,
-        "mean_score": 0.394
+        "n": 29,
+        "mean_score": 0.38
       },
       "story": {
-        "n": 33,
-        "mean_score": 0.58
+        "n": 34,
+        "mean_score": 0.585
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Why Did Japan Turn Back After Sinking an American Carrier?",
     "Why Did a Spy's Prayer Beads Stop at 100?",
     "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
+    "Why Did Japan Turn Back After Sinking an American Carrier?",
     "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
   ],
   "losers": [
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "15-day-old Short reports 0 Facebook plays and 0.0s watch time with status 'available' despite 186 YouTube views, 108 Instagram views, and 48-276 Facebook plays on all other Shorts."
+      "reason": "0 FB plays and 0.0 watch seconds with insight_status available while YT 186 and IG 108; every other Short shows 48-276 FB plays"
     }
   ]
 }
