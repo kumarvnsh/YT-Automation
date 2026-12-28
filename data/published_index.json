@@ -12554,5 +12554,43 @@
     "production_profile": 2,
     "facebook_id": "4727416884164581",
     "instagram_id": "18001763295061637"
+  },
+  {
+    "video_id": "tZtyKNfPYkE",
+    "run_id": "",
+    "stage_dir_name": "20261228_143009_206639_short",
+    "title": "Why Does America's Anthem Lead Back to India?",
+    "published_at": "2026-12-28T11:03:13.874353+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Split-screen comparison",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "spy_gadgets",
+    "editorial_slot": 236,
+    "editorial_region": "india",
+    "editorial_series": "Secret Gadgets and Spy Tricks",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "The Star-Spangled Banner remembers British rockets. Why does their history lead back to India?",
+    "duration": 44.489958,
+    "production_profile": 2,
+    "facebook_id": "1188359444169480",
+    "instagram_id": "18392466364237686"
   }
 ]
