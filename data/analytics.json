@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-28T03:00:50.563422+00:00",
+      "updated": "2026-12-28T04:00:41.836160+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,51 @@
       },
       "videos": [
         {
+          "id": "QUq3502Vavg",
+          "title": "Animals That Made History: Why Wouldn't Lewis Sell His $20 Dog?",
+          "description": "The Lewis and Clark Expedition had one permanent member who was not human: Seaman, a big Newfoundland dog that Meriwether Lewis bought for twenty dollars. When a Shawnee man offered to buy him, Lewis said no. When Watlala men took him near the Columbia River, Lewis sent men to bring him back. This Short explains the dog's documented work on the expedition, using U.S. National Park Service sources.\n#lewisandclark #animalhistory #historyshorts\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Meriwether Lewis: Charles Willson Peale, Public domain, via Wikimedia Commons",
+          "tags": [
+            "american history",
+            "animals that made history",
+            "columbia river",
+            "did you know",
+            "education",
+            "everyday origins",
+            "famous dogs",
+            "historical facts",
+            "history shorts",
+            "lewis and clark",
+            "lewis and clark expedition",
+            "meriwether lewis",
+            "national park service",
+            "newfoundland dog",
+            "seaman the dog",
+            "world history"
+          ],
+          "publishedAt": "2026-12-28T03:04:01Z",
+          "thumbnail": "https://i.ytimg.com/vi/QUq3502Vavg/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-08",
+            "end_date": "2026-12-28",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
+        {
           "id": "8vCal6ky9QE",
           "title": "Myths You Learned in School: Did King Cnut Really Command the Tide?",
           "description": "King Cnut, the Scandinavian conqueror who ruled England from 1016, is best known for ordering the sea to stop. The trouble is that no record from his lifetime mentions it. This video traces where the famous tide story first appears, and what its earliest version was trying to say. Follow for more surprising world history.\n#history #vikings #mythbusting\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Cnut: Unknown author, Public domain, via Wikimedia Commons",
@@ -59,8 +104,8 @@
           ],
           "publishedAt": "2026-12-27T23:03:51Z",
           "thumbnail": "https://i.ytimg.com/vi/8vCal6ky9QE/mqdefault.jpg",
-          "views": 4,
-          "likes": 0,
+          "views": 11,
+          "likes": 1,
           "comments": 0,
           "playlist_ids": [],
           "playlists": [],
@@ -241,7 +286,7 @@
           ],
           "publishedAt": "2026-12-26T23:03:34Z",
           "thumbnail": "https://i.ytimg.com/vi/nkUzVi73EQU/mqdefault.jpg",
-          "views": 147,
+          "views": 151,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2178,49 +2223,6 @@
           "shares": 0,
           "analytics_views": 179,
           "engaged_views": 43,
-          "analytics_period": {
-            "start_date": "2026-12-08",
-            "end_date": "2026-12-28",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "tFJlpM__wr8",
-          "title": "Why Won't the Library of Congress Call Gutenberg's Bible the First?",
-          "description": "Gutenberg's Bible is often called the first printed book, but the Library of Congress carefully avoids saying so. This short follows the clue in its wording east to Korea, to a book called Jikji printed in Cheongju in 1377. It's part of our Myths You Learned in School series, built on the Library of Congress's own exhibit and preservation research.\n#history #korea #mythsyoulearnedinschool\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Johannes Gutenberg: Unknown, Public domain, via Wikimedia Commons",
-          "tags": [
-            "cheongju",
-            "did you know",
-            "education",
-            "everyday origins",
-            "goryeo korea",
-            "gutenberg bible",
-            "historical facts",
-            "history shorts",
-            "jikji",
-            "korea history",
-            "library of congress",
-            "movable metal type",
-            "myths you learned in school",
-            "printing history",
-            "world history"
-          ],
-          "publishedAt": "2026-12-08T11:04:04Z",
-          "thumbnail": "https://i.ytimg.com/vi/tFJlpM__wr8/mqdefault.jpg",
-          "views": 9,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 80.23,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 45.0,
-          "shares": 0,
-          "analytics_views": 9,
-          "engaged_views": 2,
           "analytics_period": {
             "start_date": "2026-12-08",
             "end_date": "2026-12-28",
