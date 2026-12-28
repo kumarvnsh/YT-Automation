@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-28T00:00:53.905526+00:00",
+      "updated": "2026-12-28T01:00:44.160221+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -59,7 +59,7 @@
           ],
           "publishedAt": "2026-12-27T23:03:51Z",
           "thumbnail": "https://i.ytimg.com/vi/8vCal6ky9QE/mqdefault.jpg",
-          "views": 0,
+          "views": 4,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -72,12 +72,12 @@
           },
           "analytics_status": "no_row",
           "unavailable_metrics": {
-            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
           }
         },
         {
@@ -103,7 +103,7 @@
           ],
           "publishedAt": "2026-12-27T14:18:53Z",
           "thumbnail": "https://i.ytimg.com/vi/TPxerOJxmWA/mqdefault.jpg",
-          "views": 35,
+          "views": 41,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -241,7 +241,7 @@
           ],
           "publishedAt": "2026-12-26T23:03:34Z",
           "thumbnail": "https://i.ytimg.com/vi/nkUzVi73EQU/mqdefault.jpg",
-          "views": 137,
+          "views": 149,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -287,7 +287,7 @@
           ],
           "publishedAt": "2026-12-26T11:06:22Z",
           "thumbnail": "https://i.ytimg.com/vi/8hraFK6cL7U/mqdefault.jpg",
-          "views": 115,
+          "views": 116,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -333,7 +333,7 @@
           ],
           "publishedAt": "2026-12-26T03:05:21Z",
           "thumbnail": "https://i.ytimg.com/vi/LBzj4nXVV6A/mqdefault.jpg",
-          "views": 98,
+          "views": 100,
           "likes": 2,
           "comments": 0,
           "playlist_ids": [],
@@ -985,7 +985,7 @@
           ],
           "publishedAt": "2026-12-20T03:47:22Z",
           "thumbnail": "https://i.ytimg.com/vi/LMydUQew6aw/mqdefault.jpg",
-          "views": 554,
+          "views": 555,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -1279,7 +1279,7 @@
           ],
           "publishedAt": "2026-12-17T23:28:40Z",
           "thumbnail": "https://i.ytimg.com/vi/19iJr1BqWUY/mqdefault.jpg",
-          "views": 414,
+          "views": 415,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
