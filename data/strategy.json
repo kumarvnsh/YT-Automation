@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:04:59.474058+00:00",
+  "updated": "2026-12-28T20:07:24.691432+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Why Did the British Empire Stop Retreating in Iraq?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     },
     "facebook": {
       "winners": [
@@ -20,78 +20,78 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 63
+      "measured_videos": 62
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 63,
+  "videos_scored": 62,
   "weights": {
     "series": {
-      "school_myths": 0.075,
+      "school_myths": 0.0747,
       "mistakes": 0.0962,
-      "almost": 0.0885,
-      "erased": 0.0573,
-      "unsolved": 0.0839,
-      "weird_dark": 0.0559,
-      "photo_story": 0.0553,
-      "spy_gadgets": 0.0945,
-      "animals": 0.0679,
+      "almost": 0.0886,
+      "erased": 0.057,
+      "unsolved": 0.0842,
+      "weird_dark": 0.056,
+      "photo_story": 0.0555,
+      "spy_gadgets": 0.0944,
+      "animals": 0.0683,
       "secretly_deadly": 0.0417,
-      "worst_jobs": 0.0892,
+      "worst_jobs": 0.0891,
       "forgotten_rules": 0.0548,
-      "behind_legend": 0.0809,
+      "behind_legend": 0.0806,
       "found_by_accident": 0.0588
     },
     "region": {
-      "india": 0.1278,
+      "india": 0.1275,
       "africa": 0.1227,
       "japan": 0.1239,
-      "china": 0.1021,
-      "russia": 0.1069,
-      "middle_east": 0.1056,
+      "china": 0.1018,
+      "russia": 0.1077,
+      "middle_east": 0.106,
       "europe": 0.0992,
-      "americas": 0.0917,
+      "americas": 0.0912,
       "asia_pacific": 0.12
     },
     "duration_variant": {
-      "concise": 0.3876,
-      "story": 0.6124
+      "concise": 0.3917,
+      "story": 0.6083
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.555
+        "mean_score": 0.55
       },
       "mistakes": {
         "n": 6,
-        "mean_score": 0.701
+        "mean_score": 0.697
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.701
+        "mean_score": 0.696
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.378
+        "mean_score": 0.371
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.699
+        "mean_score": 0.696
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.361
+        "mean_score": 0.359
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.354
+        "mean_score": 0.352
       },
       "spy_gadgets": {
         "n": 7,
-        "mean_score": 0.681
+        "mean_score": 0.677
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.202
+        "mean_score": 0.2
       },
       "worst_jobs": {
         "n": 4,
-        "mean_score": 0.681
+        "mean_score": 0.676
       },
       "forgotten_rules": {
         "n": 4,
-        "mean_score": 0.366
+        "mean_score": 0.363
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.614
+        "mean_score": 0.608
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.426
+        "mean_score": 0.423
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.581
+        "mean_score": 0.576
       },
       "africa": {
         "n": 9,
-        "mean_score": 0.568
+        "mean_score": 0.564
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.609
+        "mean_score": 0.604
       },
       "china": {
         "n": 4,
-        "mean_score": 0.471
+        "mean_score": 0.465
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.494
+        "mean_score": 0.492
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.461
+        "mean_score": 0.458
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.418
+        "mean_score": 0.412
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.564
+        "mean_score": 0.56
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 28,
-        "mean_score": 0.393
+        "n": 27,
+        "mean_score": 0.395
       },
       "story": {
         "n": 35,
-        "mean_score": 0.568
+        "mean_score": 0.564
       }
     }
   },
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Historical Short (2026-12-12T14:16 UTC) shows 0 lifetime Facebook plays and 0.0 watch seconds with fb_insight_status available, while recording 186 YouTube views and 108 Instagram views (all 46 other "
+      "reason": "0 lifetime Facebook plays and 0.0s watch seconds despite fb_insight_status 'available', while YouTube has 186 views (66.73% viewed), Instagram has 108 views, and all 46 other Shorts in the 50-video sn"
     }
   ]
 }
