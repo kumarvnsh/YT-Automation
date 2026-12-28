@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T12:03:30.276732+00:00",
+  "updated": "2026-12-28T16:04:59.474058+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -8,7 +8,7 @@
         "Why Did a Spy's Prayer Beads Stop at 100?",
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
-        "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
+        "Why Did the British Empire Stop Retreating in Iraq?"
       ],
       "measured_videos": 64
     },
@@ -28,54 +28,54 @@
   "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0736,
-      "mistakes": 0.0952,
-      "almost": 0.0881,
-      "erased": 0.0564,
-      "unsolved": 0.084,
-      "weird_dark": 0.0555,
-      "photo_story": 0.055,
-      "spy_gadgets": 0.0931,
-      "animals": 0.068,
-      "secretly_deadly": 0.0414,
-      "worst_jobs": 0.0886,
-      "forgotten_rules": 0.0541,
-      "behind_legend": 0.0803,
-      "found_by_accident": 0.0667
+      "school_myths": 0.075,
+      "mistakes": 0.0962,
+      "almost": 0.0885,
+      "erased": 0.0573,
+      "unsolved": 0.0839,
+      "weird_dark": 0.0559,
+      "photo_story": 0.0553,
+      "spy_gadgets": 0.0945,
+      "animals": 0.0679,
+      "secretly_deadly": 0.0417,
+      "worst_jobs": 0.0892,
+      "forgotten_rules": 0.0548,
+      "behind_legend": 0.0809,
+      "found_by_accident": 0.0588
     },
     "region": {
-      "india": 0.1255,
-      "africa": 0.1197,
-      "japan": 0.1216,
-      "china": 0.0995,
-      "russia": 0.1063,
-      "middle_east": 0.1034,
-      "europe": 0.0969,
-      "americas": 0.0899,
-      "asia_pacific": 0.1371
+      "india": 0.1278,
+      "africa": 0.1227,
+      "japan": 0.1239,
+      "china": 0.1021,
+      "russia": 0.1069,
+      "middle_east": 0.1056,
+      "europe": 0.0992,
+      "americas": 0.0917,
+      "asia_pacific": 0.12
     },
     "duration_variant": {
-      "concise": 0.3791,
-      "story": 0.6209
+      "concise": 0.3876,
+      "story": 0.6124
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.544
+        "mean_score": 0.555
       },
       "mistakes": {
         "n": 6,
-        "mean_score": 0.694
+        "mean_score": 0.701
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.696
+        "mean_score": 0.701
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.366
+        "mean_score": 0.378
       },
       "unsolved": {
         "n": 2,
@@ -83,15 +83,15 @@
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.356
+        "mean_score": 0.361
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.349
+        "mean_score": 0.354
       },
       "spy_gadgets": {
         "n": 7,
-        "mean_score": 0.671
+        "mean_score": 0.681
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.198
+        "mean_score": 0.202
       },
       "worst_jobs": {
         "n": 4,
-        "mean_score": 0.676
+        "mean_score": 0.681
       },
       "forgotten_rules": {
         "n": 4,
-        "mean_score": 0.357
+        "mean_score": 0.366
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.608
+        "mean_score": 0.614
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.49
+        "mean_score": 0.426
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.575
+        "mean_score": 0.581
       },
       "africa": {
         "n": 9,
-        "mean_score": 0.559
+        "mean_score": 0.568
       },
       "japan": {
         "n": 3,
-        "mean_score": 0.599
+        "mean_score": 0.609
       },
       "china": {
         "n": 4,
-        "mean_score": 0.458
+        "mean_score": 0.471
       },
       "russia": {
         "n": 0,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.486
+        "mean_score": 0.494
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.452
+        "mean_score": 0.461
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.41
+        "mean_score": 0.418
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.644
+        "mean_score": 0.564
       }
     },
     "duration_variant": {
       "concise": {
         "n": 28,
-        "mean_score": 0.386
+        "mean_score": 0.393
       },
       "story": {
         "n": 35,
-        "mean_score": 0.575
+        "mean_score": 0.568
       }
     }
   },
@@ -172,7 +172,7 @@
     "Why Did a Spy's Prayer Beads Stop at 100?",
     "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
-    "Why Did a Viking Camp in Canada Hold Nuts That Never Grew There?"
+    "Why Did the British Empire Stop Retreating in Iraq?"
   ],
   "losers": [
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Published 2026-12-12T14:16 UTC with 186 lifetime YouTube views (66.73% viewed) and 108 Instagram views, yet reports 0 Facebook plays and 0.0s watch seconds despite fb_insight_status available (all 45 "
+      "reason": "Historical Short (2026-12-12T14:16 UTC) shows 0 lifetime Facebook plays and 0.0 watch seconds with fb_insight_status available, while recording 186 YouTube views and 108 Instagram views (all 46 other "
     }
   ]
 }
