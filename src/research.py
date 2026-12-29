@@ -377,6 +377,24 @@ FETCH_HEADERS = {
     'Accept': 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5',
     'Accept-Language': 'en-US,en;q=0.9',
 }
+# Wikimedia answers browser-looking scripts with 429 (its User-Agent policy wants a named client with a
+# contact link), so their sites get an honest client name instead of the browser-like one.
+WIKIMEDIA_HEADERS = {**FETCH_HEADERS,
+                     'User-Agent': 'HistoldResearch/1.1 (https://github.com/kumarvnsh/YT-Automation) python-requests'}
+WIKIMEDIA_HOSTS = ('wikipedia.org', 'wikimedia.org', 'wikidata.org', 'wiktionary.org', 'wikisource.org')
+RATE_LIMIT_WAIT_MAX = 20  # seconds; one polite retry after a 429
+
+
+def _fetch_headers(url: str) -> dict:
+    host = (urlparse(url).hostname or '').lower()
+    return WIKIMEDIA_HEADERS if any(host == h or host.endswith('.' + h) for h in WIKIMEDIA_HOSTS) else FETCH_HEADERS
+
+
+def _retry_after(response) -> float:
+    try:
+        return max(1.0, min(float(response.headers.get('Retry-After') or 5), RATE_LIMIT_WAIT_MAX))
+    except ValueError:
+        return 5.0
 
 
 def fetch_error(exc: Exception) -> str:
@@ -388,11 +406,16 @@ def fetch_error(exc: Exception) -> str:
 
 def _fetch_page(cfg, url, limit=24000):
     """`limit` caps the text kept for prompts; None keeps the whole page (exact-quote checks)."""
-    for _ in range(4):
+    rate_limited = False
+    for _ in range(5):
         if not _authority(cfg, url):
             raise ValueError('Direct evidence retrieval requires an approved HTTPS authority')
         with _ipv4_get(url, timeout=(5, 15), allow_redirects=False, stream=True,
-                       headers=FETCH_HEADERS) as response:
+                       headers=_fetch_headers(url)) as response:
+            if response.status_code == 429 and not rate_limited:
+                rate_limited = True
+                time.sleep(_retry_after(response))
+                continue
             if response.status_code in (301, 302, 303, 307, 308):
                 url = urljoin(url, response.headers['Location'])
                 continue
