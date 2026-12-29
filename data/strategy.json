@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T11:04:06.354494+00:00",
+  "updated": "2026-12-29T15:06:33.935384+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
         "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?"
       ],
-      "measured_videos": 63
+      "measured_videos": 64
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
       ],
-      "measured_videos": 62
+      "measured_videos": 63
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -28,50 +28,50 @@
   "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0746,
-      "mistakes": 0.0926,
-      "almost": 0.0892,
-      "erased": 0.0557,
-      "unsolved": 0.0853,
-      "weird_dark": 0.0549,
-      "photo_story": 0.0554,
-      "spy_gadgets": 0.0961,
-      "animals": 0.0698,
-      "secretly_deadly": 0.0459,
-      "worst_jobs": 0.0811,
-      "forgotten_rules": 0.0588,
-      "behind_legend": 0.0827,
-      "found_by_accident": 0.0579
+      "school_myths": 0.0757,
+      "mistakes": 0.0943,
+      "almost": 0.0905,
+      "erased": 0.0559,
+      "unsolved": 0.0751,
+      "weird_dark": 0.0553,
+      "photo_story": 0.056,
+      "spy_gadgets": 0.098,
+      "animals": 0.07,
+      "secretly_deadly": 0.0461,
+      "worst_jobs": 0.082,
+      "forgotten_rules": 0.0592,
+      "behind_legend": 0.0837,
+      "found_by_accident": 0.0583
     },
     "region": {
-      "india": 0.1293,
-      "africa": 0.1221,
-      "japan": 0.1274,
-      "china": 0.1124,
-      "russia": 0.0958,
-      "middle_east": 0.1053,
-      "europe": 0.0989,
-      "americas": 0.0892,
-      "asia_pacific": 0.1195
+      "india": 0.1306,
+      "africa": 0.1238,
+      "japan": 0.1283,
+      "china": 0.1132,
+      "russia": 0.0957,
+      "middle_east": 0.1059,
+      "europe": 0.0923,
+      "americas": 0.0897,
+      "asia_pacific": 0.1205
     },
     "duration_variant": {
-      "concise": 0.3975,
-      "story": 0.6025
+      "concise": 0.3898,
+      "story": 0.6102
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 6,
-        "mean_score": 0.537
+        "mean_score": 0.543
       },
       "mistakes": {
         "n": 7,
-        "mean_score": 0.652
+        "mean_score": 0.66
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.684
+        "mean_score": 0.692
       },
       "erased": {
         "n": 3,
@@ -79,19 +79,19 @@
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.686
+        "mean_score": 0.563
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.332
+        "mean_score": 0.335
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.338
+        "mean_score": 0.343
       },
       "spy_gadgets": {
         "n": 7,
-        "mean_score": 0.674
+        "mean_score": 0.682
       },
       "animals": {
         "n": 0,
@@ -99,41 +99,41 @@
       },
       "secretly_deadly": {
         "n": 5,
-        "mean_score": 0.269
+        "mean_score": 0.27
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.588
+        "mean_score": 0.593
       },
       "forgotten_rules": {
         "n": 4,
-        "mean_score": 0.394
+        "mean_score": 0.396
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.61
+        "mean_score": 0.616
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.406
+        "mean_score": 0.408
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.569
+        "mean_score": 0.574
       },
       "africa": {
         "n": 10,
-        "mean_score": 0.546
+        "mean_score": 0.554
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.59
+        "mean_score": 0.595
       },
       "china": {
         "n": 4,
-        "mean_score": 0.509
+        "mean_score": 0.515
       },
       "russia": {
         "n": 1,
@@ -141,29 +141,29 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.474
+        "mean_score": 0.478
       },
       "europe": {
         "n": 7,
-        "mean_score": 0.443
+        "mean_score": 0.41
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.387
+        "mean_score": 0.39
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.541
+        "mean_score": 0.547
       }
     },
     "duration_variant": {
       "concise": {
         "n": 26,
-        "mean_score": 0.397
+        "mean_score": 0.391
       },
       "story": {
         "n": 37,
-        "mean_score": 0.556
+        "mean_score": 0.562
       }
     }
   },
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Reports 0 Facebook plays and 0.0s watch time with fb_insight_status available despite yt:186 and ig:108, while all 46 other Shorts in the 50-video snapshot report 48-266 Facebook plays."
+      "reason": "Reports fb=0, fb_plays=0, and fb_watch_seconds=0.0 despite fb_insight_status='available', yt=186, and ig=108, whereas all 46 other Shorts in the 50-video window have 48-266 Facebook plays."
     }
   ]
 }
