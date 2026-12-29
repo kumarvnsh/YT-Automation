@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-29T20:00:46.146335+00:00",
+      "updated": "2026-12-29T20:25:16.633153+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -233,7 +233,7 @@
           ],
           "publishedAt": "2026-12-28T03:04:01Z",
           "thumbnail": "https://i.ytimg.com/vi/QUq3502Vavg/mqdefault.jpg",
-          "views": 80,
+          "views": 87,
           "likes": 2,
           "comments": 0,
           "playlist_ids": [],
