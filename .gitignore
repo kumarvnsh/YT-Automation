@@ -43,3 +43,6 @@ histold_reference.wav
 
 # Stray test output (Dec 13: a test drew into the repo root)
 /x.png
+
+# Windows-style paths a test can create when run on Linux
+D:*
