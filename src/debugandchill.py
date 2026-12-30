@@ -1566,7 +1566,7 @@ def publish(cfg: Config, post_id: str) -> dict:
     update(post_id, status='posting', publish_attempted=entry.get('publish_attempted') or now())
     phase('posting', post_id, str(entry.get('headline') or '')[:120])
     results = {k: entry.get(k) for k in ('facebook_id', 'instagram_id')}
-    errors, hosted = [], None
+    errors, hosted, hosted_ig = [], None, None
     try:
         if fmt == 'reel':
             hosted = _host_video(files[0])
@@ -1607,7 +1607,10 @@ def publish(cfg: Config, post_id: str) -> dict:
                 elif fmt == 'carousel':
                     results['instagram_id'] = instagram_carousel(t, page_id, ig_user, v, files, ig_text)
                 else:
-                    results['instagram_id'] = _publish_instagram(t, ig_user, hosted[0], ig_text, v)
+                    # A reel can bring its own Instagram cut, such as one whose ending asks for a comment. Stories and Facebook keep the plain one.
+                    own = Path(entry.get('video_ig') or '')
+                    hosted_ig = _host_video(own) if own.is_file() else None
+                    results['instagram_id'] = _publish_instagram(t, ig_user, (hosted_ig or hosted)[0], ig_text, v)
                 update(post_id, **results)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f'Instagram: {exc}'[:300])
@@ -1615,8 +1618,9 @@ def publish(cfg: Config, post_id: str) -> dict:
             phase('stories', post_id)
             share_stories(t, page_id, ig_user, v, hosted[0], post_id, results)
     finally:
-        if hosted:
-            hosted[1]()
+        for upload in (hosted, hosted_ig):
+            if upload:
+                upload[1]()
     status = 'posted' if not errors else ('partly_posted' if any(results.values()) else 'failed')
     return update(post_id, status=status, posted_at=now() if status != 'failed' else None, error='; '.join(errors) or None, **results)
 
