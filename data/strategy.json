@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T05:02:03.529426+00:00",
+  "updated": "2026-12-30T09:03:14.794098+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -18,7 +18,7 @@
         "Why Did America Turn on Britain and France at Suez?",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
-        "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
+        "Who Built the One Code Japan Never Cracked?"
       ],
       "measured_videos": 63
     }
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Historical Short (2026-12-12) shows 0 Facebook plays and 0.0 watch seconds despite fb_insight_status 'available', ig=108, yt=186, and 48-275 FB plays on all other 46 Shorts."
+      "reason": "Reports 0 Facebook plays and 0.0 watch seconds despite fb_insight_status 'available', while earning 186 YouTube views and 108 Instagram views (the other 46 Shorts in the snapshot have 48-287 Facebook "
     }
   ]
 }
