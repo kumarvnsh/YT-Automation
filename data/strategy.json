@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T13:03:04.606213+00:00",
+  "updated": "2026-12-30T17:03:06.013438+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -186,8 +186,8 @@
     {
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
-      "views": 0,
-      "reason": "0 FB plays and 0.0 watch seconds with insight status 'available' after 18 days while IG shows 108 and YT 186; looks like a missing cross-post or export gap rather than real audience response"
+      "views": 1,
+      "reason": "1 FB play and 0.0 watch seconds vs 108 IG / 186 YT and a ~130-300 FB floor on other Shorts; looks like a failed or mismatched FB cross-post"
     }
   ]
 }
