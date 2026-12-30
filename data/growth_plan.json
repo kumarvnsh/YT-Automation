@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T05:00:13.843931+00:00",
+  "updated": "2026-12-30T01:02:54.326228+00:00",
   "status": "no hour clearly better; holding",
   "hours_utc": [
     3,
@@ -60,7 +60,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "16.6-day-old Short has 186 YT views and 108 IG views but 0 FB plays and 0.0s watch seconds despite fb_insight_status available, unlike every other mature Short (>=48 FB plays)."
+      "reason": "Historical 2026-12-12 Short shows fb=0 and fb_watch_seconds=0.0 despite fb_insight_status='available', ig=108, and yt=186, while all 46 other Shorts have 48-266 FB plays."
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
