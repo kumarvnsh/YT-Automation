@@ -340,7 +340,7 @@ def clear_stale_lock() -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = ap.add_mutually_exclusive_group(required=True)
-    for flag in ('--check', '--make', '--prepare', '--scheduled', '--sync', '--schedule'):
+    for flag in ('--check', '--make', '--prepare', '--scheduled', '--sync', '--schedule', '--comments'):
         group.add_argument(flag, action='store_true')
     group.add_argument('--post')
     group.add_argument('--retry-post')
@@ -368,6 +368,15 @@ def main() -> int:
         out = dnc.sync_analytics(cfg)
         print(f"Facebook {out['facebook']} · Instagram {out['instagram']} · {len(out['posts'])} posts · errors {out['errors']}")
         return 0
+    if args.comments:  # answers people who comment a post's word, such as TAG
+        from src.comment_replies import run as answer_comments
+        out = answer_comments(cfg, log=lambda *parts: log(*parts, kind='warn'))
+        if any(out.values()):
+            log('comments answered:', f"{out['private']} by message, {out['public']} under the comment, {out['failed']} failed")
+        if out['failed']:
+            from src.telegram_control import notify
+            notify('Debug and Chill: someone commented a post\'s word on Instagram and could not be answered. The log has the reason.')
+        return 1 if out['failed'] else 0
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     stale_lock_cleared = False
     for _ in range(90):  # one post is made at a time; a posting request waits its turn
