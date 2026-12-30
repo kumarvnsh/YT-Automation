@@ -795,7 +795,10 @@ def repo_post(cfg: Config, repo: dict, fmt: str) -> dict:
 
 
 def make_repo(cfg: Config, fmt: str, posted: set[str]) -> dict:
-    reasons = []
+    """A repo whose post fails the README check is reported in PostNotVerified.tried, so later runs skip it too.
+    Before, it was skipped only inside this run, and the next hour picked it again (30 Dec: Muse Prompts failed
+    seven runs in a row)."""
+    reasons, tried = [], []
     for _ in range(3):
         phase('researching', _CURRENT.get('id'), 'new repos on GitHub')
         repo = find_repo(cfg, posted)
@@ -808,7 +811,8 @@ def make_repo(cfg: Config, fmt: str, posted: set[str]) -> dict:
             checked['verified_sources'] = [{'publisher': 'GitHub', 'url': repo['url'], 'institution': 'github.com'}]
             return checked
         posted.add(repo['full_name'].lower())
-    raise RuntimeError('No repo post passed the README check (' + '; '.join(reasons)[-500:] + ')')
+        tried.append(repo['full_name'])
+    raise PostNotVerified('No repo post passed the README check (' + '; '.join(reasons)[-500:] + ')', tried)
 
 
 # ---------------------------------------------------------------- memes (trends are inspiration, never copied)
@@ -1313,6 +1317,7 @@ def make_post(cfg: Config, slot: str = '', pillar: str = '', fmt: str = '', resu
             post = saved
         elif pillar == 'repo':
             posted = {str((r.get('repo') or {}).get('full_name') or '').lower() for r in rows}
+            posted |= {t.lower() for t in failed_topics(rows, 'repo')}
             post = make_repo(cfg, fmt, posted)
         elif pillar == 'meme':
             post = make_meme(cfg, rows)
