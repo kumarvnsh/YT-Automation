@@ -120,7 +120,10 @@ def status(cfg=None) -> dict:
     state, now = _load(), time.time()
     out = {}
     for provider in ('claude', 'codex'):
-        used = state['usage'].get(provider, [])
+        # Only calls inside the week count. The file is pruned only when it is saved, so stale entries
+        # could keep a provider "capped" long after its week had moved on (30 Dec: Codex had 593 calls
+        # in the week but 600 in the file, and nothing ran to save it).
+        used = [t for t in state['usage'].get(provider, []) if now - t < WINDOW_WEEK]
         caps = _caps(cfg, provider)
         resting = state['cooldown'].get(provider, 0)
         installed = bool(find_claude() if provider == 'claude' else find_codex())
@@ -159,7 +162,8 @@ def next_ready_at(cfg=None, now: float | None = None) -> float:
     now = now or time.time()
     state, times = _load(), []
     for provider in ('claude', 'codex'):
-        caps, used = _caps(cfg, provider), sorted(state['usage'].get(provider, []))
+        caps = _caps(cfg, provider)
+        used = sorted(t for t in state['usage'].get(provider, []) if now - t < WINDOW_WEEK)
         candidates = [now]
         resting = state['cooldown'].get(provider, 0)
         if resting > now:

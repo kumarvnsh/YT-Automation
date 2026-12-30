@@ -103,6 +103,16 @@ class PlanAI(unittest.TestCase):
             run.assert_not_called()
             qwen.assert_not_called()
 
+    def test_calls_older_than_a_week_do_not_cap_a_provider(self):
+        now = time.time()
+        old = [now - 8 * 86400] * 3  # left in the file because nothing saved it since
+        state = {'usage': {'claude': old + [now - 86400] * 7}, 'cooldown': {}, 'last_error': {}}
+        Path(os.environ['HISTOLD_PLAN_AI_STATE']).write_text(json.dumps(state), encoding='utf-8')
+        info = plan_ai.status(CFG)['claude']
+        self.assertEqual(info['used_week'], 7)
+        self.assertTrue(info['ready'])
+        self.assertLess(plan_ai.next_ready_at(CFG, now), now + 3601)
+
     def test_image_drawn_but_not_copied_is_taken_from_codex_store(self):
         home = Path(self.folder.name) / 'home'
         drawn = home / '.codex' / 'generated_images' / ('0' * 8 + '-0000-0000-0000-' + '0' * 12) / 'exec-1.png'
