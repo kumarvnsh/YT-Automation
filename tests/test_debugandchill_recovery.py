@@ -147,6 +147,11 @@ def test_runner_make_settles_unhandled_making_row_on_error(monkeypatch, tmp_path
     _isolate(monkeypatch, tmp_path)
     runner = _load_runner()
     monkeypatch.setattr(runner, 'LOG', tmp_path / 'control' / 'debugandchill.log')
+    # 29 Dec: without this the failure alert state went to HISTOLD_HOME's default, a relative
+    # "D:\histold/control/..." path inside the repo on Linux CI, which got committed and broke
+    # every Windows checkout (the laptop's hourly git reset) for four hours.
+    alerts = tmp_path / 'control' / 'debugandchill-alerts.json'
+    monkeypatch.setattr(runner, 'ALERTS', alerts)
     monkeypatch.setattr(telegram_control, 'notify', lambda *args, **kwargs: None)
 
     def broken_make_post(cfg, slot='', pillar='', fmt='', resume=None):
@@ -168,3 +173,4 @@ def test_runner_make_settles_unhandled_making_row_on_error(monkeypatch, tmp_path
     row = dnc.find('crashed_making')
     assert row['status'] == 'failed'
     assert 'RuntimeError: renderer crashed' in row['error']
+    assert alerts.is_file()  # the alert state stayed in the test's own folder
