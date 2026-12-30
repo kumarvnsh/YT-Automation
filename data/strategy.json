@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:03:14.794098+00:00",
+  "updated": "2026-12-30T13:03:04.606213+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -25,145 +25,145 @@
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 64,
+  "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0732,
-      "mistakes": 0.1004,
-      "almost": 0.0911,
-      "erased": 0.0549,
-      "unsolved": 0.0747,
+      "school_myths": 0.0727,
+      "mistakes": 0.1006,
+      "almost": 0.0914,
+      "erased": 0.0547,
+      "unsolved": 0.0748,
       "weird_dark": 0.0559,
-      "photo_story": 0.0558,
-      "spy_gadgets": 0.0977,
-      "animals": 0.0569,
+      "photo_story": 0.0562,
+      "spy_gadgets": 0.0979,
+      "animals": 0.0576,
       "secretly_deadly": 0.0478,
-      "worst_jobs": 0.0904,
-      "forgotten_rules": 0.0602,
+      "worst_jobs": 0.0905,
+      "forgotten_rules": 0.0603,
       "behind_legend": 0.0841,
-      "found_by_accident": 0.057
+      "found_by_accident": 0.0556
     },
     "region": {
-      "india": 0.1257,
-      "africa": 0.1222,
-      "japan": 0.1275,
+      "india": 0.1245,
+      "africa": 0.1221,
+      "japan": 0.1279,
       "china": 0.1243,
-      "russia": 0.1141,
-      "middle_east": 0.1023,
+      "russia": 0.1148,
+      "middle_east": 0.1022,
       "europe": 0.0878,
-      "americas": 0.0796,
-      "asia_pacific": 0.1165
+      "americas": 0.0795,
+      "asia_pacific": 0.1169
     },
     "duration_variant": {
-      "concise": 0.387,
-      "story": 0.613
+      "concise": 0.3926,
+      "story": 0.6074
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.51
+        "mean_score": 0.502
       },
       "mistakes": {
         "n": 7,
-        "mean_score": 0.68
+        "mean_score": 0.676
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.677
+        "mean_score": 0.672
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.315
+        "mean_score": 0.307
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.536
+        "mean_score": 0.529
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.327
+        "mean_score": 0.323
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.327
+        "mean_score": 0.325
       },
       "spy_gadgets": {
         "n": 7,
-        "mean_score": 0.665
+        "mean_score": 0.66
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.18
+        "mean_score": 0.186
       },
       "secretly_deadly": {
         "n": 5,
-        "mean_score": 0.279
+        "mean_score": 0.275
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.637
+        "mean_score": 0.631
       },
       "forgotten_rules": {
         "n": 4,
-        "mean_score": 0.393
+        "mean_score": 0.389
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.602
+        "mean_score": 0.595
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.386
+        "mean_score": 0.371
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.562
+        "mean_score": 0.553
       },
       "africa": {
         "n": 10,
-        "mean_score": 0.552
+        "mean_score": 0.547
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.599
+        "mean_score": 0.593
       },
       "china": {
         "n": 5,
-        "mean_score": 0.575
+        "mean_score": 0.568
       },
       "russia": {
         "n": 1,
-        "mean_score": 0.561
+        "mean_score": 0.554
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.466
+        "mean_score": 0.46
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.394
+        "mean_score": 0.39
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.343
+        "mean_score": 0.338
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.534
+        "mean_score": 0.53
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 25,
-        "mean_score": 0.385
+        "n": 24,
+        "mean_score": 0.389
       },
       "story": {
         "n": 39,
-        "mean_score": 0.56
+        "mean_score": 0.555
       }
     }
   },
@@ -175,9 +175,9 @@
     "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?"
   ],
   "losers": [
+    "Why Wear Sacred Writing Beneath Battle Dress?",
     "Why Does Parliament Still Search for a Plot That Failed?",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
-    "Lighting a Christmas Tree With Electricity Once Meant Hiring a Wireman",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
     "What Was Really Hiding in Ancient Egypt's Famous Eyeliner?"
   ],
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 0,
-      "reason": "Reports 0 Facebook plays and 0.0 watch seconds despite fb_insight_status 'available', while earning 186 YouTube views and 108 Instagram views (the other 46 Shorts in the snapshot have 48-287 Facebook "
+      "reason": "0 FB plays and 0.0 watch seconds with insight status 'available' after 18 days while IG shows 108 and YT 186; looks like a missing cross-post or export gap rather than real audience response"
     }
   ]
 }
