@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-30T17:03:06.013438+00:00",
+  "updated": "2026-12-30T21:04:07.132427+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
+        "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
         "Why Did a Spy's Prayer Beads Stop at 100?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
-        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
-        "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?"
+        "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     },
     "facebook": {
       "winners": [
@@ -20,7 +20,7 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Who Built the One Code Japan Never Cracked?"
       ],
-      "measured_videos": 63
+      "measured_videos": 62
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
@@ -28,151 +28,151 @@
   "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0727,
-      "mistakes": 0.1006,
-      "almost": 0.0914,
-      "erased": 0.0547,
-      "unsolved": 0.0748,
-      "weird_dark": 0.0559,
-      "photo_story": 0.0562,
-      "spy_gadgets": 0.0979,
-      "animals": 0.0576,
-      "secretly_deadly": 0.0478,
-      "worst_jobs": 0.0905,
-      "forgotten_rules": 0.0603,
-      "behind_legend": 0.0841,
-      "found_by_accident": 0.0556
+      "school_myths": 0.0742,
+      "mistakes": 0.1014,
+      "almost": 0.0911,
+      "erased": 0.054,
+      "unsolved": 0.0749,
+      "weird_dark": 0.0555,
+      "photo_story": 0.056,
+      "spy_gadgets": 0.0919,
+      "animals": 0.066,
+      "secretly_deadly": 0.0472,
+      "worst_jobs": 0.0898,
+      "forgotten_rules": 0.0601,
+      "behind_legend": 0.0834,
+      "found_by_accident": 0.0545
     },
     "region": {
-      "india": 0.1245,
-      "africa": 0.1221,
-      "japan": 0.1279,
-      "china": 0.1243,
-      "russia": 0.1148,
-      "middle_east": 0.1022,
-      "europe": 0.0878,
-      "americas": 0.0795,
-      "asia_pacific": 0.1169
+      "india": 0.1202,
+      "africa": 0.1211,
+      "japan": 0.1271,
+      "china": 0.1275,
+      "russia": 0.1147,
+      "middle_east": 0.1007,
+      "europe": 0.0903,
+      "americas": 0.0825,
+      "asia_pacific": 0.1159
     },
     "duration_variant": {
-      "concise": 0.3926,
-      "story": 0.6074
+      "concise": 0.4016,
+      "story": 0.5984
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.502
+        "mean_score": 0.508
       },
       "mistakes": {
         "n": 7,
-        "mean_score": 0.676
+        "mean_score": 0.674
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.672
+        "mean_score": 0.661
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.307
+        "mean_score": 0.294
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.529
+        "mean_score": 0.521
       },
       "weird_dark": {
         "n": 3,
-        "mean_score": 0.323
+        "mean_score": 0.312
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.325
+        "mean_score": 0.318
       },
       "spy_gadgets": {
-        "n": 7,
-        "mean_score": 0.66
+        "n": 8,
+        "mean_score": 0.615
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.186
+        "mean_score": 0.357
       },
       "secretly_deadly": {
         "n": 5,
-        "mean_score": 0.275
+        "mean_score": 0.264
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.631
+        "mean_score": 0.62
       },
       "forgotten_rules": {
         "n": 4,
-        "mean_score": 0.389
+        "mean_score": 0.382
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.595
+        "mean_score": 0.583
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.371
+        "mean_score": 0.357
       }
     },
     "region": {
       "india": {
-        "n": 14,
-        "mean_score": 0.553
+        "n": 15,
+        "mean_score": 0.532
       },
       "africa": {
         "n": 10,
-        "mean_score": 0.547
+        "mean_score": 0.538
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.593
+        "mean_score": 0.582
       },
       "china": {
         "n": 5,
-        "mean_score": 0.568
+        "mean_score": 0.577
       },
       "russia": {
         "n": 1,
-        "mean_score": 0.554
+        "mean_score": 0.538
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.46
+        "mean_score": 0.448
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.39
+        "mean_score": 0.399
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.338
+        "mean_score": 0.352
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.53
+        "mean_score": 0.52
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 24,
-        "mean_score": 0.389
+        "n": 23,
+        "mean_score": 0.396
       },
       "story": {
-        "n": 39,
-        "mean_score": 0.555
+        "n": 40,
+        "mean_score": 0.548
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
+    "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
     "Why Did a Spy's Prayer Beads Stop at 100?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
-    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
-    "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?"
+    "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?"
   ],
   "losers": [
     "Why Wear Sacred Writing Beneath Battle Dress?",
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 1,
-      "reason": "1 FB play and 0.0 watch seconds vs 108 IG / 186 YT and a ~130-300 FB floor on other Shorts; looks like a failed or mismatched FB cross-post"
+      "reason": "1 FB play and 1.0s watch on a mature Short while every other Short has ~130-310 plays and this video has 108 IG / 186 YT; looks like a failed or replaced FB cross-post"
     }
   ]
 }
