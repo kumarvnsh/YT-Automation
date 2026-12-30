@@ -801,7 +801,14 @@ def make_repo(cfg: Config, fmt: str, posted: set[str]) -> dict:
     reasons, tried = [], []
     for _ in range(3):
         phase('researching', _CURRENT.get('id'), 'new repos on GitHub')
-        repo = find_repo(cfg, posted)
+        try:
+            repo = find_repo(cfg, posted)
+        except RuntimeError as exc:
+            if not tried:
+                raise
+            # Repos that already failed in this run must still be remembered when no other candidate is left,
+            # or the next hour picks the same ones again.
+            raise PostNotVerified(f'{exc} after the README check failed for ' + ', '.join(tried), tried) from exc
         post = repo_post(cfg, repo, fmt)
         phase('checking', _CURRENT.get('id'), repo['full_name'] + ' against its README')
         passages = [{'publisher': repo['full_name'] + ' README', 'passage': repo['readme']},
