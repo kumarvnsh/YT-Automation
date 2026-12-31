@@ -22,6 +22,7 @@ import re
 import shutil
 import os
 import subprocess
+import sys
 import threading
 import time
 from datetime import datetime
@@ -34,6 +35,23 @@ WINDOW_5H, WINDOW_WEEK = 5 * 3600, 7 * 86400
 DEFAULT_ORDER = ('claude', 'codex', 'qwen')
 DEFAULT_QWEN_FOR = ('assess', 'thumbnail', 'title')
 DEFAULT_CAPS = {'per_5h': 60, 'per_week': 600}
+# Debug and Chill and the fact posts (their runner scripts, or HISTOLD_PLAN_SIDE_JOB=1) stop this many calls short of a
+# plan's weekly cap, so the last part of the week is kept for the Histold videos (31 Dec: they used Codex's
+# whole week overnight and left nothing for the morning Short). Config: local_ai.side_job_reserve.
+DEFAULT_SIDE_RESERVE = 100
+SIDE_JOB_SCRIPTS = ('run_debugandchill.py', 'run_fact_post.py')
+
+
+def _side_reserve(cfg) -> int:
+    flag = os.environ.get('HISTOLD_PLAN_SIDE_JOB')
+    side = flag == '1' if flag in ('0', '1') else Path(sys.argv[0] if sys.argv else '').name in SIDE_JOB_SCRIPTS
+    if not side:
+        return 0
+    value = cfg.get('local_ai.side_job_reserve', DEFAULT_SIDE_RESERVE) if cfg is not None else DEFAULT_SIDE_RESERVE
+    try:
+        return max(0, int(value))
+    except (TypeError, ValueError):
+        return DEFAULT_SIDE_RESERVE
 TIMEOUTS = {'research': 1200, 'scenes': 1800, 'scene_repair': 900}
 NAMES = {'claude': 'claude_plan', 'codex': 'codex_plan', 'qwen': 'qwen_local', 'antigravity': 'antigravity_plan'}
 DEFAULT_AG_MODELS = ('claude-sonnet-5-5-high', 'gemini-4-neon-high')
@@ -131,8 +149,9 @@ def status(cfg=None) -> dict:
                          'used_week': len(used), **caps, 'resting_until': resting if resting > now else None,
                          'last_error': state['last_error'].get(provider)}
         info = out[provider]
+        info['side_reserve'] = _side_reserve(cfg)
         info['ready'] = installed and not info['resting_until'] and info['used_5h'] < caps['per_5h'] \
-            and info['used_week'] < caps['per_week']
+            and info['used_week'] < caps['per_week'] - info['side_reserve']
     out['antigravity'] = _antigravity_status(cfg)
     return out
 
@@ -171,8 +190,9 @@ def next_ready_at(cfg=None, now: float | None = None) -> float:
         recent = [t for t in used if now - t < WINDOW_5H]
         if len(recent) >= caps['per_5h']:
             candidates.append(recent[len(recent) - caps['per_5h']] + WINDOW_5H)
-        if len(used) >= caps['per_week']:
-            candidates.append(used[len(used) - caps['per_week']] + WINDOW_WEEK)
+        week_cap = max(1, caps['per_week'] - _side_reserve(cfg))
+        if len(used) >= week_cap:
+            candidates.append(used[len(used) - week_cap] + WINDOW_WEEK)
         times.append(max(candidates))
     soonest = min(times)
     return soonest if soonest > now else now + 3600
