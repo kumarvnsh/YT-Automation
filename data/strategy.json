@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T01:02:09.415415+00:00",
+  "updated": "2026-12-31T05:01:51.507933+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?"
       ],
-      "measured_videos": 63
+      "measured_videos": 64
     },
     "facebook": {
       "winners": [
@@ -20,70 +20,70 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Who Built the One Code Japan Never Cracked?"
       ],
-      "measured_videos": 62
+      "measured_videos": 63
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 63,
+  "videos_scored": 64,
   "weights": {
     "series": {
-      "school_myths": 0.0735,
-      "mistakes": 0.1008,
-      "almost": 0.0905,
-      "erased": 0.0495,
-      "unsolved": 0.0745,
-      "weird_dark": 0.0661,
-      "photo_story": 0.0556,
-      "spy_gadgets": 0.0914,
-      "animals": 0.0657,
-      "secretly_deadly": 0.0468,
-      "worst_jobs": 0.0891,
-      "forgotten_rules": 0.0597,
+      "school_myths": 0.0742,
+      "mistakes": 0.0948,
+      "almost": 0.0909,
+      "erased": 0.0496,
+      "unsolved": 0.0751,
+      "weird_dark": 0.0665,
+      "photo_story": 0.0558,
+      "spy_gadgets": 0.0925,
+      "animals": 0.0661,
+      "secretly_deadly": 0.047,
+      "worst_jobs": 0.0899,
+      "forgotten_rules": 0.0602,
       "behind_legend": 0.0827,
-      "found_by_accident": 0.054
+      "found_by_accident": 0.0546
     },
     "region": {
-      "india": 0.128,
-      "africa": 0.1211,
-      "japan": 0.1272,
-      "china": 0.1271,
-      "russia": 0.1148,
-      "middle_east": 0.0943,
-      "europe": 0.0901,
-      "americas": 0.0819,
-      "asia_pacific": 0.1155
+      "india": 0.1286,
+      "africa": 0.1225,
+      "japan": 0.1288,
+      "china": 0.1202,
+      "russia": 0.1157,
+      "middle_east": 0.0949,
+      "europe": 0.0908,
+      "americas": 0.0823,
+      "asia_pacific": 0.1161
     },
     "duration_variant": {
-      "concise": 0.4051,
-      "story": 0.5949
+      "concise": 0.409,
+      "story": 0.591
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.505
+        "mean_score": 0.508
       },
       "mistakes": {
-        "n": 7,
-        "mean_score": 0.673
+        "n": 8,
+        "mean_score": 0.632
       },
       "almost": {
         "n": 3,
-        "mean_score": 0.659
+        "mean_score": 0.66
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.271
+        "mean_score": 0.272
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.521
+        "mean_score": 0.525
       },
       "weird_dark": {
         "n": 2,
-        "mean_score": 0.416
+        "mean_score": 0.419
       },
       "photo_story": {
         "n": 3,
@@ -91,79 +91,79 @@
       },
       "spy_gadgets": {
         "n": 8,
-        "mean_score": 0.614
+        "mean_score": 0.619
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.357
+        "mean_score": 0.361
       },
       "secretly_deadly": {
         "n": 5,
-        "mean_score": 0.262
+        "mean_score": 0.263
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.618
+        "mean_score": 0.622
       },
       "forgotten_rules": {
         "n": 4,
-        "mean_score": 0.38
+        "mean_score": 0.384
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.58
+        "mean_score": 0.579
       },
       "found_by_accident": {
         "n": 7,
-        "mean_score": 0.355
+        "mean_score": 0.358
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.56
+        "mean_score": 0.561
       },
       "africa": {
         "n": 10,
-        "mean_score": 0.537
+        "mean_score": 0.542
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.582
+        "mean_score": 0.589
       },
       "china": {
-        "n": 5,
-        "mean_score": 0.575
+        "n": 6,
+        "mean_score": 0.538
       },
       "russia": {
         "n": 1,
-        "mean_score": 0.538
+        "mean_score": 0.545
       },
       "middle_east": {
         "n": 8,
-        "mean_score": 0.419
+        "mean_score": 0.42
       },
       "europe": {
         "n": 8,
-        "mean_score": 0.397
+        "mean_score": 0.4
       },
       "americas": {
         "n": 7,
-        "mean_score": 0.348
+        "mean_score": 0.349
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.517
+        "mean_score": 0.519
       }
     },
     "duration_variant": {
       "concise": {
         "n": 23,
-        "mean_score": 0.399
+        "mean_score": 0.402
       },
       "story": {
-        "n": 40,
-        "mean_score": 0.546
+        "n": 41,
+        "mean_score": 0.543
       }
     }
   },
