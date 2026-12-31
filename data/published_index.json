@@ -12890,5 +12890,43 @@
     "production_profile": 2,
     "facebook_id": "3092950667750661",
     "instagram_id": "17975032218215820"
+  },
+  {
+    "video_id": "IQ26ANFuNGo",
+    "run_id": "",
+    "stage_dir_name": "20270101_023008_950652_short",
+    "title": "Halley's Comet Has One Name. Who Was Watching It Before Him?",
+    "published_at": "2026-12-31T23:05:42.779107+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Illustrated newsreel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261229-2309",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "erased",
+    "editorial_slot": 243,
+    "editorial_region": "middle_east",
+    "editorial_series": "Erased From History",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "Halley's Comet carries one Englishman's name. So who was watching it centuries before he was born?",
+    "duration": 49.489958,
+    "production_profile": 2,
+    "facebook_id": "4518453508415703",
+    "instagram_id": "18043947857888768"
   }
 ]
