@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T05:01:51.507933+00:00",
+  "updated": "2026-12-31T09:01:52.661503+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 1,
-      "reason": "1 FB play and 1.0s watch time while IG 108 and YT 186; peers cluster ~130-310 plays, looks like an export/crosspost fault"
+      "reason": "1 FB play at ~19 days old while IG (108) and YT (186) are normal and peer Shorts get ~200 FB plays; looks like a failed or broken cross-post rather than audience response"
     }
   ]
 }
