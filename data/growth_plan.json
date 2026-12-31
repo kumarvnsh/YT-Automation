@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:04:07.444429+00:00",
+  "updated": "2026-12-31T17:04:58.402915+00:00",
   "status": "no hour clearly better; holding",
   "hours_utc": [
     3,
@@ -60,7 +60,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 1,
-      "reason": "1 FB play and 1.0s watch on a mature Short while every other Short has ~130-310 plays and this video has 108 IG / 186 YT; looks like a failed or replaced FB cross-post"
+      "reason": "1 FB play at ~19 days old while IG (108) and YT (186) are normal and peer Shorts get ~200 FB plays; looks like a failed or broken cross-post rather than audience response"
     }
   ],
   "method": "Growth agent (laptop, daily): picks the UTC publish hours in data/growth_plan.json."
