@@ -113,6 +113,15 @@ class PlanAI(unittest.TestCase):
         self.assertTrue(info['ready'])
         self.assertLess(plan_ai.next_ready_at(CFG, now), now + 3601)
 
+    def test_side_jobs_leave_the_end_of_the_week_for_videos(self):
+        now = time.time()
+        cfg = Config({'local_ai': {'order': ['claude'], 'claude': {'per_5h': 50, 'per_week': 10}, 'side_job_reserve': 3}})
+        state = {'usage': {'claude': [now - 86400] * 8}, 'cooldown': {}, 'last_error': {}}
+        Path(os.environ['HISTOLD_PLAN_AI_STATE']).write_text(json.dumps(state), encoding='utf-8')
+        self.assertTrue(plan_ai.status(cfg)['claude']['ready'])
+        with mock.patch.object(plan_ai.sys, 'argv', ['D:/histold/YT-Automation/scripts/run_debugandchill.py', '--make']):
+            self.assertFalse(plan_ai.status(cfg)['claude']['ready'])
+
     def test_image_drawn_but_not_copied_is_taken_from_codex_store(self):
         home = Path(self.folder.name) / 'home'
         drawn = home / '.codex' / 'generated_images' / ('0' * 8 + '-0000-0000-0000-' + '0' * 12) / 'exec-1.png'
