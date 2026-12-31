@@ -241,6 +241,7 @@ def debugandchill(now: datetime, slot: str, state: dict, dry_run: bool) -> bool:
     if now.timestamp() - float(state.get('debugandchill_sync') or 0) > 3 * 3600:
         modes.append(['--sync'])
         state['debugandchill_sync'] = now.timestamp()
+    modes.append(['--comments'])
     flags = (subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == 'nt' else 0
     for mode in modes:
         cmd = [str(python), str(ROOT / 'scripts' / 'run_debugandchill.py'), *mode]
