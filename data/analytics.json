@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2026-12-31T00:00:43.094179+00:00",
+      "updated": "2026-12-31T01:00:41.322703+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -56,7 +56,7 @@
           ],
           "publishedAt": "2026-12-30T23:03:45Z",
           "thumbnail": "https://i.ytimg.com/vi/KFN43DB8thk/mqdefault.jpg",
-          "views": 0,
+          "views": 1,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -69,12 +69,12 @@
           },
           "analytics_status": "no_row",
           "unavailable_metrics": {
-            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
-            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
           }
         },
         {
@@ -98,7 +98,7 @@
           ],
           "publishedAt": "2026-12-30T11:03:40Z",
           "thumbnail": "https://i.ytimg.com/vi/P8pvQsbmr48/mqdefault.jpg",
-          "views": 124,
+          "views": 125,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -141,7 +141,7 @@
           ],
           "publishedAt": "2026-12-30T03:05:05Z",
           "thumbnail": "https://i.ytimg.com/vi/MWw9nUpk7W4/mqdefault.jpg",
-          "views": 69,
+          "views": 72,
           "likes": 1,
           "comments": 1,
           "playlist_ids": [],
@@ -184,7 +184,7 @@
           ],
           "publishedAt": "2026-12-29T23:04:35Z",
           "thumbnail": "https://i.ytimg.com/vi/YQLSUVxrffE/mqdefault.jpg",
-          "views": 54,
+          "views": 55,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -228,7 +228,7 @@
           ],
           "publishedAt": "2026-12-29T11:03:01Z",
           "thumbnail": "https://i.ytimg.com/vi/J8iJEbQF8OU/mqdefault.jpg",
-          "views": 187,
+          "views": 189,
           "likes": 3,
           "comments": 0,
           "playlist_ids": [],
@@ -272,7 +272,7 @@
           ],
           "publishedAt": "2026-12-29T03:33:50Z",
           "thumbnail": "https://i.ytimg.com/vi/yKguvFG5B7g/mqdefault.jpg",
-          "views": 126,
+          "views": 127,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -314,7 +314,7 @@
           ],
           "publishedAt": "2026-12-28T23:03:52Z",
           "thumbnail": "https://i.ytimg.com/vi/5w3D5ePmcEc/mqdefault.jpg",
-          "views": 152,
+          "views": 153,
           "likes": 2,
           "comments": 0,
           "playlist_ids": [],
@@ -590,7 +590,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 30.0,
           "shares": 0,
-          "analytics_views": 106,
+          "analytics_views": 105,
           "engaged_views": 38,
           "analytics_period": {
             "start_date": "2026-12-11",
@@ -635,7 +635,7 @@
           "subs_gained": 0,
           "average_watch_time_seconds": 12.0,
           "shares": 0,
-          "analytics_views": 166,
+          "analytics_views": 159,
           "engaged_views": 46,
           "analytics_period": {
             "start_date": "2026-12-11",
