@@ -12852,5 +12852,43 @@
     "production_profile": 2,
     "facebook_id": "3863782307107966",
     "instagram_id": "18140361505776353"
+  },
+  {
+    "video_id": "ErEsHbV7oek",
+    "run_id": "",
+    "stage_dir_name": "20261226_023118_258613_short",
+    "title": "Erased From History: Who's Missing From the Golden Spike Photos?",
+    "published_at": "2026-12-31T12:04:10.981469+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Split-screen comparison",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261221-0901",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "kokoro",
+    "category": "erased",
+    "editorial_slot": 228,
+    "editorial_region": "china",
+    "editorial_series": "Erased From History",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "The golden spike photo marks America's cross-country railroad. So where are the men who laid its last rail?",
+    "duration": 52.15,
+    "production_profile": 2,
+    "facebook_id": "3092950667750661",
+    "instagram_id": "17975032218215820"
   }
 ]
