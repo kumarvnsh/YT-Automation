@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:02:09.105294+00:00",
+  "updated": "2027-01-01T19:03:09.633649+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -10,7 +10,7 @@
         "Why Did Japan Turn Back After Sinking an American Carrier?",
         "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     },
     "facebook": {
       "winners": [
@@ -20,150 +20,150 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Who Built the One Code Japan Never Cracked?"
       ],
-      "measured_videos": 63
+      "measured_videos": 62
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 63,
+  "videos_scored": 62,
   "weights": {
     "series": {
-      "school_myths": 0.0616,
-      "mistakes": 0.0961,
-      "almost": 0.0796,
-      "erased": 0.0551,
-      "unsolved": 0.0749,
-      "weird_dark": 0.0662,
-      "photo_story": 0.0552,
-      "spy_gadgets": 0.0891,
-      "animals": 0.0776,
-      "secretly_deadly": 0.0466,
-      "worst_jobs": 0.0887,
-      "forgotten_rules": 0.0652,
-      "behind_legend": 0.0813,
-      "found_by_accident": 0.0629
+      "school_myths": 0.0607,
+      "mistakes": 0.0957,
+      "almost": 0.0791,
+      "erased": 0.0543,
+      "unsolved": 0.0746,
+      "weird_dark": 0.0659,
+      "photo_story": 0.0548,
+      "spy_gadgets": 0.0886,
+      "animals": 0.0777,
+      "secretly_deadly": 0.052,
+      "worst_jobs": 0.0888,
+      "forgotten_rules": 0.0649,
+      "behind_legend": 0.0802,
+      "found_by_accident": 0.0627
     },
     "region": {
-      "india": 0.1318,
-      "africa": 0.1138,
-      "japan": 0.1274,
-      "china": 0.136,
+      "india": 0.131,
+      "africa": 0.1127,
+      "japan": 0.1269,
+      "china": 0.1352,
       "russia": 0.115,
-      "middle_east": 0.0907,
-      "europe": 0.0843,
-      "americas": 0.0891,
-      "asia_pacific": 0.112
+      "middle_east": 0.0897,
+      "europe": 0.0901,
+      "americas": 0.0882,
+      "asia_pacific": 0.1112
     },
     "duration_variant": {
-      "concise": 0.4229,
-      "story": 0.5771
+      "concise": 0.414,
+      "story": 0.586
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.411
+        "mean_score": 0.402
       },
       "mistakes": {
         "n": 9,
-        "mean_score": 0.63
+        "mean_score": 0.625
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.548
+        "mean_score": 0.541
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.327
+        "mean_score": 0.316
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.513
+        "mean_score": 0.506
       },
       "weird_dark": {
         "n": 2,
-        "mean_score": 0.406
+        "mean_score": 0.398
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.303
+        "mean_score": 0.296
       },
       "spy_gadgets": {
         "n": 9,
-        "mean_score": 0.592
+        "mean_score": 0.586
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.573
+        "mean_score": 0.566
       },
       "secretly_deadly": {
-        "n": 5,
-        "mean_score": 0.255
+        "n": 4,
+        "mean_score": 0.292
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.607
+        "mean_score": 0.605
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.415
+        "mean_score": 0.409
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.561
+        "mean_score": 0.549
       },
       "found_by_accident": {
         "n": 4,
-        "mean_score": 0.404
+        "mean_score": 0.399
       }
     },
     "region": {
       "india": {
         "n": 13,
-        "mean_score": 0.575
+        "mean_score": 0.569
       },
       "africa": {
         "n": 11,
-        "mean_score": 0.508
+        "mean_score": 0.502
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.584
+        "mean_score": 0.578
       },
       "china": {
         "n": 6,
-        "mean_score": 0.608
+        "mean_score": 0.602
       },
       "russia": {
         "n": 1,
-        "mean_score": 0.541
+        "mean_score": 0.534
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.397
+        "mean_score": 0.39
       },
       "europe": {
-        "n": 10,
-        "mean_score": 0.374
+        "n": 9,
+        "mean_score": 0.399
       },
       "americas": {
         "n": 5,
-        "mean_score": 0.375
+        "mean_score": 0.367
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.501
+        "mean_score": 0.495
       }
     },
     "duration_variant": {
       "concise": {
         "n": 23,
-        "mean_score": 0.416
+        "mean_score": 0.408
       },
       "story": {
-        "n": 40,
-        "mean_score": 0.535
+        "n": 39,
+        "mean_score": 0.541
       }
     }
   },
@@ -175,8 +175,8 @@
     "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
   ],
   "losers": [
+    "What Really Trapped Bahrain's Pearl Divers?",
     "What Was Really in the Glow of 1920s Watches?",
-    "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
     "Why Does Parliament Still Search for a Plot That Failed?",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
     "What Was Really Hiding in Ancient Egypt's Famous Eyeliner?"
