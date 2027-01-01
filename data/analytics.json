@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2027-01-01T03:00:39.617326+00:00",
+      "updated": "2027-01-01T04:00:34.006347+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -35,6 +35,52 @@
       },
       "videos": [
         {
+          "id": "ZKHI7L6EcCw",
+          "title": "Why Was This Tiny Ottoman Kaftan Kept in a Royal Tomb?",
+          "description": "A small silk kaftan in London's Victoria and Albert Museum, dated to 1590, once lay in an Ottoman imperial tomb. This Short explains the Ottoman custom behind it and the grim succession of 1595 that the museum links it to. The museum says it may have come from one of those princes, and no one can say which one.\n#OttomanEmpire #WeirdHistory #DarkHistory\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Mehmed III: Ottoman artist, Karbala, 1595, Public domain, via Wikimedia Commons",
+          "tags": [
+            "dark history",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "istanbul history",
+            "kaftan",
+            "mehmed iii",
+            "middle east history",
+            "murad iii",
+            "museum mysteries",
+            "ottoman empire",
+            "ottoman history",
+            "victoria and albert museum",
+            "weird history",
+            "world history"
+          ],
+          "publishedAt": "2027-01-01T03:04:22Z",
+          "thumbnail": "https://i.ytimg.com/vi/ZKHI7L6EcCw/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-12",
+            "end_date": "2027-01-01",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
+        {
           "id": "IQ26ANFuNGo",
           "title": "Halley's Comet Has One Name. Who Was Watching It Before Him?",
           "description": "Halley's Comet is named after Edmond Halley, but he never claimed to have discovered it. His name honours his correct prediction of its return. Long before him, sky-watchers in Babylon, in what is now Iraq, and historians in China had already written about the comet.\n#halleyscomet #babylon #history\n\nPortrait of Edmond Halley: Thomas Murray, Public domain, via Wikimedia Commons",
@@ -58,7 +104,7 @@
           ],
           "publishedAt": "2026-12-31T23:06:23Z",
           "thumbnail": "https://i.ytimg.com/vi/IQ26ANFuNGo/mqdefault.jpg",
-          "views": 1,
+          "views": 4,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -188,7 +234,7 @@
           ],
           "publishedAt": "2026-12-30T11:03:40Z",
           "thumbnail": "https://i.ytimg.com/vi/P8pvQsbmr48/mqdefault.jpg",
-          "views": 157,
+          "views": 158,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -2158,50 +2204,6 @@
           "shares": 0,
           "analytics_views": 31,
           "engaged_views": 14,
-          "analytics_period": {
-            "start_date": "2026-12-12",
-            "end_date": "2027-01-01",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "Y0VqV5Tc7wI",
-          "title": "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
-          "description": "Sweden's Vasa was meant to show off royal power on the Baltic Sea. It sank in Stockholm harbour during its first voyage in 1628, and the cause was a design that could not stay upright. The ship was raised in 1961 and now sits in a museum in Stockholm.\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "17th century",
-            "did you know",
-            "did you know history",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history mistakes",
-            "history shorts",
-            "maritime history",
-            "naval history",
-            "shipwreck",
-            "stockholm history",
-            "swedish history",
-            "vasa",
-            "vasa warship",
-            "world history"
-          ],
-          "publishedAt": "2026-12-12T00:56:18Z",
-          "thumbnail": "https://i.ytimg.com/vi/Y0VqV5Tc7wI/mqdefault.jpg",
-          "views": 627,
-          "likes": 5,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 48.57,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 13.0,
-          "shares": 0,
-          "analytics_views": 220,
-          "engaged_views": 86,
           "analytics_period": {
             "start_date": "2026-12-12",
             "end_date": "2027-01-01",
