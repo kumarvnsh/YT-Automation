@@ -1,183 +1,183 @@
 {
-  "updated": "2026-12-31T21:02:47.313452+00:00",
+  "updated": "2027-01-01T01:02:27.505571+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
         "Why Did a Spy's Prayer Beads Stop at 100?",
+        "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
         "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
       ],
-      "measured_videos": 63
+      "measured_videos": 64
     },
     "facebook": {
       "winners": [
+        "What Stopped Egypt From Taking Its Pyramids Apart?",
         "Why Did America Turn on Britain and France at Suez?",
         "Japan's WW2 Balloon Bombs Reached America. So Why Did Japan Quit?",
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
-        "Who Built the One Code Japan Never Cracked?",
-        "Why Would the Smithsonian Say Sinbad the Sailor Might Have Been Real?"
+        "Who Built the One Code Japan Never Cracked?"
       ],
-      "measured_videos": 62
+      "measured_videos": 63
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 63,
+  "videos_scored": 64,
   "weights": {
     "series": {
-      "school_myths": 0.0714,
-      "mistakes": 0.1032,
-      "almost": 0.0883,
-      "erased": 0.0526,
-      "unsolved": 0.0727,
-      "weird_dark": 0.0646,
-      "photo_story": 0.0545,
-      "spy_gadgets": 0.0854,
-      "animals": 0.0759,
-      "secretly_deadly": 0.0456,
-      "worst_jobs": 0.0862,
-      "forgotten_rules": 0.0634,
-      "behind_legend": 0.0789,
-      "found_by_accident": 0.0573
+      "school_myths": 0.0617,
+      "mistakes": 0.101,
+      "almost": 0.0798,
+      "erased": 0.055,
+      "unsolved": 0.0744,
+      "weird_dark": 0.066,
+      "photo_story": 0.0552,
+      "spy_gadgets": 0.0889,
+      "animals": 0.0771,
+      "secretly_deadly": 0.0466,
+      "worst_jobs": 0.0888,
+      "forgotten_rules": 0.0649,
+      "behind_legend": 0.0814,
+      "found_by_accident": 0.0592
     },
     "region": {
-      "india": 0.123,
-      "africa": 0.1155,
-      "japan": 0.1234,
-      "china": 0.1337,
-      "russia": 0.1131,
-      "middle_east": 0.1068,
-      "europe": 0.0861,
-      "americas": 0.0882,
-      "asia_pacific": 0.1102
+      "india": 0.1268,
+      "africa": 0.114,
+      "japan": 0.1273,
+      "china": 0.1369,
+      "russia": 0.1148,
+      "middle_east": 0.091,
+      "europe": 0.0851,
+      "americas": 0.0907,
+      "asia_pacific": 0.1134
     },
     "duration_variant": {
-      "concise": 0.4158,
-      "story": 0.5842
+      "concise": 0.4163,
+      "story": 0.5837
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.486
+        "mean_score": 0.415
       },
       "mistakes": {
         "n": 8,
-        "mean_score": 0.675
+        "mean_score": 0.664
       },
       "almost": {
-        "n": 3,
-        "mean_score": 0.634
+        "n": 4,
+        "mean_score": 0.553
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.303
+        "mean_score": 0.329
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.491
+        "mean_score": 0.513
       },
       "weird_dark": {
         "n": 2,
-        "mean_score": 0.389
+        "mean_score": 0.408
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.298
+        "mean_score": 0.307
       },
       "spy_gadgets": {
         "n": 9,
-        "mean_score": 0.573
+        "mean_score": 0.593
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.548
+        "mean_score": 0.57
       },
       "secretly_deadly": {
         "n": 5,
-        "mean_score": 0.246
+        "mean_score": 0.257
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.593
+        "mean_score": 0.612
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.399
+        "mean_score": 0.415
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.546
+        "mean_score": 0.565
       },
       "found_by_accident": {
         "n": 6,
-        "mean_score": 0.373
+        "mean_score": 0.39
       }
     },
     "region": {
       "india": {
         "n": 14,
-        "mean_score": 0.541
+        "mean_score": 0.556
       },
       "africa": {
-        "n": 10,
-        "mean_score": 0.514
+        "n": 11,
+        "mean_score": 0.509
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.56
+        "mean_score": 0.583
       },
       "china": {
         "n": 6,
-        "mean_score": 0.597
+        "mean_score": 0.612
       },
       "russia": {
         "n": 1,
-        "mean_score": 0.513
+        "mean_score": 0.539
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.475
+        "mean_score": 0.398
       },
       "europe": {
         "n": 9,
-        "mean_score": 0.379
+        "mean_score": 0.375
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.376
+        "mean_score": 0.392
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.491
+        "mean_score": 0.508
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 23,
-        "mean_score": 0.409
+        "n": 24,
+        "mean_score": 0.411
       },
       "story": {
         "n": 40,
-        "mean_score": 0.539
+        "mean_score": 0.54
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
     "Why Did a Spy's Prayer Beads Stop at 100?",
+    "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
     "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
   ],
   "losers": [
     "What Really Trapped Bahrain's Pearl Divers?",
-    "Why Does Parliament Still Search for a Plot That Failed?",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
+    "Why Does Parliament Still Search for a Plot That Failed?",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
     "What Was Really Hiding in Ancient Egypt's Famous Eyeliner?"
   ],
