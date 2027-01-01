@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2027-01-01T11:00:51.750495+00:00",
+      "updated": "2027-01-01T12:00:40.843261+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,50 @@
         ]
       },
       "videos": [
+        {
+          "id": "LqbK9BG3IHs",
+          "title": "Erased From History: Who Did the Silk Road Leave Behind?",
+          "description": "The Silk Road is usually told as a story of merchants, caravans and trade. But in 1907, explorer Aurel Stein found early paper letters at a guard-post west of Dunhuang in China. Two of them came from a woman whose voice rarely makes the usual story, and they reveal what happened to her.\n#SilkRoad #ErasedFromHistory #ChineseHistory\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Aurel Stein: Thompson, The Grosvenor Studios, CC BY 4.0, via Wikimedia Commons",
+          "tags": [
+            "ancient china",
+            "aurel stein",
+            "central asia history",
+            "did you know",
+            "dunhuang",
+            "education",
+            "erased from history",
+            "everyday origins",
+            "historical facts",
+            "history shorts",
+            "silk road",
+            "sogdian",
+            "sogdian ancient letters",
+            "womens history",
+            "world history"
+          ],
+          "publishedAt": "2027-01-01T11:03:18Z",
+          "thumbnail": "https://i.ytimg.com/vi/LqbK9BG3IHs/mqdefault.jpg",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-12",
+            "end_date": "2027-01-01",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "subs_gained": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "average_watch_time_seconds": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "shares": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "analytics_views": "No views yet; YouTube Analytics reports nothing for an unwatched video.",
+            "engaged_views": "No views yet; YouTube Analytics reports nothing for an unwatched video."
+          }
+        },
         {
           "id": "ZKHI7L6EcCw",
           "title": "Why Was This Tiny Ottoman Kaftan Kept in a Royal Tomb?",
@@ -2159,51 +2203,6 @@
           "shares": 0,
           "analytics_views": 184,
           "engaged_views": 43,
-          "analytics_period": {
-            "start_date": "2026-12-12",
-            "end_date": "2027-01-01",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "oUE5DArp3y0",
-          "title": "Who Gave Cyrus the Great's Clay Cylinder Its Famous Title?",
-          "description": "The Cyrus Cylinder, a clay object from ancient Babylon, is often called the first charter of human rights. But that label is surprisingly modern, and scholars still debate what the text really says. Here is where the famous title came from and how historians read the cylinder today.\n#history #ancientpersia #mythsyoulearnedinschool\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Mohammad Reza Pahlavi (Shah of Iran): Ghazarians, Public domain, via Wikimedia Commons\nPortrait of Nabonidus: Unknown, CC BY 3.0, via Wikimedia Commons",
-          "tags": [
-            "ancient persia",
-            "babylon",
-            "british museum",
-            "cuneiform",
-            "cyrus cylinder",
-            "cyrus the great",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history facts",
-            "history shorts",
-            "human rights",
-            "mesopotamia",
-            "myths you learned in school",
-            "persian empire",
-            "world history"
-          ],
-          "publishedAt": "2026-12-12T03:03:31Z",
-          "thumbnail": "https://i.ytimg.com/vi/oUE5DArp3y0/mqdefault.jpg",
-          "views": 74,
-          "likes": 0,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 51.07000000000001,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 26.0,
-          "shares": 0,
-          "analytics_views": 31,
-          "engaged_views": 14,
           "analytics_period": {
             "start_date": "2026-12-12",
             "end_date": "2027-01-01",
