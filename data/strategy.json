@@ -1,16 +1,16 @@
 {
-  "updated": "2027-01-01T05:03:51.114868+00:00",
+  "updated": "2027-01-01T10:06:51.867628+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-        "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
         "Why Did a Spy's Prayer Beads Stop at 100?",
+        "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
         "Why Did Japan Turn Back After Sinking an American Carrier?",
         "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
       ],
-      "measured_videos": 65
+      "measured_videos": 64
     },
     "facebook": {
       "winners": [
@@ -20,162 +20,162 @@
         "Why Did Sweden's Great Warship Sink on Its Maiden Voyage?",
         "Who Built the One Code Japan Never Cracked?"
       ],
-      "measured_videos": 64
+      "measured_videos": 63
     }
   },
   "evaluation_metric": "YouTube stayed-to-watch (engaged / views) and engaged views",
   "design_like_rates": {},
-  "videos_scored": 65,
+  "videos_scored": 64,
   "weights": {
     "series": {
-      "school_myths": 0.0619,
-      "mistakes": 0.0966,
-      "almost": 0.0802,
-      "erased": 0.0552,
-      "unsolved": 0.075,
+      "school_myths": 0.0615,
+      "mistakes": 0.0962,
+      "almost": 0.0798,
+      "erased": 0.055,
+      "unsolved": 0.0748,
       "weird_dark": 0.0662,
-      "photo_story": 0.0553,
-      "spy_gadgets": 0.0896,
-      "animals": 0.0776,
-      "secretly_deadly": 0.0467,
-      "worst_jobs": 0.0893,
-      "forgotten_rules": 0.0653,
-      "behind_legend": 0.0817,
-      "found_by_accident": 0.0595
+      "photo_story": 0.0552,
+      "spy_gadgets": 0.0892,
+      "animals": 0.0774,
+      "secretly_deadly": 0.0465,
+      "worst_jobs": 0.0889,
+      "forgotten_rules": 0.0651,
+      "behind_legend": 0.0813,
+      "found_by_accident": 0.0629
     },
     "region": {
-      "india": 0.1268,
-      "africa": 0.1142,
-      "japan": 0.1275,
-      "china": 0.1373,
-      "russia": 0.115,
-      "middle_east": 0.0907,
-      "europe": 0.0846,
-      "americas": 0.0908,
-      "asia_pacific": 0.1131
+      "india": 0.1319,
+      "africa": 0.1134,
+      "japan": 0.127,
+      "china": 0.136,
+      "russia": 0.1145,
+      "middle_east": 0.0906,
+      "europe": 0.0842,
+      "americas": 0.0899,
+      "asia_pacific": 0.1125
     },
     "duration_variant": {
-      "concise": 0.4187,
-      "story": 0.5813
+      "concise": 0.4235,
+      "story": 0.5765
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.416
+        "mean_score": 0.412
       },
       "mistakes": {
         "n": 9,
-        "mean_score": 0.635
+        "mean_score": 0.631
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.554
+        "mean_score": 0.55
       },
       "erased": {
         "n": 4,
-        "mean_score": 0.329
+        "mean_score": 0.327
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.518
+        "mean_score": 0.513
       },
       "weird_dark": {
         "n": 2,
-        "mean_score": 0.409
+        "mean_score": 0.408
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.307
+        "mean_score": 0.305
       },
       "spy_gadgets": {
         "n": 9,
-        "mean_score": 0.596
+        "mean_score": 0.593
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.577
+        "mean_score": 0.57
       },
       "secretly_deadly": {
         "n": 5,
-        "mean_score": 0.258
+        "mean_score": 0.254
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.613
+        "mean_score": 0.609
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.418
+        "mean_score": 0.415
       },
       "behind_legend": {
         "n": 4,
-        "mean_score": 0.566
+        "mean_score": 0.562
       },
       "found_by_accident": {
-        "n": 6,
-        "mean_score": 0.391
+        "n": 5,
+        "mean_score": 0.413
       }
     },
     "region": {
       "india": {
-        "n": 14,
-        "mean_score": 0.557
+        "n": 13,
+        "mean_score": 0.576
       },
       "africa": {
         "n": 11,
-        "mean_score": 0.511
+        "mean_score": 0.508
       },
       "japan": {
         "n": 4,
-        "mean_score": 0.586
+        "mean_score": 0.583
       },
       "china": {
         "n": 6,
-        "mean_score": 0.616
+        "mean_score": 0.61
       },
       "russia": {
         "n": 1,
-        "mean_score": 0.546
+        "mean_score": 0.539
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.398
+        "mean_score": 0.397
       },
       "europe": {
         "n": 10,
-        "mean_score": 0.377
+        "mean_score": 0.374
       },
       "americas": {
         "n": 6,
-        "mean_score": 0.394
+        "mean_score": 0.388
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.508
+        "mean_score": 0.505
       }
     },
     "duration_variant": {
       "concise": {
-        "n": 24,
-        "mean_score": 0.413
+        "n": 23,
+        "mean_score": 0.416
       },
       "story": {
         "n": 41,
-        "mean_score": 0.538
+        "mean_score": 0.534
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
-    "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
     "Why Did a Spy's Prayer Beads Stop at 100?",
+    "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
     "Why Did Japan Turn Back After Sinking an American Carrier?",
     "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
   ],
   "losers": [
-    "What Really Trapped Bahrain's Pearl Divers?",
+    "What Was Really in the Glow of 1920s Watches?",
     "What Was Hiding in Victorian Britain's Favourite Green Wallpaper?",
     "Why Does Parliament Still Search for a Plot That Failed?",
     "Why Did an Ottoman Sultan Send America 51 Photo Albums Full of Schools?",
@@ -187,7 +187,7 @@
       "video_id": "lrQnXlo5A9I",
       "platform": "fb",
       "views": 1,
-      "reason": "1 Facebook play at ~19 days old while every peer Short has 48-308 plays; looks like a failed cross-post or export gap, not audience response"
+      "reason": "1 FB play and 1.0 watch seconds on a 20-day-old Short with normal YT (186) and IG (108), while peers show roughly 130-310 FB plays; looks like a broken cross-post or export row"
     }
   ]
 }
