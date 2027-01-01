@@ -12966,5 +12966,43 @@
     "production_profile": 2,
     "facebook_id": "5113687478889350",
     "instagram_id": "18054787922822445"
+  },
+  {
+    "video_id": "LqbK9BG3IHs",
+    "run_id": "",
+    "stage_dir_name": "20270101_143010_663221_short",
+    "title": "Erased From History: Who Did the Silk Road Leave Behind?",
+    "published_at": "2027-01-01T11:02:48.743242+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Graphic novel",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261229-2309",
+      "arm": "control"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "erased",
+    "editorial_slot": 245,
+    "editorial_region": "china",
+    "editorial_series": "Erased From History",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "The Silk Road is told through its merchants. So who got left behind?",
+    "duration": 29.621375,
+    "production_profile": 2,
+    "facebook_id": "2365727307540044",
+    "instagram_id": "18066239819803639"
   }
 ]
