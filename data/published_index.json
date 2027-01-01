@@ -12928,5 +12928,43 @@
     "production_profile": 2,
     "facebook_id": "4518453508415703",
     "instagram_id": "18043947857888768"
+  },
+  {
+    "video_id": "ZKHI7L6EcCw",
+    "run_id": "",
+    "stage_dir_name": "20270101_063009_736533_short",
+    "title": "Why Was This Tiny Ottoman Kaftan Kept in a Royal Tomb?",
+    "published_at": "2027-01-01T03:03:37.214913+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Museum object",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261229-2309",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "weird_dark",
+    "editorial_slot": 244,
+    "editorial_region": "middle_east",
+    "editorial_series": "Weird and Dark History",
+    "this_week_event": null,
+    "duration_variant": "story",
+    "hook": "The Ottoman Empire dressed princes in silk. So why did this little kaftan end up in a tomb?",
+    "duration": 47.997792,
+    "production_profile": 2,
+    "facebook_id": "5113687478889350",
+    "instagram_id": "18054787922822445"
   }
 ]
