@@ -661,7 +661,13 @@ def find_web_post(cfg: Config, pillar: str, fmt: str, avoid: list[str], attempts
     for _ in range(attempts):
         phase('researching', _CURRENT.get('id'), f'{pillar} for a {fmt}')
         post, provider = plan_ai.complete(cfg, 'research', web_prompt(cfg, pillar, fmt, avoid, note), web=True)
-        post = _json(post)
+        try:
+            post = _json(post)
+        except ValueError:  # 2 Jan: several replies in a row held more than one JSON object; try again, don't fail the post
+            reasons.append(f'{provider} reply was not exactly one JSON object')
+            note = ('Your previous reply held more than one JSON object (or none). Reply with exactly ONE JSON '
+                    'object and nothing else: no second draft, no example.\n')
+            continue
         post['provider'] = provider
         headline = str(post.get('headline') or '').strip()
         sources = verify_sources(cfg, pillar, post, reasons)
