@@ -13080,5 +13080,43 @@
     "production_profile": 2,
     "facebook_id": "2598311310690673",
     "instagram_id": "17967696989999013"
+  },
+  {
+    "video_id": "P96oeQ4VDHw",
+    "run_id": "",
+    "stage_dir_name": "20270102_143014_218501_short",
+    "title": "The Second Atomic Bomb Was Meant for Another City. What Spared It?",
+    "published_at": "2027-01-02T11:04:25.764543+00:00",
+    "channel": "histold",
+    "slot": "manual",
+    "scheduled": false,
+    "format": "short",
+    "publish_claim": null,
+    "design": "Paper theater",
+    "workflow": "local",
+    "retitled_at": null,
+    "republished_from": null,
+    "republished_as": null,
+    "experiment": null,
+    "experiment_slot": null,
+    "ab_test": null,
+    "creative_test": {
+      "id": "ct-20261229-2309",
+      "arm": "variant"
+    },
+    "growth_trial": null,
+    "editorial_selection": null,
+    "voice": "chatterbox",
+    "category": "almost",
+    "editorial_slot": 248,
+    "editorial_region": "japan",
+    "editorial_series": "History's Almost Moments",
+    "this_week_event": null,
+    "duration_variant": "concise",
+    "hook": "World War Two's second atomic bomb exploded over Nagasaki. But it was sent for another city.",
+    "duration": 27.401042,
+    "production_profile": 2,
+    "facebook_id": "1196627462859569",
+    "instagram_id": "18120176807156097"
   }
 ]
