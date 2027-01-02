@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T07:02:20.676772+00:00",
+  "updated": "2027-01-02T11:02:23.542141+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
@@ -29,14 +29,14 @@
   "weights": {
     "series": {
       "school_myths": 0.06,
-      "mistakes": 0.1004,
-      "almost": 0.0778,
+      "mistakes": 0.1002,
+      "almost": 0.0781,
       "erased": 0.0669,
       "unsolved": 0.0743,
       "weird_dark": 0.0664,
       "photo_story": 0.0552,
       "spy_gadgets": 0.0911,
-      "animals": 0.0777,
+      "animals": 0.0776,
       "secretly_deadly": 0.0515,
       "worst_jobs": 0.0876,
       "forgotten_rules": 0.0638,
@@ -55,8 +55,8 @@
       "asia_pacific": 0.1038
     },
     "duration_variant": {
-      "concise": 0.4286,
-      "story": 0.5714
+      "concise": 0.429,
+      "story": 0.571
     }
   },
   "stats": {
@@ -67,11 +67,11 @@
       },
       "mistakes": {
         "n": 9,
-        "mean_score": 0.648
+        "mean_score": 0.647
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.529
+        "mean_score": 0.532
       },
       "erased": {
         "n": 3,
@@ -159,11 +159,11 @@
     "duration_variant": {
       "concise": {
         "n": 23,
-        "mean_score": 0.422
+        "mean_score": 0.423
       },
       "story": {
         "n": 40,
-        "mean_score": 0.533
+        "mean_score": 0.532
       }
     }
   },
