@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2027-01-02T11:00:39.969299+00:00",
+      "updated": "2027-01-02T12:00:38.534293+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -34,6 +34,52 @@
         ]
       },
       "videos": [
+        {
+          "id": "P96oeQ4VDHw",
+          "title": "The Second Atomic Bomb Was Meant for Another City. What Spared It?",
+          "description": "On 9 August 1945, the American bomber Bockscar took off carrying the second atomic bomb. Its target was the Japanese city of Kokura, not Nagasaki. This Short explains why the crew turned away from Kokura, based on the U.S. National Park Service timeline of that day.\n#worldwar2 #japanhistory #historysalmostmoments\n\nIllustrations: game-icons.net (CC BY 3.0)\nPortrait of Charles Sweeney: John Mathew Smith & www.celebrity-photos.com from Laurel  Maryland, USA, CC BY-SA 2.0, via Wikimedia Commons",
+          "tags": [
+            "1945",
+            "almost moments",
+            "atomic bomb",
+            "bockscar",
+            "did you know",
+            "education",
+            "everyday origins",
+            "historical facts",
+            "history",
+            "history shorts",
+            "japan",
+            "kokura",
+            "nagasaki",
+            "pacific war",
+            "world history",
+            "world war two",
+            "ww2"
+          ],
+          "publishedAt": "2027-01-02T11:05:04Z",
+          "thumbnail": "https://i.ytimg.com/vi/P96oeQ4VDHw/mqdefault.jpg",
+          "views": 8,
+          "likes": 0,
+          "comments": 0,
+          "playlist_ids": [],
+          "playlists": [],
+          "is_unsorted": true,
+          "analytics_period": {
+            "start_date": "2026-12-13",
+            "end_date": "2027-01-02",
+            "note": "Rates use views from this same Analytics report; Data API counts may differ."
+          },
+          "analytics_status": "no_row",
+          "unavailable_metrics": {
+            "avg_view_pct": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "subs_gained": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "average_watch_time_seconds": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "shares": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "analytics_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload.",
+            "engaged_views": "Report delay: YouTube Analytics usually publishes per-video metrics 2-3 days after upload."
+          }
+        },
         {
           "id": "3DQDLqkN0sU",
           "title": "Weird and Dark History: Why Did Europe's Pharmacies Stock Egyptian Mummies?",
@@ -103,7 +149,7 @@
           ],
           "publishedAt": "2027-01-01T23:03:21Z",
           "thumbnail": "https://i.ytimg.com/vi/gBt5Rh6eRqQ/mqdefault.jpg",
-          "views": 111,
+          "views": 154,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -844,7 +890,7 @@
           ],
           "publishedAt": "2026-12-27T03:04:52Z",
           "thumbnail": "https://i.ytimg.com/vi/jaJ0tuAvpL0/mqdefault.jpg",
-          "views": 107,
+          "views": 108,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -2160,49 +2206,6 @@
           "shares": 0,
           "analytics_views": 1,
           "engaged_views": 0,
-          "analytics_period": {
-            "start_date": "2026-12-13",
-            "end_date": "2027-01-02",
-            "note": "Rates use views from this same Analytics report; Data API counts may differ."
-          },
-          "analytics_status": "reported",
-          "unavailable_metrics": {}
-        },
-        {
-          "id": "D6Vp49T_3VQ",
-          "title": "Why Did Japan Turn Back After Sinking an American Carrier?",
-          "description": "In May 1942, American and Australian forces confronted Japan's advance toward Port Moresby in New Guinea. History's Almost Moments explores why Japan postponed the landing despite the loss of the American aircraft carrier Lexington.\n\nSource: [National Park Service, page 17](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/03001043_text)\n\n#WorldHistory #CoralSea #WW2\n\nIllustrations: game-icons.net (CC BY 3.0)",
-          "tags": [
-            "australian history",
-            "coral sea",
-            "did you know",
-            "education",
-            "everyday origins",
-            "historical facts",
-            "history shorts",
-            "historys almost moments",
-            "naval history",
-            "new guinea",
-            "pacific history",
-            "port moresby",
-            "uss lexington",
-            "world history",
-            "world war two"
-          ],
-          "publishedAt": "2026-12-13T03:03:42Z",
-          "thumbnail": "https://i.ytimg.com/vi/D6Vp49T_3VQ/mqdefault.jpg",
-          "views": 312,
-          "likes": 1,
-          "comments": 0,
-          "playlist_ids": [],
-          "playlists": [],
-          "is_unsorted": true,
-          "avg_view_pct": 49.64,
-          "subs_gained": 0,
-          "average_watch_time_seconds": 17.0,
-          "shares": 0,
-          "analytics_views": 205,
-          "engaged_views": 92,
           "analytics_period": {
             "start_date": "2026-12-13",
             "end_date": "2027-01-02",
