@@ -1,14 +1,14 @@
 {
-  "updated": "2027-01-02T03:02:22.567121+00:00",
+  "updated": "2027-01-02T07:02:20.676772+00:00",
   "primary_platform": "youtube",
   "platforms": {
     "youtube": {
       "winners": [
         "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
         "Why Did a Spy's Prayer Beads Stop at 100?",
-        "Why Did Japan Turn Back After Sinking an American Carrier?",
         "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
-        "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
+        "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?",
+        "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?"
       ],
       "measured_videos": 63
     },
@@ -28,112 +28,112 @@
   "videos_scored": 63,
   "weights": {
     "series": {
-      "school_myths": 0.0593,
-      "mistakes": 0.0993,
-      "almost": 0.0865,
-      "erased": 0.066,
-      "unsolved": 0.0735,
-      "weird_dark": 0.066,
-      "photo_story": 0.0549,
-      "spy_gadgets": 0.0897,
-      "animals": 0.0771,
-      "secretly_deadly": 0.0509,
-      "worst_jobs": 0.087,
-      "forgotten_rules": 0.0637,
-      "behind_legend": 0.0647,
-      "found_by_accident": 0.0615
+      "school_myths": 0.06,
+      "mistakes": 0.1004,
+      "almost": 0.0778,
+      "erased": 0.0669,
+      "unsolved": 0.0743,
+      "weird_dark": 0.0664,
+      "photo_story": 0.0552,
+      "spy_gadgets": 0.0911,
+      "animals": 0.0777,
+      "secretly_deadly": 0.0515,
+      "worst_jobs": 0.0876,
+      "forgotten_rules": 0.0638,
+      "behind_legend": 0.0655,
+      "found_by_accident": 0.0617
     },
     "region": {
-      "india": 0.1301,
-      "africa": 0.1185,
-      "japan": 0.1104,
-      "china": 0.1351,
-      "russia": 0.1006,
-      "middle_east": 0.096,
-      "europe": 0.0976,
-      "americas": 0.0986,
-      "asia_pacific": 0.113
+      "india": 0.132,
+      "africa": 0.12,
+      "japan": 0.1112,
+      "china": 0.1365,
+      "russia": 0.1007,
+      "middle_east": 0.0965,
+      "europe": 0.0991,
+      "americas": 0.1003,
+      "asia_pacific": 0.1038
     },
     "duration_variant": {
-      "concise": 0.4372,
-      "story": 0.5628
+      "concise": 0.4286,
+      "story": 0.5714
     }
   },
   "stats": {
     "series": {
       "school_myths": {
         "n": 7,
-        "mean_score": 0.391
+        "mean_score": 0.396
       },
       "mistakes": {
         "n": 9,
-        "mean_score": 0.644
+        "mean_score": 0.648
       },
       "almost": {
         "n": 4,
-        "mean_score": 0.596
+        "mean_score": 0.529
       },
       "erased": {
         "n": 3,
-        "mean_score": 0.419
+        "mean_score": 0.428
       },
       "unsolved": {
         "n": 2,
-        "mean_score": 0.491
+        "mean_score": 0.501
       },
       "weird_dark": {
         "n": 2,
-        "mean_score": 0.398
+        "mean_score": 0.403
       },
       "photo_story": {
         "n": 3,
-        "mean_score": 0.297
+        "mean_score": 0.3
       },
       "spy_gadgets": {
         "n": 9,
-        "mean_score": 0.592
+        "mean_score": 0.599
       },
       "animals": {
         "n": 1,
-        "mean_score": 0.554
+        "mean_score": 0.563
       },
       "secretly_deadly": {
         "n": 4,
-        "mean_score": 0.279
+        "mean_score": 0.285
       },
       "worst_jobs": {
         "n": 5,
-        "mean_score": 0.592
+        "mean_score": 0.595
       },
       "forgotten_rules": {
         "n": 3,
-        "mean_score": 0.395
+        "mean_score": 0.396
       },
       "behind_legend": {
         "n": 6,
-        "mean_score": 0.429
+        "mean_score": 0.435
       },
       "found_by_accident": {
         "n": 4,
-        "mean_score": 0.388
+        "mean_score": 0.389
       }
     },
     "region": {
       "india": {
         "n": 13,
-        "mean_score": 0.557
+        "mean_score": 0.563
       },
       "africa": {
         "n": 11,
-        "mean_score": 0.516
+        "mean_score": 0.521
       },
       "japan": {
         "n": 5,
-        "mean_score": 0.48
+        "mean_score": 0.484
       },
       "china": {
         "n": 6,
-        "mean_score": 0.59
+        "mean_score": 0.596
       },
       "russia": {
         "n": 2,
@@ -141,38 +141,38 @@
       },
       "middle_east": {
         "n": 7,
-        "mean_score": 0.414
+        "mean_score": 0.416
       },
       "europe": {
         "n": 9,
-        "mean_score": 0.427
+        "mean_score": 0.434
       },
       "americas": {
         "n": 4,
-        "mean_score": 0.41
+        "mean_score": 0.42
       },
       "asia_pacific": {
         "n": 6,
-        "mean_score": 0.494
+        "mean_score": 0.449
       }
     },
     "duration_variant": {
       "concise": {
         "n": 23,
-        "mean_score": 0.43
+        "mean_score": 0.422
       },
       "story": {
         "n": 40,
-        "mean_score": 0.527
+        "mean_score": 0.533
       }
     }
   },
   "winners": [
     "Worst Jobs in History: Who Kept British India Cool, All Day and All Night?",
     "Why Did a Spy's Prayer Beads Stop at 100?",
-    "Why Did Japan Turn Back After Sinking an American Carrier?",
     "Astronomers Lost a New World Behind the Sun. How Did They Find It?",
-    "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?"
+    "What Were China's Alchemists Really Trying to Make When They Found Gunpowder?",
+    "Behind the Legend: Why Did the Mughal Court Doubt Jahangir's Striped Gift?"
   ],
   "losers": [
     "What Was Hiding Inside Tipu Sultan's Wooden Tiger?",
