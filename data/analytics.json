@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2027-01-02T13:00:54.299025+00:00",
+      "updated": "2027-01-02T14:00:48.545952+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -59,7 +59,7 @@
           ],
           "publishedAt": "2027-01-02T11:05:04Z",
           "thumbnail": "https://i.ytimg.com/vi/P96oeQ4VDHw/mqdefault.jpg",
-          "views": 12,
+          "views": 101,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -104,7 +104,7 @@
           ],
           "publishedAt": "2027-01-02T03:03:32Z",
           "thumbnail": "https://i.ytimg.com/vi/3DQDLqkN0sU/mqdefault.jpg",
-          "views": 71,
+          "views": 83,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -239,7 +239,7 @@
           ],
           "publishedAt": "2027-01-01T03:04:22Z",
           "thumbnail": "https://i.ytimg.com/vi/ZKHI7L6EcCw/mqdefault.jpg",
-          "views": 107,
+          "views": 109,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
