@@ -2,7 +2,7 @@
   "channels": {
     "histold": {
       "channel": "histold",
-      "updated": "2027-01-02T10:00:37.547902+00:00",
+      "updated": "2027-01-02T11:00:39.969299+00:00",
       "playlists": {
         "uploads_playlist_id": "UUJImBb1E8e0llDt8ISdF_1g",
         "items": [
@@ -103,7 +103,7 @@
           ],
           "publishedAt": "2027-01-01T23:03:21Z",
           "thumbnail": "https://i.ytimg.com/vi/gBt5Rh6eRqQ/mqdefault.jpg",
-          "views": 148,
+          "views": 111,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -147,7 +147,7 @@
           ],
           "publishedAt": "2027-01-01T11:03:18Z",
           "thumbnail": "https://i.ytimg.com/vi/LqbK9BG3IHs/mqdefault.jpg",
-          "views": 65,
+          "views": 68,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -193,7 +193,7 @@
           ],
           "publishedAt": "2027-01-01T03:04:22Z",
           "thumbnail": "https://i.ytimg.com/vi/ZKHI7L6EcCw/mqdefault.jpg",
-          "views": 107,
+          "views": 108,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
@@ -283,7 +283,7 @@
           ],
           "publishedAt": "2026-12-31T12:04:47Z",
           "thumbnail": "https://i.ytimg.com/vi/ErEsHbV7oek/mqdefault.jpg",
-          "views": 21,
+          "views": 20,
           "likes": 0,
           "comments": 0,
           "playlist_ids": [],
@@ -844,7 +844,7 @@
           ],
           "publishedAt": "2026-12-27T03:04:52Z",
           "thumbnail": "https://i.ytimg.com/vi/jaJ0tuAvpL0/mqdefault.jpg",
-          "views": 108,
+          "views": 107,
           "likes": 1,
           "comments": 0,
           "playlist_ids": [],
